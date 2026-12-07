@@ -11,7 +11,7 @@
  *   - Ticker enters from y:30.
  *   - Rotating badge: rotate -360 in 15s linear, looped.
  */
-import { AnimatePresence, motion, useInView, type Transition } from "motion/react";
+import { AnimatePresence, motion, useInView, useScroll, useSpring, useTransform, type MotionValue, type Transition } from "motion/react";
 import { Fragment, useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import Lenis from "lenis";
 import { cx } from "./ui";
@@ -95,6 +95,80 @@ export function TextEffect({ text, as = "h1", className, style }: { text: string
       ))}
     </T>
   );
+}
+
+/**
+ * Framer "Scroll Text" code component (home About + Facts headings): every character starts
+ * at `startOpacity` and reaches 1 over its own slice of the scroll progress
+ * [i/total, i/total + (1+overlap)/total]. Progress = useScroll(offset ["start {startAt}%",
+ * "end {endAt}%"]) smoothed by spring {stiffness: 400 - smooth*3.5, damping: 40, mass: .5}.
+ * Words are nowrap inline-blocks joined by a non-breaking space; spaces are not counted.
+ */
+export function ScrollText({
+  text,
+  as = "h2",
+  className,
+  startOpacity = 0.15,
+  startAt = 50,
+  endAt = 50,
+  smooth = 50,
+  overlap = 0.4,
+}: {
+  text: string;
+  as?: Tag;
+  className?: string;
+  startOpacity?: number;
+  startAt?: number;
+  endAt?: number;
+  smooth?: number;
+  overlap?: number;
+}) {
+  const ref = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: ref,
+    offset: [`start ${startAt}%`, `end ${endAt}%`] as unknown as NonNullable<Parameters<typeof useScroll>[0]>["offset"],
+  });
+  const progress = useSpring(scrollYProgress, { stiffness: 400 - smooth * 3.5, damping: 40, mass: 0.5, restDelta: 0.001 });
+  const T = as as "h2";
+  const words = text.split(" ");
+  const total = text.replace(/ /g, "").length;
+  let n = 0;
+  return (
+    <div ref={ref} className="w-full">
+      <T className={className} aria-label={text}>
+        {words.map((w, wi) => (
+          <span key={wi} aria-hidden className="inline-block whitespace-nowrap">
+            {[...w].map((ch, ci) => (
+              <ScrollChar key={ci} char={ch} index={n++} total={total} progress={progress} startOpacity={startOpacity} overlap={overlap} />
+            ))}
+            {wi < words.length - 1 ? " " : null}
+          </span>
+        ))}
+      </T>
+    </div>
+  );
+}
+
+function ScrollChar({
+  char,
+  index,
+  total,
+  progress,
+  startOpacity,
+  overlap,
+}: {
+  char: string;
+  index: number;
+  total: number;
+  progress: MotionValue<number>;
+  startOpacity: number;
+  overlap: number;
+}) {
+  const step = 1 / total;
+  const from = index * step;
+  const to = Math.min(from + step * (1 + overlap), 1);
+  const opacity = useTransform(progress, [from, to], [startOpacity, 1]);
+  return <motion.span style={{ opacity, willChange: "opacity" }}>{char}</motion.span>;
 }
 
 /**

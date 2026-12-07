@@ -41,7 +41,7 @@ export default async function AboutPage() {
       <section className="section-x hero-pt sec-pb">
         <div className="mx-auto flex w-[700px] max-w-full flex-col items-center sec-gap">
           <Reveal delay={0.2} className="flex w-full flex-col items-center gap-[50px] px-[15px] text-center max-lg:gap-[28px] max-md:gap-[24px] max-md:px-0">
-            <div className="flex max-w-[600px] flex-col items-center gap-[8px]">
+            <div className="flex w-full max-w-[670px] flex-col items-center gap-[8px] max-lg:max-w-[600px] max-md:max-w-[670px]">
               <h1 className="text-[64px] leading-[1.2] font-semibold tracking-[-0.02em] text-brand max-lg:text-[48px] max-md:text-[36px]">
                 {hero.titleStart} <RotatingWord words={hero.rotatingWords} className="text-brand/[0.14]" activeClassName="text-accent" /> {hero.titleEnd}
               </h1>

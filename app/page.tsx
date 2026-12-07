@@ -1,6 +1,6 @@
 import { getCollection, getPage, getSite } from "@/lib/content";
 import { ArrowButton, Img, SectionLabel, Squiggle } from "@/components/ui";
-import { Counter, Marquee, Reveal, TextEffect, TWEEN_1S } from "@/components/motion";
+import { Counter, Marquee, Reveal, ScrollText, TextEffect, TWEEN_1S } from "@/components/motion";
 import { BlogCard, EventCard, TeamCard } from "@/components/cards";
 import { FeatureTabs, QualitySection, SpinBadge } from "@/components/interactive";
 import { AdmissionForm } from "@/components/forms";
@@ -20,7 +20,7 @@ export default async function Home() {
   return (
     <>
       {/* ---------------- Hero ---------------- */}
-      <section className="relative flex h-[900px] items-end overflow-hidden section-x pt-[120px] pb-[80px] max-xl:h-auto max-xl:pt-[250px] max-md:pt-[150px] max-md:pb-[60px]">
+      <section className="relative flex h-[100vh] items-end overflow-hidden section-x pt-[120px] pb-[80px] max-xl:h-auto max-xl:pt-[250px] max-md:pt-[150px] max-md:pb-[60px]">
         <Img src={hero.image} alt="Hero bg" className="absolute inset-0 h-full w-full object-cover" eager />
         <div className="absolute inset-0 max-xl:hidden" style={{ background: "linear-gradient(rgba(6,6,6,0) 0%, rgba(6,6,6,0) 46.07%, #060606 100%)" }} />
         <div className="absolute inset-0 xl:hidden" style={{ background: "linear-gradient(rgba(6,6,6,0.3) 0%, rgba(6,6,6,0.6) 46.0656%, #060606 100%)" }} />
@@ -41,7 +41,7 @@ export default async function Home() {
             <Reveal className="flex w-[950px] max-w-full flex-col gap-[20px] pl-[50px] max-xl:w-auto max-xl:flex-1 max-xl:pl-[30px] max-md:gap-[16px] max-md:pl-0">
               <SectionLabel>{about.label}</SectionLabel>
               <div className="flex flex-col gap-[14px]">
-                <h2 className="t-h2 max-w-[900px] text-brand">{about.title}</h2>
+                <ScrollText text={about.title} className="t-h2 max-w-[900px] text-brand" />
                 <p className="t-body max-w-[750px]">{about.text}</p>
               </div>
             </Reveal>
@@ -106,7 +106,7 @@ export default async function Home() {
         <div className="container-x flex flex-col">
           <Reveal delay={0.2} className="flex w-[750px] max-w-full flex-col gap-[20px]">
             <SectionLabel>{facts.label}</SectionLabel>
-            <h2 className="t-h2 text-brand">{facts.title}</h2>
+            <ScrollText text={facts.title} className="t-h2 text-brand" />
           </Reveal>
           <div className="grid grid-cols-3 items-end gap-[20px] max-xl:mt-[40px] max-xl:grid-cols-2 max-md:mt-[32px] max-md:grid-cols-1 max-md:gap-[16px]">
             {facts.items.map((f, i) => {

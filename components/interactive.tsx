@@ -32,16 +32,17 @@ export function FeatureTabs({ tabs }: { tabs: Tab[] }) {
                 <span className="t-h4 flex-1 text-brand capitalize">{t.title}</span>
                 <span className="text-[18px] leading-[30.6px] whitespace-nowrap text-gray">{t.count}</span>
               </span>
-              <span className="flex h-[28px] w-[16px] items-center pt-[12px] text-brand">
-                <Chevron className={cx("size-[16px] transition-transform duration-[400ms] ease-[var(--ease-framer)]", isOpen && "rotate-180")} />
+              {/* Framer "Icon Area": a plus on closed rows, empty while open */}
+              <span className="flex h-[28px] w-[16px] shrink-0 items-end justify-center text-brand">
+                {isOpen ? null : <Plus className="size-[16px]" />}
               </span>
             </button>
             <div className={cx("grid transition-[grid-template-rows] duration-[400ms] ease-[var(--ease-framer)]", isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]")}>
               <div className="overflow-hidden">
                 <div className="flex flex-col gap-[30px] pt-[20px] max-md:gap-[16px]">
                   <p className="t-body max-w-[430px]">{t.text}</p>
-                  <div className="flex flex-col gap-[50px]">
-                    <div className="grid grid-cols-2 gap-[20px] max-md:grid-cols-1">
+                  <div className="flex flex-col gap-[50px] max-md:gap-[24px]">
+                    <div className="grid grid-cols-2 gap-[20px] max-md:grid-cols-1 max-md:gap-[12px]">
                       {t.items.map((it) => (
                         <div key={it} className="flex gap-[10px]">
                           <Square />
