@@ -14,7 +14,7 @@ export default async function PricingPage() {
   return (
     <>
       <section className="section-x hero-pt half-pb">
-        <div className="container-x flex flex-col items-center gap-[120px] max-md:gap-[50px]">
+        <div className="container-x flex flex-col items-center gap-[120px] max-lg:gap-[80px] max-md:gap-[60px]">
           <Reveal delay={0.2} as="h1" className="t-h1 w-[1000px] max-w-full text-center !tracking-[-0.02em]">
             {page.titleParts.map((p, i) => (
               <span key={i} className={tone[p.tone as keyof typeof tone]}>
@@ -34,10 +34,10 @@ export default async function PricingPage() {
             <h3 className="t-h2 text-brand">{cmp.title}</h3>
           </Reveal>
           <Reveal delay={0.6} className="overflow-x-auto">
-            <div className="flex min-w-[720px] flex-col gap-[20px]">
+            <div className="flex min-w-[720px] flex-col gap-[20px] max-lg:min-w-[1140px]">
               <div className="flex items-center justify-between text-[20px] leading-[20px] font-semibold text-brand">
                 <span className="w-[300px]">Features</span>
-                <div className="flex w-[780px] justify-between max-lg:w-[420px]">
+                <div className="flex w-[780px] justify-between">
                   {cmp.columns.map((c) => (
                     <span key={c}>{c}</span>
                   ))}
@@ -50,7 +50,7 @@ export default async function PricingPage() {
                     className={cx("flex items-center justify-between rounded-[10px] p-[20px]", i % 2 === 0 ? "bg-[rgba(111,53,51,0.04)]" : "bg-white")}
                   >
                     <span className="w-[350px] text-[14px] leading-[14px] text-brand capitalize">{r.feature}</span>
-                    <div className="flex w-[750px] justify-between max-lg:w-[400px]">
+                    <div className="flex w-[750px] justify-between">
                       {r.values.map((v, j) =>
                         typeof v === "boolean" ? (
                           <Img key={j} src={v ? cmp.checkIcon : cmp.crossIcon} alt={v ? "Yes" : "No"} className="size-[16px]" />

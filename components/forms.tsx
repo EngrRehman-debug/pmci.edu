@@ -65,6 +65,7 @@ export function AdmissionForm({
   card = true,
   withConsent = false,
   submitVariant = "submit",
+  submitFullOnPhone = false,
 }: {
   subjects: string[];
   programs: string[];
@@ -72,6 +73,8 @@ export function AdmissionForm({
   card?: boolean;
   withConsent?: boolean;
   submitVariant?: "submit" | "secondary";
+  /** Stretch the submit button to the full width on phones (contact page). */
+  submitFullOnPhone?: boolean;
 }) {
   return (
     <form
@@ -90,12 +93,17 @@ export function AdmissionForm({
         <SelectField label="Subject" name="subject" options={subjects} />
         <SelectField label="Program Of Interest" name="program" options={programs} />
       </div>
-      <div className="flex flex-col gap-[20px]">
+      <div className={cx("flex flex-col gap-[20px]", withConsent && "max-md:gap-[16px]")}>
         <TextAreaField label="Massage" name="message" placeholder="Tell us how we can help you..." />
         {withConsent && <Checkbox label="Save my name, email, and website in this browser for the next time I comment" />}
       </div>
       <div>
-        <ArrowButton label={submitLabel} variant={submitVariant} type="submit" />
+        <ArrowButton
+          label={submitLabel}
+          variant={submitVariant}
+          type="submit"
+          className={submitFullOnPhone ? "max-md:w-full max-md:justify-center" : undefined}
+        />
       </div>
     </form>
   );

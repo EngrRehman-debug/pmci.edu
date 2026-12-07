@@ -189,7 +189,7 @@ type Plan = { name: string; text: string; monthly: number; yearly: number; featu
 export function PricingPlans({ plans }: { plans: Plan[] }) {
   const [yearly, setYearly] = useState(false);
   return (
-    <div className="flex w-full flex-col items-center gap-[30px]">
+    <div className="flex w-full flex-col items-center gap-[30px] max-md:gap-[24px]">
       <div className="flex items-center gap-[10px]">
         <span className="text-[16px] leading-[16px] font-medium text-brand uppercase">Monthly</span>
         <button
@@ -203,22 +203,22 @@ export function PricingPlans({ plans }: { plans: Plan[] }) {
         </button>
         <span className="text-[16px] leading-[16px] font-medium text-brand uppercase">Yearly</span>
       </div>
-      <div className="grid w-full grid-cols-3 gap-[20px] max-lg:grid-cols-1">
-        {plans.map((p) => {
+      <div className="grid w-full grid-cols-3 gap-[20px] max-xl:grid-cols-2 max-md:grid-cols-1">
+        {plans.map((p, i) => {
           const dark = p.featured;
           return (
             <div
               key={p.name}
-              className={cx("hairline flex flex-col gap-[50px] rounded-[10px] p-[30px]", dark ? "bg-brand" : "card-shadow bg-white")}
+              className={cx("hairline flex flex-col gap-[50px] rounded-[10px] p-[30px] max-xl:gap-[40px] max-xl:p-[20px] max-md:gap-[32px]", i === plans.length - 1 && plans.length % 2 === 1 && "max-xl:col-span-2 max-md:col-span-1", dark ? "bg-brand" : "card-shadow bg-white")}
               style={{ ["--hl" as string]: dark ? "transparent" : "#e2e2e2" }}
             >
-              <div className="flex flex-col gap-[40px]">
+              <div className="flex flex-col gap-[40px] max-xl:gap-[32px] max-md:gap-[24px]">
                 <div className="flex flex-col gap-[10px]">
                   <h5 className={cx("t-h5 capitalize", dark ? "text-white" : "text-brand")}>{p.name}</h5>
                   <p className={cx("t-body", dark && "!text-white opacity-70")}>{p.text}</p>
                 </div>
                 <div className="flex items-end gap-[8px]">
-                  <span className={cx("text-[64px] leading-[64px] font-semibold tracking-[-1.28px]", dark ? "text-white" : "text-brand")}>
+                  <span className={cx("text-[64px] leading-[64px] font-semibold tracking-[-1.28px] max-xl:text-[48px] max-xl:leading-[48px] max-xl:tracking-[-0.96px] max-md:text-[36px] max-md:leading-[36px] max-md:tracking-[-0.72px]", dark ? "text-white" : "text-brand")}>
                     ${yearly ? p.yearly : p.monthly}
                   </span>
                   <span className={cx("text-[20px] leading-[20px] font-medium", dark ? "text-white" : "text-brand")}>/ {yearly ? "year" : "month"}</span>
@@ -262,11 +262,11 @@ export function TeamDirectory({
     [members, q, dep],
   );
   return (
-    <div className="flex flex-col gap-[50px]">
-      <div className="flex items-start justify-between gap-[20px] max-lg:flex-col">
+    <div className="flex flex-col gap-[50px] max-xl:gap-[40px] max-md:gap-[32px]">
+      <div className="flex items-start justify-between gap-[20px] max-md:flex-col">
         <h4 className="t-h4 text-brand capitalize">{title}</h4>
         <div className="flex items-center gap-[10px] max-md:w-full max-md:flex-col">
-          <label className="hairline flex h-[49px] w-[262px] items-center rounded-[10px] bg-white px-[24px] max-md:w-full">
+          <label className="hairline flex h-[49px] w-[262px] items-center rounded-[10px] bg-white px-[24px] max-xl:w-[250px] max-md:w-full">
             <svg viewBox="0 0 24 24" width={16} height={16} fill="none" stroke="#6f3533" strokeWidth={2} strokeLinecap="round" className="mr-[8px] shrink-0">
               <circle cx="11" cy="11" r="7" />
               <path d="m20 20-3.5-3.5" />
@@ -291,7 +291,7 @@ export function TeamDirectory({
           </label>
         </div>
       </div>
-      <div className="grid grid-cols-3 gap-[20px] max-lg:grid-cols-2 max-md:grid-cols-1">
+      <div className="grid grid-cols-3 gap-[20px] max-xl:grid-cols-2 max-md:grid-cols-1">
         {list.map((m, i) => (
           <Reveal key={m.slug} delay={(i % 3) * 0.1}>
             <TeamCard m={m} />
