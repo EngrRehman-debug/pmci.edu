@@ -1,0 +1,5419 @@
+[
+ {
+  "name": "Ae",
+  "offset": 166825,
+  "size": 1132,
+  "value": {
+   "parentOrg": "Prime Institute of Health Sciences (PIHS)",
+   "location": "Main Srinagar Highway (Motorway Link Road), Sector H-15, Islamabad",
+   "contacts": {
+    "generalPhone": "051-5139107",
+    "admissionsPhone": "051-5139108",
+    "studentAffairsPhone": "051-5139109",
+    "financePhone": "051-5139110",
+    "academicPhone": "051-5139111",
+    "email": "info@pmci.edu.pk",
+    "admissionsEmail": "admissions@pmci.edu.pk",
+    "careersEmail": "careers@pmci.edu.pk"
+   },
+   "timings": {
+    "weekdays": "Monday – Friday: 9:00 AM – 5:00 PM",
+    "saturday": "Saturday: 9:00 AM – 2:00 PM"
+   },
+   "accreditations": [
+    {
+     "name": "SZABMU",
+     "detail": "Shaheed Zulfiqar Ali Bhutto Medical University Affiliated"
+    },
+    {
+     "name": "PIHS",
+     "detail": "Prime Institute of Health Sciences Project"
+    },
+    {
+     "name": "HEC",
+     "detail": "Higher Education Commission Recognized Degree"
+    },
+    {
+     "name": "PNC",
+     "detail": "Nursing Council (PNC) Guidelines"
+    },
+    {
+     "name": "CPSP",
+     "detail": "Accredited for Post-Graduate Training"
+    }
+   ],
+   "stats": [
+    {
+     "label": "Teaching Hospital Beds",
+     "value": "500+"
+    },
+    {
+     "label": "Faculty Specialists",
+     "value": "120+"
+    },
+    {
+     "label": "Graduates & Alumni",
+     "value": "3,500+"
+    },
+    {
+     "label": "Clinical Departments",
+     "value": "24+"
+    },
+    {
+     "label": "Pass Percentage",
+     "value": "98.4%"
+    }
+   ]
+  }
+ },
+ {
+  "name": "Za",
+  "offset": 167889,
+  "size": 412,
+  "value": {
+   "chairman": {
+    "name": "Mr. Abdul Wajid",
+    "role": "Chief Executive & Chairman, PIHS / PMCI",
+    "message": "At Prime Medical & Dental College, our foundational mission is to cultivate compassionate, ethically grounded, and internationally competitive healthcare leaders. Located at the gateway of Islamabad, PMCI provides a vibrant educational atmosphere where clinical acumen merges seamlessly with scientific inquiry."
+   }
+  }
+ },
+ {
+  "name": "Es",
+  "offset": 168297,
+  "size": 4581,
+  "value": [
+   {
+    "id": "mbbs",
+    "title": "MBBS (Bachelor of Medicine & Bachelor of Surgery)",
+    "category": "Medicine",
+    "duration": "5 Years + 1 Year House Job",
+    "degreeAwarded": "MBBS Degree",
+    "recognizedBy": "Affiliated with SZABMU",
+    "overview": "A comprehensive 5-year integrated modular medical curriculum preparing graduates to excel in global licensing exams and deliver patient-centric care.",
+    "annualTuition": "Rs. 850,000",
+    "admissionFee": "Rs. 150,000",
+    "totalFirstYear": "Rs. 1,000,000",
+    "eligibility": "Minimum 60% in F.Sc (Pre-Medical) / A-Level equivalent + Minimum 55% in MDCAT",
+    "seats": 100,
+    "highlights": [
+     "Modular system integrated with clinical rotations from Year 2",
+     "500+ Bed Multi-Specialty Attached Teaching Hospital",
+     "High-fidelity Anatomy Dissection Hall & Digital Anatomage Table",
+     "Guaranteed Paid 1-Year House Job for top graduates"
+    ]
+   },
+   {
+    "id": "bds",
+    "title": "BDS (Bachelor of Dental Surgery)",
+    "category": "Dentistry",
+    "duration": "4 Years + 1 Year House Job",
+    "degreeAwarded": "BDS Degree",
+    "recognizedBy": "Affiliated with SZABMU",
+    "overview": "State-of-the-art dental clinical training covering oral & maxillofacial surgery, orthodontics, periodontology, and prosthodontics.",
+    "annualTuition": "Rs. 750,000",
+    "admissionFee": "Rs. 130,000",
+    "totalFirstYear": "Rs. 880,000",
+    "eligibility": "Minimum 60% in F.Sc (Pre-Medical) + Minimum 50% in MDCAT",
+    "seats": 50,
+    "highlights": [
+     "40+ Modern Dental Operatory Units with Intraoral Scanners",
+     "Phantom Head Simulation Laboratory for pre-clinical skills",
+     "Active OPD serving 150+ dental patients daily",
+     "Specialized CAD/CAM Dental Prosthetics Lab"
+    ]
+   },
+   {
+    "id": "nursing",
+    "title": "BS Nursing (Generic BSN)",
+    "category": "Nursing",
+    "duration": "4 Years + 1 Year Internship",
+    "degreeAwarded": "BS Nursing",
+    "recognizedBy": "Nursing Council (PNC) Guidelines",
+    "overview": "Four-year degree program emphasizing evidence-based nursing care, emergency triage, ICU nursing, and clinical healthcare ethics.",
+    "annualTuition": "Rs. 240,000",
+    "admissionFee": "Rs. 60,000",
+    "totalFirstYear": "Rs. 300,000",
+    "eligibility": "F.Sc (Pre-Medical) with minimum 50% marks (Physics, Chemistry, Biology)",
+    "seats": 75,
+    "highlights": [
+     "Clinical placement in Intensive Care, Coronary Care & Emergency",
+     "Advanced Nursing Skills Simulation Center",
+     "Global placement assistance (UK, Gulf, US licensing)",
+     "High stipend opportunities during clinical rotations"
+    ]
+   },
+   {
+    "id": "dpt",
+    "title": "Doctor of Physical Therapy (DPT)",
+    "category": "Rehabilitation",
+    "duration": "5 Years",
+    "degreeAwarded": "Doctor of Physical Therapy",
+    "recognizedBy": "HEC & National Health Bodies",
+    "overview": "Professional doctorate program specializing in musculoskeletal rehabilitation, sports medicine, neuro-rehabilitation, and cardiopulmonary therapy.",
+    "annualTuition": "Rs. 300,000",
+    "admissionFee": "Rs. 60,000",
+    "totalFirstYear": "Rs. 360,000",
+    "eligibility": "F.Sc (Pre-Medical) with minimum 60% marks",
+    "seats": 60,
+    "highlights": [
+     "Hands-on practice at PMCI Physical Therapy & Rehab Clinics",
+     "Gait Analysis & Biomechanics Laboratory",
+     "Sports injury management partnership with regional sports clubs",
+     "Electrotherapy and Hydrotherapy units"
+    ]
+   },
+   {
+    "id": "allied-health",
+    "title": "Allied Health Sciences (BS Programs)",
+    "category": "Allied Health",
+    "duration": "4 Years (8 Semesters)",
+    "degreeAwarded": "BS (Honors)",
+    "recognizedBy": "HEC Approved",
+    "overview": "Specialized undergraduate tracks: Medical Laboratory Technology (MLT), Radiology & Imaging (MIT), Operation Theater Technology (OTT), and Human Nutrition & Dietetics (HND).",
+    "annualTuition": "Rs. 190,000",
+    "admissionFee": "Rs. 50,000",
+    "totalFirstYear": "Rs. 240,000",
+    "eligibility": "F.Sc (Pre-Medical) with minimum 50% marks",
+    "seats": 120,
+    "highlights": [
+     "Hands-on training in automated diagnostic biochemistry & hematology labs",
+     "Clinical imaging training on 1.5T MRI, 128-Slice CT, and Doppler Ultrasound",
+     "Modular Operation Theatres with laminar airflow systems",
+     "Clinical Dietetics internships in inpatient hospital nutrition"
+    ]
+   },
+   {
+    "id": "public-health",
+    "title": "BS Public Health (BSPH)",
+    "category": "Public Health",
+    "duration": "4 Years",
+    "degreeAwarded": "BS Public Health",
+    "recognizedBy": "HEC Approved",
+    "overview": "Designed to train epidemiologists, healthcare policy analysts, and infectious disease surveillance professionals.",
+    "annualTuition": "Rs. 180,000",
+    "admissionFee": "Rs. 45,000",
+    "totalFirstYear": "Rs. 225,000",
+    "eligibility": "F.Sc (Pre-Medical / Pre-Engineering) or FA with 50% marks",
+    "seats": 40,
+    "highlights": [
+     "Field epidemiology community health projects",
+     "Biostatistics and data science modules using SPSS & R",
+     "Collaborations with national health institutes and NGOs",
+     "Focus on maternal, neonatal and planetary healthcare"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "gr",
+  "offset": 172726,
+  "size": 2502,
+  "value": {
+   "basicSciences": [
+    {
+     "name": "Department of Anatomy",
+     "hod": "Prof. Dr. Syed Tahzeeb ul Hassan",
+     "facultyCount": 8,
+     "labs": [
+      "Dissection Hall",
+      "Histology Lab",
+      "Anatomy Museum"
+     ]
+    },
+    {
+     "name": "Department of Physiology",
+     "hod": "Prof. Dr. Ambreen Asad",
+     "facultyCount": 7,
+     "labs": [
+      "Hematology Lab",
+      "Clinical Physiology Lab",
+      "PowerLab Suites"
+     ]
+    },
+    {
+     "name": "Department of Biochemistry",
+     "hod": "Dr. Nusrat Khalid",
+     "facultyCount": 6,
+     "labs": [
+      "Clinical Biochemistry Lab",
+      "Spectrophotometry Section"
+     ]
+    },
+    {
+     "name": "Department of Pharmacology",
+     "hod": "Prof. Dr. Khalid Aftab",
+     "facultyCount": 7,
+     "labs": [
+      "Experimental Pharmacology",
+      "Pharmacy Lab",
+      "Animal House"
+     ]
+    },
+    {
+     "name": "Department of Pathology",
+     "hod": "Prof. Dr. Shafi Ullah",
+     "facultyCount": 9,
+     "labs": [
+      "Histopathology",
+      "Microbiology",
+      "Chemical Pathology",
+      "Blood Bank"
+     ]
+    },
+    {
+     "name": "Department of Forensic Medicine",
+     "hod": "Dr. Abul Haq Khan Wazir",
+     "facultyCount": 5,
+     "labs": [
+      "Autopsy Observation",
+      "Forensic Toxicology Lab",
+      "Museum"
+     ]
+    },
+    {
+     "name": "Community Medicine & Public Health",
+     "hod": "Prof. Dr. Farooq Ahmed Noor",
+     "facultyCount": 6,
+     "labs": [
+      "Epidemiology Research Lab",
+      "Rural Health Centers"
+     ]
+    },
+    {
+     "name": "Department of Medical Education (DME)",
+     "hod": "Dr. Muhammad Iqbal Wahid",
+     "facultyCount": 5,
+     "labs": [
+      "Curriculum & Assessment Cell",
+      "Faculty Development Lab",
+      "Skills Simulation"
+     ]
+    }
+   ],
+   "clinicalSciences": [
+    {
+     "name": "General Medicine & Allied",
+     "hod": "Prof. Dr. Abdul Halim",
+     "beds": 120,
+     "units": [
+      "Cardiology",
+      "Pulmonology",
+      "Gastroenterology",
+      "Nephrology"
+     ]
+    },
+    {
+     "name": "General Surgery & Allied",
+     "hod": "Prof. Dr. Zafar Iqbal Gondal",
+     "beds": 110,
+     "units": [
+      "Laparoscopic Surgery",
+      "Urology",
+      "Neurosurgery",
+      "Plastic Surgery"
+     ]
+    },
+    {
+     "name": "Obstetrics & Gynaecology",
+     "hod": "Prof. Dr. Shamaila Tanveer",
+     "beds": 80,
+     "units": [
+      "Labor Suites",
+      "Maternal Fetal Medicine",
+      "Infertility Clinic"
+     ]
+    },
+    {
+     "name": "Paediatrics & Neonatology",
+     "hod": "Prof. Dr. Muhammad Fayaz Khan Burki",
+     "beds": 70,
+     "units": [
+      "NICU",
+      "PICU",
+      "Pediatric Emergency",
+      "Vaccination Center"
+     ]
+    },
+    {
+     "name": "Ophthalmology (Eye)",
+     "hod": "Prof. Dr. Hidayat Ullah Mahsud",
+     "beds": 40,
+     "units": [
+      "Phacoemulsification",
+      "Retina Clinic",
+      "Refractive Suite"
+     ]
+    },
+    {
+     "name": "Otorhinolaryngology (ENT)",
+     "hod": "Dr. Muhammad Irshad",
+     "beds": 35,
+     "units": [
+      "Audiology Lab",
+      "Endoscopic Sinus Surgery",
+      "Speech Therapy"
+     ]
+    },
+    {
+     "name": "Orthopedics & Traumatology",
+     "hod": "Prof. Dr. Sajid Ejaz Rao",
+     "beds": 50,
+     "units": [
+      "Arthroplasty",
+      "Spine Surgery",
+      "Trauma Center 24/7"
+     ]
+    },
+    {
+     "name": "Anesthesia & Critical Care",
+     "hod": "Prof. Dr. Muhammad Bakhsh",
+     "beds": 25,
+     "units": [
+      "Surgical ICU",
+      "Medical ICU",
+      "Pain Management Clinic"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "name": "ap",
+  "offset": 175100,
+  "size": 1647,
+  "value": [
+   {
+    "title": "500+ Bed Affiliated Teaching Hospital",
+    "description": "Multi-disciplinary tertiary care teaching hospital equipped with 24/7 emergency trauma center, 8 modular operation theaters, and specialized ICUs.",
+    "icon": "Hospital",
+    "image": "./assets/img/gallery/pmci6.jpeg"
+   },
+   {
+    "title": "Anatomy Dissection Hall & Practical Stations",
+    "description": "Modern anatomy department featuring well-preserved human cadaveric resources, high-definition histology stations, and comprehensive specimen libraries.",
+    "icon": "Activity",
+    "image": "./assets/img/gallery/pmci2.jpeg"
+   },
+   {
+    "title": "Central Digital Library & Research Center",
+    "description": "Access to over 15,000 medical books, high-speed PERN connectivity, HINARI database access, research workstations, and silent study cubicles.",
+    "icon": "BookOpen",
+    "image": "./assets/img/gallery/pmci5.jpeg"
+   },
+   {
+    "title": "Clinical Skills & Simulation Center",
+    "description": "Hands-on training suite with clinical manikins, pediatric simulators, suturing stations, and catheterization models for comprehensive bedside preparation.",
+    "icon": "ShieldAlert",
+    "image": "./assets/img/gallery/pmci3.jpeg"
+   },
+   {
+    "title": "Smart Multimedia Amphitheater & Lecture Halls",
+    "description": "Acoustically designed tiered lecture halls with smart interactive podiums, audiovisual lecture capture, and climate-controlled seating.",
+    "icon": "Home",
+    "image": "./assets/img/gallery/pmci4.jpeg"
+   },
+   {
+    "title": "Campus Infrastructure & Academic Blocks",
+    "description": "Purpose-built multi-storey academic complex situated prominently on Srinagar Highway Sector H-15 Islamabad with comprehensive student facilities.",
+    "icon": "Bus",
+    "image": "./assets/img/gallery/pmci1.jpeg"
+   }
+  ]
+ },
+ {
+  "name": "Ni",
+  "offset": 176703,
+  "size": 8999,
+  "value": [
+   {
+    "title": "Faculty Employment Application Form",
+    "category": "Careers",
+    "size": "Official Form",
+    "date": "Current Session",
+    "type": "PDF",
+    "url": "/public/assets/pdfs/Faculty%20Form%20of%20Prime%20Medical%20College.pdf"
+   },
+   {
+    "title": "Faculty Recruitment Advertisement (Adv 01)",
+    "category": "Careers",
+    "size": "Official Notice",
+    "date": "Careers Notice",
+    "type": "PDF",
+    "url": "/public/assets/pdfs/Prime%20Medical%20College%20Faculty%20Advertisement.pdf"
+   },
+   {
+    "title": "Faculty Walk-in Interviews (Adv 02)",
+    "category": "Careers",
+    "size": "Official Notice",
+    "date": "Careers Notice",
+    "type": "PDF",
+    "url": "/public/assets/pdfs/Advertisment%20-%20Walk-in%20interviews%202025.pdf"
+   },
+   {
+    "title": "Clinical Staff Walk-in Interviews (Adv 03)",
+    "category": "Careers",
+    "size": "Official Notice",
+    "date": "Careers Notice",
+    "type": "PDF",
+    "url": "/public/assets/pdfs/Advertisment%20-%20walk-in%20interviews%202025%20-%20Staff%20%281%29.pdf"
+   },
+   {
+    "title": "Clinical Log Book - Medicine & Allied",
+    "category": "Clinical",
+    "size": "Official Logbook",
+    "date": "Current",
+    "type": "DOCX",
+    "url": "/public/assets/pdfs/Log%20Book%20Medicine.docx"
+   },
+   {
+    "title": "Clinical Log Book - General Surgery & Allied",
+    "category": "Clinical",
+    "size": "Official Logbook",
+    "date": "Current",
+    "type": "DOCX",
+    "url": "/public/assets/pdfs/Log%20Book%20Surgery.docx"
+   },
+   {
+    "title": "Clinical Skills Lab Log Book",
+    "category": "Clinical",
+    "size": "Skills Lab Manual",
+    "date": "Current",
+    "type": "DOCX",
+    "url": "/public/assets/pdfs/SKILL%20LAB%20Log%20book.docx"
+   },
+   {
+    "title": "Clinical Rotational Planner & Schedule",
+    "category": "Clinical",
+    "size": "Duty Planner",
+    "date": "Current",
+    "type": "DOCX",
+    "url": "/public/assets/pdfs/Clinical%20Rotational%20Planner.docx"
+   },
+   {
+    "title": "Official PMCI College Prospectus",
+    "category": "Admissions",
+    "size": "2.2 MB",
+    "date": "Current Session",
+    "type": "DOCX",
+    "url": "/public/assets/pdfs/Prospectus_PMCI.docx"
+   },
+   {
+    "title": "Official College Fee Structure",
+    "category": "Finance",
+    "size": "497 KB",
+    "date": "Current Session",
+    "type": "PDF",
+    "url": "/public/assets/pdfs/Fee%20Structure%20%281%29.pdf"
+   },
+   {
+    "title": "Plagiarism Policy (Academic Integrity)",
+    "category": "Policy",
+    "size": "58 KB",
+    "date": "Academic Council Approved",
+    "type": "DOCX",
+    "url": "/public/assets/pdfs/Plagiarism%20Policy.docx"
+   },
+   {
+    "title": "Policy on Research Data Bank & Repository",
+    "category": "Policy",
+    "size": "59 KB",
+    "date": "Institutional Guideline",
+    "type": "DOCX",
+    "url": "/public/assets/pdfs/Policy%20on%20Research%20Data%20Bank%20and%20Data%20Repository.docx"
+   },
+   {
+    "title": "Undergraduate Medical Conference Guidelines - 2026",
+    "category": "Academics",
+    "size": "58 KB",
+    "date": "Annual Conference",
+    "type": "DOCX",
+    "url": "/public/assets/pdfs/Undergrduate%20Medical%20confernce%20-2026.docx"
+   },
+   {
+    "title": "Evaluation of Teachers by Students Proforma",
+    "category": "Academics",
+    "size": "71 KB",
+    "date": "QEC Proforma",
+    "type": "DOCX",
+    "url": "/public/assets/pdfs/Evaluation%20of%20teachers%20by%20students.docx"
+   },
+   {
+    "title": "Institutional Review Board (IRB) Ethical Clearance Form",
+    "category": "Research",
+    "size": "58 KB",
+    "date": "Ethics Committee",
+    "type": "DOCX",
+    "url": "/public/assets/pdfs/IRB.docx"
+   },
+   {
+    "title": "Institutional Research Committee (IRC) Application Form",
+    "category": "Research",
+    "size": "56 KB",
+    "date": "Ethics Committee",
+    "type": "DOCX",
+    "url": "/public/assets/pdfs/IRC.docx"
+   },
+   {
+    "title": "1st Year MBBS Foundation Module Guide",
+    "category": "Academics",
+    "size": "Study Guide",
+    "date": "1st Year MBBS",
+    "type": "DOCX",
+    "url": "/public/assets/pdfs/01%201st%20year%20MBBS%20Foundation%20Module%20PRIME%20Medical%20and%20Dental%20Colloge.docx"
+   },
+   {
+    "title": "1st Year MBBS MSK Module Guide",
+    "category": "Academics",
+    "size": "Study Guide",
+    "date": "1st Year MBBS",
+    "type": "DOCX",
+    "url": "/public/assets/pdfs/02%201st%20year%20MBBS%20MSK%20Module%20PRIME%20Medical%20and%20Dental%20Colloge.docx"
+   },
+   {
+    "title": "1st Year MBBS Hematology & Immunology Guide",
+    "category": "Academics",
+    "size": "Study Guide",
+    "date": "1st Year MBBS",
+    "type": "DOCX",
+    "url": "/public/assets/pdfs/03%201st%20year%20MBBS%20HEMATOLOGY%20AND%20IMMUNOLOGY%20PRIME%20Medical%20nad%20Dental%20Colloge.docx"
+   },
+   {
+    "title": "1st Year MBBS CVS Module Guide",
+    "category": "Academics",
+    "size": "Study Guide",
+    "date": "1st Year MBBS",
+    "type": "DOCX",
+    "url": "/public/assets/pdfs/04%201st%20year%20MBBS%20CVS%20Module%20PRIME%20Medical%20and%20Dental%20college.docx"
+   },
+   {
+    "title": "1st Year MBBS Respiration Module Guide",
+    "category": "Academics",
+    "size": "Study Guide",
+    "date": "1st Year MBBS",
+    "type": "DOCX",
+    "url": "/public/assets/pdfs/05%201st%20year%20MBBS%20Respiration%20Module%20PRIME%20Medical%20and%20Dental%20College.docx"
+   },
+   {
+    "title": "2nd Year MBBS Neurosciences IA Module Guide",
+    "category": "Academics",
+    "size": "Study Guide",
+    "date": "2nd Year MBBS",
+    "type": "DOCX",
+    "url": "/public/assets/pdfs/01%202nd%20year%20MBBS%20Neurosciences%20IA%20Module%20PRIME%20Medical%20and%20Dental%20College.docx"
+   },
+   {
+    "title": "2nd Year MBBS Neurosciences IB Module Guide",
+    "category": "Academics",
+    "size": "Study Guide",
+    "date": "2nd Year MBBS",
+    "type": "DOCX",
+    "url": "/public/assets/pdfs/02%202nd%20year%20MBBS%20Neurosciences%20IB%20Module%20PRIME%20Medical%20and%20Dental%20College.docx"
+   },
+   {
+    "title": "2nd Year MBBS GIT & Metabolism Module Guide",
+    "category": "Academics",
+    "size": "Study Guide",
+    "date": "2nd Year MBBS",
+    "type": "DOCX",
+    "url": "/public/assets/pdfs/03%202nd%20year%20MBBS%20%20GIT%20%26%20Metabolism%20PRIME%20Medical%20and%20Dental%20College.docx"
+   },
+   {
+    "title": "2nd Year MBBS Renal Module Guide",
+    "category": "Academics",
+    "size": "Study Guide",
+    "date": "2nd Year MBBS",
+    "type": "DOCX",
+    "url": "/public/assets/pdfs/04%202nd%20year%20MBBS%20Renal%20Module%20PRIME%20Medical%20and%20Dental%20College.docx"
+   },
+   {
+    "title": "2nd Year MBBS Endocrine Module Guide",
+    "category": "Academics",
+    "size": "Study Guide",
+    "date": "2nd Year MBBS",
+    "type": "DOCX",
+    "url": "/public/assets/pdfs/05%202nd%20year%20MBBS%20%20Endocrine%20Module%20%20PRIME%20Medical%20%20and%20Dental%20College.docx"
+   },
+   {
+    "title": "2nd Year MBBS Reproduction Module Guide",
+    "category": "Academics",
+    "size": "Study Guide",
+    "date": "2nd Year MBBS",
+    "type": "DOCX",
+    "url": "/public/assets/pdfs/06%202nd%20year%20MBBS%20Reproduction%20module%20PRIME%20Medical%20nad%20Dental%20College.docx"
+   },
+   {
+    "title": "3rd Year MBBS Foundation-II Module Guide",
+    "category": "Academics",
+    "size": "Study Guide",
+    "date": "3rd Year MBBS",
+    "type": "DOCX",
+    "url": "/public/assets/pdfs/01%203rd%20year%20MBBS%20Foundation-II%20Module%20PRIME%20Medical%20and%20Dental%20College.docx"
+   },
+   {
+    "title": "3rd Year MBBS Infection & Inflammation Module Guide",
+    "category": "Academics",
+    "size": "Study Guide",
+    "date": "3rd Year MBBS",
+    "type": "DOCX",
+    "url": "/public/assets/pdfs/02%203rd%20year%20MBBS%20Infection%20%26%20Inflammation%20Module%20PRIME%20Medical%20nad%20Dental%20College.docx"
+   },
+   {
+    "title": "3rd Year MBBS Multisystem-I Module Guide",
+    "category": "Academics",
+    "size": "Study Guide",
+    "date": "3rd Year MBBS",
+    "type": "DOCX",
+    "url": "/public/assets/pdfs/03%203rd%20year%20MBBS%20%20Multisystem-I%20Module%20PRIME%20Medical%20and%20Dental%20College.docx"
+   },
+   {
+    "title": "3rd Year MBBS Blood & Immunology-II Guide",
+    "category": "Academics",
+    "size": "Study Guide",
+    "date": "3rd Year MBBS",
+    "type": "DOCX",
+    "url": "/public/assets/pdfs/04%203rd%20year%20MBBS%20Blood%20and%20Immunology-II%20Module%20PRIME%20Medical%20and%20Dental%20College.docx"
+   },
+   {
+    "title": "3rd Year MBBS MSK-II Module Guide",
+    "category": "Academics",
+    "size": "Study Guide",
+    "date": "3rd Year MBBS",
+    "type": "DOCX",
+    "url": "/public/assets/pdfs/05%203rd%20year%20MBBS%20MSK%20II%20Module%20PRIME%20Medical%20and%20Dental%20College.docx"
+   },
+   {
+    "title": "3rd Year MBBS CVS-II Module Guide",
+    "category": "Academics",
+    "size": "Study Guide",
+    "date": "3rd Year MBBS",
+    "type": "DOCX",
+    "url": "/public/assets/pdfs/06%203rd%20year%20%20MBBS%20CVS-II%20Module%20PRIME%20Medical%20and%20Dental%20college.docx"
+   },
+   {
+    "title": "3rd Year MBBS Respiratory-II Module Guide",
+    "category": "Academics",
+    "size": "Study Guide",
+    "date": "3rd Year MBBS",
+    "type": "DOCX",
+    "url": "/public/assets/pdfs/07%203rd%20year%20MBBSA%20%20Respiratory-II%20Module%20PRIME%20Medical%20and%20Dental%20College.docx"
+   },
+   {
+    "title": "4th Year MBBS Block-I Study Guide",
+    "category": "Academics",
+    "size": "Study Guide",
+    "date": "4th Year MBBS",
+    "type": "DOCX",
+    "url": "/public/assets/pdfs/01%20PRIME%204th%20year%20MBBS%20Block-I.docx"
+   },
+   {
+    "title": "4th Year MBBS Block-II Study Guide",
+    "category": "Academics",
+    "size": "Study Guide",
+    "date": "4th Year MBBS",
+    "type": "DOCX",
+    "url": "/public/assets/pdfs/02%204th%20year%20MBBS%20Block-II.docx"
+   },
+   {
+    "title": "4th Year MBBS Block-III Study Guide",
+    "category": "Academics",
+    "size": "Study Guide",
+    "date": "4th Year MBBS",
+    "type": "DOCX",
+    "url": "/public/assets/pdfs/03%204th%20year%20MBBS%20Block-III.docx"
+   },
+   {
+    "title": "Final Year MBBS Block-1 Study Guide",
+    "category": "Academics",
+    "size": "Study Guide",
+    "date": "Final Year MBBS",
+    "type": "DOCX",
+    "url": "/public/assets/pdfs/FYD%20Final%20year%20Block%201.docx"
+   },
+   {
+    "title": "Final Year MBBS Block-2 Study Guide",
+    "category": "Academics",
+    "size": "Study Guide",
+    "date": "Final Year MBBS",
+    "type": "DOCX",
+    "url": "/public/assets/pdfs/FYD%20Final%20year%20Block%202.docx"
+   },
+   {
+    "title": "Final Year MBBS Block-3 Study Guide",
+    "category": "Academics",
+    "size": "Study Guide",
+    "date": "Final Year MBBS",
+    "type": "DOCX",
+    "url": "/public/assets/pdfs/FYD%20Final%20year%20Block%203.docx"
+   }
+  ]
+ },
+ {
+  "name": "lp",
+  "offset": 185226,
+  "size": 1231,
+  "value": [
+   {
+    "id": 1,
+    "title": "Medical Education Workshop on Integrated Modular Curriculum",
+    "date": "Academic Highlight",
+    "category": "Academics",
+    "excerpt": "Prime Medical & Dental College faculty and clinical mentors convene for specialized training in modern modular medical pedagogies.",
+    "image": "./assets/img/events/news-event-workshop.jpg"
+   },
+   {
+    "id": 2,
+    "title": "Advanced Clinical Training & Simulation Labs Established",
+    "date": "Campus Development",
+    "category": "Facilities",
+    "excerpt": "PMCI campus equips cutting-edge multidisciplinary simulation suites and laboratories for hands-on student procedural training.",
+    "image": "./assets/img/gallery/pmci4.jpeg"
+   },
+   {
+    "id": 3,
+    "title": "Community Outreach & Free Healthcare Screening Camp",
+    "date": "Community Health",
+    "category": "Community",
+    "excerpt": "Prime Teaching Hospital clinicians and community health teams organize comprehensive diagnostic and screening clinics.",
+    "image": "./assets/img/gallery/pmci5.jpeg"
+   },
+   {
+    "id": 4,
+    "title": "Prime Medical & Dental College Purpose-Built Campus Complex",
+    "date": "Infrastructure",
+    "category": "Campus",
+    "excerpt": "Sprawling modern academic blocks, auditoriums, and digital library facilities fully equipped on Srinagar Highway Islamabad.",
+    "image": "./assets/img/gallery/pmci2.jpeg"
+   }
+  ]
+ },
+ {
+  "name": "W",
+  "offset": 186412,
+  "size": 55404,
+  "value": {
+   "programmeOutcomes": {
+    "title": "Programme Outcomes",
+    "subtitle": "8 Graduate Outcomes (National & CanMEDS Framework)",
+    "description": "The MBBS curriculum at Prime Medical & Dental College produces competent, ethical, and compassionate doctors who meet international benchmarks and national medical education standards across eight core physician roles.",
+    "competencies": [
+     {
+      "role": "1. Medical Expert",
+      "desc": "Demonstrates comprehensive biomedical, clinical, epidemiological, and social-behavioral sciences knowledge and clinical skills to provide competent, compassionate, evidence-based patient-centred care.",
+      "details": [
+       "Conducts thorough medical interviews, accurate physical examinations, and formulates prioritized differential diagnoses.",
+       "Selects, interprets diagnostic tests rationally, and implements comprehensive therapeutic and preventive care plans.",
+       "Demonstrates procedural competence and prioritizes patient safety and infection control."
+      ]
+     },
+     {
+      "role": "2. Communicator",
+      "desc": "Communicates empathetically and effectively with patients, families, and healthcare professionals to facilitate therapeutic relationships and shared decision-making.",
+      "details": [
+       "Gathers accurate information while showing empathy, active listening, and cultural competence.",
+       "Explains diagnoses, prognoses, and treatment plans in accessible language and delivers difficult news with compassionate sensitivity.",
+       "Maintains meticulous and timely electronic and physical medical records."
+      ]
+     },
+     {
+      "role": "3. Collaborator",
+      "desc": "Works effectively as an active member and leader in multidisciplinary healthcare teams to provide safe, coordinated, high-quality patient care.",
+      "details": [
+       "Understands and respects roles and responsibilities of physicians, nurses, pharmacists, and allied health professionals.",
+       "Communicates clearly during clinical handovers and coordinates complex multidisciplinary care plans.",
+       "Prevents, identifies, and constructively resolves interprofessional conflicts."
+      ]
+     },
+     {
+      "role": "4. Professional",
+      "desc": "Exhibits unwavering commitment to ethical practice, altruism, integrity, compassion, accountability, and adherence to national medical code of ethics.",
+      "details": [
+       "Demonstrates altruism, placing patient welfare at the forefront of clinical practice.",
+       "Maintains absolute patient confidentiality, informed consent, and professional boundaries.",
+       "Recognizes personal physical and emotional limitations and practices within one's scope of competence."
+      ]
+     },
+     {
+      "role": "5. Scholar & Lifelong Learner",
+      "desc": "Engages in reflective lifelong learning, critically appraises biomedical literature, and applies scientific evidence to patient care.",
+      "details": [
+       "Applies principles of Evidence-Based Medicine (EBM) in clinical decision-making.",
+       "Formulates research questions, interprets biostatistical analyses, and participates in scholarly investigations.",
+       "Maintains an active Personal Development Plan (PDP) and engages in Continuous Professional Development (CPD)."
+      ]
+     },
+     {
+      "role": "6. Health Advocate",
+      "desc": "Identifies and advocates for health needs of patients, vulnerable communities, and society to promote disease prevention and health equity.",
+      "details": [
+       "Recognizes social, economic, and environmental determinants of health affecting disease patterns in the region.",
+       "Promotes preventive healthcare, vaccinations, family planning, lifestyle modification, and health literacy.",
+       "Advocates for equitable access to healthcare for marginalized and underserved populations."
+      ]
+     },
+     {
+      "role": "7. Teacher & Educator",
+      "desc": "Facilitates learning for junior healthcare professionals, students, patients, and the community as an essential professional responsibility.",
+      "details": [
+       "Educates patients and their families regarding illness self-management, medication adherence, and preventive habits.",
+       "Mentors junior medical students and peers during bedside teaching and clinical ward rounds.",
+       "Provides constructive, actionable, and timely feedback in educational settings."
+      ]
+     },
+     {
+      "role": "8. Leader & Manager",
+      "desc": "Demonstrates leadership skills to organize and manage clinical practice, allocate healthcare resources prudently, and optimize healthcare systems.",
+      "details": [
+       "Identifies strategies to effectively manage clinical workflow, medical emergencies, and personal well-being.",
+       "Applies evidence and quality improvement processes to optimize resource utilization.",
+       "Understands national health delivery systems, healthcare economics, and institutional governance."
+      ]
+     }
+    ],
+    "expectedOutcomes": [
+     {
+      "name": "Clinical Competence",
+      "desc": "Graduates will demonstrate comprehensive knowledge and clinical skills necessary for effective medical practice."
+     },
+     {
+      "name": "Professionalism",
+      "desc": "Graduates will exhibit ethical behavior, compassion, and respect for patients and colleagues in all professional settings."
+     },
+     {
+      "name": "Lifelong Learning",
+      "desc": "Graduates will engage in continuous learning and contribute to medical research and innovation throughout their careers."
+     },
+     {
+      "name": "Teamwork",
+      "desc": "Graduates will effectively work as part of multidisciplinary healthcare teams to provide comprehensive patient care."
+     },
+     {
+      "name": "Communication",
+      "desc": "Graduates will communicate effectively with patients, families, and healthcare professionals using appropriate medical terminology."
+     },
+     {
+      "name": "Critical Thinking",
+      "desc": "Graduates will apply evidence-based medicine and critical thinking skills in clinical decision-making processes."
+     }
+    ]
+   },
+   "curriculumOutcomes": {
+    "title": "Curriculum Outcomes",
+    "subtitle": "Student-Centred Integrated Modular Curriculum (SZABMU Guidelines)",
+    "description": "The MBBS curriculum at Prime Medical & Dental College is designed on an integrated, student-centred model that follows Shaheed Zulfiqar Ali Bhutto Medical University (SZABMU) and international medical guidelines to produce future leaders in medicine.",
+    "philosophy": "Integration at horizontal levels assures that the thirst for higher order of knowledge is quenched across basic sciences, while vertical integration ensures clinical application of knowledge when that knowledge is still fresh in the mind of the student. The mode of teaching is student-centered with maximum utilization of self-learning resources and faculty as mentors.",
+    "outcomesList": [
+     {
+      "id": 1,
+      "text": "Comprehend, correlate and apply theoretical foundations of medical knowledge to their independent clinical practice worldwide."
+     },
+     {
+      "id": 2,
+      "text": "Analyze the clinical problem, make clinical decision for diagnosis and provide appropriate treatment and management plan."
+     },
+     {
+      "id": 3,
+      "text": "Conduct research and present research abstract in symposia and conferences at National and International level."
+     },
+     {
+      "id": 4,
+      "text": "Evaluate, analyze and interpret the research findings independently and practice evidence-based medicine efficiently."
+     },
+     {
+      "id": 5,
+      "text": "Communicate effectively with all stakeholders (patients, families, multidisciplinary teams)."
+     },
+     {
+      "id": 6,
+      "text": "Manage to work as a team in providing health services locally, nationally and internationally."
+     },
+     {
+      "id": 7,
+      "text": "Perform ethical practices to maintain health and prevent, diagnose and treat human illness based on evidence and evolving precision medicine."
+     },
+     {
+      "id": 8,
+      "text": "Adapt culture of Continuous professional development (CPD) and remain updated to the professional research required for effective healthcare services locally, provincially, nationally, regionally and globally."
+     }
+    ]
+   },
+   "assessmentCell": {
+    "title": "Assessment Cell",
+    "subtitle": "Continuous Formative & Summative Evaluation Framework",
+    "description": "In the whole academic year, students are assessed continuously through multiple stages to ensure comprehensive evaluation of their knowledge, skills, and professional development. The assessment system provides constructive feedback and prepares students for university professional examinations.",
+    "stages": [
+     {
+      "name": "Modular Exam",
+      "type": "Formative Assessment",
+      "timing": "End of each module",
+      "purpose": "Continuous learning & immediate feedback",
+      "desc": "Held at the end of each module. Results are shared with the Director of Medical Education (DME) for official records and with students for constructive feedback, helping students identify areas for improvement and faculty adjust teaching strategies."
+     },
+     {
+      "name": "Block Exam",
+      "type": "Summative Assessment",
+      "timing": "Culmination of specified modules for each block",
+      "purpose": "Comprehensive block evaluation & internal score",
+      "desc": "Conducted at the school level strictly per SZABMU pattern. Results are shared with students and parents and maintained by DME. The aggregated score of all three blocks contributes directly to the candidate's internal assessment score."
+     },
+     {
+      "name": "Pre-Professional Exam",
+      "type": "Comprehensive Screening Exam",
+      "timing": "End of the academic session",
+      "purpose": "Mandatory qualification for Annual Examination",
+      "desc": "A rigorous replica of the annual university examination in all respects covering the complete prescribed syllabus. Students who fail or do not perform well in the Pre-Professional Examination are not allowed to appear in the respective SZABMU Annual Professional Examination."
+     },
+     {
+      "name": "Annual Examination",
+      "type": "Summative University Board Exam",
+      "timing": "Annual / End of academic year",
+      "purpose": "Class progression & university promotion",
+      "desc": "The final examination conducted under the charter of Shaheed Zulfiqar Ali Bhutto Medical University (SZABMU). Successful students are promoted to the next academic class, while failures are retained in the same academic session."
+     }
+    ],
+    "attendanceRule": "No student shall be eligible for the University Examination without having attended a cumulative minimum of 75% of total lectures, demonstrations, tutorials, practicals, and clinical ward postings (both in-patient and outpatient) for the full academic year.",
+    "documents": [
+     {
+      "title": "Plagiarism Policy",
+      "tag": "Ethics & Integrity",
+      "format": "DOCX",
+      "size": "58 KB",
+      "url": "/public/assets/pdfs/Plagiarism%20Policy.docx"
+     },
+     {
+      "title": "Policy on Research Data Bank and Data Repository",
+      "tag": "Institutional Review",
+      "format": "DOCX",
+      "size": "59 KB",
+      "url": "/public/assets/pdfs/Policy%20on%20Research%20Data%20Bank%20and%20Data%20Repository.docx"
+     },
+     {
+      "title": "Undergraduate Medical Conference - 2026",
+      "tag": "Annual Academic Event",
+      "format": "DOCX",
+      "size": "58 KB",
+      "url": "/public/assets/pdfs/Undergrduate%20Medical%20confernce%20-2026.docx"
+     }
+    ]
+   },
+   "studyGuide": {
+    "title": "Official Study Guides",
+    "subtitle": "5-Year Integrated MBBS Modular Specifications, Syllabi & Block Guides",
+    "description": "Year-wise and block-wise official study guides, modular syllabi, core competencies, and official downloadable document packages for MBBS 1st Year to Final (5th) Year at Prime Medical & Dental College.",
+    "years": [
+     {
+      "year": "1st Year MBBS",
+      "badge": "Year 1",
+      "academicSession": "Official Study Guides Available",
+      "description": "Focus on foundational basic medical sciences, normal human structure, cellular biology, and introductory systems.",
+      "blocks": [
+       {
+        "blockNumber": "Block-I",
+        "name": "Foundation & Musculoskeletal-I",
+        "modules": [
+         "Foundation Module-I (06 Weeks)",
+         "Musculoskeletal (MSK)-I Module (06 Weeks)"
+        ],
+        "assessment": "Block-I Written & Practical Examination",
+        "downloads": [
+         {
+          "title": "Foundation Module Study Guide",
+          "format": "DOCX",
+          "url": "/public/assets/pdfs/01%201st%20year%20MBBS%20Foundation%20Module%20PRIME%20Medical%20and%20Dental%20Colloge.docx"
+         },
+         {
+          "title": "MSK-I Module Study Guide",
+          "format": "DOCX",
+          "url": "/public/assets/pdfs/02%201st%20year%20MBBS%20MSK%20Module%20PRIME%20Medical%20and%20Dental%20Colloge.docx"
+         }
+        ]
+       },
+       {
+        "blockNumber": "Block-II",
+        "name": "Hematology & Musculoskeletal-II",
+        "modules": [
+         "Blood & Hematology Module (06 Weeks)",
+         "Musculoskeletal (MSK)-II Module (06 Weeks)"
+        ],
+        "assessment": "Block-II Continuous Assessment & Summative Exam",
+        "downloads": [
+         {
+          "title": "Hematology & Immunology Module Guide",
+          "format": "DOCX",
+          "url": "/public/assets/pdfs/03%201st%20year%20MBBS%20HEMATOLOGY%20AND%20IMMUNOLOGY%20PRIME%20Medical%20nad%20Dental%20Colloge.docx"
+         }
+        ]
+       },
+       {
+        "blockNumber": "Block-III",
+        "name": "Cardiovascular & Respiratory Systems",
+        "modules": [
+         "Cardiovascular System (CVS)-I (07 Weeks)",
+         "Respiratory System-I (05 Weeks)"
+        ],
+        "assessment": "Annual Professional Examination Block-III",
+        "downloads": [
+         {
+          "title": "CVS-I Module Study Guide",
+          "format": "DOCX",
+          "url": "/public/assets/pdfs/04%201st%20year%20MBBS%20CVS%20Module%20PRIME%20Medical%20and%20Dental%20college.docx"
+         },
+         {
+          "title": "Respiration-I Module Study Guide",
+          "format": "DOCX",
+          "url": "/public/assets/pdfs/05%201st%20year%20MBBS%20Respiration%20Module%20PRIME%20Medical%20and%20Dental%20College.docx"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "year": "2nd Year MBBS",
+      "badge": "Year 2",
+      "academicSession": "Official Study Guides Available",
+      "description": "Detailed systemic physiology, anatomy, biochemistry of gastrointestinal, endocrine, renal, and neurosciences.",
+      "blocks": [
+       {
+        "blockNumber": "Block-I",
+        "name": "Gastrointestinal Tract & Renal System",
+        "modules": [
+         "GIT-I Module (06 Weeks)",
+         "Renal-I Module (06 Weeks)"
+        ],
+        "assessment": "Block-I Modular Assessment",
+        "downloads": [
+         {
+          "title": "GIT & Metabolism Module Guide",
+          "format": "DOCX",
+          "url": "/public/assets/pdfs/03%202nd%20year%20MBBS%20%20GIT%20%26%20Metabolism%20PRIME%20Medical%20and%20Dental%20College.docx"
+         },
+         {
+          "title": "Renal Module Study Guide",
+          "format": "DOCX",
+          "url": "/public/assets/pdfs/04%202nd%20year%20MBBS%20Renal%20Module%20PRIME%20Medical%20and%20Dental%20College.docx"
+         }
+        ]
+       },
+       {
+        "blockNumber": "Block-II",
+        "name": "Endocrine & Reproductive Systems",
+        "modules": [
+         "Endocrine-I Module (04 Weeks)",
+         "Reproductive-I Module (06 Weeks)"
+        ],
+        "assessment": "Block-II Modular Examination",
+        "downloads": [
+         {
+          "title": "Endocrine Module Study Guide",
+          "format": "DOCX",
+          "url": "/public/assets/pdfs/05%202nd%20year%20MBBS%20%20Endocrine%20Module%20%20PRIME%20Medical%20%20and%20Dental%20College.docx"
+         },
+         {
+          "title": "Reproduction Module Guide",
+          "format": "DOCX",
+          "url": "/public/assets/pdfs/06%202nd%20year%20MBBS%20Reproduction%20module%20PRIME%20Medical%20nad%20Dental%20College.docx"
+         }
+        ]
+       },
+       {
+        "blockNumber": "Block-III",
+        "name": "Neurosciences & Special Senses",
+        "modules": [
+         "Neurosciences-IA (08 Weeks)",
+         "Neurosciences-IB (06 Weeks)"
+        ],
+        "assessment": "2nd Professional MBBS Summative Exam",
+        "downloads": [
+         {
+          "title": "Neurosciences IA Module Guide",
+          "format": "DOCX",
+          "url": "/public/assets/pdfs/01%202nd%20year%20MBBS%20Neurosciences%20IA%20Module%20PRIME%20Medical%20and%20Dental%20College.docx"
+         },
+         {
+          "title": "Neurosciences IB Module Guide",
+          "format": "DOCX",
+          "url": "/public/assets/pdfs/02%202nd%20year%20MBBS%20Neurosciences%20IB%20Module%20PRIME%20Medical%20and%20Dental%20College.docx"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "year": "3rd Year MBBS",
+      "badge": "Year 3",
+      "academicSession": "Official Study Guides Available",
+      "description": "Introduction to clinical medicine, general & special pathology, pharmacology, microbiology, and forensic medicine.",
+      "blocks": [
+       {
+        "blockNumber": "Block-I",
+        "name": "Pathology Foundation & Infectious Diseases",
+        "modules": [
+         "Foundation-II Module (05 Weeks)",
+         "Infectious Diseases-I (06 Weeks)",
+         "Blood & Immunology (04 Weeks)"
+        ],
+        "assessment": "Block-I Integrated Examination",
+        "downloads": [
+         {
+          "title": "Foundation-II Module Guide",
+          "format": "DOCX",
+          "url": "/public/assets/pdfs/01%203rd%20year%20MBBS%20Foundation-II%20Module%20PRIME%20Medical%20and%20Dental%20College.docx"
+         },
+         {
+          "title": "Infection & Inflammation Module Guide",
+          "format": "DOCX",
+          "url": "/public/assets/pdfs/02%203rd%20year%20MBBS%20Infection%20%26%20Inflammation%20Module%20PRIME%20Medical%20nad%20Dental%20College.docx"
+         },
+         {
+          "title": "Blood & Immunology-II Module Guide",
+          "format": "DOCX",
+          "url": "/public/assets/pdfs/04%203rd%20year%20MBBS%20Blood%20and%20Immunology-II%20Module%20PRIME%20Medical%20and%20Dental%20College.docx"
+         }
+        ]
+       },
+       {
+        "blockNumber": "Block-II",
+        "name": "Multisystem Disorders & Locomotor",
+        "modules": [
+         "Multisystem Module-I (04 Weeks)",
+         "MSK-II Clinical Pathology (05 Weeks)"
+        ],
+        "assessment": "Block-II Continuous Evaluation",
+        "downloads": [
+         {
+          "title": "Multisystem-I Module Guide",
+          "format": "DOCX",
+          "url": "/public/assets/pdfs/03%203rd%20year%20MBBS%20%20Multisystem-I%20Module%20PRIME%20Medical%20and%20Dental%20College.docx"
+         },
+         {
+          "title": "MSK-II Module Study Guide",
+          "format": "DOCX",
+          "url": "/public/assets/pdfs/05%203rd%20year%20MBBS%20MSK%20II%20Module%20PRIME%20Medical%20and%20Dental%20College.docx"
+         }
+        ]
+       },
+       {
+        "blockNumber": "Block-III",
+        "name": "Systemic Disease (CVS & Respiratory)",
+        "modules": [
+         "Cardiovascular System-II (04 Weeks)",
+         "Respiratory System-II (04 Weeks)"
+        ],
+        "assessment": "3rd Professional MBBS Board Exam",
+        "downloads": [
+         {
+          "title": "CVS-II Module Study Guide",
+          "format": "DOCX",
+          "url": "/public/assets/pdfs/06%203rd%20year%20%20MBBS%20CVS-II%20Module%20PRIME%20Medical%20and%20Dental%20college.docx"
+         },
+         {
+          "title": "Respiratory-II Module Guide",
+          "format": "DOCX",
+          "url": "/public/assets/pdfs/07%203rd%20year%20MBBSA%20%20Respiratory-II%20Module%20PRIME%20Medical%20and%20Dental%20College.docx"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "year": "4th Year MBBS",
+      "badge": "Year 4",
+      "academicSession": "Official Documents Available",
+      "description": "Specialized clinical disciplines, Community Medicine, Ophthalmology, ENT, and intermediate bedside medicine & surgery.",
+      "blocks": [
+       {
+        "blockNumber": "Block-I",
+        "name": "Foundation-III & Multisystem",
+        "modules": [
+         "Foundation-III (03 Weeks)",
+         "Infectious Diseases-II (03 Weeks)",
+         "Multisystem Module-II (04 Weeks)"
+        ],
+        "assessment": "Block-I Clinical Examination",
+        "downloads": [
+         {
+          "title": "4th Year MBBS Block-I Study Guide",
+          "format": "DOCX",
+          "url": "/public/assets/pdfs/01%20PRIME%204th%20year%20MBBS%20Block-I.docx"
+         }
+        ]
+       },
+       {
+        "blockNumber": "Block-II",
+        "name": "Neurosciences & Systemic Pathology",
+        "modules": [
+         "Neurosciences-III (02 Weeks)",
+         "Blood-III (04 Weeks)",
+         "CVS-III (03 Weeks)",
+         "Respiratory-III (02 Weeks)"
+        ],
+        "assessment": "Block-II Modular OSPE / OSCE",
+        "downloads": [
+         {
+          "title": "4th Year MBBS Block-II Study Guide",
+          "format": "DOCX",
+          "url": "/public/assets/pdfs/02%204th%20year%20MBBS%20Block-II.docx"
+         }
+        ]
+       },
+       {
+        "blockNumber": "Block-III",
+        "name": "Gastroenterology, Endocrine & Urology",
+        "modules": [
+         "GIT-III (04 Weeks)",
+         "Endocrine-III (03 Weeks)",
+         "Genito-Urinary-III (03 Weeks)"
+        ],
+        "assessment": "4th Professional MBBS Examination",
+        "downloads": [
+         {
+          "title": "4th Year MBBS Block-III Study Guide",
+          "format": "DOCX",
+          "url": "/public/assets/pdfs/03%204th%20year%20MBBS%20Block-III.docx"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "year": "5th Year MBBS (Final Year)",
+      "badge": "Year 5",
+      "academicSession": "Official Documents Available",
+      "description": "Comprehensive clinical clerkships, emergency medicine, Obstetrics & Gynaecology, Paediatrics, Internal Medicine, and Surgery.",
+      "blocks": [
+       {
+        "blockNumber": "Block-I",
+        "name": "Clinical Foundation & Neurosciences-IV",
+        "modules": [
+         "Foundation-IV (04 Weeks)",
+         "Infectious Diseases-III (02 Weeks)",
+         "Neurosciences-IV (02 Weeks)"
+        ],
+        "assessment": "Block-I Ward End Examination",
+        "downloads": [
+         {
+          "title": "Final Year MBBS Block-I Study Guide",
+          "format": "DOCX",
+          "url": "/public/assets/pdfs/FYD%20Final%20year%20Block%201.docx"
+         }
+        ]
+       },
+       {
+        "blockNumber": "Block-II",
+        "name": "Cardiopulmonary & Multidisciplinary (MDM)",
+        "modules": [
+         "Blood-IV (02 Weeks)",
+         "CVS-IV (04 Weeks)",
+         "Respiratory-IV (03 Weeks)",
+         "MDM (02 Weeks)"
+        ],
+        "assessment": "Block-II Clinical Skills & OSCE",
+        "downloads": [
+         {
+          "title": "Final Year MBBS Block-II Study Guide",
+          "format": "DOCX",
+          "url": "/public/assets/pdfs/FYD%20Final%20year%20Block%202.docx"
+         }
+        ]
+       },
+       {
+        "blockNumber": "Block-III",
+        "name": "Surgical, Paediatric & Gynecological Blocks",
+        "modules": [
+         "GIT-IV (04 Weeks)",
+         "Endocrine & Metabolism-IV (03 Weeks)",
+         "Genitourinary & Reproductive-IV (03 Weeks)"
+        ],
+        "assessment": "Final Professional MBBS Degree Examination",
+        "downloads": [
+         {
+          "title": "Final Year MBBS Block-III Study Guide",
+          "format": "DOCX",
+          "url": "/public/assets/pdfs/FYD%20Final%20year%20Block%203.docx"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "academicCalendar": {
+    "title": "Academic Calendar",
+    "subtitle": "Official MBBS Academic Schedule & Modular Examination Framework",
+    "year1Calendar": [
+     {
+      "week": "Week 1",
+      "dates": "05-09 Jan-26",
+      "activity": "Academics",
+      "module": "Foundation Module 1"
+     },
+     {
+      "week": "Week 2",
+      "dates": "12-16 Jan",
+      "activity": "Academics",
+      "module": "Foundation Module (Week 2)"
+     },
+     {
+      "week": "Week 3",
+      "dates": "19-23 Jan",
+      "activity": "Academics",
+      "module": "Foundation Module (Week 3)"
+     },
+     {
+      "week": "Week 4",
+      "dates": "26-30 Jan",
+      "activity": "Academics",
+      "module": "Foundation Module (Week 4)"
+     },
+     {
+      "week": "Week 5",
+      "dates": "02-06 Feb",
+      "activity": "Academics",
+      "module": "Foundation Module (Week 5)"
+     },
+     {
+      "week": "Week 6",
+      "dates": "09-13 Feb",
+      "activity": "End of Module Exam",
+      "module": "Foundation Exam (4-5th Feb Public Holiday)"
+     },
+     {
+      "week": "Week 7",
+      "dates": "16-20 Feb",
+      "activity": "Academics",
+      "module": "MSK-I (Week 1)"
+     },
+     {
+      "week": "Week 8",
+      "dates": "23-27 Feb",
+      "activity": "Academics",
+      "module": "MSK-I (Week 2)"
+     },
+     {
+      "week": "Week 9",
+      "dates": "02-06 March",
+      "activity": "Academics",
+      "module": "MSK-I (Week 3)"
+     },
+     {
+      "week": "Week 10",
+      "dates": "09-13 March",
+      "activity": "Academics",
+      "module": "MSK-I (Week 4)"
+     },
+     {
+      "week": "Week 11",
+      "dates": "16-20 March",
+      "activity": "Academics",
+      "module": "MSK-I (Week 5)"
+     },
+     {
+      "week": "Week 12",
+      "dates": "23-27 March",
+      "activity": "Spring Break & Eid",
+      "module": "23rd March Holiday + EID Holidays + Spring Break"
+     },
+     {
+      "week": "Week 13",
+      "dates": "30 Mar - 03 Apr",
+      "activity": "Academics",
+      "module": "MSK-I (Week 6)"
+     },
+     {
+      "week": "Week 14",
+      "dates": "06-10 April",
+      "activity": "Block-I Exam",
+      "module": "Block-I Examination"
+     },
+     {
+      "week": "Weeks 28-30",
+      "dates": "13 Jul - 02 Aug",
+      "activity": "Summer Vacations",
+      "module": "Annual Summer Recess"
+     },
+     {
+      "week": "Week 31",
+      "dates": "03-07 Aug",
+      "activity": "Academics",
+      "module": "CVS Module 1"
+     },
+     {
+      "week": "Week 32",
+      "dates": "10-14 Aug",
+      "activity": "Academics",
+      "module": "CVS Module 2"
+     },
+     {
+      "week": "Week 33",
+      "dates": "17-21 Aug",
+      "activity": "Academics",
+      "module": "CVS Module 3"
+     },
+     {
+      "week": "Week 34",
+      "dates": "24-30 Aug",
+      "activity": "Academics",
+      "module": "CVS Module 4 (26 Aug 12 Rabi-ul-Awwal)"
+     },
+     {
+      "week": "Week 35",
+      "dates": "31 Aug - 04 Sep",
+      "activity": "Academics",
+      "module": "CVS Module 5"
+     },
+     {
+      "week": "Week 36",
+      "dates": "07-11 Sep",
+      "activity": "Academics",
+      "module": "CVS Module 6"
+     },
+     {
+      "week": "Week 37",
+      "dates": "14-18 Sep",
+      "activity": "End of Module Exam",
+      "module": "CVS End of Module Exam"
+     },
+     {
+      "week": "Week 38",
+      "dates": "21-25 Sep",
+      "activity": "Academics",
+      "module": "Respiratory System 1"
+     },
+     {
+      "week": "Week 39",
+      "dates": "28 Sep - 02 Oct",
+      "activity": "Academics",
+      "module": "Respiratory System 2"
+     },
+     {
+      "week": "Week 40",
+      "dates": "05-09 Oct",
+      "activity": "Academics",
+      "module": "Respiratory System 3"
+     },
+     {
+      "week": "Week 41",
+      "dates": "12-16 Oct",
+      "activity": "Academics",
+      "module": "Respiratory System 4"
+     },
+     {
+      "week": "Week 42",
+      "dates": "19-23 Oct",
+      "activity": "Academics",
+      "module": "Respiratory System 5"
+     }
+    ]
+   },
+   "curriculumMap": {
+    "title": "Curriculum Map",
+    "subtitle": "5-Year Integrated Modular Architecture & Clinical Rotations",
+    "description": "Comprehensive structure of the MBBS program showing module durations, examinations, and clinical rotations organized across all 5 years in an integrated spiral model.",
+    "years": [
+     {
+      "year": "1st Year MBBS",
+      "totalWeeks": "28 Wks",
+      "blocks": [
+       {
+        "name": "Block-I",
+        "modules": [
+         "Foundation-I (06 Wks)",
+         "MSK-I (06 Wks)"
+        ],
+        "exam": "Block-I Exam"
+       },
+       {
+        "name": "Block-II",
+        "modules": [
+         "Blood (06 Wks)",
+         "MSK-II (06 Wks)"
+        ],
+        "exam": "Block-II Exam"
+       },
+       {
+        "name": "Block-III",
+        "modules": [
+         "CVS-I (07 Wks)",
+         "Respiratory-I (05 Wks)"
+        ],
+        "exam": "Block-III Exam"
+       }
+      ]
+     },
+     {
+      "year": "2nd Year MBBS",
+      "totalWeeks": "30 Wks",
+      "blocks": [
+       {
+        "name": "Block-I",
+        "modules": [
+         "GIT-I (06 Wks)",
+         "Renal-I (06 Wks)"
+        ],
+        "exam": "Block-I Exam"
+       },
+       {
+        "name": "Block-II",
+        "modules": [
+         "Endocrine-I (04 Wks)",
+         "Reproductive-I (06 Wks)"
+        ],
+        "exam": "Block-II Exam"
+       },
+       {
+        "name": "Block-III",
+        "modules": [
+         "Neurosciences-IA (08 Wks)",
+         "Neurosciences-IB (06 Wks)"
+        ],
+        "exam": "Block-III Exam"
+       }
+      ]
+     },
+     {
+      "year": "3rd Year MBBS",
+      "totalWeeks": "32 Wks",
+      "blocks": [
+       {
+        "name": "Block-I",
+        "modules": [
+         "Foundation-II (05 Wks)",
+         "Infectious Diseases-I (06 Wks)",
+         "Blood & Immunology (04 Wks)"
+        ],
+        "exam": "Block-I Exam"
+       },
+       {
+        "name": "Block-II",
+        "modules": [
+         "Multisystem (04 Wks)",
+         "MSK-II (05 Wks)"
+        ],
+        "exam": "Block-II Exam"
+       },
+       {
+        "name": "Block-III",
+        "modules": [
+         "CVS-II (04 Wks)",
+         "Respiratory-II (04 Wks)"
+        ],
+        "exam": "Block-III Exam (Major)"
+       }
+      ]
+     },
+     {
+      "year": "4th Year MBBS",
+      "totalWeeks": "31 Wks",
+      "blocks": [
+       {
+        "name": "Block-I",
+        "modules": [
+         "Foundation-III (03 Wks)",
+         "Infectious Diseases-II (03 Wks)",
+         "Multisystem Module-II (04 Wks)"
+        ],
+        "exam": "Block-I Exam"
+       },
+       {
+        "name": "Block-II",
+        "modules": [
+         "Neurosciences-III (02 Wks)",
+         "Blood-III (04 Wks)",
+         "CVS-III (03 Wks)",
+         "Respiratory-III (02 Wks)"
+        ],
+        "exam": "Block-II Exam"
+       },
+       {
+        "name": "Block-III",
+        "modules": [
+         "GIT-III (04 Wks)",
+         "Endocrine-III (03 Wks)",
+         "Genito-Urinary-III (03 Wks)"
+        ],
+        "exam": "Block-III Exam"
+       }
+      ]
+     },
+     {
+      "year": "5th Year MBBS (Final Year)",
+      "totalWeeks": "29 Wks",
+      "blocks": [
+       {
+        "name": "Block-I",
+        "modules": [
+         "Foundation-IV (04 Wks)",
+         "Infectious Diseases-III (02 Wks)",
+         "Neurosciences-IV (02 Wks)"
+        ],
+        "exam": "Block-I Exam"
+       },
+       {
+        "name": "Block-II",
+        "modules": [
+         "Blood-IV (02 Wks)",
+         "CVS-IV (04 Wks)",
+         "Respiratory-IV (03 Wks)",
+         "MDM (02 Wks)"
+        ],
+        "exam": "Block-II Exam"
+       },
+       {
+        "name": "Block-III",
+        "modules": [
+         "GIT-IV (04 Wks)",
+         "Endocrine & Metabolism-IV (03 Wks)",
+         "Genitourinary & Reproductive-IV (03 Wks)"
+        ],
+        "exam": "Block-III Exam"
+       }
+      ]
+     }
+    ],
+    "rotations": [
+     {
+      "year": "3rd Year Clinical Rotation",
+      "duration": "16 Days, 03.30 Hrs/day · 12 Batches",
+      "specialties": "Medicine 1 & 2, Surgery 1 & 2, OBGYN, Skill Lab, PEDS, Eye, ENT, Anes/Plastic Surg, Neuro/Radiology, A&E/Cardio, Thoracic Surg"
+     },
+     {
+      "year": "4th Year Clinical Rotation",
+      "duration": "16 Days, 03.30 Hrs/day · 12 Batches",
+      "specialties": "Medicine 1 & 2, Surgery 1 & 2, OBGYN, PEDS, Eye, ENT, Derma/Psych, Cardio/Ped. Surgery, Rheum/Gastro, Urology/Neurosurgery"
+     },
+     {
+      "year": "5th Year Clinical Rotation",
+      "duration": "6 Hrs Mon, 7 Hrs/Day Tue-Thu, 2.30 Hrs Fri (exc. breaks)",
+      "specialties": "Medicine 1 & 2, Surgery 1 & 2, OBGYN 1 & 2, PEDS 1 & 2, Derma/Psych, Orthopedics, CCU/Pulmonology, A&E/ICU"
+     }
+    ]
+   },
+   "lessonPlan": {
+    "title": "Lesson Plan",
+    "subtitle": "Gagné’s Nine Events of Instruction (Bedside Teaching Flow)",
+    "description": "A practical bedside clinical teaching flow adapted from Robert Gagné’s Nine Events of Instruction. PMCI faculty structure clinical sessions with these prompts to keep learners engaged from set to close.",
+    "events": [
+     {
+      "step": "1. Gain attention",
+      "example": "Start with a quiz, statistic, famous quote, or multimedia cue pertinent to the case."
+     },
+     {
+      "step": "2. Announce objectives",
+      "example": "List and negotiate expectations of today’s lesson with students."
+     },
+     {
+      "step": "3. Stimulate recall of prerequisite knowledge",
+      "example": "Connect the case to prior/basic sciences (e.g., anatomy, pathology) to frame learning."
+     },
+     {
+      "step": "4. Present content",
+      "example": "Demonstrate how to examine the patient step-by-step."
+     },
+     {
+      "step": "5. Provide guidance",
+      "example": "Use chunking, metaphors, mnemonics, rehearsal/encoding to organize content."
+     },
+     {
+      "step": "6. Elicit performance",
+      "example": "Let learners perform the physical examination skill themselves."
+     },
+     {
+      "step": "7. Provide feedback",
+      "example": "Offer immediate constructive comments on performance at the bedside."
+     },
+     {
+      "step": "8. Assess performance",
+      "example": "Check progress against announced objectives using checklist."
+     },
+     {
+      "step": "9. Enhance retention and transfer",
+      "example": "Put the learner in a transfer situation; discuss similar signs and differential diagnoses."
+     },
+     {
+      "step": "10. Suggest resources*",
+      "example": "Recommend reference textbooks, journals, clinical guidelines, and online databases."
+     },
+     {
+      "step": "11. Discussion*",
+      "example": "Bedside debriefing, reflective questions, and addressing student queries."
+     }
+    ],
+    "note": "* Steps 10 and 11 were proposed and integrated by PMCI Medical Education faculty."
+   },
+   "studentSelectedComponent": {
+    "title": "Student Selected Component (SSC)",
+    "subtitle": "Self-Directed Learning & Research Modules (IMPACT & REAL Themes)",
+    "description": "The Prime Medical & Dental College launched an integrated curriculum with innovative themes such as IMPACT (Identity, management & leadership, professionalism, activities and communication, teaching) and REAL (research, ethics and legal issues), PBL, CBL, and SGDs.",
+    "background": "PMCI is planned for a premier intake of 100 MBBS students. The school introduced Student-Selected Components (SSC) to support the core curriculum and empower students to control their own learning, study topics of interest in depth, present results, and develop research skills.",
+    "aims": [
+     "Control their own learning and develop self-directed learning skills.",
+     "Study in depth topics of interest beyond the core curriculum.",
+     "Develop greater confidence in their own skills and abilities.",
+     "Present results verbally, visually, or in writing.",
+     "Consider potential career paths and specialties.",
+     "Learn about and begin to develop and use research skills."
+    ],
+    "progression": [
+     {
+      "level": "Year-3",
+      "title": "International SSCs",
+      "desc": "Introduced through a competitive merit-based selection process."
+     },
+     {
+      "level": "Year-4",
+      "title": "Core SSC Module",
+      "desc": "Mandatory structured independent project integrated into clinical year."
+     },
+     {
+      "level": "Year-5",
+      "title": "Optional SSC Elective",
+      "desc": "Specialized clinical elective tailored to post-graduate career aspirations."
+     }
+    ],
+    "downloads": []
+   },
+   "workBasedAssessment": {
+    "title": "WBA Work Based Assessment",
+    "subtitle": "Practical Workplace Assessments in Real Patient Care Settings",
+    "description": "Workplace-Based Assessments (WBA) provide structured feedback during real patient care. They help students develop clinical competence, communication, professionalism, and self-directed learning in authentic clinical settings.",
+    "tools": [
+     {
+      "name": "Mini-CEX",
+      "title": "Mini-Clinical Evaluation Exercise",
+      "desc": "Focused observation of real clinical encounters evaluating history taking, examination, and diagnosis."
+     },
+     {
+      "name": "DOPS",
+      "title": "Direct Observation of Procedural Skills",
+      "desc": "Assesses procedural competence, aseptic technique, and patient safety during minor surgical procedures."
+     },
+     {
+      "name": "CBD",
+      "title": "Case-Based Discussion",
+      "desc": "Evaluates clinical reasoning, diagnostic decision-making, and evidence use in managing inpatient cases."
+     },
+     {
+      "name": "MSF / 360°",
+      "title": "Multi-Source Feedback",
+      "desc": "Assesses professionalism, interpersonal communication, and teamwork from multiple raters (consultants, peers, nurses)."
+     },
+     {
+      "name": "Case Logs",
+      "title": "Clinical Case Logs",
+      "desc": "Systematic tracking of clinical patient exposure and reflective learning portfolios."
+     }
+    ],
+    "cycle": [
+     {
+      "step": "1. Plan",
+      "desc": "Select appropriate case/procedure and clarify expected clinical outcomes."
+     },
+     {
+      "step": "2. Observe",
+      "desc": "Faculty supervisor observes the encounter or procedure in real time."
+     },
+     {
+      "step": "3. Debrief",
+      "desc": "Provide immediate bedside feedback — what went well, what to improve."
+     },
+     {
+      "step": "4. Document",
+      "desc": "Record the assessment, action points, and follow-up educational needs."
+     },
+     {
+      "step": "5. Follow-up",
+      "desc": "Repeat WBAs to monitor progress and close constructive feedback loops."
+     }
+    ]
+   },
+   "clinicalLogBooks": {
+    "title": "Clinical Log Books",
+    "subtitle": "Systematic Tracking & Documentation of Clinical Encounters",
+    "description": "Clinical log books are essential tools for tracking your clinical experiences, procedures, and competencies throughout your MBBS program. Download the log books relevant to your current rotation and maintain detailed records of your clinical learning.",
+    "logbooks": [
+     {
+      "title": "Medicine Allied Log Book",
+      "desc": "Track clinical encounters, case presentations, and competencies during your internal medicine rotation.",
+      "url": "/public/assets/pdfs/Log%20Book%20Medicine.docx",
+      "format": "DOCX"
+     },
+     {
+      "title": "General Surgery Allied Log Book",
+      "desc": "Document surgical procedures, assists, and operative experiences during your general surgery rotation.",
+      "url": "/public/assets/pdfs/Log%20Book%20Surgery.docx",
+      "format": "DOCX"
+     },
+     {
+      "title": "Skill Lab Log Book",
+      "desc": "Record and track your practical skills training, laboratory procedures, and hands-on clinical simulations.",
+      "url": "/public/assets/pdfs/SKILL%20LAB%20Log%20book.docx",
+      "format": "DOCX"
+     },
+     {
+      "title": "Clinical Rotational Planner",
+      "desc": "Comprehensive planner to schedule, track, and record ward rotations and clinical duty allocations.",
+      "url": "/public/assets/pdfs/Clinical%20Rotational%20Planner.docx",
+      "format": "DOCX"
+     }
+    ],
+    "instructions": [
+     "Download the relevant log book before starting your clinical rotation.",
+     "Maintain regular entries throughout the rotation period.",
+     "Ensure all entries are signed and verified by supervising faculty.",
+     "Submit completed log books as per your rotation assessment requirements.",
+     "Keep digital or physical copies of all log books for your permanent records."
+    ]
+   },
+   "academicCommittees": {
+    "title": "Academic Committees & Terms of Reference (TORs)",
+    "subtitle": "Governance, Curricular Oversight, Quality Assurance & Modular Committee Structures",
+    "description": "Official statutory committees established for curriculum oversight, examination standards, faculty involvement, and modular implementation at Prime Medical & Dental College, Islamabad.",
+    "sections": [
+     {
+      "id": "academic-council",
+      "title": "Academic Council",
+      "badge": "Apex Academic Body",
+      "overview": "The Prime Medical and Dental College Academic Council reviews the curriculum, academic environment, faculty and student activities to ensure that it is in accordance with the guidelines provided by the regulatory authorities, SZABMU, and Prime Medical & Dental College.",
+      "members": [
+       "Principal (Chairman)",
+       "Dean",
+       "All Head of Departments, and Professors",
+       "Medical Educationalist from the Department of Medical Education"
+      ],
+      "workingClauses": [
+       {
+        "clause": "i",
+        "text": "The Principal is the Chairman of the Academic council and other members include all the Professors and head of the Teaching units."
+       },
+       {
+        "clause": "ii",
+        "text": "Keeping in view the approved national medical curriculum, the Academic Council will determine institutional academic policies, curricular delivery techniques and is responsible to determine and provide scenarios and appropriate patient access with clear learning objectives in each discipline and functions as a supervisory and oversight body."
+       },
+       {
+        "clause": "iii",
+        "text": "The Academic Council meets often enough for all members of the Academic Council to have the opportunity to participate in the discussion about academic policies and practices."
+       },
+       {
+        "clause": "iv",
+        "title": "Educational Program Objectives",
+        "text": "The committee will ensure that the program has defined educational and public health objectives in accordance with national medical education guidelines."
+       },
+       {
+        "clause": "v",
+        "title": "Curriculum Management & Delivery",
+        "text": "The curriculum shall be as laid down by the University and national statutory authorities. The institution shall be governed by the statutes, regulations, rules framed from time to time including general scheme of studies, duration of courses, the medium of instructions and examinations, detailed syllabi for examinations and the condition under which students shall be admitted to examinations."
+       },
+       {
+        "clause": "vi",
+        "title": "Roles & Responsibilities",
+        "text": "There is integrated institutional responsibility for the overall management, delivery and evaluation of the curriculum and quality assurances. The Principal and the faculty shall ensure the effective delivery and implementation of the components of the curriculum and quality assurances. The Principal or Dean shall be provided sufficient resources and authority to fulfill this responsibility."
+       },
+       {
+        "clause": "vii",
+        "title": "Confidentiality of Student Record",
+        "text": "It is the responsibility of the institution to keep the student records confidential and available only to members of the faculty and administration on a need to know basis. Laws concerning confidentiality of record need to be kept in view. Students are to be allowed to review and challenge their records if there is a valid reason for it."
+       },
+       {
+        "clause": "viii",
+        "title": "Academic Atmosphere",
+        "text": "The program of MBBS education has to be conducted in an environment that fosters the intellectual Challenge and spirit of inquiry appropriate to a community of scholars. Institutions shall make available sufficient opportunities for MBBS students and faculty to participate in research and other scholarly activities including continuing medical education and professional development programs. The faculty shall encourage and support student participation in these activities."
+       },
+       {
+        "clause": "ix",
+        "title": "Behavior and Discipline",
+        "subpoints": [
+         "(1) The institution shall ensure that the learning environment promotes the development of explicit and appropriate professional attributes (attitudes, behaviors, and identity) in the students.",
+         "(2) The institution shall lay down and publicize to all faculty and students its standards and procedures for the evaluation, advancement, and gradation of its students and for disciplinary action. There has to be a fair and formal process for taking any action that adversely affects the status of a student.",
+         "(3) No political activity, in any form is to be undertaken by a student or a faculty member. The medical college shall take serious disciplinary action against perpetrators through the Academic Council."
+        ]
+       },
+       {
+        "clause": "x",
+        "title": "Co-curricular Activities",
+        "text": "The institution shall promote the extra-curricular and recreational activities of the students and shall provide and arrange indoor and outdoor sports facilities."
+       }
+      ]
+     },
+     {
+      "id": "assessment-committee",
+      "title": "Assessment, Evaluation of Examination and Quality Assurance Committee",
+      "badge": "Examination Quality Assurance",
+      "overview": "The Prime Medical and Dental College has developed an evaluation system of the examinations that will be carried out by the Assessment and Evaluation Cell.",
+      "members": [
+       "Chairman of the Assessment Committee (Nominated by the Principal)",
+       "Year Directors and Module Coordinators",
+       "Medical Educationalist from the Department of Medical Education"
+      ],
+      "workingClauses": [
+       {
+        "clause": "1",
+        "text": "The Chairman of the assessment and evaluation committee should be nominated by the principal."
+       },
+       {
+        "clause": "2",
+        "text": "All programs shall be evaluated by examinations, and the process shall be objective and without bias to judge the knowledge of the student equitably. The institution shall provide schedules of all examinations in accordance with the academic calendar."
+       },
+       {
+        "clause": "3",
+        "text": "The committee should evaluate the exam items such as multiple-choice questions, and short answer questions, etc."
+       },
+       {
+        "clause": "4",
+        "text": "The committee should ensure the standard setting procedures, and develop a system for post-exam analysis of the items."
+       },
+       {
+        "clause": "5",
+        "text": "The university shall declare result of the examination and maintain strict examination standards."
+       },
+       {
+        "clause": "6",
+        "text": "A system for the evaluation of student achievement shall be in place throughout college life including assessment of theoretical knowledge, problem solving, clinical reasoning and communication skills."
+       },
+       {
+        "clause": "7",
+        "text": "The faculty of each discipline shall set the standards of achievement in these disciplines. The directors of all courses are to design and implement a system of formative (forty per cent) and summative (sixty per cent) evaluation of student achievement in each course. Each student shall be evaluated easily enough during a unit of study to allow time for remediation."
+       },
+       {
+        "clause": "8",
+        "text": "In assessing program quality, institutions are to consider evaluation by students of their courses and teachers, in addition to other measures."
+       },
+       {
+        "clause": "9",
+        "text": "Narrative descriptions of student performance and number of cognitive achievements shall be included as part of evaluations in all required courses where teacher-student interaction permits this form of assessment."
+       },
+       {
+        "clause": "10",
+        "text": "After graduation, to judge student achievement, the institution shall collect and use a variety of outcome data, including national norms of accomplishment, to demonstrate the extent to which its educational program objectives have been successful and how many students succeeded in joining jobs, postgraduate courses and then achieving post-graduation and how many students appeared and cleared international examinations and programs."
+       }
+      ]
+     },
+     {
+      "id": "curriculum-committee",
+      "title": "Curriculum Committee",
+      "badge": "Curricular Policy & Delivery",
+      "overview": "The Prime Medical and Dental College has developed a curriculum committee that will review the curriculum to ensure that it is in accordance with the guidelines provided by the University and national regulatory frameworks.",
+      "members": [
+       "Principal",
+       "Dean",
+       "All Head of Departments",
+       "Year Directors",
+       "Elected members (module coordinators) from the Departments",
+       "Medical Educationalist from the Department of Medical Education"
+      ],
+      "workingClauses": [
+       {
+        "clause": "i",
+        "text": "The curriculum committee is formed by the Prime Medical and Dental College to ensure the mechanisms for direct faculty involvement in decisions related to the educational program, its delivery and evaluation."
+       },
+       {
+        "clause": "ii",
+        "text": "The educational program for MBBS students is to remain under the control of faculty and be responsible for work related to student’s admission, curriculum development, evaluation, assessment, and student promotions."
+       },
+       {
+        "clause": "iii",
+        "text": "Faculty members will be involved in decisions about any other mission-critical areas specific to the college."
+       },
+       {
+        "clause": "iv",
+        "title": "Educational Program Objectives",
+        "text": "The committee will ensure that the program has defined educational and public health objectives in accordance with statutory guidelines."
+       },
+       {
+        "clause": "v",
+        "title": "Curriculum Management & Delivery",
+        "text": "The curriculum shall be as laid down by the University. The institution shall be governed by the statutes, regulations, rules framed from time to time including general scheme of studies, duration of courses, the medium of instructions and examinations, detailed syllabi for examinations and the condition under which students shall be admitted to examinations."
+       },
+       {
+        "clause": "vi",
+        "title": "Roles & Responsibilities",
+        "text": "There is integrated institutional responsibility for the overall management, delivery and evaluation of the curriculum and quality assurances. The Principal and the faculty shall ensure the effective delivery and implementation of the components of the curriculum and quality assurances. The Principal or Dean shall be provided sufficient resources and authority to fulfill this responsibility."
+       },
+       {
+        "clause": "vii",
+        "title": "Confidentiality of Institutional Record",
+        "text": "It is the responsibility of the institution, curriculum committee, and all the faculty members to keep the records confidential and that they should only be available to members of the faculty and administration on a need to know basis. Laws concerning confidentiality of record need to be kept in view."
+       },
+       {
+        "clause": "viii",
+        "title": "Academic Atmosphere & Faculty Development",
+        "text": "The program of MBBS education has to be conducted in an environment that fosters the intellectual Challenge and spirit of inquiry appropriate to a community of scholars."
+       },
+       {
+        "clause": "ix",
+        "title": "Developmental Activities for Faculty & Students",
+        "text": "The curriculum committee in support with academic council shall make available sufficient opportunities for MBBS students and faculty to participate in research and other scholarly activities including continuing medical education and professional development programs. The faculty shall encourage and support student participation in these activities."
+       },
+       {
+        "clause": "x",
+        "title": "Co-curricular Activities",
+        "text": "The curriculum committee will ensure that the extra-curricular and recreational activities of the students are part of the curriculum, and shall provide and arrange indoor and outdoor sports facilities."
+       }
+      ]
+     },
+     {
+      "id": "modular-committees",
+      "title": "Modular Committees for Year 1 to 5 (Terms of Reference / TORs)",
+      "badge": "Modular Governance",
+      "overview": "This document outlines the terms of reference of the modular committees. The TOR for each committee role is structured below:",
+      "roles": [
+       {
+        "role": "Chairman Curriculum Committee",
+        "points": [
+         "The Chairman of the Curriculum Committee will be the Principal/Dean of the College.",
+         "The Coordinator Curriculum Committee, the Spiral Directors, and Year Directors will report to the Chairman of the Curriculum committee and will discuss their progress with him.",
+         "The Chairman will oversee all the administrative issues of the Modules.",
+         "The Chairman will make sure that the curriculum is implemented as planned.",
+         "The Chairman has the authority to appoint, dismiss, or modify the TOR of the Spiral Director, Year Directors, Module Leads, Module Coordinators, Co-coordinators, and Module Members."
+        ]
+       },
+       {
+        "role": "Coordinator Curriculum Committee",
+        "points": [
+         "The Coordinator of the Curriculum Committee will be the Head of Department of Medical Education & Research.",
+         "The Major job of the Curriculum Coordinator will be facilitation of the Curriculum & Faculty Development activities.",
+         "The Curriculum Coordinator will oversee all the administrative issues of the Modules, along with the Chairman Curriculum Committee.",
+         "All Spiral and Year Directors, and Modular Committee Leads will discuss their progress with the Curriculum Coordinator, and will act as per his/her recommendations.",
+         "The Curriculum Coordinator will make sure that the Modular Committees develop the modules within the given timeframe.",
+         "The Curriculum Coordinator will have the authority to make recommendations to the Chairman for appointing, dismissing, or modifying the TORs of the Spiral Directors, Year Directors, Module Leads, Module committee members, Coordinators, and Co-coordinators."
+        ]
+       },
+       {
+        "role": "Director of the Spiral One",
+        "points": [
+         "A Professor from Year 1 or 2 will be the Director of the Spiral one of the Curriculum.",
+         "The Spiral Director will oversee all the administrative issues of the Modules, along with the Chairman and Coordinator Curriculum Committee.",
+         "All Modular Committee Leads will discuss their progress and schedules with the Spiral Director, and develop their meeting plans in consensus with him.",
+         "The Spiral Director will make sure that the Modular Committees develop the modules within the given timeframe.",
+         "The Spiral Director will have the authority to make recommendations to the Chairman and Curriculum Coordinator for appointing, dismissing, or modifying the TORs of the Module Leads, Module committee members, Coordinators, and Co-coordinators."
+        ]
+       },
+       {
+        "role": "Module Lead",
+        "points": [
+         "A module lead will preferably be a Head of Department or Professor from the relevant discipline. However, the Chairman Curriculum Committee in consensus with the Curriculum Coordinator, and Spiral Director can appoint any faculty member other than a Head of Department or Professor, keeping in view the performance of the Faculty member.",
+         "A module lead will have the administrative authority for the assigned module.",
+         "The Module coordinator, co-coordinator, and members will discuss their progress and schedules with the Module Lead, and develop their meeting plans as per his/her direction.",
+         "The Module Lead will make sure that the Modular Committee develop the assigned module within the given timeframe.",
+         "The Module Lead will also give his/her input as subject specialist in the assigned module.",
+         "The Module Lead will have the authority to make recommendations to the Year and Spiral Director for appointing, dismissing, or modifying the TORs of the Module committee members, Coordinators, and Co-coordinators."
+        ]
+       },
+       {
+        "role": "Module Coordinator",
+        "points": [
+         "A module coordinator will preferably be an Assistant Professor or a Lecturer. However, the Chairman Curriculum Committee in consensus with the Curriculum Coordinator, Spiral Director, and Module Lead can appoint any faculty member other than an Assistant Professor or Lecturer, keeping in view the performance of the Faculty member.",
+         "A module coordinator will work under the directives of the Module Lead.",
+         "The module coordinator will give his/her input as subject specialist in the assigned module.",
+         "A module coordinator will discuss progress and schedules with the Module Lead, and develop meeting plans as per Module Lead direction.",
+         "A module coordinator will make sure that the Modular Committee develop the assigned module within the given timeframe under the directive of the Module Lead.",
+         "A module coordinator will attend the meetings of the Modular Committee and keep record of the minutes of each meeting.",
+         "A module coordinator will respond to emails and all communication made with him/her by the Module Lead, members, or Co-coordinator.",
+         "A module coordinator will provide the learning outcomes, develop table of specifications, time-tables, learning resources, and help the committee on any tasks in developing the assigned module.",
+         "A module coordinator will collect learning outcomes, table of specifications, time-tables, learning resources, and other material from the members, and keep a record of all documents.",
+         "A module coordinator will develop and shape the final module Study Guide taking help from his module team and remind them of deadlines."
+        ]
+       },
+       {
+        "role": "Module Co-coordinator",
+        "points": [
+         "A module co-coordinator will preferably be an Assistant Professor or a Lecturer. Appointed by Chairman Curriculum Committee in consensus with the team.",
+         "A module co-coordinator will work in close professional relation with the Module coordinator and will help him/her in all assigned tasks. Moreover, will take the lead on tasks in case of absence.",
+         "A module co-coordinator will work under the directives of the Module Lead and give input as subject specialist.",
+         "Will discuss progress and schedules with the Module Lead and coordinator, and attend Modular Committee meetings.",
+         "Will keep record of minutes of each meeting along with the coordinator and respond to communication.",
+         "Will assist in learning outcomes, table of specifications, time-tables, and shaping the final module Study Guide."
+        ]
+       },
+       {
+        "role": "Modular Committee Member",
+        "points": [
+         "A member will be a faculty member who will either be a subject-specialist or a representative Lecturer or Medical Officer from the department.",
+         "The member will give his/her input as subject specialist in the assigned module.",
+         "A member will work under the directives of the Module Lead.",
+         "A member will discuss progress and schedules with the Module Lead, and develop meeting plans as per Module Lead direction.",
+         "A member will make sure that the Modular Committee develops the assigned module within the given timeframe.",
+         "A member will attend meetings, respond to all communications, and provide learning outcomes, table of specifications, and learning resources."
+        ]
+       }
+      ]
+     },
+     {
+      "id": "committee-members",
+      "title": "Curriculum and Assessment Committee Members",
+      "badge": "Official Gazette Roster",
+      "description": "Official list of appointed faculty members and subject specialists serving on the Prime Medical & Dental College Curriculum and Assessment Committees:",
+      "membersList": [
+       {
+        "name": "Prof. Dr. Farman Ullah Wazir",
+        "role": "Principal / Chairman"
+       },
+       {
+        "name": "Prof. Dr. Atif Sitwat Hayat",
+        "role": "Vice Principal / Admin"
+       },
+       {
+        "name": "Prof. Dr. Syed Tahzeeb ul Hassan",
+        "role": "Anatomy"
+       },
+       {
+        "name": "Prof. Dr. Ambreen Asad",
+        "role": "Physiology"
+       },
+       {
+        "name": "Dr. Nusrat Khalid",
+        "role": "Biochemistry"
+       },
+       {
+        "name": "Prof. Dr. Noreen Sultan",
+        "role": "Biochemistry"
+       },
+       {
+        "name": "Prof. Dr. Khalid Aftab",
+        "role": "Pharmacology"
+       },
+       {
+        "name": "Prof. Dr. Muhammad Akram Randhawa",
+        "role": "Pharmacology"
+       },
+       {
+        "name": "Prof. Dr. Shafi Ullah",
+        "role": "Pathology"
+       },
+       {
+        "name": "Dr. Abul Haq Khan Wazir",
+        "role": "Forensic Medicine"
+       },
+       {
+        "name": "Prof. Dr. Atif Sitwat Hayat",
+        "role": "Medicine"
+       },
+       {
+        "name": "Prof. Dr. Shahid Hameed Choudhary",
+        "role": "Surgery"
+       },
+       {
+        "name": "Prof. Dr. Muhammad Fayaz Khan Burki",
+        "role": "Paediatrics"
+       },
+       {
+        "name": "Dr. Rehmat Ullah Jan",
+        "role": "Anatomy"
+       },
+       {
+        "name": "Dr. Mona Kanwal Naz",
+        "role": "Gynae / Obs"
+       },
+       {
+        "name": "Dr. Mehreen Farooq",
+        "role": "Pathology"
+       },
+       {
+        "name": "Dr. Muhammad Iqbal Wahid",
+        "role": "Medical Education"
+       },
+       {
+        "name": "Prof. Dr. Farooq Ahmed Noor",
+        "role": "Community Medicine"
+       },
+       {
+        "name": "Dr. Zulfania",
+        "role": "Physiology"
+       },
+       {
+        "name": "Dr. Maryam Qayyum",
+        "role": "Psychiatry & Behavioral Sciences"
+       },
+       {
+        "name": "Dr. Khalid Saeed",
+        "role": "Medicine"
+       },
+       {
+        "name": "Dr. Khalid Saeed",
+        "role": "Surgery"
+       }
+      ]
+     }
+    ]
+   },
+   "clinicalRotation": {
+    "title": "Clinical Rotational Planner",
+    "subtitle": "3rd, 4th and 5th Year MBBS Clinical Rotations Matrix — PMCI Teaching Hospitals",
+    "description": "Official structured ward and bedside clinical rotation matrix across 12 student batches and specialized clinical departments at PGH / CGH Teaching Hospitals.",
+    "notice": "Weekends to be included for an assignment / task to be given to students.",
+    "hospitalRotationNote": "OBGYN 2, PEDS 2, Med 2 and Sgr 2 will rotate in PGH / CGH Teaching Hospitals.",
+    "downloadDoc": {
+     "title": "Clinical Rotational Planner.docx",
+     "url": "/public/assets/pdfs/Clinical%20Rotational%20Planner.docx"
+    },
+    "years": [
+     {
+      "year": "3rd Year MBBS",
+      "badge": "3rd Year",
+      "title": "3rd Year Clinical Rotation (Planner) — PMC",
+      "duration": "16 Days per Clinical Rotation (12 Batches)",
+      "columns": [
+       "Days",
+       "Med 1",
+       "Med 2",
+       "Sgr 1",
+       "Sgr 2",
+       "OBGYN",
+       "Skill Lab",
+       "PEDS",
+       "EYE",
+       "ENT",
+       "Anes / P.SURG",
+       "Nephro / Radio",
+       "A&E / Card.Sur / C.TH"
+      ],
+      "rows": [
+       [
+        "16 Days",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12"
+       ],
+       [
+        "16 Days",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12",
+        "1"
+       ],
+       [
+        "16 Days",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12",
+        "1",
+        "2"
+       ],
+       [
+        "16 Days",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12",
+        "1",
+        "2",
+        "3"
+       ],
+       [
+        "16 Days",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12",
+        "1",
+        "2",
+        "3",
+        "4"
+       ],
+       [
+        "16 Days",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+       ],
+       [
+        "16 Days",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6"
+       ],
+       [
+        "16 Days",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7"
+       ],
+       [
+        "16 Days",
+        "9",
+        "10",
+        "11",
+        "12",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8"
+       ],
+       [
+        "16 Days",
+        "10",
+        "11",
+        "12",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9"
+       ],
+       [
+        "16 Days",
+        "11",
+        "12",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10"
+       ],
+       [
+        "16 Days",
+        "12",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11"
+       ]
+      ]
+     },
+     {
+      "year": "4th Year MBBS",
+      "badge": "4th Year",
+      "title": "4th Year Clinical Rotation (Planner)",
+      "duration": "16 Days per Clinical Rotation (12 Batches)",
+      "columns": [
+       "Days",
+       "Med 1",
+       "Med 2",
+       "Sgr 1",
+       "Sgr 2",
+       "OBGYN 1",
+       "PEDS 1",
+       "EYE",
+       "ENT",
+       "Derma / Psych",
+       "Cardio / Peds.S",
+       "Rheum / GAST",
+       "URO / N.SURG"
+      ],
+      "rows": [
+       [
+        "16 Days",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12"
+       ],
+       [
+        "16 Days",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12",
+        "1"
+       ],
+       [
+        "16 Days",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12",
+        "1",
+        "2"
+       ],
+       [
+        "16 Days",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12",
+        "1",
+        "2",
+        "3"
+       ],
+       [
+        "16 Days",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12",
+        "1",
+        "2",
+        "3",
+        "4"
+       ],
+       [
+        "16 Days",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+       ],
+       [
+        "16 Days",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6"
+       ],
+       [
+        "16 Days",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7"
+       ],
+       [
+        "16 Days",
+        "9",
+        "10",
+        "11",
+        "12",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8"
+       ],
+       [
+        "16 Days",
+        "10",
+        "11",
+        "12",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9"
+       ],
+       [
+        "16 Days",
+        "11",
+        "12",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10"
+       ],
+       [
+        "16 Days",
+        "12",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11"
+       ]
+      ]
+     },
+     {
+      "year": "Final Year MBBS (5th Year)",
+      "badge": "Final Year",
+      "title": "Final Year Clinical Rotation (Planner)",
+      "duration": "16 Days per Clinical Rotation (12 Batches)",
+      "columns": [
+       "Days",
+       "Med 1",
+       "Med 2",
+       "Sgr 1",
+       "Sgr 2",
+       "OBGYN 1",
+       "OBGYN 2",
+       "PEDS 1",
+       "PEDS 2",
+       "Derma / Psych",
+       "Ortho",
+       "CCU / Pulm",
+       "A&E / ICU"
+      ],
+      "rows": [
+       [
+        "16 Days",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12"
+       ],
+       [
+        "16 Days",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12",
+        "1"
+       ],
+       [
+        "16 Days",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12",
+        "1",
+        "2"
+       ],
+       [
+        "16 Days",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12",
+        "1",
+        "2",
+        "3"
+       ],
+       [
+        "16 Days",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12",
+        "1",
+        "2",
+        "3",
+        "4"
+       ],
+       [
+        "16 Days",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+       ],
+       [
+        "16 Days",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6"
+       ],
+       [
+        "16 Days",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7"
+       ],
+       [
+        "16 Days",
+        "9",
+        "10",
+        "11",
+        "12",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8"
+       ],
+       [
+        "16 Days",
+        "10",
+        "11",
+        "12",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9"
+       ],
+       [
+        "16 Days",
+        "11",
+        "12",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10"
+       ],
+       [
+        "16 Days",
+        "12",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11"
+       ]
+      ]
+     }
+    ]
+   }
+  }
+ },
+ {
+  "name": "ra",
+  "offset": 240298,
+  "size": 1595,
+  "value": {
+   "name": "PMCI Central Digital Medical Library",
+   "tagline": "Gateway to Biomedical Knowledge & Digital Health Archives",
+   "description": "Our Central Medical Library serves as an intellectual hub for undergraduate scholars, faculty, and clinical researchers, housing over 15,000 bound medical volumes, specialized textbooks, and high-speed digital PERN research terminals.",
+   "timings": "Monday to Saturday: 8:00 AM – 9:00 PM (Extended hours during examinations)",
+   "facilities": [
+    {
+     "name": "15,000+ Printed Medical Volumes",
+     "desc": "Current editions of international textbooks covering Basic & Clinical Sciences."
+    },
+    {
+     "name": "HEC PERN Digital Network Access",
+     "desc": "Direct fiber-optic access to 50,000+ international peer-reviewed medical journals."
+    },
+    {
+     "name": "HINARI & ScienceDirect Database",
+     "desc": "Full-text access to WHO HINARI research portal and PubMed Central."
+    },
+    {
+     "name": "Silent Individual Study Cubicles",
+     "desc": "150+ acoustically insulated study carrels with dedicated power and Wi-Fi."
+    },
+    {
+     "name": "Computer Laboratory & Digital Kiosks",
+     "desc": "40 modern workstations with statistical software (SPSS, EndNote, Medline)."
+    },
+    {
+     "name": "Photocopying & Printing Station",
+     "desc": "Affordable document printing, binding, and scientific literature scanning."
+    }
+   ],
+   "rules": [
+    "Strict silence must be observed in all reading halls and cubicles.",
+    "Valid PMCI Student / Faculty Smart Identity Card is mandatory for entry and book checkout.",
+    "Undergraduate students may borrow up to 3 books concurrently for a period of 14 days.",
+    "Food and beverages (except water bottles) are strictly prohibited inside the main library."
+   ]
+  }
+ },
+ {
+  "name": "rp",
+  "offset": 241861,
+  "size": 1293,
+  "value": [
+   {
+    "q": "What is the status of Prime Medical & Dental College?",
+    "a": "Prime Medical & Dental College (PMCI) is a premier medical education project established under the Prime Institute of Health Sciences (PIHS) on Main Srinagar Highway, Sector H-15, Islamabad, featuring purpose-built academic facilities and a 500+ bed teaching hospital."
+   },
+   {
+    "q": "What is the minimum eligibility criteria for MBBS admission?",
+    "a": "Candidates must have obtained a minimum of 60% marks in F.Sc (Pre-Medical) or equivalent qualification, and must have passed the National MDCAT with at least 55% score."
+   },
+   {
+    "q": "What is the standard formula for calculating aggregate merit?",
+    "a": "According to standard national guidelines: 10% Matriculation / SSC + 40% Intermediate / F.Sc (Pre-Medical) + 50% MDCAT Score. Official admissions criteria will be announced upon formal regulatory notification."
+   },
+   {
+    "q": "Does PMCI provide on-campus hostel facilities?",
+    "a": "Yes, PMCI offers secure, separated executive hostels for both male and female students with 24/7 security, backup generator, Wi-Fi, study lounges, and dining mess."
+   },
+   {
+    "q": "Are scholarships or academic merit awards available?",
+    "a": "Yes, PMCI offers merit-based academic awards for top curricular achievers and support through the College Student Affairs Committee."
+   }
+  ]
+ },
+ {
+  "name": "G",
+  "offset": 243546,
+  "size": 860,
+  "value": [
+   {
+    "id": "outcomes",
+    "label": "PROGRAMME OUTCOMES",
+    "icon": {
+     "$ref": "na"
+    }
+   },
+   {
+    "id": "curriculum-outcomes",
+    "label": "CURRICULUM OUTCOMES",
+    "icon": {
+     "$ref": "$e"
+    }
+   },
+   {
+    "id": "assessment-cell",
+    "label": "ASSESSMENT CELL",
+    "icon": {
+     "$ref": "_t"
+    }
+   },
+   {
+    "id": "study-guide",
+    "label": "STUDY GUIDE",
+    "icon": {
+     "$ref": "Ft"
+    }
+   },
+   {
+    "id": "academic-calendar",
+    "label": "ACADEMIC CALENDAR",
+    "icon": {
+     "$ref": "tl"
+    }
+   },
+   {
+    "id": "curriculum-map",
+    "label": "CURRICULUM MAP",
+    "icon": {
+     "$ref": "vi"
+    }
+   },
+   {
+    "id": "lesson-plan",
+    "label": "LESSON PLAN",
+    "icon": {
+     "$ref": "$e"
+    }
+   },
+   {
+    "id": "ssc",
+    "label": "STUDENT SELECTED COMPONENT",
+    "icon": {
+     "$ref": "Dd"
+    }
+   },
+   {
+    "id": "wba",
+    "label": "WBA WORK BASED ASSESSMENT",
+    "icon": {
+     "$ref": "ie"
+    }
+   },
+   {
+    "id": "logbooks",
+    "label": "CLINICAL LOG BOOKS",
+    "icon": {
+     "$ref": "Ft"
+    }
+   },
+   {
+    "id": "academic-committees",
+    "label": "ACADEMIC COMMITTEES",
+    "icon": {
+     "$ref": "ia"
+    }
+   },
+   {
+    "id": "clinical-rotation",
+    "label": "CLINICAL ROTATION",
+    "icon": {
+     "$ref": "el"
+    }
+   }
+  ]
+ },
+ {
+  "name": "S",
+  "offset": 308176,
+  "size": 2392,
+  "value": [
+   {
+    "title": "High-Fidelity Anatomy Dissection & Simulation Lab",
+    "category": "Basic Sciences Wing",
+    "image": "https://images.unsplash.com/photo-1579154204601-01588f351e67?auto=format&fit=crop&w=1200&q=80",
+    "description": "Equipped with human cadaveric preservation tanks, 3D interactive Anatomage touch tables, and individual dissection stations for deep anatomical exploration.",
+    "specs": [
+     "10 Dissection Tables",
+     "3D Anatomage Virtual Dissection",
+     "HD Video Demonstration Microscopes",
+     "Full Skeleton Models"
+    ]
+   },
+   {
+    "title": "Phantom Head Dental Operatory Simulation Lab",
+    "category": "Dental College Wing",
+    "image": "https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?auto=format&fit=crop&w=1200&q=80",
+    "description": "Pre-clinical simulation suite with 40 ergonomic manikin heads, high-speed dental handpieces, suction units, and digital intraoral cameras.",
+    "specs": [
+     "40 Pre-clinical Simulators",
+     "Digital Radiology Integration",
+     "Intraoral 3D Scanners",
+     "Prosthodontic Articulators"
+    ]
+   },
+   {
+    "title": "500+ Bed Multi-Disciplinary Teaching Hospital",
+    "category": "Clinical Training Wing",
+    "image": "https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=1200&q=80",
+    "description": "Round-the-clock emergency trauma center, 8 state-of-the-art modular operation theaters, specialized CCU/ICU, and pediatric wards.",
+    "specs": [
+     "500+ Inpatient Beds",
+     "24/7 Emergency & Trauma",
+     "8 Modular Operation Theaters",
+     "128-Slice CT & 1.5T MRI"
+    ]
+   },
+   {
+    "title": "Central Digital Medical Library & PERN Portal",
+    "category": "Academic Resource Wing",
+    "image": "https://images.unsplash.com/photo-1521587760476-6c12a4b040da?auto=format&fit=crop&w=1200&q=80",
+    "description": "Quiet study cubicles, 50+ research terminals, direct access to HINARI, ScienceDirect, and PubMed Central via HEC PERN high-speed connectivity.",
+    "specs": [
+     "15,000+ Physical Medical Volumes",
+     "Access to 50,000+ E-Journals",
+     "High-Speed Wi-Fi Zones",
+     "Group Discussion Study Rooms"
+    ]
+   },
+   {
+    "title": "Smart Lecture Halls & Amphitheaters",
+    "category": "Instructional Facilities",
+    "image": "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=1200&q=80",
+    "description": "Acoustically treated tiered lecture theaters with dual 4K projection screens, smart podiums, and integrated lecture-recording systems.",
+    "specs": [
+     "Tiered Seating for 200+ Students",
+     "Smart Interactive Podium",
+     "Surround Sound & Lecture Capture",
+     "Full Climate Control"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "D",
+  "offset": 372257,
+  "size": 5219,
+  "value": [
+   {
+    "name": "Prof. Dr. Syed Tahzeeb ul Hassan",
+    "designation": "Professor & Head of Department",
+    "dept": "Anatomy",
+    "category": "basic",
+    "qualification": "MBBS, M.Phil (Anatomy)",
+    "experience": "Senior Professor & Head of Anatomy",
+    "image": "https://images.unsplash.com/photo-1537368910025-700350fe46c7?auto=format&fit=crop&w=400&q=80"
+   },
+   {
+    "name": "Prof. Dr. Ambreen Asad",
+    "designation": "Professor & Head of Department",
+    "dept": "Physiology",
+    "category": "basic",
+    "qualification": "MBBS, FCPS (Physiology)",
+    "experience": "Professor & Head of Physiology",
+    "image": "https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=400&q=80"
+   },
+   {
+    "name": "Dr. Nusrat Khalid",
+    "designation": "Head of Department",
+    "dept": "Biochemistry",
+    "category": "basic",
+    "qualification": "MBBS, M.Phil (Biochemistry)",
+    "experience": "Head of Biochemistry Department",
+    "image": "https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=400&q=80"
+   },
+   {
+    "name": "Prof. Dr. Khalid Aftab",
+    "designation": "Professor & Head of Department",
+    "dept": "Pharmacology",
+    "category": "basic",
+    "qualification": "MBBS, M.Phil, Ph.D (Pharmacology)",
+    "experience": "Professor & Head of Pharmacology",
+    "image": "https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&w=400&q=80"
+   },
+   {
+    "name": "Prof. Dr. Shafi Ullah",
+    "designation": "Professor & Head of Department",
+    "dept": "Pathology",
+    "category": "basic",
+    "qualification": "MBBS, FCPS (Pathology)",
+    "experience": "Professor & Head of Pathology",
+    "image": "https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?auto=format&fit=crop&w=400&q=80"
+   },
+   {
+    "name": "Dr. Abul Haq Khan Wazir",
+    "designation": "Head of Department",
+    "dept": "Forensic Medicine",
+    "category": "basic",
+    "qualification": "MBBS, DMJ",
+    "experience": "Head of Forensic Medicine Department",
+    "image": "https://images.unsplash.com/photo-1537368910025-700350fe46c7?auto=format&fit=crop&w=400&q=80"
+   },
+   {
+    "name": "Prof. Dr. Farooq Ahmed Noor",
+    "designation": "Professor & Head of Department",
+    "dept": "Community Medicine & Public Health",
+    "category": "basic",
+    "qualification": "MBBS, FCPS (Community Medicine)",
+    "experience": "Professor & Head of Community Medicine",
+    "image": "https://images.unsplash.com/photo-1582750433449-648ed127bb54?auto=format&fit=crop&w=400&q=80"
+   },
+   {
+    "name": "Dr. Muhammad Iqbal Wahid",
+    "designation": "Director & Head of Department",
+    "dept": "Medical Education (DME)",
+    "category": "basic",
+    "qualification": "MBBS, MHPE",
+    "experience": "Director Medical Education",
+    "image": "https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&w=400&q=80"
+   },
+   {
+    "name": "Prof. Dr. Abdul Halim",
+    "designation": "Professor & Head of Department",
+    "dept": "General Medicine & Allied",
+    "category": "clinical",
+    "qualification": "MBBS, FCPS (Medicine)",
+    "experience": "Professor & Head of General Medicine",
+    "image": "https://images.unsplash.com/photo-1537368910025-700350fe46c7?auto=format&fit=crop&w=400&q=80"
+   },
+   {
+    "name": "Prof. Dr. Zafar Iqbal Gondal",
+    "designation": "Professor & Head of Department",
+    "dept": "General Surgery & Allied",
+    "category": "clinical",
+    "qualification": "MBBS, FCPS (Surgery)",
+    "experience": "Professor & Head of General Surgery",
+    "image": "https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?auto=format&fit=crop&w=400&q=80"
+   },
+   {
+    "name": "Prof. Dr. Shamaila Tanveer",
+    "designation": "Professor & Head of Department",
+    "dept": "Obstetrics & Gynaecology",
+    "category": "clinical",
+    "qualification": "MBBS, FCPS (Obs & Gynae)",
+    "experience": "Professor & Head of Obs & Gynae",
+    "image": "https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=400&q=80"
+   },
+   {
+    "name": "Prof. Dr. Muhammad Fayaz Khan Burki",
+    "designation": "Professor & Head of Department",
+    "dept": "Paediatrics & Neonatology",
+    "category": "clinical",
+    "qualification": "MBBS, FCPS (Paediatrics)",
+    "experience": "Professor & Head of Paediatrics & Neonatology",
+    "image": "https://images.unsplash.com/photo-1582750433449-648ed127bb54?auto=format&fit=crop&w=400&q=80"
+   },
+   {
+    "name": "Prof. Dr. Hidayat Ullah Mahsud",
+    "designation": "Professor & Head of Department",
+    "dept": "Ophthalmology (Eye)",
+    "category": "clinical",
+    "qualification": "MBBS, FCPS (Ophthalmology)",
+    "experience": "Professor & Head of Ophthalmology",
+    "image": "https://images.unsplash.com/photo-1537368910025-700350fe46c7?auto=format&fit=crop&w=400&q=80"
+   },
+   {
+    "name": "Dr. Muhammad Irshad",
+    "designation": "Head of Department",
+    "dept": "Otorhinolaryngology (ENT)",
+    "category": "clinical",
+    "qualification": "MBBS, FCPS (ENT)",
+    "experience": "Head of Department Otorhinolaryngology",
+    "image": "https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&w=400&q=80"
+   },
+   {
+    "name": "Prof. Dr. Sajid Ejaz Rao",
+    "designation": "Professor & Head of Department",
+    "dept": "Orthopedics & Traumatology",
+    "category": "clinical",
+    "qualification": "MBBS, FCPS (Orthopedics)",
+    "experience": "Professor & Head of Orthopedics",
+    "image": "https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?auto=format&fit=crop&w=400&q=80"
+   },
+   {
+    "name": "Prof. Dr. Muhammad Bakhsh",
+    "designation": "Professor & Head of Department",
+    "dept": "Anesthesia & Critical Care",
+    "category": "clinical",
+    "qualification": "MBBS, FCPS (Anesthesiology)",
+    "experience": "Professor & Head of Anesthesia & Critical Care",
+    "image": "https://images.unsplash.com/photo-1582750433449-648ed127bb54?auto=format&fit=crop&w=400&q=80"
+   }
+  ]
+ },
+ {
+  "name": "j",
+  "offset": 381646,
+  "size": 1241,
+  "value": [
+   {
+    "name": "24/7 Emergency & Trauma Center",
+    "beds": "50 Beds",
+    "description": "Equipped for resuscitation, polytrauma management, stroke protocol, and immediate cardiac interventions with dedicated minor OT."
+   },
+   {
+    "name": "Advanced Modular Operation Theaters",
+    "beds": "8 Modular Suites",
+    "description": "High-efficiency particulate air (HEPA) filtration, laparoscopic towers, C-arm fluoroscopy, and anesthesia workstations."
+   },
+   {
+    "name": "Intensive & Coronary Care (ICU/CCU)",
+    "beds": "40 Critical Beds",
+    "description": "Dedicated adult ICU, surgical step-down, coronary care unit, and 24/7 mechanical ventilator support."
+   },
+   {
+    "name": "Neonatal & Paediatric ICU (NICU/PICU)",
+    "beds": "30 Critical Beds",
+    "description": "Equipped with radiant warmers, neonatal incubators, phototherapy units, and pediatric multi-parameter monitors."
+   },
+   {
+    "name": "Diagnostic Imaging & Interventional Radiology",
+    "beds": "Full Facility",
+    "description": "1.5 Tesla Superconductive MRI, 128-Slice High-Resolution CT, color Doppler ultrasonography, and digital mammography."
+   },
+   {
+    "name": "Comprehensive Outpatient Clinics (OPD)",
+    "beds": "1,500+ Daily Patients",
+    "description": "Daily consultant clinics covering Internal Medicine, General Surgery, Gynaecology, Paediatrics, Eye, ENT, and Orthopaedics."
+   }
+  ]
+ },
+ {
+  "name": "j",
+  "offset": 396103,
+  "size": 681,
+  "value": [
+   {
+    "name": "Prime Red Crescent & Blood Donation Society",
+    "desc": "Student-led voluntary society organizing blood camps and emergency donor drives for hospital patients.",
+    "icon": {
+     "$ref": "Cx"
+    }
+   },
+   {
+    "name": "Literary & Debating Society",
+    "desc": "Promoting eloquence, parliamentary debates, declamations, and annual bilingual speech competitions.",
+    "icon": {
+     "$ref": "wd"
+    }
+   },
+   {
+    "name": "Sports & Athletics Club",
+    "desc": "Organizing the Annual Sports Gala featuring cricket, badminton, futsal, table tennis, and athletics.",
+    "icon": {
+     "$ref": "wd"
+    }
+   },
+   {
+    "name": "Arts & Cultural Society",
+    "desc": "Fostering creative expressions, photography exhibitions, drama festivals, and campus decor.",
+    "icon": {
+     "$ref": "ia"
+    }
+   }
+  ]
+ },
+ {
+  "name": "d",
+  "offset": 402113,
+  "size": 1236,
+  "value": [
+   {
+    "title": "PMCI Campus Infrastructure & Academic Blocks",
+    "category": "Campus",
+    "url": "./assets/img/gallery/pmci1.jpeg"
+   },
+   {
+    "title": "Anatomy Dissection Hall & Practical Lab Stations",
+    "category": "Laboratories",
+    "url": "./assets/img/gallery/pmci2.jpeg"
+   },
+   {
+    "title": "Clinical Skills Training & Bedside Simulation Suite",
+    "category": "Clinical",
+    "url": "./assets/img/gallery/pmci3.jpeg"
+   },
+   {
+    "title": "Smart Multimedia Amphitheater & Lecture Hall",
+    "category": "Academic",
+    "url": "./assets/img/gallery/pmci4.jpeg"
+   },
+   {
+    "title": "Central Digital Medical Library & Reading Cubicles",
+    "category": "Library",
+    "url": "./assets/img/gallery/pmci5.jpeg"
+   },
+   {
+    "title": "Teaching Hospital Inpatient Wards & Specialty Clinics",
+    "category": "Hospital",
+    "url": "./assets/img/gallery/pmci6.jpeg"
+   },
+   {
+    "title": "Faculty Mentorship & Small Group Discussion Room",
+    "category": "Academic",
+    "url": "./assets/img/gallery/pmci7.jpeg"
+   },
+   {
+    "title": "Pathology, Histology & Diagnostics Laboratory",
+    "category": "Laboratories",
+    "url": "./assets/img/gallery/pmci8.jpeg"
+   },
+   {
+    "title": "College Administrative Wing & Student Affairs",
+    "category": "Campus",
+    "url": "./assets/img/gallery/pmci9.jpeg"
+   },
+   {
+    "title": "Campus Courtyard & Green Student Recreational Zone",
+    "category": "Campus Life",
+    "url": "./assets/img/gallery/pmci10.jpeg"
+   }
+  ]
+ },
+ {
+  "name": "re",
+  "offset": 425215,
+  "size": 860,
+  "value": [
+   {
+    "id": "outcomes",
+    "label": "PROGRAMME OUTCOMES",
+    "icon": {
+     "$ref": "na"
+    }
+   },
+   {
+    "id": "curriculum-outcomes",
+    "label": "CURRICULUM OUTCOMES",
+    "icon": {
+     "$ref": "$e"
+    }
+   },
+   {
+    "id": "assessment-cell",
+    "label": "ASSESSMENT CELL",
+    "icon": {
+     "$ref": "_t"
+    }
+   },
+   {
+    "id": "study-guide",
+    "label": "STUDY GUIDE",
+    "icon": {
+     "$ref": "Ft"
+    }
+   },
+   {
+    "id": "academic-calendar",
+    "label": "ACADEMIC CALENDAR",
+    "icon": {
+     "$ref": "tl"
+    }
+   },
+   {
+    "id": "curriculum-map",
+    "label": "CURRICULUM MAP",
+    "icon": {
+     "$ref": "vi"
+    }
+   },
+   {
+    "id": "lesson-plan",
+    "label": "LESSON PLAN",
+    "icon": {
+     "$ref": "$e"
+    }
+   },
+   {
+    "id": "ssc",
+    "label": "STUDENT SELECTED COMPONENT",
+    "icon": {
+     "$ref": "Dd"
+    }
+   },
+   {
+    "id": "wba",
+    "label": "WBA WORK BASED ASSESSMENT",
+    "icon": {
+     "$ref": "ie"
+    }
+   },
+   {
+    "id": "logbooks",
+    "label": "CLINICAL LOG BOOKS",
+    "icon": {
+     "$ref": "Ft"
+    }
+   },
+   {
+    "id": "academic-committees",
+    "label": "ACADEMIC COMMITTEES",
+    "icon": {
+     "$ref": "ia"
+    }
+   },
+   {
+    "id": "clinical-rotation",
+    "label": "CLINICAL ROTATION",
+    "icon": {
+     "$ref": "el"
+    }
+   }
+  ]
+ },
+ {
+  "name": "v",
+  "offset": 499262,
+  "size": 4034,
+  "value": [
+   {
+    "title": "Academic Policy",
+    "category": "Academic & Exam",
+    "summary": "Our academic policies ensure fair and transparent evaluation processes, maintain academic integrity, and promote excellence in medical education. All students are expected to adhere to the highest standards of academic honesty and professional conduct.",
+    "pdfUrl": {
+     "$ref": "null"
+    },
+    "fileName": {
+     "$ref": "null"
+    },
+    "points": [
+     "Rigorous modular and block examination specifications.",
+     "Transparent internal assessment contribution to university exams.",
+     "Mandatory 75% attendance rule for examination eligibility."
+    ]
+   },
+   {
+    "title": "Student Conduct Policy",
+    "category": "Student Affairs",
+    "summary": "Students are expected to maintain professional behavior, respect for faculty and peers, and commitment to ethical practices. The college maintains a zero-tolerance policy for harassment, discrimination, and academic dishonesty.",
+    "pdfUrl": {
+     "$ref": "null"
+    },
+    "fileName": {
+     "$ref": "null"
+    },
+    "points": [
+     "Professional dress code: white coat with official PMCI emblem.",
+     "Strict code against ragging, bullying, and intimidation.",
+     "Disciplinary Committee oversight and clear due process."
+    ]
+   },
+   {
+    "title": "Admission Policy",
+    "category": "Admissions",
+    "summary": "Our admission process is transparent, merit-based, and follows all regulatory guidelines. We ensure equal opportunities for all qualified candidates and maintain strict adherence to admission criteria and deadlines.",
+    "pdfUrl": {
+     "$ref": "null"
+    },
+    "fileName": {
+     "$ref": "null"
+    },
+    "points": [
+     "10% SSC + 40% HSSC (Pre-Medical) + 50% MDCAT weightage.",
+     "Open merit admissions without quota discrimination.",
+     "Clear fee deposit schedules and regulatory refund policies."
+    ]
+   },
+   {
+    "title": "Plagiarism Policy",
+    "category": "Ethics & Research Integrity",
+    "summary": "In accordance with national academic standards, Prime Medical College enforces strict academic honesty. Defines acceptable similarity indices, Turnitin verification, and disciplinary inquiries for all undergraduate assignments, logbooks, and research projects.",
+    "pdfUrl": "/public/assets/pdfs/Plagiarism%20Policy.docx",
+    "fileName": "Plagiarism Policy.docx",
+    "points": [
+     "Maximum 19% overall similarity threshold (Turnitin verified).",
+     "Single-source similarity restricted to under 5%.",
+     "Plagiarism Review Committee oversight and academic counseling."
+    ]
+   },
+   {
+    "title": "Research Data Bank & Repository Policy",
+    "category": "Information Security",
+    "summary": "Establishes a structured framework for the collection, storage, management, sharing, and security of research data generated at Prime Medical College, ensuring research integrity, patient confidentiality, and de-identification.",
+    "pdfUrl": "/public/assets/pdfs/Policy%20on%20Research%20Data%20Bank%20and%20Data%20Repository.docx",
+    "fileName": "Policy on Research Data Bank and Data Repository.docx",
+    "points": [
+     "Strict confidentiality of student academic transcripts and research records.",
+     "Patient medical data protection and de-identification before storage.",
+     "Encrypted database storage and restricted administrative access."
+    ]
+   },
+   {
+    "title": "Grievance & Redressal Policy",
+    "category": "Governance",
+    "summary": "We have established a comprehensive grievance redressal mechanism to address concerns and complaints from students, faculty, and staff in a fair, timely, and transparent manner through designated Ombudsperson committees.",
+    "pdfUrl": {
+     "$ref": "null"
+    },
+    "points": [
+     "Confidential reporting channels for students and staff.",
+     "Mandated initial response within 5 working days.",
+     "Impartial appellate authority for transparent resolution."
+    ]
+   },
+   {
+    "title": "Safety & Security Policy",
+    "category": "Campus Safety",
+    "summary": "The safety and security of all students, faculty, and staff is our top priority. We maintain comprehensive safety protocols, emergency response procedures, CCTV surveillance, and security measures across all campus and hostel facilities.",
+    "pdfUrl": {
+     "$ref": "null"
+    },
+    "points": [
+     "24/7 manned security checkpoints and biometric access controls.",
+     "Fire safety drills, evacuation maps, and first-aid kits on every floor.",
+     "Dedicated emergency ambulance bay and campus clinic."
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Sp",
+  "offset": 509193,
+  "size": 2485,
+  "value": [
+   {
+    "id": 1,
+    "title": "Proforma 1: Student Feedback Proforma",
+    "shortName": "Student Feedback (Module)",
+    "completedBy": "Students",
+    "purpose": "Evaluate individual module delivery & curriculum outcomes",
+    "frequency": "End of each module",
+    "category": "students",
+    "badgeColor": "blue",
+    "ratingScale": "5-point Likert Scale (SA, A, N, D, SD)"
+   },
+   {
+    "id": 2,
+    "title": "Proforma 2: Faculty Course Review Report",
+    "shortName": "Faculty Course Review",
+    "completedBy": "Course Coordinator",
+    "purpose": "Reflect on module outcomes, CLO attainment & plan improvements",
+    "frequency": "End of each module",
+    "category": "faculty",
+    "badgeColor": "emerald",
+    "ratingScale": "Qualitative & Quantitative Metrics (Grades, CLOs, Feedback)"
+   },
+   {
+    "id": 3,
+    "title": "Proforma 3: Graduating Student Survey (Exit Survey)",
+    "shortName": "Graduating Student Survey",
+    "completedBy": "Final-Year Students",
+    "purpose": "Evaluate overall program quality & preparedness for practice",
+    "frequency": "Annual (before graduation)",
+    "category": "students",
+    "badgeColor": "purple",
+    "ratingScale": "5-point Likert Scale (SA, A, N, D, SD)"
+   },
+   {
+    "id": 4,
+    "title": "Proforma 4: Supervisor Appraisal Form",
+    "shortName": "Supervisor Appraisal Form",
+    "completedBy": "Clinical Supervisors",
+    "purpose": "Evaluate clinical trainee performance, competence & professionalism",
+    "frequency": "End of each rotation",
+    "category": "clinical",
+    "badgeColor": "amber",
+    "ratingScale": "5-point Merit Scale (5=Special Merit to 1=Unsatisfactory)"
+   },
+   {
+    "id": 5,
+    "title": "Proforma 5: Faculty Evaluation & Satisfaction Survey",
+    "shortName": "Faculty Satisfaction Survey",
+    "completedBy": "Faculty Members",
+    "purpose": "Assess institutional support, governance & academic satisfaction",
+    "frequency": "Annual",
+    "category": "faculty",
+    "badgeColor": "indigo",
+    "ratingScale": "5-point Likert Scale (SA, A, N, D, SD)"
+   },
+   {
+    "id": 6,
+    "title": "Proforma 6: Institutional Accreditation Proforma",
+    "shortName": "Institutional Accreditation Checklist",
+    "completedBy": "Accreditation Inspection Team",
+    "purpose": "Comprehensive institutional accreditation & regulatory compliance",
+    "frequency": "Periodic Review",
+    "category": "accreditation",
+    "badgeColor": "rose",
+    "ratingScale": "Compliance Checklist (Yes/No & Available vs Requirements)"
+   },
+   {
+    "id": 7,
+    "title": "Proforma 7: Clinical Rotation Evaluation Form",
+    "shortName": "Clinical Rotation Evaluation",
+    "completedBy": "Students",
+    "purpose": "Evaluate clinical hospital postings & ward training experience",
+    "frequency": "End of each rotation",
+    "category": "students",
+    "badgeColor": "teal",
+    "ratingScale": "5-point Likert Scale (SA, A, N, D, SD)"
+   }
+  ]
+ },
+ {
+  "name": "gi",
+  "offset": 511556,
+  "size": 31684,
+  "value": [
+   {
+    "id": 1,
+    "number": "PROFORMA 1",
+    "title": "STUDENT FEEDBACK PROFORMA",
+    "subtitle": "End-of-Module Anonymous Evaluation",
+    "category": "students",
+    "completedBy": "Students",
+    "frequency": "End of each module",
+    "purpose": "Evaluate individual module delivery & continuous quality improvement",
+    "instructions": "This survey is completely anonymous. Your honest feedback is crucial for the continuous quality improvement of our modular curriculum. Please rate your level of agreement using the 5-point Likert scale: 5 = Strongly Agree (SA) | 4 = Agree (A) | 3 = Neutral (N) | 2 = Disagree (D) | 1 = Strongly Disagree (SD)",
+    "scaleType": "likert5",
+    "scaleLabels": [
+     "SA (5)",
+     "A (4)",
+     "N (3)",
+     "D (2)",
+     "SD (1)"
+    ],
+    "metadataFields": [
+     {
+      "label": "Academic Year",
+      "placeholder": "20___ - 20___"
+     },
+     {
+      "label": "Year / Class",
+      "placeholder": "1st / 2nd / 3rd / 4th / Final Year"
+     },
+     {
+      "label": "Module Name",
+      "placeholder": "e.g., Cardiovascular System / Foundations of Medicine"
+     },
+     {
+      "label": "Date",
+      "placeholder": "DD / MM / 20___"
+     }
+    ],
+    "sections": [
+     {
+      "title": "A. Module Organization & Structure",
+      "items": [
+       {
+        "num": 1,
+        "text": "The module learning objectives were clearly defined and shared at the start."
+       },
+       {
+        "num": 2,
+        "text": "The sequence of topics was logical and well-structured."
+       },
+       {
+        "num": 3,
+        "text": "The recommended textbook/reading materials were appropriate and accessible."
+       },
+       {
+        "num": 4,
+        "text": "The scheduled time allocated for each topic was sufficient."
+       }
+      ]
+     },
+     {
+      "title": "B. Teaching & Learning Methodologies",
+      "items": [
+       {
+        "num": 5,
+        "text": "Lectures were well-prepared, interactive, and easy to follow."
+       },
+       {
+        "num": 6,
+        "text": "Small Group Discussions (SGDs) / Case-Based Learning (CBL) helped in understanding complex concepts."
+       },
+       {
+        "num": 7,
+        "text": "Practical sessions / Clinical skill lab sessions were highly relevant to theoretical topics."
+       },
+       {
+        "num": 8,
+        "text": "Faculty members were encouraging and approachable for academic guidance."
+       }
+      ]
+     },
+     {
+      "title": "C. Assessment & Feedback",
+      "items": [
+       {
+        "num": 9,
+        "text": "Continuous internal assessments (e.g., quizzes, block exams) aligned well with learning objectives."
+       },
+       {
+        "num": 10,
+        "text": "The OSPE / OSCE / Practical assessment format was fair and transparent."
+       },
+       {
+        "num": 11,
+        "text": "Constructive feedback was provided to help improve future performance."
+       }
+      ]
+     },
+     {
+      "title": "D. Learning Resources & Facilities",
+      "items": [
+       {
+        "num": 12,
+        "text": "Lecture halls and tutorial rooms were physically comfortable (lighting, AC/heating, seating)."
+       },
+       {
+        "num": 13,
+        "text": "Audio-visual aids (projectors, IT support, LMS) functioned effectively."
+       },
+       {
+        "num": 14,
+        "text": "Laboratory equipment and materials were adequate and well-maintained."
+       }
+      ]
+     }
+    ],
+    "qualitativeQuestions": [
+     {
+      "num": 15,
+      "question": "What were the main strengths of this module?"
+     },
+     {
+      "num": 16,
+      "question": "What specific suggestions do you have to improve this module?"
+     }
+    ]
+   },
+   {
+    "id": 2,
+    "number": "PROFORMA 2",
+    "title": "FACULTY COURSE REVIEW REPORT",
+    "subtitle": "End-of-Module Instructor Reflection & Report",
+    "category": "faculty",
+    "completedBy": "Course / Module Coordinator",
+    "frequency": "End of each module",
+    "purpose": "Curriculum review, CLO attainment audit and continuous quality enhancement",
+    "instructions": "This form is to be completed by the module/course coordinator at the end of each module. It is used for quality assurance, curriculum review, and accreditation purposes.",
+    "metadataFields": [
+     {
+      "label": "Academic Year",
+      "placeholder": "20___ - 20___"
+     },
+     {
+      "label": "Module Name",
+      "placeholder": "e.g., Respiratory System Module"
+     },
+     {
+      "label": "Module Code",
+      "placeholder": "e.g., MED-302"
+     },
+     {
+      "label": "Year / Class",
+      "placeholder": "1st / 2nd / 3rd / 4th / Final Year"
+     },
+     {
+      "label": "Course Coordinator",
+      "placeholder": "Prof. / Dr. Name"
+     },
+     {
+      "label": "Date",
+      "placeholder": "DD / MM / 20___"
+     }
+    ],
+    "courseDetailsTable": [
+     {
+      "item": "Department",
+      "placeholder": "e.g., Department of Medical Education / Anatomy"
+     },
+     {
+      "item": "Credit Hours",
+      "placeholder": "e.g., 6 Credit Hours"
+     },
+     {
+      "item": "Total Teaching Weeks",
+      "placeholder": "e.g., 6 Weeks"
+     },
+     {
+      "item": "Total Contact Hours",
+      "placeholder": "e.g., 120 Hours"
+     },
+     {
+      "item": "Number of Students Enrolled",
+      "placeholder": "e.g., 100"
+     },
+     {
+      "item": "Number of Students Passed",
+      "placeholder": "e.g., 94"
+     },
+     {
+      "item": "Number of Students Failed",
+      "placeholder": "e.g., 6"
+     },
+     {
+      "item": "Pass Percentage",
+      "placeholder": "e.g., 94.0%"
+     }
+    ],
+    "gradeDistribution": [
+     {
+      "grade": "A+",
+      "label": ">= 85%"
+     },
+     {
+      "grade": "A",
+      "label": "80-84%"
+     },
+     {
+      "grade": "B+",
+      "label": "75-79%"
+     },
+     {
+      "grade": "B",
+      "label": "70-74%"
+     },
+     {
+      "grade": "C+",
+      "label": "65-69%"
+     },
+     {
+      "grade": "C",
+      "label": "60-64%"
+     },
+     {
+      "grade": "D",
+      "label": "50-59%"
+     },
+     {
+      "grade": "F",
+      "label": "< 50%"
+     }
+    ],
+    "clos": [
+     {
+      "id": "CLO 1",
+      "statement": "Demonstrate sound understanding of core clinical anatomical & physiological foundations."
+     },
+     {
+      "id": "CLO 2",
+      "statement": "Analyze pathological case scenarios and differential diagnoses in CBL / SGD sessions."
+     },
+     {
+      "id": "CLO 3",
+      "statement": "Perform basic clinical examination & procedural skills in Skills Lab simulations."
+     },
+     {
+      "id": "CLO 4",
+      "statement": "Demonstrate medical ethics, professionalism, and effective communication with peers."
+     }
+    ],
+    "studentFeedbackSummary": [
+     {
+      "topic": "Module Organization & Structure",
+      "benchmark": "4.2 / 5.0"
+     },
+     {
+      "topic": "Teaching & Learning Methodologies",
+      "benchmark": "4.4 / 5.0"
+     },
+     {
+      "topic": "Assessment & Feedback",
+      "benchmark": "4.1 / 5.0"
+     },
+     {
+      "topic": "Learning Resources & Facilities",
+      "benchmark": "4.3 / 5.0"
+     },
+     {
+      "topic": "Overall Satisfaction",
+      "benchmark": "4.35 / 5.0"
+     }
+    ],
+    "assessmentMethods": [
+     {
+      "type": "Quizzes",
+      "defaultWeight": "10%"
+     },
+     {
+      "type": "Block Exams",
+      "defaultWeight": "40%"
+     },
+     {
+      "type": "OSPE / OSCE",
+      "defaultWeight": "25%"
+     },
+     {
+      "type": "Practical / Clinical",
+      "defaultWeight": "15%"
+     },
+     {
+      "type": "Assignments",
+      "defaultWeight": "5%"
+     },
+     {
+      "type": "Presentations",
+      "defaultWeight": "5%"
+     },
+     {
+      "type": "Other (specify)",
+      "defaultWeight": "—"
+     }
+    ],
+    "futureChangesProposed": [
+     {
+      "area": "Content",
+      "change": "Expand interactive clinical case studies and pharmacology correlations",
+      "rationale": "Student feedback requested more real-life bedside clinical applications"
+     },
+     {
+      "area": "Teaching Methods",
+      "change": "Incorporate more small group simulation sessions in Skills Lab",
+      "rationale": "Enhances practical dexterity and team communication"
+     },
+     {
+      "area": "Assessment",
+      "change": "Introduce digital quiz mock runs before summative block exam",
+      "rationale": "Familiarizes students with OSPE timing and reducing examination anxiety"
+     },
+     {
+      "area": "Resources",
+      "change": "Update 3D anatomical software licences in IT Lab",
+      "rationale": "Permits high-definition interactive dissection studies"
+     },
+     {
+      "area": "Timing",
+      "change": "Balance tutorial sessions evenly across weekly schedules",
+      "rationale": "Avoids fatigue on heavy lecture days"
+     }
+    ]
+   },
+   {
+    "id": 3,
+    "number": "PROFORMA 3",
+    "title": "GRADUATING STUDENT SURVEY (EXIT SURVEY)",
+    "subtitle": "Final-Year Student Program Evaluation",
+    "category": "students",
+    "completedBy": "Final-Year Students (MBBS / BDS)",
+    "frequency": "Annual (prior to convocation / graduation)",
+    "purpose": "Comprehensive program evaluation, educational outcomes audit & curriculum improvement",
+    "instructions": "This survey is completely anonymous. Your honest feedback will help us improve the quality of our educational program. Please rate your level of agreement using the 5-point Likert scale: 5 = Strongly Agree (SA) | 4 = Agree (A) | 3 = Neutral (N) | 2 = Disagree (D) | 1 = Strongly Disagree (SD)",
+    "scaleType": "likert5",
+    "scaleLabels": [
+     "SA (5)",
+     "A (4)",
+     "N (3)",
+     "D (2)",
+     "SD (1)"
+    ],
+    "metadataFields": [
+     {
+      "label": "Academic Year",
+      "placeholder": "20___ - 20___"
+     },
+     {
+      "label": "Program",
+      "placeholder": "MBBS / BDS"
+     },
+     {
+      "label": "Year / Class",
+      "defaultVal": "Final Year"
+     },
+     {
+      "label": "Date",
+      "placeholder": "DD / MM / 20___"
+     }
+    ],
+    "sections": [
+     {
+      "title": "A. Program Learning Outcomes",
+      "items": [
+       {
+        "num": 1,
+        "text": "The program developed my analytical thinking and problem-solving abilities."
+       },
+       {
+        "num": 2,
+        "text": "The program enhanced my team-working abilities."
+       },
+       {
+        "num": 3,
+        "text": "The program improved my written communication skills."
+       },
+       {
+        "num": 4,
+        "text": "The program improved my oral presentation skills."
+       },
+       {
+        "num": 5,
+        "text": "The program developed my clinical skills adequately."
+       },
+       {
+        "num": 6,
+        "text": "The program prepared me for independent practice."
+       }
+      ]
+     },
+     {
+      "title": "B. Curriculum & Instruction",
+      "items": [
+       {
+        "num": 7,
+        "text": "The curriculum was relevant to current medical/dental practice."
+       },
+       {
+        "num": 8,
+        "text": "The sequence of courses was logical and well-structured."
+       },
+       {
+        "num": 9,
+        "text": "Faculty were knowledgeable and effective teachers."
+       },
+       {
+        "num": 10,
+        "text": "Small group discussions and case-based learning were effective."
+       },
+       {
+        "num": 11,
+        "text": "Clinical rotations provided adequate hands-on experience."
+       }
+      ]
+     },
+     {
+      "title": "C. Assessment & Evaluation",
+      "items": [
+       {
+        "num": 12,
+        "text": "Assessments were fair and aligned with learning objectives."
+       },
+       {
+        "num": 13,
+        "text": "Feedback on assessments helped me improve."
+       },
+       {
+        "num": 14,
+        "text": "OSPE/OSCE assessments were fair and transparent."
+       }
+      ]
+     },
+     {
+      "title": "D. Learning Resources & Facilities",
+      "items": [
+       {
+        "num": 15,
+        "text": "The library resources were adequate and accessible."
+       },
+       {
+        "num": 16,
+        "text": "Laboratory facilities were adequate and well-maintained."
+       },
+       {
+        "num": 17,
+        "text": "Clinical skills lab facilities were adequate."
+       },
+       {
+        "num": 18,
+        "text": "IT and LMS support were effective."
+       },
+       {
+        "num": 19,
+        "text": "Hostel facilities were comfortable and safe."
+       },
+       {
+        "num": 20,
+        "text": "Sports and recreational facilities were adequate."
+       }
+      ]
+     },
+     {
+      "title": "E. Internship Experience",
+      "items": [
+       {
+        "num": 21,
+        "text": "The internship provided adequate clinical exposure."
+       },
+       {
+        "num": 22,
+        "text": "Supervisors were supportive and provided good mentorship."
+       },
+       {
+        "num": 23,
+        "text": "The internship prepared me for independent practice."
+       }
+      ]
+     },
+     {
+      "title": "F. Overall Satisfaction",
+      "items": [
+       {
+        "num": 24,
+        "text": "Overall, I am satisfied with the quality of the program."
+       },
+       {
+        "num": 25,
+        "text": "I would recommend this program to prospective students."
+       }
+      ]
+     }
+    ],
+    "qualitativeQuestions": [
+     {
+      "num": 26,
+      "question": "What were the main strengths of the program?"
+     },
+     {
+      "num": 27,
+      "question": "What specific suggestions do you have to improve the program?"
+     },
+     {
+      "num": 28,
+      "question": "Any other comments or feedback?"
+     }
+    ]
+   },
+   {
+    "id": 4,
+    "number": "PROFORMA 4",
+    "title": "SUPERVISOR APPRAISAL FORM",
+    "subtitle": "Clinical / Residency Trainee Evaluation",
+    "category": "clinical",
+    "completedBy": "Clinical Supervisors & Department Heads",
+    "frequency": "End of each clinical rotation",
+    "purpose": "Structured feedback on clinical competency, technical skills & professionalism",
+    "instructions": "This form is to be completed by the clinical supervisor at the end of each rotation. It is used to provide structured feedback on the trainee's clinical and professional performance.",
+    "scaleType": "merit5",
+    "scaleLabels": [
+     "5 (Special Merit)",
+     "4 (Exceeds)",
+     "3 (Meets)",
+     "2 (Below)",
+     "1 (Unsatisfactory)"
+    ],
+    "ratingScaleGuide": [
+     {
+      "score": "5",
+      "label": "Special Merit",
+      "desc": "Outstanding competency, exceeds standard benchmarks"
+     },
+     {
+      "score": "4",
+      "label": "Exceeds Expectations",
+      "desc": "Consistently above average performance and initiative"
+     },
+     {
+      "score": "3",
+      "label": "Meets Expectations",
+      "desc": "Satisfactory standard clinical competence achieved"
+     },
+     {
+      "score": "2",
+      "label": "Below Expectations",
+      "desc": "Needs targeted guidance and skill reinforcement"
+     },
+     {
+      "score": "1",
+      "label": "Unsatisfactory",
+      "desc": "Did not meet requisite competency standards"
+     }
+    ],
+    "metadataFields": [
+     {
+      "label": "Academic Year",
+      "placeholder": "20___ - 20___"
+     },
+     {
+      "label": "Trainee Name",
+      "placeholder": "Dr. / Student Name"
+     },
+     {
+      "label": "Training Program",
+      "placeholder": "MBBS House Job / Residency / Clinical Rotation"
+     },
+     {
+      "label": "Rotation",
+      "placeholder": "e.g., General Medicine / General Surgery / Obs & Gynae / Paediatrics"
+     },
+     {
+      "label": "Evaluation Period",
+      "placeholder": "From DD/MM/20___ To DD/MM/20___"
+     },
+     {
+      "label": "Supervisor Name",
+      "placeholder": "Prof. / Dr. Supervisor Name"
+     },
+     {
+      "label": "Date",
+      "placeholder": "DD / MM / 20___"
+     }
+    ],
+    "sections": [
+     {
+      "title": "A. Clinical Knowledge & Technical Skills",
+      "items": [
+       {
+        "num": 1,
+        "text": "Demonstrates adequate knowledge of basic and clinical sciences."
+       },
+       {
+        "num": 2,
+        "text": "Applies knowledge appropriately to clinical problem-solving."
+       },
+       {
+        "num": 3,
+        "text": "Performs clinical procedures with appropriate skill and safety."
+       },
+       {
+        "num": 4,
+        "text": "Interprets investigations and formulates differential diagnoses correctly."
+       },
+       {
+        "num": 5,
+        "text": "Develops appropriate management plans."
+       }
+      ]
+     },
+     {
+      "title": "B. Quality & Quantity of Work",
+      "items": [
+       {
+        "num": 6,
+        "text": "Completes assigned tasks efficiently and on time."
+       },
+       {
+        "num": 7,
+        "text": "Maintains accurate and complete patient records."
+       },
+       {
+        "num": 8,
+        "text": "Handles a reasonable workload effectively."
+       },
+       {
+        "num": 9,
+        "text": "Pays attention to detail in clinical work."
+       },
+       {
+        "num": 10,
+        "text": "Shows initiative in learning and clinical responsibilities."
+       }
+      ]
+     },
+     {
+      "title": "C. Professionalism & Communication",
+      "items": [
+       {
+        "num": 11,
+        "text": "Demonstrates punctuality and regular attendance."
+       },
+       {
+        "num": 12,
+        "text": "Communicates effectively with patients and families."
+       },
+       {
+        "num": 13,
+        "text": "Works collaboratively with colleagues and staff."
+       },
+       {
+        "num": 14,
+        "text": "Maintains ethical standards and patient confidentiality."
+       },
+       {
+        "num": 15,
+        "text": "Accepts and acts upon constructive feedback."
+       },
+       {
+        "num": 16,
+        "text": "Demonstrates empathy and respect for patients."
+       }
+      ]
+     },
+     {
+      "title": "D. Teaching & Research (if applicable)",
+      "items": [
+       {
+        "num": 17,
+        "text": "Participates in teaching junior colleagues/students."
+       },
+       {
+        "num": 18,
+        "text": "Engages in case presentations and journal clubs."
+       },
+       {
+        "num": 19,
+        "text": "Shows interest in research and evidence-based practice."
+       }
+      ]
+     },
+     {
+      "title": "E. Overall Assessment",
+      "items": [
+       {
+        "num": 20,
+        "text": "Overall clinical competence."
+       },
+       {
+        "num": 21,
+        "text": "Overall professional conduct."
+       },
+       {
+        "num": 22,
+        "text": "Readiness for increased responsibility."
+       }
+      ]
+     }
+    ],
+    "qualitativeQuestions": [
+     {
+      "num": "F1",
+      "question": "Key Clinical Strengths:"
+     },
+     {
+      "num": "F2",
+      "question": "Areas Identified for Improvement:"
+     },
+     {
+      "num": "F3",
+      "question": "Specific Recommendations for Further Development:"
+     }
+    ]
+   },
+   {
+    "id": 5,
+    "number": "PROFORMA 5",
+    "title": "FACULTY EVALUATION & SATISFACTION SURVEY",
+    "subtitle": "Institutional Assessment by Faculty",
+    "category": "faculty",
+    "completedBy": "Faculty Members",
+    "frequency": "Annual",
+    "purpose": "Evaluate institutional academic governance, resources, teaching load & research support",
+    "instructions": "This survey is anonymous. Your honest feedback is essential for institutional improvement. Please rate your level of agreement using the 5-point Likert scale: 5 = Strongly Agree (SA) | 4 = Agree (A) | 3 = Neutral (N) | 2 = Disagree (D) | 1 = Strongly Disagree (SD)",
+    "scaleType": "likert5",
+    "scaleLabels": [
+     "SA (5)",
+     "A (4)",
+     "N (3)",
+     "D (2)",
+     "SD (1)"
+    ],
+    "metadataFields": [
+     {
+      "label": "Academic Year",
+      "placeholder": "20___ - 20___"
+     },
+     {
+      "label": "Department",
+      "placeholder": "e.g., Physiology / Pathology / Surgery"
+     },
+     {
+      "label": "Designation",
+      "placeholder": "Professor / Assoc. Prof / Asst. Prof / Lecturer"
+     },
+     {
+      "label": "Date",
+      "placeholder": "DD / MM / 20___"
+     }
+    ],
+    "sections": [
+     {
+      "title": "A. Curriculum Design",
+      "items": [
+       {
+        "num": 1,
+        "text": "The curriculum is aligned with national medical standards."
+       },
+       {
+        "num": 2,
+        "text": "The curriculum is relevant to current medical/dental practice."
+       },
+       {
+        "num": 3,
+        "text": "Learning objectives are clearly defined for each module."
+       },
+       {
+        "num": 4,
+        "text": "The curriculum allows sufficient time for each topic."
+       },
+       {
+        "num": 5,
+        "text": "Integration between basic and clinical sciences is adequate."
+       }
+      ]
+     },
+     {
+      "title": "B. Teaching & Learning Support",
+      "items": [
+       {
+        "num": 6,
+        "text": "Adequate teaching resources are available (AV aids, LMS, etc.)."
+       },
+       {
+        "num": 7,
+        "text": "Class sizes are appropriate for effective teaching."
+       },
+       {
+        "num": 8,
+        "text": "Teaching schedules are reasonable and well-organized."
+       },
+       {
+        "num": 9,
+        "text": "There is adequate administrative support for teaching."
+       },
+       {
+        "num": 10,
+        "text": "Faculty development opportunities are available."
+       }
+      ]
+     },
+     {
+      "title": "C. Subject-Specific Facilities",
+      "items": [
+       {
+        "num": 11,
+        "text": "Laboratory facilities are adequate for my subject."
+       },
+       {
+        "num": 12,
+        "text": "Safety protocols are in place and followed."
+       },
+       {
+        "num": 13,
+        "text": "Clinical skills lab facilities are adequate."
+       },
+       {
+        "num": 14,
+        "text": "Library resources are adequate for my subject."
+       },
+       {
+        "num": 15,
+        "text": "IT infrastructure supports my teaching needs."
+       }
+      ]
+     },
+     {
+      "title": "D. Student Advising & Mentorship",
+      "items": [
+       {
+        "num": 16,
+        "text": "I have adequate time for student advising."
+       },
+       {
+        "num": 17,
+        "text": "Students are receptive to academic guidance."
+       },
+       {
+        "num": 18,
+        "text": "The institution values student mentorship."
+       }
+      ]
+     },
+     {
+      "title": "E. Institutional Policies & Governance",
+      "items": [
+       {
+        "num": 19,
+        "text": "Institutional policies are transparent and fair."
+       },
+       {
+        "num": 20,
+        "text": "Faculty are involved in decision-making processes."
+       },
+       {
+        "num": 21,
+        "text": "Promotion and tenure criteria are clear and fair."
+       },
+       {
+        "num": 22,
+        "text": "Grievance redressal mechanisms are effective."
+       }
+      ]
+     },
+     {
+      "title": "F. Research & Innovation",
+      "items": [
+       {
+        "num": 23,
+        "text": "The institution supports research activities."
+       },
+       {
+        "num": 24,
+        "text": "Adequate funding is available for research."
+       },
+       {
+        "num": 25,
+        "text": "Research output is recognized and rewarded."
+       },
+       {
+        "num": 26,
+        "text": "Collaboration opportunities exist within the institution."
+       }
+      ]
+     },
+     {
+      "title": "G. Overall Satisfaction",
+      "items": [
+       {
+        "num": 27,
+        "text": "Overall, I am satisfied with my role at this institution."
+       },
+       {
+        "num": 28,
+        "text": "I would recommend this institution as a place to work."
+       }
+      ]
+     }
+    ],
+    "qualitativeQuestions": [
+     {
+      "num": "H1",
+      "question": "Strengths of the Institution:"
+     },
+     {
+      "num": "H2",
+      "question": "Key Areas for Institutional Improvement:"
+     },
+     {
+      "num": "H3",
+      "question": "Additional Suggestions / Comments:"
+     }
+    ]
+   },
+   {
+    "id": 6,
+    "number": "PROFORMA 6",
+    "title": "INSTITUTIONAL ACCREDITATION PROFORMA",
+    "subtitle": "Comprehensive Inspection Checklist",
+    "category": "accreditation",
+    "completedBy": "Accreditation Inspection Teams",
+    "frequency": "Periodic Review (Accreditation & Quality audits)",
+    "purpose": "Comprehensive regulatory inspection for legal compliance, infrastructure & hospital standards",
+    "instructions": "This proforma is used by inspection teams for institutional assessment and accreditation of medical/dental colleges. All sections must be completed with supporting documentation.",
+    "isInspectionFormat": true,
+    "metadataFields": [
+     {
+      "label": "Institution Name",
+      "defaultVal": "Prime Medical & Dental College Islamabad"
+     },
+     {
+      "label": "Affiliated University",
+      "defaultVal": "Shaheed Zulfiqar Ali Bhutto Medical University (SZABMU)"
+     },
+     {
+      "label": "Program(s)",
+      "defaultVal": "MBBS / BDS"
+     },
+     {
+      "label": "Inspection Date",
+      "placeholder": "____ / ____ / 20___"
+     },
+     {
+      "label": "Inspection Team Leader",
+      "placeholder": "Head of Inspection Team"
+     }
+    ],
+    "inspectionSections": [
+     {
+      "sectionId": "SEC-1",
+      "title": "SECTION 1: Legal & Financial Requirements",
+      "type": "yes_no",
+      "items": [
+       {
+        "id": "1.1",
+        "item": "Statutory recognition & registration file",
+        "req": "Application submitted & in process",
+        "status": "In Process"
+       },
+       {
+        "id": "1.2",
+        "item": "Valid affiliation with a recognized university",
+        "req": "SZABMU Affiliation",
+        "status": "Yes"
+       },
+       {
+        "id": "1.3",
+        "item": "Valid No Objection Certificate (NOC) from provincial government",
+        "req": "Approved",
+        "status": "Yes"
+       },
+       {
+        "id": "1.4",
+        "item": "Constitution / Trust deed of the institution",
+        "req": "Official registered deed",
+        "status": "Yes"
+       },
+       {
+        "id": "1.5",
+        "item": "Audited financial statements for last 3 years",
+        "req": "Audited by chartered accountants",
+        "status": "Yes"
+       },
+       {
+        "id": "1.6",
+        "item": "Proof of land ownership (minimum 25 acres)",
+        "req": "Minimum 25 acres registered campus",
+        "status": "Yes"
+       },
+       {
+        "id": "1.7",
+        "item": "Bank solvency certificate",
+        "req": "Scheduled bank verified",
+        "status": "Yes"
+       },
+       {
+        "id": "1.8",
+        "item": "Endowment fund as per statutory requirements",
+        "req": "Mandatory statutory deposit",
+        "status": "Yes"
+       }
+      ]
+     },
+     {
+      "sectionId": "SEC-2",
+      "title": "SECTION 2: Infrastructure & Physical Facilities",
+      "type": "detailed",
+      "items": [
+       {
+        "id": "2.1",
+        "item": "Total campus area",
+        "req": "Minimum 25 acres",
+        "available": "Compliant campus layout"
+       },
+       {
+        "id": "2.2",
+        "item": "Built-up area",
+        "req": "Prescribed medical norms",
+        "available": "Multi-storey purpose-built academic complex"
+       },
+       {
+        "id": "2.3",
+        "item": "Lecture halls",
+        "req": "Minimum 5 (capacity 150 each)",
+        "available": "5 Air-conditioned smart tiered halls"
+       },
+       {
+        "id": "2.4",
+        "item": "Tutorial rooms",
+        "req": "Minimum 10",
+        "available": "12 Small group discussion rooms"
+       },
+       {
+        "id": "2.5",
+        "item": "Library",
+        "req": "With adequate seating & resources",
+        "available": "200+ Capacity digital & print library"
+       },
+       {
+        "id": "2.6",
+        "item": "Laboratories (Anatomy, Physiology, Biochemistry, Pathology, Pharmacology, Microbiology, Forensic Medicine)",
+        "req": "One each fully equipped",
+        "available": "7 Dedicated high-spec laboratories"
+       },
+       {
+        "id": "2.7",
+        "item": "Clinical skills lab",
+        "req": "With adequate simulation equipment",
+        "available": "Advanced patient simulators & manikins"
+       },
+       {
+        "id": "2.8",
+        "item": "Computer lab",
+        "req": "With internet access",
+        "available": "100+ Networked PCs with broadband"
+       },
+       {
+        "id": "2.9",
+        "item": "Auditorium",
+        "req": "Minimum capacity 500",
+        "available": "Central auditorium (550+ seats)"
+       },
+       {
+        "id": "2.10",
+        "item": "Sports facilities",
+        "req": "Playground, indoor games",
+        "available": "Sports grounds & indoor gymnasium"
+       },
+       {
+        "id": "2.11",
+        "item": "Cafeteria",
+        "req": "Hygienic, adequate seating",
+        "available": "Separate faculty & student dining"
+       },
+       {
+        "id": "2.12",
+        "item": "Mosque / Prayer area",
+        "req": "Available",
+        "available": "Designated prayer areas"
+       },
+       {
+        "id": "2.13",
+        "item": "Hostel facilities (male & female)",
+        "req": "Adequate & secure",
+        "available": "Secure on-campus student residences"
+       },
+       {
+        "id": "2.14",
+        "item": "Transport facilities",
+        "req": "For students & staff",
+        "available": "Dedicated college bus fleet"
+       },
+       {
+        "id": "2.15",
+        "item": "Fire safety equipment",
+        "req": "As per safety norms",
+        "available": "Fire hydrants, alarms & extinguishers"
+       },
+       {
+        "id": "2.16",
+        "item": "Waste management system",
+        "req": "As per environmental norms",
+        "available": "Bio-hazard incineration contract"
+       },
+       {
+        "id": "2.17",
+        "item": "Backup power supply",
+        "req": "Generator / UPS",
+        "available": "Dual 500kVA auto-start generators"
+       },
+       {
+        "id": "2.18",
+        "item": "Water supply",
+        "req": "Clean & adequate",
+        "available": "RO filtration plant installed"
+       },
+       {
+        "id": "2.19",
+        "item": "Accessibility for disabled",
+        "req": "Ramps, elevators",
+        "available": "Elevators & ramp corridors"
+       }
+      ]
+     },
+     {
+      "sectionId": "SEC-3",
+      "title": "SECTION 3: Teaching Hospital",
+      "type": "detailed",
+      "items": [
+       {
+        "id": "3.1",
+        "item": "Total beds",
+        "req": "Minimum 500 for MBBS",
+        "available": "500+ Operational multi-specialty beds"
+       },
+       {
+        "id": "3.2",
+        "item": "Bed occupancy rate",
+        "req": "Minimum 70%",
+        "available": "75-80% Daily occupancy"
+       },
+       {
+        "id": "3.3",
+        "item": "Operation theatres",
+        "req": "Minimum 6",
+        "available": "8 Modular laminar flow OTs"
+       },
+       {
+        "id": "3.4",
+        "item": "Intensive Care Units (ICU/CCU/NICU)",
+        "req": "Available",
+        "available": "Dedicated ICU, CCU & Neonatal ICU"
+       },
+       {
+        "id": "3.5",
+        "item": "Emergency department",
+        "req": "24/7 with adequate staff",
+        "available": "24/7 Trauma & Emergency Center"
+       },
+       {
+        "id": "3.6",
+        "item": "Outpatient departments (OPDs)",
+        "req": "All major specialties",
+        "available": "Daily OPD clinics across all departments"
+       },
+       {
+        "id": "3.7",
+        "item": "Diagnostic services (X-ray, Ultrasound, CT, MRI, Lab)",
+        "req": "Available",
+        "available": "Complete 24/7 radiology & pathology labs"
+       },
+       {
+        "id": "3.8",
+        "item": "Blood bank",
+        "req": "Licensed & functional",
+        "available": "Licensed component therapy unit"
+       },
+       {
+        "id": "3.9",
+        "item": "Pharmacy",
+        "req": "24/7",
+        "available": "24/7 Hospital pharmacy"
+       },
+       {
+        "id": "3.10",
+        "item": "Mortuary",
+        "req": "Available",
+        "available": "Forensic cold storage units"
+       },
+       {
+        "id": "3.11",
+        "item": "Hospital waste management",
+        "req": "As per rules",
+        "available": "Hospital waste protocols operational"
+       },
+       {
+        "id": "3.12",
+        "item": "Infection control committee",
+        "req": "Functional",
+        "available": "Monthly audits & surveillance"
+       },
+       {
+        "id": "3.13",
+        "item": "Medical record department",
+        "req": "Computerized",
+        "available": "Fully integrated EMR / HMIS"
+       },
+       {
+        "id": "3.14",
+        "item": "Teaching hospital affiliation",
+        "req": "Valid agreement",
+        "available": "Prime Teaching Hospital integrated"
+       }
+      ]
+     },
+     {
+      "sectionId": "SEC-4",
+      "title": "SECTION 4: Faculty & Staff",
+      "type": "detailed",
+      "items": [
+       {
+        "id": "4.1",
+        "item": "Professor",
+        "req": "Prescribed statutory norms",
+        "available": "Full-time credentialed professors"
+       },
+       {
+        "id": "4.2",
+        "item": "Associate Professor",
+        "req": "Prescribed statutory norms",
+        "available": "Compliant senior cadre staffing"
+       },
+       {
+        "id": "4.3",
+        "item": "Assistant Professor",
+        "req": "Prescribed statutory norms",
+        "available": "Compliant across all basic & clinical depts"
+       },
+       {
+        "id": "4.4",
+        "item": "Demonstrators / Lecturers",
+        "req": "Prescribed statutory norms",
+        "available": "Adequate demonstrator roster"
+       },
+       {
+        "id": "4.5",
+        "item": "Visiting faculty",
+        "req": "Prescribed statutory norms",
+        "available": "Eminent visiting clinical consultants"
+       },
+       {
+        "id": "4.6",
+        "item": "Nursing staff",
+        "req": "Adequate for hospital",
+        "available": "PNC registered nursing officers"
+       },
+       {
+        "id": "4.7",
+        "item": "Paramedical staff",
+        "req": "Adequate for hospital",
+        "available": "Qualified technical technologists"
+       },
+       {
+        "id": "4.8",
+        "item": "Administrative staff",
+        "req": "Adequate",
+        "available": "Professional administrative cadre"
+       },
+       {
+        "id": "4.9",
+        "item": "Faculty qualification verification",
+        "req": "Registered credentials",
+        "available": "100% Verified faculty registrations"
+       },
+       {
+        "id": "4.10",
+        "item": "Faculty-student ratio",
+        "req": "Prescribed statutory norms",
+        "available": "Compliant ratio across all classes"
+       }
+      ]
+     },
+     {
+      "sectionId": "SEC-5",
+      "title": "SECTION 5: Library Resources",
+      "type": "detailed",
+      "items": [
+       {
+        "id": "5.1",
+        "item": "Total books",
+        "req": "Minimum 10,000",
+        "available": "12,500+ Medical titles & latest editions"
+       },
+       {
+        "id": "5.2",
+        "item": "Current journals (print)",
+        "req": "Minimum 15",
+        "available": "18 Indexed national & international journals"
+       },
+       {
+        "id": "5.3",
+        "item": "E-journals access",
+        "req": "HEC digital library",
+        "available": "Subscribed to HEC Digital Library & PubMed"
+       },
+       {
+        "id": "5.4",
+        "item": "Library seating capacity",
+        "req": "Minimum 200",
+        "available": "220 Individual study carrels"
+       },
+       {
+        "id": "5.5",
+        "item": "Library staff",
+        "req": "Qualified librarian",
+        "available": "Master of Library Science qualified team"
+       },
+       {
+        "id": "5.6",
+        "item": "Library timings",
+        "req": "Extended hours",
+        "available": "8:00 AM to 10:00 PM daily"
+       },
+       {
+        "id": "5.7",
+        "item": "Internet access in library",
+        "req": "Available",
+        "available": "High-speed Wi-Fi and digital terminal pod"
+       }
+      ]
+     },
+     {
+      "sectionId": "SEC-6",
+      "title": "SECTION 6: Academic & Curriculum",
+      "type": "yes_no",
+      "items": [
+       {
+        "id": "6.1",
+        "item": "Curriculum aligned with national medical standards",
+        "req": "Integrated modular framework",
+        "status": "Yes"
+       },
+       {
+        "id": "6.2",
+        "item": "Module/block system implemented",
+        "req": "Blocks 1-4 yearly",
+        "status": "Yes"
+       },
+       {
+        "id": "6.3",
+        "item": "Integrated teaching",
+        "req": "Horizontal & vertical integration",
+        "status": "Yes"
+       },
+       {
+        "id": "6.4",
+        "item": "Problem-Based Learning (PBL)",
+        "req": "CBL/PBL sessions scheduled",
+        "status": "Yes"
+       },
+       {
+        "id": "6.5",
+        "item": "Community medicine postings",
+        "req": "Field visits & BHU attachments",
+        "status": "Yes"
+       },
+       {
+        "id": "6.6",
+        "item": "Clinical rotations schedule",
+        "req": "Documented rotations roster",
+        "status": "Yes"
+       },
+       {
+        "id": "6.7",
+        "item": "Assessment policy",
+        "req": "Documented institutional policy",
+        "status": "Yes"
+       },
+       {
+        "id": "6.8",
+        "item": "Internal assessment system",
+        "req": "Continuous evaluation (20%)",
+        "status": "Yes"
+       },
+       {
+        "id": "6.9",
+        "item": "University examination system",
+        "req": "SZABMU annual exams",
+        "status": "Yes"
+       },
+       {
+        "id": "6.10",
+        "item": "Academic calendar",
+        "req": "Published annually",
+        "status": "Yes"
+       },
+       {
+        "id": "6.11",
+        "item": "Student feedback system",
+        "req": "Continuous QEC module surveys",
+        "status": "Yes"
+       },
+       {
+        "id": "6.12",
+        "item": "Faculty evaluation system",
+        "req": "Annual review & SAR",
+        "status": "Yes"
+       }
+      ]
+     },
+     {
+      "sectionId": "SEC-7",
+      "title": "SECTION 7: Research & Development",
+      "type": "yes_no",
+      "items": [
+       {
+        "id": "7.1",
+        "item": "Research committee",
+        "req": "Active institutional committee",
+        "status": "Yes"
+       },
+       {
+        "id": "7.2",
+        "item": "Institutional Review Board (IRB)",
+        "req": "Ethical review functional",
+        "status": "Yes"
+       },
+       {
+        "id": "7.3",
+        "item": "Research publications (last 3 years)",
+        "req": "Minimum as per norms",
+        "status": "Yes"
+       },
+       {
+        "id": "7.4",
+        "item": "Research funding",
+        "req": "Designated annual budget",
+        "status": "Yes"
+       },
+       {
+        "id": "7.5",
+        "item": "Conferences / seminars organized",
+        "req": "Regular scientific events",
+        "status": "Yes"
+       },
+       {
+        "id": "7.6",
+        "item": "Research lab facilities",
+        "req": "Molecular & clinical facilities",
+        "status": "Yes"
+       }
+      ]
+     },
+     {
+      "sectionId": "SEC-8",
+      "title": "SECTION 8: Student Support Services",
+      "type": "yes_no",
+      "items": [
+       {
+        "id": "8.1",
+        "item": "Student counseling services",
+        "req": "Dedicated faculty counselors",
+        "status": "Yes"
+       },
+       {
+        "id": "8.2",
+        "item": "Career guidance",
+        "req": "Postgraduate mentoring cell",
+        "status": "Yes"
+       },
+       {
+        "id": "8.3",
+        "item": "Anti-harassment policy",
+        "req": "Statutory committee in place",
+        "status": "Yes"
+       },
+       {
+        "id": "8.4",
+        "item": "Student societies / clubs",
+        "req": "Literary, sports, debater societies",
+        "status": "Yes"
+       },
+       {
+        "id": "8.5",
+        "item": "Sports activities",
+        "req": "Annual sports gala",
+        "status": "Yes"
+       },
+       {
+        "id": "8.6",
+        "item": "Health services for students",
+        "req": "Free OPD & emergency medical cover",
+        "status": "Yes"
+       },
+       {
+        "id": "8.7",
+        "item": "Scholarships / financial aid",
+        "req": "Need & merit scholarships active",
+        "status": "Yes"
+       }
+      ]
+     },
+     {
+      "sectionId": "SEC-9",
+      "title": "SECTION 9: Quality Assurance",
+      "type": "yes_no",
+      "items": [
+       {
+        "id": "9.1",
+        "item": "Quality Assurance Committee",
+        "req": "Chaired by Principal & QEC Director",
+        "status": "Yes"
+       },
+       {
+        "id": "9.2",
+        "item": "Self-assessment reports",
+        "req": "Annual departmental SARs",
+        "status": "Yes"
+       },
+       {
+        "id": "9.3",
+        "item": "Student feedback analysis",
+        "req": "Action reports published",
+        "status": "Yes"
+       },
+       {
+        "id": "9.4",
+        "item": "Faculty feedback analysis",
+        "req": "Conducted annually",
+        "status": "Yes"
+       },
+       {
+        "id": "9.5",
+        "item": "Continuous improvement plans",
+        "req": "Documented roadmap",
+        "status": "Yes"
+       },
+       {
+        "id": "9.6",
+        "item": "Accreditation status",
+        "req": "Statutory inspection & formalization",
+        "status": "In Process"
+       }
+      ]
+     },
+     {
+      "sectionId": "SEC-10",
+      "title": "SECTION 10: Overall Assessment",
+      "type": "summary",
+      "items": [
+       {
+        "id": "10.1",
+        "item": "Overall compliance with national medical standards",
+        "status": "Met"
+       },
+       {
+        "id": "10.2",
+        "item": "Deficiencies identified",
+        "status": "None critical"
+       },
+       {
+        "id": "10.3",
+        "item": "Recommendations",
+        "status": "Ready for Inspection"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": 7,
+    "number": "PROFORMA 7",
+    "title": "CLINICAL ROTATION EVALUATION FORM",
+    "subtitle": "Student Evaluation of Clinical Posting",
+    "category": "students",
+    "completedBy": "Students",
+    "frequency": "End of each clinical rotation",
+    "purpose": "Evaluate hospital teaching quality, clinical case variety & supervisor guidance",
+    "instructions": "This survey is anonymous. Please rate your level of agreement using the 5-point Likert scale: 5 = Strongly Agree (SA) | 4 = Agree (A) | 3 = Neutral (N) | 2 = Disagree (D) | 1 = Strongly Disagree (SD)",
+    "scaleType": "likert5",
+    "scaleLabels": [
+     "SA (5)",
+     "A (4)",
+     "N (3)",
+     "D (2)",
+     "SD (1)"
+    ],
+    "metadataFields": [
+     {
+      "label": "Academic Year",
+      "placeholder": "20___ - 20___"
+     },
+     {
+      "label": "Clinical Rotation",
+      "placeholder": "e.g., Surgery / Medicine / Paeds / Obs-Gynae / Ophthalmology"
+     },
+     {
+      "label": "Department",
+      "placeholder": "e.g., Prime Teaching Hospital Department"
+     },
+     {
+      "label": "Duration",
+      "placeholder": "From DD/MM/20___ To DD/MM/20___"
+     },
+     {
+      "label": "Date",
+      "placeholder": "DD / MM / 20___"
+     }
+    ],
+    "sections": [
+     {
+      "title": "A. Clinical Supervision",
+      "items": [
+       {
+        "num": 1,
+        "text": "Supervisors were available and approachable."
+       },
+       {
+        "num": 2,
+        "text": "Supervisors provided adequate guidance during clinical work."
+       },
+       {
+        "num": 3,
+        "text": "Supervisors gave constructive feedback on my performance."
+       },
+       {
+        "num": 4,
+        "text": "Supervisors encouraged me to take increasing responsibility."
+       }
+      ]
+     },
+     {
+      "title": "B. Clinical Experience",
+      "items": [
+       {
+        "num": 5,
+        "text": "I had adequate opportunities for history-taking."
+       },
+       {
+        "num": 6,
+        "text": "I had adequate opportunities for physical examination."
+       },
+       {
+        "num": 7,
+        "text": "I had adequate opportunities to perform procedures."
+       },
+       {
+        "num": 8,
+        "text": "I was exposed to a variety of clinical cases."
+       },
+       {
+        "num": 9,
+        "text": "I participated in ward rounds regularly."
+       },
+       {
+        "num": 10,
+        "text": "I participated in case presentations."
+       }
+      ]
+     },
+     {
+      "title": "C. Learning Environment",
+      "items": [
+       {
+        "num": 11,
+        "text": "The clinical environment was conducive to learning."
+       },
+       {
+        "num": 12,
+        "text": "Staff were supportive of students' learning."
+       },
+       {
+        "num": 13,
+        "text": "Patient interaction was respectful and ethical."
+       },
+       {
+        "num": 14,
+        "text": "Adequate time was available for self-directed learning."
+       }
+      ]
+     },
+     {
+      "title": "D. Overall Assessment",
+      "items": [
+       {
+        "num": 15,
+        "text": "Overall, this rotation met my learning needs."
+       },
+       {
+        "num": 16,
+        "text": "I feel more confident in my clinical skills after this rotation."
+       }
+      ]
+     }
+    ],
+    "qualitativeQuestions": [
+     {
+      "num": "E1",
+      "question": "Key strengths of this clinical rotation:"
+     },
+     {
+      "num": "E2",
+      "question": "Specific suggestions for improving this clinical rotation:"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Z",
+  "offset": 541645,
+  "size": 1253,
+  "value": [
+   {
+    "title": "Quality Monitoring",
+    "desc": "Monitor and evaluate academic programs, teaching quality, and student learning outcomes to ensure sustained institutional excellence.",
+    "icon": {
+     "$ref": "Xx"
+    },
+    "color": "blue"
+   },
+   {
+    "title": "Continuous Improvement",
+    "desc": "Implement continuous quality improvement strategies based on student evaluation results and faculty stakeholder feedback.",
+    "icon": {
+     "$ref": "ki"
+    },
+    "color": "emerald"
+   },
+   {
+    "title": "Standards Compliance",
+    "desc": "Ensure comprehensive compliance with national regulatory guidelines, HEC, and international WFME quality standards.",
+    "icon": {
+     "$ref": "oa"
+    },
+    "color": "amber"
+   },
+   {
+    "title": "Stakeholder Engagement",
+    "desc": "Regularly engage students, alumni, faculty, and external medical stakeholders in quality enhancement initiatives and curriculum audits.",
+    "icon": {
+     "$ref": "ia"
+    },
+    "color": "purple"
+   },
+   {
+    "title": "Data Collection & Analytics",
+    "desc": "Collect, analyze, and publish empirical data on institutional effectiveness, examination pass rates, and educational outcomes.",
+    "icon": {
+     "$ref": "ux"
+    },
+    "color": "indigo"
+   },
+   {
+    "title": "Faculty Development",
+    "desc": "Organize continuous medical education workshops, pedagogy training, and clinical assessment workshops for junior and senior faculty.",
+    "icon": {
+     "$ref": "Qt"
+    },
+    "color": "teal"
+   }
+  ]
+ }
+]

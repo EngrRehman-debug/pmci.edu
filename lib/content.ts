@@ -1,25 +1,71 @@
 /**
  * Single content source for the whole site.
  *
- * Every page/component reads data through the functions below — never by
- * importing `content/site.json` directly. To plug in a headless CMS later
- * (Sanity, Strapi, Contentful, Payload, …) only this file needs to change:
- * keep the function signatures and return the same shapes.
+ * Every page/component reads data through the functions below — never by importing
+ * `content/site.json` directly. The JSON is generated from the pmci.edu.pk scrape by
+ * `scripts/build-content.mjs`; to plug in a headless CMS later only this file needs to change.
  */
 import data from "@/content/site.json";
 
 export type SiteContent = typeof data;
 export type Site = SiteContent["site"];
 export type Pages = SiteContent["pages"];
-export type Collections = SiteContent["collections"];
+export type Collections = Omit<SiteContent["collections"], "contentPages">;
 
 export type Program = Collections["programs"][number];
-export type ClassItem = Collections["classes"][number];
-export type EventItem = Collections["events"][number];
-export type TeamMember = Collections["team"][number];
-export type BlogPost = Collections["blog"][number];
+export type FacultyMember = Collections["faculty"][number];
+export type NewsItem = Collections["news"][number];
 export type Career = Collections["careers"][number];
+export type Doc = { title: string; category?: string; type?: string; size?: string; note?: string; url?: string; text?: string };
 export type Link = { label: string; href: string };
+export type Image = { src: string; alt: string };
+
+/* ---------------- Generic content pages ---------------- */
+export type Card = {
+  title: string;
+  text?: string;
+  tag?: string;
+  items?: string[];
+  footer?: string;
+  href?: string;
+  image?: Image;
+  links?: { label: string; href?: string; meta?: string }[];
+};
+type Head = { label?: string; title?: string; text?: string };
+export type Section = Head &
+  (
+    | { type: "intro"; text?: string | string[]; image?: Image; items?: string[]; cards?: Card[]; reverse?: boolean; more?: Link }
+    | { type: "cards"; cards: Card[]; columns?: number; tone?: "cream"; media?: boolean; small?: boolean; more?: Link }
+    | { type: "steps"; steps: { title: string; text?: string; tag?: string; meta?: string[] }[] }
+    | { type: "list"; items: string[]; columns?: number; numbered?: boolean }
+    | { type: "accordion"; items: { q: string; a?: string; list?: string[] }[]; faq?: boolean }
+    | { type: "table"; columns: string[]; rows: string[][] }
+    | { type: "docs"; docs: Doc[]; filters?: string[] }
+    | { type: "quote"; quote: string[]; name: string; role: string; meta?: string; image?: Image }
+    | { type: "stats"; items: { value: string; label: string }[] }
+    | { type: "gallery"; images: (Image & { category?: string })[]; filters?: string[] }
+    | { type: "people"; slugs: string[] }
+    | { type: "links"; links: { label: string; href: string; tag?: string; text?: string }[] }
+    | { type: "cta"; buttons: Link[] }
+    | { type: "callout"; text: string | string[] }
+    | { type: "committee"; members: string[]; clauses: string[] }
+    | { type: "form"; form: "inquiry" | "contact" | "visit" }
+    | { type: "merit" }
+  );
+export type ContentPage = {
+  path: string;
+  title: string;
+  label?: string;
+  text?: string;
+  description: string;
+  images?: Image[];
+  buttons?: Link[];
+  schema?: "Hospital";
+  person?: { name: string; jobTitle: string; image: string };
+  sections: Section[];
+};
+
+const contentPages = data.collections.contentPages as unknown as ContentPage[];
 
 export async function getSite(): Promise<Site> {
   return data.site;
@@ -47,7 +93,16 @@ export async function getSlugs<K extends keyof Collections>(key: K): Promise<str
   return (data.collections[key] as unknown as Sluggable[]).map((i) => i.slug);
 }
 
-/** Replace `{name}` style tokens in template strings. */
-export function fill(template: string, vars: Record<string, string>) {
-  return template.replace(/\{(\w+)\}/g, (_, k) => vars[k] ?? "");
+export async function getContentPage(path: string): Promise<ContentPage | undefined> {
+  return contentPages.find((p) => p.path === path);
 }
+
+export async function getContentPages(): Promise<ContentPage[]> {
+  return contentPages;
+}
+
+/** Title of the page at `path` (generic or bespoke), used for breadcrumbs. */
+export function pageTitle(path: string): string | undefined {
+  return contentPages.find((p) => p.path === path)?.title;
+}
+

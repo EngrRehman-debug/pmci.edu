@@ -1,0 +1,421 @@
+{
+  "/media/pmci/brand/pmci-favicon.png": {
+    "source": "https://pmci.edu.pk/assets/img/favicon.png",
+    "alt": "Prime Medical & Dental College",
+    "width": 100,
+    "height": 100,
+    "bytes": 25823,
+    "pages": [
+      "(layout)"
+    ]
+  },
+  "/media/pmci/brand/pmci-logo.png": {
+    "source": "https://pmci.edu.pk/assets/img/logo.png",
+    "alt": "Prime Medical & Dental College",
+    "width": 1080,
+    "height": 1020,
+    "bytes": 1451929,
+    "pages": [
+      "(layout)"
+    ]
+  },
+  "/media/pmci/facilities/anatomy-dissection-simulation-lab.jpg": {
+    "source": "https://images.unsplash.com/photo-1579154204601-01588f351e67?auto=format&fit=crop&w=1200&q=80",
+    "alt": "High-Fidelity Anatomy Dissection & Simulation Lab",
+    "height": 800,
+    "width": 1200,
+    "bytes": 176191,
+    "pages": [
+      "/",
+      "/campus-life/facilities/anatomy-dissection-hall",
+      "/campus-life/virtual-tour"
+    ]
+  },
+  "/media/pmci/facilities/campus-transport-bus.jpg": {
+    "source": "https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&fit=crop&w=1000&q=80",
+    "alt": "College Transport Buses",
+    "height": 668,
+    "width": 1000,
+    "bytes": 92631,
+    "pages": [
+      "/campus-life",
+      "/campus-life/transport"
+    ]
+  },
+  "/media/pmci/facilities/central-digital-library.jpg": {
+    "source": "https://images.unsplash.com/photo-1521587760476-6c12a4b040da?auto=format&fit=crop&w=1200&q=80",
+    "alt": "Central Digital Medical Library & PERN Portal",
+    "height": 800,
+    "width": 1200,
+    "bytes": 289701,
+    "pages": [
+      "/",
+      "/campus-life/facilities/library",
+      "/campus-life/virtual-tour",
+      "/library"
+    ]
+  },
+  "/media/pmci/facilities/phantom-head-dental-simulation-lab.jpg": {
+    "source": "https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?auto=format&fit=crop&w=1200&q=80",
+    "alt": "Phantom Head Dental Operatory Simulation Lab",
+    "height": 800,
+    "width": 1200,
+    "bytes": 117289,
+    "pages": [
+      "/",
+      "/campus-life/virtual-tour"
+    ]
+  },
+  "/media/pmci/facilities/smart-lecture-halls.jpg": {
+    "source": "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=1200&q=80",
+    "alt": "Smart Lecture Halls & Amphitheaters",
+    "height": 800,
+    "width": 1200,
+    "bytes": 121127,
+    "pages": [
+      "/",
+      "/campus-life/facilities/lecture-halls",
+      "/campus-life/virtual-tour"
+    ]
+  },
+  "/media/pmci/facilities/student-hostel.jpg": {
+    "source": "https://images.unsplash.com/photo-1555854877-bab0e564b8d5?auto=format&fit=crop&w=1000&q=80",
+    "alt": "PMCI Student Residence",
+    "height": 667,
+    "width": 1000,
+    "bytes": 127179,
+    "pages": [
+      "/campus-life",
+      "/campus-life/hostels"
+    ]
+  },
+  "/media/pmci/facilities/teaching-hospital.jpg": {
+    "source": "https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=1200&q=80",
+    "alt": "500+ Bed Multi-Disciplinary Teaching Hospital",
+    "height": 817,
+    "width": 1200,
+    "bytes": 121417,
+    "pages": [
+      "/",
+      "/campus-life/facilities/teaching-hospital",
+      "/campus-life/virtual-tour",
+      "/hospital",
+      "/hospital/clinical-training",
+      "/hospital/units/emergency-trauma",
+      "/hospital/units/icu-ccu",
+      "/hospital/units/nicu-picu",
+      "/hospital/units/opd",
+      "/hospital/units/operation-theaters",
+      "/hospital/units/radiology"
+    ]
+  },
+  "/media/pmci/faculty/faculty-portrait-1537368910025-700350fe46c7.jpg": {
+    "source": "https://images.unsplash.com/photo-1537368910025-700350fe46c7?auto=format&fit=crop&w=400&q=80",
+    "alt": "Prof. Dr. Syed Tahzeeb ul Hassan",
+    "height": 267,
+    "width": 400,
+    "bytes": 14690,
+    "pages": [
+      "/departments",
+      "/departments/basic-sciences",
+      "/departments/clinical-sciences",
+      "/faculty/abdul-halim",
+      "/faculty/abul-haq-khan-wazir",
+      "/faculty/hidayat-ullah-mahsud",
+      "/faculty/syed-tahzeeb-ul-hassan"
+    ]
+  },
+  "/media/pmci/faculty/faculty-portrait-1559839734-2b71ea197ec2.jpg": {
+    "source": "https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=400&q=80",
+    "alt": "Prof. Dr. Ambreen Asad",
+    "height": 267,
+    "width": 400,
+    "bytes": 33379,
+    "pages": [
+      "/departments",
+      "/departments/basic-sciences",
+      "/departments/clinical-sciences",
+      "/faculty/ambreen-asad",
+      "/faculty/nusrat-khalid",
+      "/faculty/shamaila-tanveer"
+    ]
+  },
+  "/media/pmci/faculty/faculty-portrait-1582750433449-648ed127bb54.jpg": {
+    "source": "https://images.unsplash.com/photo-1582750433449-648ed127bb54?auto=format&fit=crop&w=400&q=80",
+    "alt": "Prof. Dr. Farooq Ahmed Noor",
+    "height": 600,
+    "width": 400,
+    "bytes": 38632,
+    "pages": [
+      "/departments",
+      "/departments/basic-sciences",
+      "/departments/clinical-sciences",
+      "/faculty/farooq-ahmed-noor",
+      "/faculty/muhammad-bakhsh",
+      "/faculty/muhammad-fayaz-khan-burki"
+    ]
+  },
+  "/media/pmci/faculty/faculty-portrait-1612349317150-e413f6a5b16d.jpg": {
+    "source": "https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?auto=format&fit=crop&w=400&q=80",
+    "alt": "Prof. Dr. Shafi Ullah",
+    "height": 267,
+    "width": 400,
+    "bytes": 15019,
+    "pages": [
+      "/departments",
+      "/departments/basic-sciences",
+      "/departments/clinical-sciences",
+      "/faculty/sajid-ejaz-rao",
+      "/faculty/shafi-ullah",
+      "/faculty/zafar-iqbal-gondal"
+    ]
+  },
+  "/media/pmci/faculty/faculty-portrait-1622253692010-333f2da6031d.jpg": {
+    "source": "https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&w=400&q=80",
+    "alt": "Prof. Dr. Khalid Aftab",
+    "height": 500,
+    "width": 400,
+    "bytes": 26761,
+    "pages": [
+      "/departments",
+      "/departments/basic-sciences",
+      "/departments/clinical-sciences",
+      "/faculty/khalid-aftab",
+      "/faculty/muhammad-iqbal-wahid",
+      "/faculty/muhammad-irshad"
+    ]
+  },
+  "/media/pmci/gallery/pmci-01-campus-academic-blocks.jpeg": {
+    "source": "https://pmci.edu.pk/assets/img/gallery/pmci1.jpeg",
+    "alt": "Prime Medical & Dental College Campus Islamabad",
+    "height": 963,
+    "width": 1280,
+    "bytes": 234316,
+    "pages": [
+      "/",
+      "/about",
+      "/admissions",
+      "/campus-life",
+      "/campus-life/facilities",
+      "/campus-life/facilities/academic-blocks",
+      "/campus-life/facilities/anatomy-dissection-hall",
+      "/campus-life/facilities/clinical-skills-simulation",
+      "/campus-life/facilities/lecture-halls",
+      "/campus-life/facilities/library",
+      "/campus-life/facilities/teaching-hospital",
+      "/campus-life/gallery",
+      "/campus-life/gallery/campus",
+      "/contact",
+      "/programs/bs-public-health"
+    ]
+  },
+  "/media/pmci/gallery/pmci-02-anatomy-dissection-hall.jpeg": {
+    "source": "https://pmci.edu.pk/assets/img/gallery/pmci2.jpeg",
+    "alt": "Anatomy Dissection Hall & Practical Lab Stations",
+    "height": 963,
+    "width": 1280,
+    "bytes": 115435,
+    "pages": [
+      "/about",
+      "/campus-life",
+      "/campus-life/facilities",
+      "/campus-life/facilities/academic-blocks",
+      "/campus-life/facilities/anatomy-dissection-hall",
+      "/campus-life/facilities/clinical-skills-simulation",
+      "/campus-life/facilities/lecture-halls",
+      "/campus-life/facilities/library",
+      "/campus-life/facilities/teaching-hospital",
+      "/campus-life/gallery",
+      "/campus-life/gallery/laboratories",
+      "/departments",
+      "/news/purpose-built-campus-complex",
+      "/programs",
+      "/programs/mbbs"
+    ]
+  },
+  "/media/pmci/gallery/pmci-03-clinical-skills-simulation-suite.jpeg": {
+    "source": "https://pmci.edu.pk/assets/img/gallery/pmci3.jpeg",
+    "alt": "Clinical Skills Training & Bedside Simulation Suite",
+    "height": 963,
+    "width": 1280,
+    "bytes": 118809,
+    "pages": [
+      "/",
+      "/about",
+      "/campus-life",
+      "/campus-life/facilities",
+      "/campus-life/facilities/academic-blocks",
+      "/campus-life/facilities/anatomy-dissection-hall",
+      "/campus-life/facilities/clinical-skills-simulation",
+      "/campus-life/facilities/lecture-halls",
+      "/campus-life/facilities/library",
+      "/campus-life/facilities/teaching-hospital",
+      "/campus-life/gallery",
+      "/campus-life/gallery/clinical",
+      "/hospital",
+      "/hospital/clinical-training",
+      "/programs",
+      "/programs/bds"
+    ]
+  },
+  "/media/pmci/gallery/pmci-04-smart-amphitheater-lecture-hall.jpeg": {
+    "source": "https://pmci.edu.pk/assets/img/gallery/pmci4.jpeg",
+    "alt": "Smart Multimedia Amphitheater & Lecture Hall",
+    "height": 963,
+    "width": 1280,
+    "bytes": 137791,
+    "pages": [
+      "/about",
+      "/academics/mbbs-curriculum",
+      "/campus-life",
+      "/campus-life/facilities",
+      "/campus-life/facilities/academic-blocks",
+      "/campus-life/facilities/anatomy-dissection-hall",
+      "/campus-life/facilities/clinical-skills-simulation",
+      "/campus-life/facilities/lecture-halls",
+      "/campus-life/facilities/library",
+      "/campus-life/facilities/teaching-hospital",
+      "/campus-life/gallery",
+      "/campus-life/gallery/academic",
+      "/news/advanced-clinical-training-and-simulation-labs-established"
+    ]
+  },
+  "/media/pmci/gallery/pmci-05-central-digital-library.jpeg": {
+    "source": "https://pmci.edu.pk/assets/img/gallery/pmci5.jpeg",
+    "alt": "Central Digital Medical Library & Reading Cubicles",
+    "height": 963,
+    "width": 1280,
+    "bytes": 151045,
+    "pages": [
+      "/about",
+      "/campus-life",
+      "/campus-life/facilities",
+      "/campus-life/facilities/academic-blocks",
+      "/campus-life/facilities/anatomy-dissection-hall",
+      "/campus-life/facilities/clinical-skills-simulation",
+      "/campus-life/facilities/lecture-halls",
+      "/campus-life/facilities/library",
+      "/campus-life/facilities/teaching-hospital",
+      "/campus-life/gallery",
+      "/campus-life/gallery/library",
+      "/faqs",
+      "/library",
+      "/news/community-outreach-and-free-healthcare-screening-camp"
+    ]
+  },
+  "/media/pmci/gallery/pmci-06-teaching-hospital-wards.jpeg": {
+    "source": "https://pmci.edu.pk/assets/img/gallery/pmci6.jpeg",
+    "alt": "Teaching Hospital Inpatient Wards & Specialty Clinics",
+    "height": 963,
+    "width": 1280,
+    "bytes": 170236,
+    "pages": [
+      "/",
+      "/about",
+      "/campus-life",
+      "/campus-life/facilities",
+      "/campus-life/facilities/academic-blocks",
+      "/campus-life/facilities/anatomy-dissection-hall",
+      "/campus-life/facilities/clinical-skills-simulation",
+      "/campus-life/facilities/lecture-halls",
+      "/campus-life/facilities/library",
+      "/campus-life/facilities/teaching-hospital",
+      "/campus-life/gallery",
+      "/campus-life/gallery/hospital",
+      "/departments",
+      "/hospital",
+      "/programs/bs-nursing"
+    ]
+  },
+  "/media/pmci/gallery/pmci-07-faculty-mentorship-discussion-room.jpeg": {
+    "source": "https://pmci.edu.pk/assets/img/gallery/pmci7.jpeg",
+    "alt": "Faculty Mentorship & Small Group Discussion Room",
+    "height": 963,
+    "width": 1280,
+    "bytes": 132256,
+    "pages": [
+      "/about",
+      "/academics/mbbs-curriculum",
+      "/campus-life/gallery",
+      "/campus-life/gallery/academic",
+      "/careers",
+      "/faculty",
+      "/programs/dpt",
+      "/research"
+    ]
+  },
+  "/media/pmci/gallery/pmci-08-pathology-histology-lab.jpeg": {
+    "source": "https://pmci.edu.pk/assets/img/gallery/pmci8.jpeg",
+    "alt": "Pathology, Histology & Diagnostics Laboratory",
+    "height": 963,
+    "width": 1280,
+    "bytes": 153856,
+    "pages": [
+      "/about",
+      "/campus-life/gallery",
+      "/campus-life/gallery/laboratories",
+      "/programs/allied-health-sciences",
+      "/research"
+    ]
+  },
+  "/media/pmci/gallery/pmci-09-administrative-wing-student-affairs.jpeg": {
+    "source": "https://pmci.edu.pk/assets/img/gallery/pmci9.jpeg",
+    "alt": "College Administrative Wing & Student Affairs",
+    "height": 963,
+    "width": 1280,
+    "bytes": 136033,
+    "pages": [
+      "/",
+      "/about",
+      "/admissions",
+      "/campus-life/gallery",
+      "/campus-life/gallery/campus",
+      "/careers",
+      "/contact"
+    ]
+  },
+  "/media/pmci/gallery/pmci-10-campus-courtyard-green-zone.jpeg": {
+    "source": "https://pmci.edu.pk/assets/img/gallery/pmci10.jpeg",
+    "alt": "Campus Courtyard & Green Student Recreational Zone",
+    "height": 1280,
+    "width": 963,
+    "bytes": 73448,
+    "pages": [
+      "/about",
+      "/campus-life",
+      "/campus-life/gallery"
+    ]
+  },
+  "/media/pmci/leadership/chairman-abdul-wajid.jpg": {
+    "source": "https://pmci.edu.pk/assets/img/about.jpg",
+    "alt": "Mr. Abdul Wajid, Chairman PMCI",
+    "height": 456,
+    "width": 570,
+    "bytes": 301989,
+    "pages": [
+      "/",
+      "/about",
+      "/about/chairman-message"
+    ]
+  },
+  "/media/pmci/leadership/principal-prof-dr-farmanullah-wazir.png": {
+    "source": "https://pmci.edu.pk/assets/img/farman.png",
+    "alt": "Prof. Dr. Farmanullah Wazir - Principal PMCI",
+    "width": 424,
+    "height": 571,
+    "bytes": 460504,
+    "pages": [
+      "/about/principal-message"
+    ]
+  },
+  "/media/pmci/news/medical-education-workshop.jpg": {
+    "source": "https://pmci.edu.pk/assets/img/events/news-event-workshop.jpg",
+    "alt": "Medical Education Workshop on Integrated Modular Curriculum",
+    "height": 1280,
+    "width": 884,
+    "bytes": 74031,
+    "pages": [
+      "/news/medical-education-workshop-on-integrated-modular-curriculum"
+    ]
+  }
+}

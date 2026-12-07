@@ -1,0 +1,466 @@
+{
+ "route": "hospital",
+ "url": "https://pmci.edu.pk/#/hospital",
+ "title": "Prime Medical & Dental College Islamabad | PMCI Official Portal",
+ "meta": {
+  "description": "Official portal of Prime Medical & Dental College (PMCI) Islamabad. Affiliated with Shaheed Zulfiqar Ali Bhutto Medical University (SZABMU) & Prime Institute of Health Sciences (PIHS). Integrated modular MBBS, BDS, Nursing & Allied Health Sciences.",
+  "h1": [
+   "PRIME MEDICAL & DENTAL COLLEGE",
+   "Clinical Mastery & Patient Healing"
+  ]
+ },
+ "text": "051-5139107\ninfo@pmci.edu.pk\nMon-Fri: 9AM - 5PM\nLMS\nGallery\nDownloads\nContact\nResearch Cell\nQEC\nPRIME MEDICAL & DENTAL COLLEGE\nSrinagar Highway, Sector H-15, Islamabad\n•\nProject of PIHS\nINFORMATION HELPLINE\n051-5139107 / 051-5139108\nLMS Portal\nHOME\nABOUT\nPROGRAMS\nLIBRARY\nPOLICY\nADMISSIONS\nHOSPITAL\nAdmissions Info\n500+ Bed Attached Teaching Hospital\nClinical Mastery & Patient Healing\n\nHands-on bedside learning, structured clinical clerkships, and house officer training under experienced senior medical consultants.\n\nTEACHING HOSPITAL WING\nWhere Future Physicians Gain Hands-On Clinical Acumen\n\nPrime Medical & Dental College is supported by a full-fledged multi-specialty teaching hospital that caters to thousands of patients across Islamabad, Rawalpindi, and Northern Punjab.\n\nMedical students transition seamlessly from pre-clinical lecture halls to ward rounds, grand clinical meetings, emergency triage, and surgical assistantships, ensuring graduates enter their house job with superior clinical confidence.\n\n500+\nInpatient Beds\n24/7\nEmergency & Trauma\n8\nModular OTs\nSPECIALIZED DEPARTMENTS\nClinical Units & Facilities\n50 Beds\n24/7 Emergency & Trauma Center\n\nEquipped for resuscitation, polytrauma management, stroke protocol, and immediate cardiac interventions with dedicated minor OT.\n\n8 Modular Suites\nAdvanced Modular Operation Theaters\n\nHigh-efficiency particulate air (HEPA) filtration, laparoscopic towers, C-arm fluoroscopy, and anesthesia workstations.\n\n40 Critical Beds\nIntensive & Coronary Care (ICU/CCU)\n\nDedicated adult ICU, surgical step-down, coronary care unit, and 24/7 mechanical ventilator support.\n\n30 Critical Beds\nNeonatal & Paediatric ICU (NICU/PICU)\n\nEquipped with radiant warmers, neonatal incubators, phototherapy units, and pediatric multi-parameter monitors.\n\nFull Facility\nDiagnostic Imaging & Interventional Radiology\n\n1.5 Tesla Superconductive MRI, 128-Slice High-Resolution CT, color Doppler ultrasonography, and digital mammography.\n\n1,500+ Daily Patients\nComprehensive Outpatient Clinics (OPD)\n\nDaily consultant clinics covering Internal Medicine, General Surgery, Gynaecology, Paediatrics, Eye, ENT, and Orthopaedics.\n\nCHARTERED MEDICAL & HEALTHCARE INSTITUTION\n\nAffiliated with Shaheed Zulfiqar Ali Bhutto Medical University (SZABMU) & Prime Institute of Health Sciences\n\nSZABMU\nPIHS\nHEC\nPNC\nCPSP\nPRIME MEDICAL & DENTAL COLLEGE\n\nSector H-15, Islamabad\n\nA premier healthcare institution of the Prime Institute of Health Sciences (PIHS), dedicated to grooming competent, compassionate doctors, dentists, nurses, and allied health professionals with clinical excellence.\n\nMain Srinagar Highway (Motorway Link Road), Sector H-15, Islamabad\nInquiry: 051-5139107 | Admissions: 051-5139108\ninfo@pmci.edu.pk\nACADEMIC PROGRAMS\nMBBS (Medicine & Surgery)\nBDS (Dental Surgery)\nBS Nursing (Generic 4-Yr)\nDoctor of Physical Therapy (DPT)\nAllied Health Sciences\nBS Public Health (BSPH)\nADMISSIONS & TOOLS\nAdmissions Information & Policy\nAcademic Degree Programs\nMBBS Curriculum Portal\nAdmission Criteria & Guidelines\nDownload Prospectus\nFaculty Job Application\nDIRECT HELPLINES\n\nAdmissions: 051-5139108\n\nStudent Affairs: 051-5139109\n\nFinance: 051-5139110\n\nAcademic: 051-5139111\n\nWorking Hours:\n\nMon - Fri: 9:00 AM - 5:00 PM\n\nSaturday: 9:00 AM - 2:00 PM\n\nTeaching Hospital: 24/7\n\n© 2026 Prime Medical & Dental College (PMCI) Islamabad. Project under PIHS.\n\nPrivacy Policy\n•\nTerms of Service\n•\nCampus Location",
+ "blocks": [
+  {
+   "t": "a",
+   "text": "051-5139107",
+   "href": "tel:051-5139107"
+  },
+  {
+   "t": "a",
+   "text": "info@pmci.edu.pk",
+   "href": "mailto:info@pmci.edu.pk"
+  },
+  {
+   "t": "span",
+   "text": "Mon-Fri: 9AM - 5PM"
+  },
+  {
+   "t": "a",
+   "text": "LMS",
+   "href": "https://lms.pmci.edu.pk"
+  },
+  {
+   "t": "button",
+   "text": "Gallery"
+  },
+  {
+   "t": "button",
+   "text": "Downloads"
+  },
+  {
+   "t": "button",
+   "text": "Contact"
+  },
+  {
+   "t": "button",
+   "text": "Research Cell"
+  },
+  {
+   "t": "button",
+   "text": "QEC"
+  },
+  {
+   "t": "img",
+   "src": "https://pmci.edu.pk/assets/img/logo.png",
+   "alt": "Prime Medical & Dental College Islamabad"
+  },
+  {
+   "t": "h1",
+   "text": "PRIME MEDICAL & DENTAL COLLEGE"
+  },
+  {
+   "t": "span",
+   "text": "Srinagar Highway, Sector H-15, Islamabad"
+  },
+  {
+   "t": "span",
+   "text": "•"
+  },
+  {
+   "t": "span",
+   "text": "Project of PIHS"
+  },
+  {
+   "t": "span",
+   "text": "INFORMATION HELPLINE"
+  },
+  {
+   "t": "a",
+   "text": "051-5139107 / 051-5139108",
+   "href": "tel:051-5139107"
+  },
+  {
+   "t": "a",
+   "text": "LMS Portal",
+   "href": "https://lms.pmci.edu.pk"
+  },
+  {
+   "t": "button",
+   "text": "HOME"
+  },
+  {
+   "t": "button",
+   "text": "ABOUT"
+  },
+  {
+   "t": "button",
+   "text": "PROGRAMS"
+  },
+  {
+   "t": "button",
+   "text": "LIBRARY"
+  },
+  {
+   "t": "button",
+   "text": "POLICY"
+  },
+  {
+   "t": "button",
+   "text": "ADMISSIONS"
+  },
+  {
+   "t": "button",
+   "text": "HOSPITAL"
+  },
+  {
+   "t": "button",
+   "text": "Admissions Info"
+  },
+  {
+   "t": "span",
+   "text": "500+ Bed Attached Teaching Hospital"
+  },
+  {
+   "t": "h1",
+   "text": "Clinical Mastery & Patient Healing"
+  },
+  {
+   "t": "p",
+   "text": "Hands-on bedside learning, structured clinical clerkships, and house officer training under experienced senior medical consultants."
+  },
+  {
+   "t": "span",
+   "text": "TEACHING HOSPITAL WING"
+  },
+  {
+   "t": "h2",
+   "text": "Where Future Physicians Gain Hands-On Clinical Acumen"
+  },
+  {
+   "t": "p",
+   "text": "Prime Medical & Dental College is supported by a full-fledged multi-specialty teaching hospital that caters to thousands of patients across Islamabad, Rawalpindi, and Northern Punjab."
+  },
+  {
+   "t": "p",
+   "text": "Medical students transition seamlessly from pre-clinical lecture halls to ward rounds, grand clinical meetings, emergency triage, and surgical assistantships, ensuring graduates enter their house job with superior clinical confidence."
+  },
+  {
+   "t": "span",
+   "text": "500+"
+  },
+  {
+   "t": "span",
+   "text": "Inpatient Beds"
+  },
+  {
+   "t": "span",
+   "text": "24/7"
+  },
+  {
+   "t": "span",
+   "text": "Emergency & Trauma"
+  },
+  {
+   "t": "span",
+   "text": "8"
+  },
+  {
+   "t": "span",
+   "text": "Modular OTs"
+  },
+  {
+   "t": "img",
+   "src": "https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=1000&q=80",
+   "alt": "PMCI Teaching Hospital Ward"
+  },
+  {
+   "t": "span",
+   "text": "SPECIALIZED DEPARTMENTS"
+  },
+  {
+   "t": "h2",
+   "text": "Clinical Units & Facilities"
+  },
+  {
+   "t": "span",
+   "text": "50 Beds"
+  },
+  {
+   "t": "h3",
+   "text": "24/7 Emergency & Trauma Center"
+  },
+  {
+   "t": "p",
+   "text": "Equipped for resuscitation, polytrauma management, stroke protocol, and immediate cardiac interventions with dedicated minor OT."
+  },
+  {
+   "t": "span",
+   "text": "8 Modular Suites"
+  },
+  {
+   "t": "h3",
+   "text": "Advanced Modular Operation Theaters"
+  },
+  {
+   "t": "p",
+   "text": "High-efficiency particulate air (HEPA) filtration, laparoscopic towers, C-arm fluoroscopy, and anesthesia workstations."
+  },
+  {
+   "t": "span",
+   "text": "40 Critical Beds"
+  },
+  {
+   "t": "h3",
+   "text": "Intensive & Coronary Care (ICU/CCU)"
+  },
+  {
+   "t": "p",
+   "text": "Dedicated adult ICU, surgical step-down, coronary care unit, and 24/7 mechanical ventilator support."
+  },
+  {
+   "t": "span",
+   "text": "30 Critical Beds"
+  },
+  {
+   "t": "h3",
+   "text": "Neonatal & Paediatric ICU (NICU/PICU)"
+  },
+  {
+   "t": "p",
+   "text": "Equipped with radiant warmers, neonatal incubators, phototherapy units, and pediatric multi-parameter monitors."
+  },
+  {
+   "t": "span",
+   "text": "Full Facility"
+  },
+  {
+   "t": "h3",
+   "text": "Diagnostic Imaging & Interventional Radiology"
+  },
+  {
+   "t": "p",
+   "text": "1.5 Tesla Superconductive MRI, 128-Slice High-Resolution CT, color Doppler ultrasonography, and digital mammography."
+  },
+  {
+   "t": "span",
+   "text": "1,500+ Daily Patients"
+  },
+  {
+   "t": "h3",
+   "text": "Comprehensive Outpatient Clinics (OPD)"
+  },
+  {
+   "t": "p",
+   "text": "Daily consultant clinics covering Internal Medicine, General Surgery, Gynaecology, Paediatrics, Eye, ENT, and Orthopaedics."
+  },
+  {
+   "t": "h4",
+   "text": "CHARTERED MEDICAL & HEALTHCARE INSTITUTION"
+  },
+  {
+   "t": "p",
+   "text": "Affiliated with Shaheed Zulfiqar Ali Bhutto Medical University (SZABMU) & Prime Institute of Health Sciences"
+  },
+  {
+   "t": "span",
+   "text": "SZABMU"
+  },
+  {
+   "t": "span",
+   "text": "PIHS"
+  },
+  {
+   "t": "span",
+   "text": "HEC"
+  },
+  {
+   "t": "span",
+   "text": "PNC"
+  },
+  {
+   "t": "span",
+   "text": "CPSP"
+  },
+  {
+   "t": "img",
+   "src": "https://pmci.edu.pk/assets/img/logo.png",
+   "alt": "Prime Medical & Dental College"
+  },
+  {
+   "t": "span",
+   "text": "PRIME MEDICAL & DENTAL COLLEGE"
+  },
+  {
+   "t": "p",
+   "text": "Sector H-15, Islamabad"
+  },
+  {
+   "t": "p",
+   "text": "A premier healthcare institution of the Prime Institute of Health Sciences (PIHS), dedicated to grooming competent, compassionate doctors, dentists, nurses, and allied health professionals with clinical excellence."
+  },
+  {
+   "t": "span",
+   "text": "Main Srinagar Highway (Motorway Link Road), Sector H-15, Islamabad"
+  },
+  {
+   "t": "span",
+   "text": "Inquiry: 051-5139107 | Admissions: 051-5139108"
+  },
+  {
+   "t": "span",
+   "text": "info@pmci.edu.pk"
+  },
+  {
+   "t": "h4",
+   "text": "ACADEMIC PROGRAMS"
+  },
+  {
+   "t": "li",
+   "text": "MBBS (Medicine & Surgery)"
+  },
+  {
+   "t": "li",
+   "text": "BDS (Dental Surgery)"
+  },
+  {
+   "t": "li",
+   "text": "BS Nursing (Generic 4-Yr)"
+  },
+  {
+   "t": "li",
+   "text": "Doctor of Physical Therapy (DPT)"
+  },
+  {
+   "t": "li",
+   "text": "Allied Health Sciences"
+  },
+  {
+   "t": "li",
+   "text": "BS Public Health (BSPH)"
+  },
+  {
+   "t": "h4",
+   "text": "ADMISSIONS & TOOLS"
+  },
+  {
+   "t": "li",
+   "text": "Admissions Information & Policy"
+  },
+  {
+   "t": "li",
+   "text": "Academic Degree Programs"
+  },
+  {
+   "t": "li",
+   "text": "MBBS Curriculum Portal"
+  },
+  {
+   "t": "li",
+   "text": "Admission Criteria & Guidelines"
+  },
+  {
+   "t": "li",
+   "text": "Download Prospectus"
+  },
+  {
+   "t": "li",
+   "text": "Faculty Job Application"
+  },
+  {
+   "t": "h4",
+   "text": "DIRECT HELPLINES"
+  },
+  {
+   "t": "p",
+   "text": "Admissions: 051-5139108"
+  },
+  {
+   "t": "p",
+   "text": "Student Affairs: 051-5139109"
+  },
+  {
+   "t": "p",
+   "text": "Finance: 051-5139110"
+  },
+  {
+   "t": "p",
+   "text": "Academic: 051-5139111"
+  },
+  {
+   "t": "p",
+   "text": "Working Hours:"
+  },
+  {
+   "t": "p",
+   "text": "Mon - Fri: 9:00 AM - 5:00 PM"
+  },
+  {
+   "t": "p",
+   "text": "Saturday: 9:00 AM - 2:00 PM"
+  },
+  {
+   "t": "p",
+   "text": "Teaching Hospital: 24/7"
+  },
+  {
+   "t": "p",
+   "text": "© 2026 Prime Medical & Dental College (PMCI) Islamabad. Project under PIHS."
+  },
+  {
+   "t": "button",
+   "text": "Privacy Policy"
+  },
+  {
+   "t": "span",
+   "text": "•"
+  },
+  {
+   "t": "button",
+   "text": "Terms of Service"
+  },
+  {
+   "t": "span",
+   "text": "•"
+  },
+  {
+   "t": "button",
+   "text": "Campus Location"
+  }
+ ],
+ "states": [],
+ "links": [
+  {
+   "text": "051-5139107",
+   "href": "tel:051-5139107"
+  },
+  {
+   "text": "info@pmci.edu.pk",
+   "href": "mailto:info@pmci.edu.pk"
+  },
+  {
+   "text": "LMS",
+   "href": "https://lms.pmci.edu.pk"
+  },
+  {
+   "text": "051-5139107 / 051-5139108",
+   "href": "tel:051-5139107"
+  },
+  {
+   "text": "LMS Portal",
+   "href": "https://lms.pmci.edu.pk"
+  },
+  {
+   "text": "",
+   "href": "tel:051-5139108"
+  },
+  {
+   "text": "",
+   "href": "https://wa.me/923005139108?text=Assalam-o-Alaikum!%20I%20am%20interested%20in%20admission%20at%20Prime%20Medical%20%26%20Dental%20College%20(PMCI)%20Islamabad.%20Please%20provide%20guidance."
+  }
+ ],
+ "media": [
+  "https://pmci.edu.pk/assets/img/logo.png",
+  "https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=1000&q=80"
+ ]
+}

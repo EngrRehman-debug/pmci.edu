@@ -1,0 +1,438 @@
+{
+ "route": "library",
+ "url": "https://pmci.edu.pk/#/library",
+ "title": "Prime Medical & Dental College Islamabad | PMCI Official Portal",
+ "meta": {
+  "description": "Official portal of Prime Medical & Dental College (PMCI) Islamabad. Affiliated with Shaheed Zulfiqar Ali Bhutto Medical University (SZABMU) & Prime Institute of Health Sciences (PIHS). Integrated modular MBBS, BDS, Nursing & Allied Health Sciences.",
+  "h1": [
+   "PRIME MEDICAL & DENTAL COLLEGE",
+   "PMCI Central Digital Medical Library"
+  ]
+ },
+ "text": "051-5139107\ninfo@pmci.edu.pk\nMon-Fri: 9AM - 5PM\nLMS\nGallery\nDownloads\nContact\nResearch Cell\nQEC\nPRIME MEDICAL & DENTAL COLLEGE\nSrinagar Highway, Sector H-15, Islamabad\n•\nProject of PIHS\nINFORMATION HELPLINE\n051-5139107 / 051-5139108\nLMS Portal\nHOME\nABOUT\nPROGRAMS\nLIBRARY\nPOLICY\nADMISSIONS\nHOSPITAL\nAdmissions Info\nACADEMIC KNOWLEDGE HUB\nPMCI Central Digital Medical Library\n\nGateway to Biomedical Knowledge & Digital Health Archives\n\nABOUT THE LIBRARY\nA Sanctuary For Medical Research & Learning\n\nOur Central Medical Library serves as an intellectual hub for undergraduate scholars, faculty, and clinical researchers, housing over 15,000 bound medical volumes, specialized textbooks, and high-speed digital PERN research terminals.\n\nLibrary Opening Hours:\nMonday to Saturday: 8:00 AM – 9:00 PM (Extended hours during examinations)\nLibrary Resources & Digital Portals\n15,000+ Printed Medical Volumes\n\nCurrent editions of international textbooks covering Basic & Clinical Sciences.\n\nHEC PERN Digital Network Access\n\nDirect fiber-optic access to 50,000+ international peer-reviewed medical journals.\n\nHINARI & ScienceDirect Database\n\nFull-text access to WHO HINARI research portal and PubMed Central.\n\nSilent Individual Study Cubicles\n\n150+ acoustically insulated study carrels with dedicated power and Wi-Fi.\n\nComputer Laboratory & Digital Kiosks\n\n40 modern workstations with statistical software (SPSS, EndNote, Medline).\n\nPhotocopying & Printing Station\n\nAffordable document printing, binding, and scientific literature scanning.\n\nLibrary Rules & Membership Policy\nStrict silence must be observed in all reading halls and cubicles.\nValid PMCI Student / Faculty Smart Identity Card is mandatory for entry and book checkout.\nUndergraduate students may borrow up to 3 books concurrently for a period of 14 days.\nFood and beverages (except water bottles) are strictly prohibited inside the main library.\nCHARTERED MEDICAL & HEALTHCARE INSTITUTION\n\nAffiliated with Shaheed Zulfiqar Ali Bhutto Medical University (SZABMU) & Prime Institute of Health Sciences\n\nSZABMU\nPIHS\nHEC\nPNC\nCPSP\nPRIME MEDICAL & DENTAL COLLEGE\n\nSector H-15, Islamabad\n\nA premier healthcare institution of the Prime Institute of Health Sciences (PIHS), dedicated to grooming competent, compassionate doctors, dentists, nurses, and allied health professionals with clinical excellence.\n\nMain Srinagar Highway (Motorway Link Road), Sector H-15, Islamabad\nInquiry: 051-5139107 | Admissions: 051-5139108\ninfo@pmci.edu.pk\nACADEMIC PROGRAMS\nMBBS (Medicine & Surgery)\nBDS (Dental Surgery)\nBS Nursing (Generic 4-Yr)\nDoctor of Physical Therapy (DPT)\nAllied Health Sciences\nBS Public Health (BSPH)\nADMISSIONS & TOOLS\nAdmissions Information & Policy\nAcademic Degree Programs\nMBBS Curriculum Portal\nAdmission Criteria & Guidelines\nDownload Prospectus\nFaculty Job Application\nDIRECT HELPLINES\n\nAdmissions: 051-5139108\n\nStudent Affairs: 051-5139109\n\nFinance: 051-5139110\n\nAcademic: 051-5139111\n\nWorking Hours:\n\nMon - Fri: 9:00 AM - 5:00 PM\n\nSaturday: 9:00 AM - 2:00 PM\n\nTeaching Hospital: 24/7\n\n© 2026 Prime Medical & Dental College (PMCI) Islamabad. Project under PIHS.\n\nPrivacy Policy\n•\nTerms of Service\n•\nCampus Location",
+ "blocks": [
+  {
+   "t": "a",
+   "text": "051-5139107",
+   "href": "tel:051-5139107"
+  },
+  {
+   "t": "a",
+   "text": "info@pmci.edu.pk",
+   "href": "mailto:info@pmci.edu.pk"
+  },
+  {
+   "t": "span",
+   "text": "Mon-Fri: 9AM - 5PM"
+  },
+  {
+   "t": "a",
+   "text": "LMS",
+   "href": "https://lms.pmci.edu.pk"
+  },
+  {
+   "t": "button",
+   "text": "Gallery"
+  },
+  {
+   "t": "button",
+   "text": "Downloads"
+  },
+  {
+   "t": "button",
+   "text": "Contact"
+  },
+  {
+   "t": "button",
+   "text": "Research Cell"
+  },
+  {
+   "t": "button",
+   "text": "QEC"
+  },
+  {
+   "t": "img",
+   "src": "https://pmci.edu.pk/assets/img/logo.png",
+   "alt": "Prime Medical & Dental College Islamabad"
+  },
+  {
+   "t": "h1",
+   "text": "PRIME MEDICAL & DENTAL COLLEGE"
+  },
+  {
+   "t": "span",
+   "text": "Srinagar Highway, Sector H-15, Islamabad"
+  },
+  {
+   "t": "span",
+   "text": "•"
+  },
+  {
+   "t": "span",
+   "text": "Project of PIHS"
+  },
+  {
+   "t": "span",
+   "text": "INFORMATION HELPLINE"
+  },
+  {
+   "t": "a",
+   "text": "051-5139107 / 051-5139108",
+   "href": "tel:051-5139107"
+  },
+  {
+   "t": "a",
+   "text": "LMS Portal",
+   "href": "https://lms.pmci.edu.pk"
+  },
+  {
+   "t": "button",
+   "text": "HOME"
+  },
+  {
+   "t": "button",
+   "text": "ABOUT"
+  },
+  {
+   "t": "button",
+   "text": "PROGRAMS"
+  },
+  {
+   "t": "button",
+   "text": "LIBRARY"
+  },
+  {
+   "t": "button",
+   "text": "POLICY"
+  },
+  {
+   "t": "button",
+   "text": "ADMISSIONS"
+  },
+  {
+   "t": "button",
+   "text": "HOSPITAL"
+  },
+  {
+   "t": "button",
+   "text": "Admissions Info"
+  },
+  {
+   "t": "span",
+   "text": "ACADEMIC KNOWLEDGE HUB"
+  },
+  {
+   "t": "h1",
+   "text": "PMCI Central Digital Medical Library"
+  },
+  {
+   "t": "p",
+   "text": "Gateway to Biomedical Knowledge & Digital Health Archives"
+  },
+  {
+   "t": "span",
+   "text": "ABOUT THE LIBRARY"
+  },
+  {
+   "t": "h2",
+   "text": "A Sanctuary For Medical Research & Learning"
+  },
+  {
+   "t": "p",
+   "text": "Our Central Medical Library serves as an intellectual hub for undergraduate scholars, faculty, and clinical researchers, housing over 15,000 bound medical volumes, specialized textbooks, and high-speed digital PERN research terminals."
+  },
+  {
+   "t": "strong",
+   "text": "Library Opening Hours:"
+  },
+  {
+   "t": "span",
+   "text": "Monday to Saturday: 8:00 AM – 9:00 PM (Extended hours during examinations)"
+  },
+  {
+   "t": "img",
+   "src": "https://images.unsplash.com/photo-1521587760476-6c12a4b040da?auto=format&fit=crop&w=800&q=80",
+   "alt": "PMCI Central Digital Library"
+  },
+  {
+   "t": "h3",
+   "text": "Library Resources & Digital Portals"
+  },
+  {
+   "t": "h4",
+   "text": "15,000+ Printed Medical Volumes"
+  },
+  {
+   "t": "p",
+   "text": "Current editions of international textbooks covering Basic & Clinical Sciences."
+  },
+  {
+   "t": "h4",
+   "text": "HEC PERN Digital Network Access"
+  },
+  {
+   "t": "p",
+   "text": "Direct fiber-optic access to 50,000+ international peer-reviewed medical journals."
+  },
+  {
+   "t": "h4",
+   "text": "HINARI & ScienceDirect Database"
+  },
+  {
+   "t": "p",
+   "text": "Full-text access to WHO HINARI research portal and PubMed Central."
+  },
+  {
+   "t": "h4",
+   "text": "Silent Individual Study Cubicles"
+  },
+  {
+   "t": "p",
+   "text": "150+ acoustically insulated study carrels with dedicated power and Wi-Fi."
+  },
+  {
+   "t": "h4",
+   "text": "Computer Laboratory & Digital Kiosks"
+  },
+  {
+   "t": "p",
+   "text": "40 modern workstations with statistical software (SPSS, EndNote, Medline)."
+  },
+  {
+   "t": "h4",
+   "text": "Photocopying & Printing Station"
+  },
+  {
+   "t": "p",
+   "text": "Affordable document printing, binding, and scientific literature scanning."
+  },
+  {
+   "t": "h3",
+   "text": "Library Rules & Membership Policy"
+  },
+  {
+   "t": "span",
+   "text": "Strict silence must be observed in all reading halls and cubicles."
+  },
+  {
+   "t": "span",
+   "text": "Valid PMCI Student / Faculty Smart Identity Card is mandatory for entry and book checkout."
+  },
+  {
+   "t": "span",
+   "text": "Undergraduate students may borrow up to 3 books concurrently for a period of 14 days."
+  },
+  {
+   "t": "span",
+   "text": "Food and beverages (except water bottles) are strictly prohibited inside the main library."
+  },
+  {
+   "t": "h4",
+   "text": "CHARTERED MEDICAL & HEALTHCARE INSTITUTION"
+  },
+  {
+   "t": "p",
+   "text": "Affiliated with Shaheed Zulfiqar Ali Bhutto Medical University (SZABMU) & Prime Institute of Health Sciences"
+  },
+  {
+   "t": "span",
+   "text": "SZABMU"
+  },
+  {
+   "t": "span",
+   "text": "PIHS"
+  },
+  {
+   "t": "span",
+   "text": "HEC"
+  },
+  {
+   "t": "span",
+   "text": "PNC"
+  },
+  {
+   "t": "span",
+   "text": "CPSP"
+  },
+  {
+   "t": "img",
+   "src": "https://pmci.edu.pk/assets/img/logo.png",
+   "alt": "Prime Medical & Dental College"
+  },
+  {
+   "t": "span",
+   "text": "PRIME MEDICAL & DENTAL COLLEGE"
+  },
+  {
+   "t": "p",
+   "text": "Sector H-15, Islamabad"
+  },
+  {
+   "t": "p",
+   "text": "A premier healthcare institution of the Prime Institute of Health Sciences (PIHS), dedicated to grooming competent, compassionate doctors, dentists, nurses, and allied health professionals with clinical excellence."
+  },
+  {
+   "t": "span",
+   "text": "Main Srinagar Highway (Motorway Link Road), Sector H-15, Islamabad"
+  },
+  {
+   "t": "span",
+   "text": "Inquiry: 051-5139107 | Admissions: 051-5139108"
+  },
+  {
+   "t": "span",
+   "text": "info@pmci.edu.pk"
+  },
+  {
+   "t": "h4",
+   "text": "ACADEMIC PROGRAMS"
+  },
+  {
+   "t": "li",
+   "text": "MBBS (Medicine & Surgery)"
+  },
+  {
+   "t": "li",
+   "text": "BDS (Dental Surgery)"
+  },
+  {
+   "t": "li",
+   "text": "BS Nursing (Generic 4-Yr)"
+  },
+  {
+   "t": "li",
+   "text": "Doctor of Physical Therapy (DPT)"
+  },
+  {
+   "t": "li",
+   "text": "Allied Health Sciences"
+  },
+  {
+   "t": "li",
+   "text": "BS Public Health (BSPH)"
+  },
+  {
+   "t": "h4",
+   "text": "ADMISSIONS & TOOLS"
+  },
+  {
+   "t": "li",
+   "text": "Admissions Information & Policy"
+  },
+  {
+   "t": "li",
+   "text": "Academic Degree Programs"
+  },
+  {
+   "t": "li",
+   "text": "MBBS Curriculum Portal"
+  },
+  {
+   "t": "li",
+   "text": "Admission Criteria & Guidelines"
+  },
+  {
+   "t": "li",
+   "text": "Download Prospectus"
+  },
+  {
+   "t": "li",
+   "text": "Faculty Job Application"
+  },
+  {
+   "t": "h4",
+   "text": "DIRECT HELPLINES"
+  },
+  {
+   "t": "p",
+   "text": "Admissions: 051-5139108"
+  },
+  {
+   "t": "p",
+   "text": "Student Affairs: 051-5139109"
+  },
+  {
+   "t": "p",
+   "text": "Finance: 051-5139110"
+  },
+  {
+   "t": "p",
+   "text": "Academic: 051-5139111"
+  },
+  {
+   "t": "p",
+   "text": "Working Hours:"
+  },
+  {
+   "t": "p",
+   "text": "Mon - Fri: 9:00 AM - 5:00 PM"
+  },
+  {
+   "t": "p",
+   "text": "Saturday: 9:00 AM - 2:00 PM"
+  },
+  {
+   "t": "p",
+   "text": "Teaching Hospital: 24/7"
+  },
+  {
+   "t": "p",
+   "text": "© 2026 Prime Medical & Dental College (PMCI) Islamabad. Project under PIHS."
+  },
+  {
+   "t": "button",
+   "text": "Privacy Policy"
+  },
+  {
+   "t": "span",
+   "text": "•"
+  },
+  {
+   "t": "button",
+   "text": "Terms of Service"
+  },
+  {
+   "t": "span",
+   "text": "•"
+  },
+  {
+   "t": "button",
+   "text": "Campus Location"
+  }
+ ],
+ "states": [],
+ "links": [
+  {
+   "text": "051-5139107",
+   "href": "tel:051-5139107"
+  },
+  {
+   "text": "info@pmci.edu.pk",
+   "href": "mailto:info@pmci.edu.pk"
+  },
+  {
+   "text": "LMS",
+   "href": "https://lms.pmci.edu.pk"
+  },
+  {
+   "text": "051-5139107 / 051-5139108",
+   "href": "tel:051-5139107"
+  },
+  {
+   "text": "LMS Portal",
+   "href": "https://lms.pmci.edu.pk"
+  },
+  {
+   "text": "",
+   "href": "tel:051-5139108"
+  },
+  {
+   "text": "",
+   "href": "https://wa.me/923005139108?text=Assalam-o-Alaikum!%20I%20am%20interested%20in%20admission%20at%20Prime%20Medical%20%26%20Dental%20College%20(PMCI)%20Islamabad.%20Please%20provide%20guidance."
+  }
+ ],
+ "media": [
+  "https://pmci.edu.pk/assets/img/logo.png",
+  "https://images.unsplash.com/photo-1521587760476-6c12a4b040da?auto=format&fit=crop&w=800&q=80"
+ ]
+}

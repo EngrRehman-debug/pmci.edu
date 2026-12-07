@@ -1,0 +1,426 @@
+{
+ "route": "mission",
+ "url": "https://pmci.edu.pk/#/mission",
+ "title": "Prime Medical & Dental College Islamabad | PMCI Official Portal",
+ "meta": {
+  "description": "Official portal of Prime Medical & Dental College (PMCI) Islamabad. Affiliated with Shaheed Zulfiqar Ali Bhutto Medical University (SZABMU) & Prime Institute of Health Sciences (PIHS). Integrated modular MBBS, BDS, Nursing & Allied Health Sciences.",
+  "h1": [
+   "PRIME MEDICAL & DENTAL COLLEGE",
+   "About Prime Medical & Dental College"
+  ]
+ },
+ "text": "051-5139107\ninfo@pmci.edu.pk\nMon-Fri: 9AM - 5PM\nLMS\nGallery\nDownloads\nContact\nResearch Cell\nQEC\nPRIME MEDICAL & DENTAL COLLEGE\nSrinagar Highway, Sector H-15, Islamabad\n•\nProject of PIHS\nINFORMATION HELPLINE\n051-5139107 / 051-5139108\nLMS Portal\nHOME\nABOUT\nPROGRAMS\nLIBRARY\nPOLICY\nADMISSIONS\nHOSPITAL\nAdmissions Info\nEXCELLENCE, INNOVATION & COMPASSION\nAbout Prime Medical & Dental College\n\nMain Srinagar Highway, Sector H-15, Islamabad · Project of Prime Institute of Health Sciences (PIHS)\n\nAbout PMCI\nOur Mission\nOur Vision\nPrincipal Message\nOUR COMMITMENT\nOfficial Mission Statement\n\n\"College seeks to play a distinguished educational, training, research, and health role and provide the community with physicians having Islamic and human values, competent and capable of continuous self-learning, providing high quality health care, follow-up specialized training, engaged in scientific research and interaction with the local and international community.\"\n\nTHREE MISSION PILLARS\nEducational Excellence\n\nDistinguished educational programs that prepare competent physicians with Islamic and human values.\n\nResearch & Training\n\nAdvanced training and scientific research engagement with local and international healthcare communities.\n\nQuality Healthcare\n\nProviding high-quality health care and specialized training for continuous professional development.\n\nCORE VALUES\nIslamic & Human Values\n\nPhysicians grounded in Islamic compassion, dignity, and human empathy.\n\nContinuous Self-Learning\n\nCapable of independent critical thinking, research, and lifelong medical education.\n\nCommunity Focus\n\nServing underserved communities with dedication, clinical equity, and altruism.\n\nCHARTERED MEDICAL & HEALTHCARE INSTITUTION\n\nAffiliated with Shaheed Zulfiqar Ali Bhutto Medical University (SZABMU) & Prime Institute of Health Sciences\n\nSZABMU\nPIHS\nHEC\nPNC\nCPSP\nPRIME MEDICAL & DENTAL COLLEGE\n\nSector H-15, Islamabad\n\nA premier healthcare institution of the Prime Institute of Health Sciences (PIHS), dedicated to grooming competent, compassionate doctors, dentists, nurses, and allied health professionals with clinical excellence.\n\nMain Srinagar Highway (Motorway Link Road), Sector H-15, Islamabad\nInquiry: 051-5139107 | Admissions: 051-5139108\ninfo@pmci.edu.pk\nACADEMIC PROGRAMS\nMBBS (Medicine & Surgery)\nBDS (Dental Surgery)\nBS Nursing (Generic 4-Yr)\nDoctor of Physical Therapy (DPT)\nAllied Health Sciences\nBS Public Health (BSPH)\nADMISSIONS & TOOLS\nAdmissions Information & Policy\nAcademic Degree Programs\nMBBS Curriculum Portal\nAdmission Criteria & Guidelines\nDownload Prospectus\nFaculty Job Application\nDIRECT HELPLINES\n\nAdmissions: 051-5139108\n\nStudent Affairs: 051-5139109\n\nFinance: 051-5139110\n\nAcademic: 051-5139111\n\nWorking Hours:\n\nMon - Fri: 9:00 AM - 5:00 PM\n\nSaturday: 9:00 AM - 2:00 PM\n\nTeaching Hospital: 24/7\n\n© 2026 Prime Medical & Dental College (PMCI) Islamabad. Project under PIHS.\n\nPrivacy Policy\n•\nTerms of Service\n•\nCampus Location",
+ "blocks": [
+  {
+   "t": "a",
+   "text": "051-5139107",
+   "href": "tel:051-5139107"
+  },
+  {
+   "t": "a",
+   "text": "info@pmci.edu.pk",
+   "href": "mailto:info@pmci.edu.pk"
+  },
+  {
+   "t": "span",
+   "text": "Mon-Fri: 9AM - 5PM"
+  },
+  {
+   "t": "a",
+   "text": "LMS",
+   "href": "https://lms.pmci.edu.pk"
+  },
+  {
+   "t": "button",
+   "text": "Gallery"
+  },
+  {
+   "t": "button",
+   "text": "Downloads"
+  },
+  {
+   "t": "button",
+   "text": "Contact"
+  },
+  {
+   "t": "button",
+   "text": "Research Cell"
+  },
+  {
+   "t": "button",
+   "text": "QEC"
+  },
+  {
+   "t": "img",
+   "src": "https://pmci.edu.pk/assets/img/logo.png",
+   "alt": "Prime Medical & Dental College Islamabad"
+  },
+  {
+   "t": "h1",
+   "text": "PRIME MEDICAL & DENTAL COLLEGE"
+  },
+  {
+   "t": "span",
+   "text": "Srinagar Highway, Sector H-15, Islamabad"
+  },
+  {
+   "t": "span",
+   "text": "•"
+  },
+  {
+   "t": "span",
+   "text": "Project of PIHS"
+  },
+  {
+   "t": "span",
+   "text": "INFORMATION HELPLINE"
+  },
+  {
+   "t": "a",
+   "text": "051-5139107 / 051-5139108",
+   "href": "tel:051-5139107"
+  },
+  {
+   "t": "a",
+   "text": "LMS Portal",
+   "href": "https://lms.pmci.edu.pk"
+  },
+  {
+   "t": "button",
+   "text": "HOME"
+  },
+  {
+   "t": "button",
+   "text": "ABOUT"
+  },
+  {
+   "t": "button",
+   "text": "PROGRAMS"
+  },
+  {
+   "t": "button",
+   "text": "LIBRARY"
+  },
+  {
+   "t": "button",
+   "text": "POLICY"
+  },
+  {
+   "t": "button",
+   "text": "ADMISSIONS"
+  },
+  {
+   "t": "button",
+   "text": "HOSPITAL"
+  },
+  {
+   "t": "button",
+   "text": "Admissions Info"
+  },
+  {
+   "t": "span",
+   "text": "EXCELLENCE, INNOVATION & COMPASSION"
+  },
+  {
+   "t": "h1",
+   "text": "About Prime Medical & Dental College"
+  },
+  {
+   "t": "p",
+   "text": "Main Srinagar Highway, Sector H-15, Islamabad · Project of Prime Institute of Health Sciences (PIHS)"
+  },
+  {
+   "t": "button",
+   "text": "About PMCI"
+  },
+  {
+   "t": "button",
+   "text": "Our Mission"
+  },
+  {
+   "t": "button",
+   "text": "Our Vision"
+  },
+  {
+   "t": "button",
+   "text": "Principal Message"
+  },
+  {
+   "t": "span",
+   "text": "OUR COMMITMENT"
+  },
+  {
+   "t": "h2",
+   "text": "Official Mission Statement"
+  },
+  {
+   "t": "p",
+   "text": "\"College seeks to play a distinguished educational, training, research, and health role and provide the community with physicians having Islamic and human values, competent and capable of continuous self-learning, providing high quality health care, follow-up specialized training, engaged in scientific research and interaction with the local and international community.\""
+  },
+  {
+   "t": "h3",
+   "text": "THREE MISSION PILLARS"
+  },
+  {
+   "t": "h4",
+   "text": "Educational Excellence"
+  },
+  {
+   "t": "p",
+   "text": "Distinguished educational programs that prepare competent physicians with Islamic and human values."
+  },
+  {
+   "t": "h4",
+   "text": "Research & Training"
+  },
+  {
+   "t": "p",
+   "text": "Advanced training and scientific research engagement with local and international healthcare communities."
+  },
+  {
+   "t": "h4",
+   "text": "Quality Healthcare"
+  },
+  {
+   "t": "p",
+   "text": "Providing high-quality health care and specialized training for continuous professional development."
+  },
+  {
+   "t": "h3",
+   "text": "CORE VALUES"
+  },
+  {
+   "t": "h4",
+   "text": "Islamic & Human Values"
+  },
+  {
+   "t": "p",
+   "text": "Physicians grounded in Islamic compassion, dignity, and human empathy."
+  },
+  {
+   "t": "h4",
+   "text": "Continuous Self-Learning"
+  },
+  {
+   "t": "p",
+   "text": "Capable of independent critical thinking, research, and lifelong medical education."
+  },
+  {
+   "t": "h4",
+   "text": "Community Focus"
+  },
+  {
+   "t": "p",
+   "text": "Serving underserved communities with dedication, clinical equity, and altruism."
+  },
+  {
+   "t": "h4",
+   "text": "CHARTERED MEDICAL & HEALTHCARE INSTITUTION"
+  },
+  {
+   "t": "p",
+   "text": "Affiliated with Shaheed Zulfiqar Ali Bhutto Medical University (SZABMU) & Prime Institute of Health Sciences"
+  },
+  {
+   "t": "span",
+   "text": "SZABMU"
+  },
+  {
+   "t": "span",
+   "text": "PIHS"
+  },
+  {
+   "t": "span",
+   "text": "HEC"
+  },
+  {
+   "t": "span",
+   "text": "PNC"
+  },
+  {
+   "t": "span",
+   "text": "CPSP"
+  },
+  {
+   "t": "img",
+   "src": "https://pmci.edu.pk/assets/img/logo.png",
+   "alt": "Prime Medical & Dental College"
+  },
+  {
+   "t": "span",
+   "text": "PRIME MEDICAL & DENTAL COLLEGE"
+  },
+  {
+   "t": "p",
+   "text": "Sector H-15, Islamabad"
+  },
+  {
+   "t": "p",
+   "text": "A premier healthcare institution of the Prime Institute of Health Sciences (PIHS), dedicated to grooming competent, compassionate doctors, dentists, nurses, and allied health professionals with clinical excellence."
+  },
+  {
+   "t": "span",
+   "text": "Main Srinagar Highway (Motorway Link Road), Sector H-15, Islamabad"
+  },
+  {
+   "t": "span",
+   "text": "Inquiry: 051-5139107 | Admissions: 051-5139108"
+  },
+  {
+   "t": "span",
+   "text": "info@pmci.edu.pk"
+  },
+  {
+   "t": "h4",
+   "text": "ACADEMIC PROGRAMS"
+  },
+  {
+   "t": "li",
+   "text": "MBBS (Medicine & Surgery)"
+  },
+  {
+   "t": "li",
+   "text": "BDS (Dental Surgery)"
+  },
+  {
+   "t": "li",
+   "text": "BS Nursing (Generic 4-Yr)"
+  },
+  {
+   "t": "li",
+   "text": "Doctor of Physical Therapy (DPT)"
+  },
+  {
+   "t": "li",
+   "text": "Allied Health Sciences"
+  },
+  {
+   "t": "li",
+   "text": "BS Public Health (BSPH)"
+  },
+  {
+   "t": "h4",
+   "text": "ADMISSIONS & TOOLS"
+  },
+  {
+   "t": "li",
+   "text": "Admissions Information & Policy"
+  },
+  {
+   "t": "li",
+   "text": "Academic Degree Programs"
+  },
+  {
+   "t": "li",
+   "text": "MBBS Curriculum Portal"
+  },
+  {
+   "t": "li",
+   "text": "Admission Criteria & Guidelines"
+  },
+  {
+   "t": "li",
+   "text": "Download Prospectus"
+  },
+  {
+   "t": "li",
+   "text": "Faculty Job Application"
+  },
+  {
+   "t": "h4",
+   "text": "DIRECT HELPLINES"
+  },
+  {
+   "t": "p",
+   "text": "Admissions: 051-5139108"
+  },
+  {
+   "t": "p",
+   "text": "Student Affairs: 051-5139109"
+  },
+  {
+   "t": "p",
+   "text": "Finance: 051-5139110"
+  },
+  {
+   "t": "p",
+   "text": "Academic: 051-5139111"
+  },
+  {
+   "t": "p",
+   "text": "Working Hours:"
+  },
+  {
+   "t": "p",
+   "text": "Mon - Fri: 9:00 AM - 5:00 PM"
+  },
+  {
+   "t": "p",
+   "text": "Saturday: 9:00 AM - 2:00 PM"
+  },
+  {
+   "t": "p",
+   "text": "Teaching Hospital: 24/7"
+  },
+  {
+   "t": "p",
+   "text": "© 2026 Prime Medical & Dental College (PMCI) Islamabad. Project under PIHS."
+  },
+  {
+   "t": "button",
+   "text": "Privacy Policy"
+  },
+  {
+   "t": "span",
+   "text": "•"
+  },
+  {
+   "t": "button",
+   "text": "Terms of Service"
+  },
+  {
+   "t": "span",
+   "text": "•"
+  },
+  {
+   "t": "button",
+   "text": "Campus Location"
+  }
+ ],
+ "states": [],
+ "links": [
+  {
+   "text": "051-5139107",
+   "href": "tel:051-5139107"
+  },
+  {
+   "text": "info@pmci.edu.pk",
+   "href": "mailto:info@pmci.edu.pk"
+  },
+  {
+   "text": "LMS",
+   "href": "https://lms.pmci.edu.pk"
+  },
+  {
+   "text": "051-5139107 / 051-5139108",
+   "href": "tel:051-5139107"
+  },
+  {
+   "text": "LMS Portal",
+   "href": "https://lms.pmci.edu.pk"
+  },
+  {
+   "text": "",
+   "href": "tel:051-5139108"
+  },
+  {
+   "text": "",
+   "href": "https://wa.me/923005139108?text=Assalam-o-Alaikum!%20I%20am%20interested%20in%20admission%20at%20Prime%20Medical%20%26%20Dental%20College%20(PMCI)%20Islamabad.%20Please%20provide%20guidance."
+  }
+ ],
+ "media": [
+  "https://pmci.edu.pk/assets/img/logo.png",
+  "https://pmci.edu.pk/assets/img/about.jpg",
+  "https://pmci.edu.pk/assets/img/farman.png"
+ ]
+}
