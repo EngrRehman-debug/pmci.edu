@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
+import { Fragment } from "react";
 import { notFound } from "next/navigation";
 import { getCollection, getItem, getPage, getSlugs } from "@/lib/content";
-import { Chip, DetailTitle } from "@/components/page-parts";
+import { Chip } from "@/components/page-parts";
 import { Reveal } from "@/components/motion";
-import { ArrowButton, Square } from "@/components/ui";
+import { ArrowButton } from "@/components/ui";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -16,21 +17,24 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return { title: item?.title ?? "Career" };
 }
 
+const Line = () => <div className="h-px w-full bg-line" />;
+
 export default async function CareerDetail({ params }: Props) {
   const { slug } = await params;
   const [item, d, page] = await Promise.all([getItem("careers", slug), getCollection("careerDetailDefaults"), getPage("career")]);
   if (!item) notFound();
   const det = page.detail;
   return (
-    <>
-      <DetailTitle className="max-w-[700px]">
-        <h1 className="t-h1 text-brand capitalize">{det.title}</h1>
-        <p className="t-body">{det.text}</p>
-      </DetailTitle>
-      <section className="section-x pb-[120px] max-md:pb-[80px]">
-        <Reveal delay={0.2} className="mx-auto flex w-full max-w-[900px] flex-col gap-[40px]">
-          <div className="flex flex-col gap-[20px]">
-            <h3 className="t-h2 text-brand capitalize">{item.title}</h3>
+    <section className="section-x pt-[200px] pb-[120px] max-lg:pt-[160px] max-md:pt-[130px] max-md:pb-[80px]">
+      <div className="container-x flex flex-col gap-[120px] max-lg:gap-[80px] max-md:gap-[50px]">
+        <Reveal delay={0.2} className="flex flex-col items-center gap-[16px] text-center">
+          <h1 className="t-h1 text-brand">{det.title}</h1>
+          <p className="t-body w-[692px] max-w-full">{det.text}</p>
+        </Reveal>
+
+        <Reveal delay={0.2} className="flex flex-col gap-[40px] max-md:gap-[30px]">
+          <div className="flex flex-col gap-[16px]">
+            <h3 className="t-h2 text-brand">{item.title}</h3>
             <div className="flex flex-wrap gap-[10px]">
               <Chip>{item.type}</Chip>
               <Chip>{item.experience}</Chip>
@@ -39,27 +43,27 @@ export default async function CareerDetail({ params }: Props) {
             <p className="t-body">{item.text}</p>
           </div>
           {d.sections.map((s) => (
-            <div key={s.title} className="flex flex-col gap-[20px] border-t border-line pt-[40px]">
-              <h4 className="t-h4 text-brand">{s.title}</h4>
-              <ul className="flex flex-col gap-[14px]">
-                {s.items.map((it) => (
-                  <li key={it} className="flex items-start gap-[10px] t-body">
-                    <Square />
-                    <span className="-mt-[6px]">{it}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
+            <Fragment key={s.title}>
+              <Line />
+              <div className="flex flex-col">
+                <h4 className="t-h4 pb-[38.4px] text-brand capitalize max-md:pb-[24px]">{s.title}</h4>
+                <ul className="t-body list-disc pl-[19.6px]">
+                  {s.items.map((it) => (
+                    <li key={it}>{it}</li>
+                  ))}
+                </ul>
+              </div>
+            </Fragment>
           ))}
-          <div className="flex flex-col gap-[30px] border-t border-line pt-[40px]">
-            <h4 className="t-h4 text-brand">{det.fitTitle}</h4>
-            <div className="flex flex-wrap gap-[20px]">
+          <div className="flex flex-col gap-[40px] max-md:gap-[30px]">
+            <h4 className="t-h4 text-brand capitalize">{det.fitTitle}</h4>
+            <div className="flex flex-wrap gap-[10px]">
               <ArrowButton href={det.joinButton.href} label={det.joinButton.label} variant="dark" />
               <ArrowButton href={det.moreButton.href} label={det.moreButton.label} />
             </div>
           </div>
         </Reveal>
-      </section>
-    </>
+      </div>
+    </section>
   );
 }

@@ -4,7 +4,7 @@ import { Chevron } from "./icons";
 
 function Field({ label, children, className }: { label: string; children: ReactNode; className?: string }) {
   return (
-    <label className={cx("flex min-w-0 flex-1 flex-col gap-[20px]", className)}>
+    <label className={cx("flex min-w-0 flex-1 flex-col gap-[20px] max-md:gap-[16px]", className)}>
       <span className="text-[18px] leading-[18px] font-medium text-brand">{label}</span>
       {children}
     </label>
@@ -42,7 +42,7 @@ export function TextAreaField({ label, name, placeholder }: { label: string; nam
   return (
     <Field label={label}>
       <div className={cx("flex", underline)}>
-        <textarea name={name} placeholder={placeholder} className="h-[150px] w-full resize-none bg-transparent pb-[14px] text-[16px] text-brand" />
+        <textarea name={name} placeholder={placeholder} className="h-[150px] w-full resize-none max-xl:h-[120px] max-md:h-[100px] bg-transparent pb-[14px] text-[16px] text-brand" />
       </div>
     </Field>
   );
@@ -76,7 +76,7 @@ export function AdmissionForm({
   return (
     <form
       action="#"
-      className={cx("flex w-full flex-col gap-[40px] bg-white", card && "rounded-[10px] p-[40px] max-md:p-[24px]")}
+      className={cx("flex w-full flex-col gap-[40px] bg-white max-md:gap-[20px]", card && "rounded-[10px] p-[40px] max-xl:p-[28px] max-md:p-[20px]")}
     >
       <div className="flex gap-[20px] max-md:flex-col">
         <TextField label="First Name" name="first-name" placeholder="Jane Smith" />

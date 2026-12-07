@@ -26,7 +26,7 @@ export default async function ContactPage() {
           <p className="t-body max-w-[640px] !text-white opacity-70">{page.hero.text}</p>
         </Reveal>
       </section>
-      <section className="section-x pt-[120px] pb-[60px] max-md:pt-[80px] max-md:pb-[40px]">
+      <section className="section-x sec-pt half-pb">
         <div className="container-x flex justify-between max-lg:flex-col max-lg:gap-[40px]">
           <Reveal delay={0.2} className="relative h-[500px] w-[430px] shrink-0 overflow-hidden rounded-[10px] max-lg:w-full max-md:h-[320px]">
             <Img src={page.image} alt="" className="absolute inset-0 h-full w-full object-cover" />
@@ -36,7 +36,7 @@ export default async function ContactPage() {
           </Reveal>
         </div>
       </section>
-      <section className="section-x pt-[60px] pb-[120px] max-md:pt-[40px] max-md:pb-[80px]">
+      <section className="section-x half-pt sec-pb">
         <Reveal delay={0.2} className="container-x flex flex-col gap-[20px]">
           <iframe src={c.mapEmbed} title="Map" loading="lazy" className="h-[701px] w-full rounded-[10px] border-0 max-lg:h-[480px] max-md:h-[320px]" />
           <div className="grid grid-cols-4 gap-[12px] max-lg:grid-cols-2 max-md:grid-cols-1">

@@ -4,7 +4,7 @@ import { Dot, Img, cx } from "./ui";
 
 export function TeamCard({ m }: { m: TeamMember }) {
   return (
-    <Link href={`/team/${m.slug}`} className="hairline card-shadow group flex flex-col gap-[30px] rounded-[10px] bg-white p-[30px]">
+    <Link href={`/team/${m.slug}`} className="hairline card-shadow group flex flex-col gap-[30px] rounded-[10px] bg-white p-[30px] max-xl:gap-[20px] max-xl:p-[20px]">
       <div className="relative aspect-square w-full overflow-hidden rounded-[10px]">
         <Img src={m.image} alt={m.name} className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
       </div>
@@ -21,7 +21,7 @@ export function TeamCard({ m }: { m: TeamMember }) {
 
 export function EventCard({ e }: { e: EventItem }) {
   return (
-    <Link href={`/event/${e.slug}`} className="group flex flex-col gap-[30px]">
+    <Link href={`/event/${e.slug}`} className="group flex flex-col gap-[30px] max-xl:gap-[20px]">
       <div className="relative aspect-square w-full overflow-hidden rounded-[10px]">
         <Img src={e.image} alt={e.title} className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
         <div className="absolute top-[20px] right-[20px] flex w-[75px] flex-col items-center rounded-[8px] bg-white px-[20px] py-[14px]">
@@ -43,8 +43,8 @@ export function EventCard({ e }: { e: EventItem }) {
 
 export function BlogCard({ p, tall }: { p: BlogPost; tall?: boolean }) {
   return (
-    <Link href={`/blog/${p.slug}`} className="group flex flex-col gap-[30px]">
-      <div className={cx("relative w-full overflow-hidden rounded-[10px] max-md:h-[240px]", tall ? "h-[400px] max-lg:h-[300px]" : "h-[300px]")}>
+    <Link href={`/blog/${p.slug}`} className="group flex flex-col gap-[30px] max-xl:gap-[20px]">
+      <div className={cx("relative w-full overflow-hidden rounded-[10px] max-md:h-[240px]", tall ? "h-[400px] max-xl:h-[329px]" : "h-[300px] max-xl:h-[329px]")}>
         <Img src={p.image} alt={p.title} className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
         <span
           className="hairline absolute top-[16px] right-[16px] rounded-[6px] bg-brand/[0.01] px-[12px] py-[8px] text-[14px] leading-[14px] text-white capitalize backdrop-blur-[20px]"

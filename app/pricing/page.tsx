@@ -13,7 +13,7 @@ export default async function PricingPage() {
   const cmp = page.compare;
   return (
     <>
-      <section className="section-x pt-[200px] pb-[60px] max-lg:pt-[160px] max-md:pt-[130px] max-md:pb-[40px]">
+      <section className="section-x hero-pt half-pb">
         <div className="container-x flex flex-col items-center gap-[120px] max-md:gap-[50px]">
           <Reveal delay={0.2} as="h1" className="t-h1 w-[1000px] max-w-full text-center !tracking-[-0.02em]">
             {page.titleParts.map((p, i) => (
@@ -27,8 +27,8 @@ export default async function PricingPage() {
           </Reveal>
         </div>
       </section>
-      <section className="section-x pt-[60px] pb-[120px] max-md:pt-[40px] max-md:pb-[80px]">
-        <div className="container-x flex flex-col gap-[80px] max-md:gap-[48px]">
+      <section className="section-x half-pt sec-pb">
+        <div className="container-x flex flex-col sec-gap">
           <Reveal delay={0.2} className="mx-auto flex w-[630px] max-w-full flex-col items-center gap-[20px] text-center">
             <SectionLabel>{cmp.label}</SectionLabel>
             <h3 className="t-h2 text-brand">{cmp.title}</h3>

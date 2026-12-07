@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { fill, getCollection, getItem, getPage, getSite, getSlugs } from "@/lib/content";
-import { DetailTitle } from "@/components/page-parts";
 import { Reveal } from "@/components/motion";
 import { SocialIcons } from "@/components/cards";
 import { Img } from "@/components/ui";
@@ -23,46 +22,44 @@ export default async function TeamDetail({ params }: Props) {
   if (!m) notFound();
   const v = { name: m.name };
   const rows = [
-    ["Responsibility", d.responsibility],
-    ["Experience", d.experienceYears],
-    ["Email", d.email],
+    { k: d.labels.responsibility, val: d.responsibility },
+    { k: d.labels.experience, val: d.experienceYears },
+    { k: d.labels.email, val: d.email, accent: true },
   ];
   return (
-    <>
-      <DetailTitle className="max-w-[700px]">
-        <h1 className="t-h1 text-brand capitalize">{page.detail.title}</h1>
-        <p className="t-body">{page.detail.text}</p>
-      </DetailTitle>
-      <section className="section-x pb-[120px] max-md:pb-[80px]">
-        <div className="container-x flex max-lg:flex-col max-lg:gap-[50px]">
-          <Reveal delay={0.2} className="relative aspect-square w-[550px] shrink-0 overflow-hidden rounded-[10px] max-lg:w-full">
+    <section className="section-x pt-[200px] pb-[120px] max-lg:pt-[160px] max-lg:pb-[100px] max-md:pt-[130px] max-md:pb-[80px]">
+      <div className="container-x flex flex-col gap-[120px] max-lg:gap-[80px] max-md:gap-[50px]">
+        <Reveal delay={0.2} className="mx-auto flex w-[900px] max-w-full flex-col items-center gap-[20px] text-center">
+          <h1 className="t-h1 w-full text-brand">{page.detail.title}</h1>
+          <p className="t-body max-w-[705px]">{page.detail.text}</p>
+        </Reveal>
+        <div className="flex justify-between max-lg:flex-col max-lg:gap-[50px]">
+          <Reveal delay={0.2} className="sticky top-[50px] aspect-square w-[550px] shrink-0 self-start overflow-hidden rounded-[10px] max-lg:relative max-lg:top-0 max-lg:w-full max-lg:max-w-[550px]">
             <Img src={m.image} alt={m.name} eager className="absolute inset-0 h-full w-full object-cover" />
           </Reveal>
-          <Reveal delay={0.4} className="flex w-[750px] max-w-full flex-col gap-[40px] pl-[50px] max-lg:pl-0">
-            <div className="flex flex-col gap-[14px]">
-              <h2 className="t-h2 text-brand capitalize">{m.name}</h2>
+          <Reveal delay={0.4} className="flex w-[700px] max-w-full flex-col gap-[40px] pl-[50px] max-lg:w-full max-lg:pl-0">
+            <div className="flex flex-col gap-[10px]">
+              <h2 className="t-h2 text-brand">{m.name}</h2>
               <p className="t-body">{fill(d.bio, v)}</p>
             </div>
-            <div className="flex flex-col">
-              {rows.map(([k, val]) => (
-                <div key={k} className="flex items-center justify-between gap-[20px] border-b border-line py-[16px] text-[14px] leading-[14px]">
-                  <span className="font-semibold text-brand uppercase">{k}</span>
-                  <span className="text-gray">{k === "Responsibility" ? m.role : val}</span>
+            <div className="flex flex-col gap-[12px]">
+              {rows.map((r) => (
+                <div key={r.k} className="flex gap-[10px] text-[14px] leading-[14px] capitalize">
+                  <span className="font-semibold text-brand">{r.k}</span>
+                  <span className={r.accent ? "text-accent" : "text-gray"}>{r.val}</span>
                 </div>
               ))}
             </div>
-            <div className="flex flex-col gap-[14px]">
-              <h4 className="t-h4 text-brand">Experience</h4>
-              <p className="t-body">{fill(d.experience, v)}</p>
+            <div className="flex flex-col">
+              <h4 className="t-h4 text-brand capitalize">{d.experienceTitle}</h4>
+              <p className="t-body pt-[27.2px]">{fill(d.experience, v)}</p>
+              <h4 className="t-h4 pt-[38.4px] text-brand capitalize">{d.followTitle}</h4>
+              <p className="t-body pt-[27.2px]">{fill(d.follow, v)}</p>
             </div>
-            <div className="flex flex-col gap-[20px]">
-              <h4 className="t-h4 text-brand">Follow Me</h4>
-              <p className="t-body">{fill(d.follow, v)}</p>
-              <SocialIcons socials={site.socials} />
-            </div>
+            <SocialIcons socials={site.socials} />
           </Reveal>
         </div>
-      </section>
-    </>
+      </div>
+    </section>
   );
 }

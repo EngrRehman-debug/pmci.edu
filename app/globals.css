@@ -64,17 +64,56 @@ body {
 .t-label { font-size: 14px; line-height: 14px; }
 .t-link18 { font-size: 18px; line-height: 18px; font-weight: 500; }
 
-@media (max-width: 1199px) {
-  .t-h1 { font-size: 64px; line-height: 64px; letter-spacing: -1.6px; }
-  .t-h2 { font-size: 40px; line-height: 48px; letter-spacing: -0.8px; }
+/* Framer tablet (768–1199.98) and phone (<768) type scale, measured from the original */
+@media (max-width: 1199.98px) {
+  .t-h1 { font-size: 58px; line-height: 58px; letter-spacing: -1.74px; }
+  .t-h1-sm { font-size: 48px; line-height: 48px; letter-spacing: -0.96px; }
+  .t-h2 { font-size: 38px; line-height: 45.6px; letter-spacing: -0.76px; }
+  .t-h3 { font-size: 32px; line-height: 38.4px; }
+  .t-h4 { font-size: 28px; line-height: 33.6px; letter-spacing: -0.56px; }
+  .t-h5 { font-size: 19px; line-height: 22.8px; letter-spacing: -0.38px; }
+  .t-quality { font-size: 60px !important; line-height: 72px !important; letter-spacing: -1.2px !important; }
+  .t-video { font-size: 80px !important; line-height: 80px !important; }
 }
 @media (max-width: 767.98px) {
-  .t-h1 { font-size: 44px; line-height: 48px; letter-spacing: -1.2px; }
-  .t-h1-sm { font-size: 40px; line-height: 44px; letter-spacing: -0.8px; }
-  .t-h2 { font-size: 32px; line-height: 38.4px; letter-spacing: -0.64px; }
-  .t-h3 { font-size: 28px; line-height: 34px; }
-  .t-h4 { font-size: 24px; line-height: 30px; letter-spacing: -0.48px; }
-  .t-h5 { font-size: 20px; line-height: 26px; }
+  .t-h1 { font-size: 42px; line-height: 42px; letter-spacing: -1.26px; }
+  .t-h1-sm { font-size: 36px; line-height: 36px; letter-spacing: -0.72px; }
+  .t-h2 { font-size: 30px; line-height: 36px; letter-spacing: -0.6px; }
+  .t-h3 { font-size: 26px; line-height: 31.2px; }
+  .t-h4 { font-size: 26px; line-height: 31.2px; letter-spacing: -0.52px; }
+  .t-h5 { font-size: 22px; line-height: 26.4px; letter-spacing: -0.44px; }
+  .t-quality { font-size: 40px !important; line-height: 48px !important; letter-spacing: -0.8px !important; }
+  .t-video { font-size: 44px !important; line-height: 44px !important; }
+}
+
+/* Section spacing tokens: desktop / tablet / phone */
+.sec-py { padding-top: 120px; padding-bottom: 120px; }
+.sec-pt { padding-top: 120px; }
+.sec-pb { padding-bottom: 120px; }
+.half-py { padding-top: 60px; padding-bottom: 60px; }
+.half-pt { padding-top: 60px; }
+.half-pb { padding-bottom: 60px; }
+.hero-pt { padding-top: 200px; }
+.sec-gap { gap: 80px; }
+@media (max-width: 1199.98px) {
+  .sec-py { padding-top: 80px; padding-bottom: 80px; }
+  .sec-pt { padding-top: 80px; }
+  .sec-pb { padding-bottom: 80px; }
+  .half-py { padding-top: 40px; padding-bottom: 40px; }
+  .half-pt { padding-top: 40px; }
+  .half-pb { padding-bottom: 40px; }
+  .hero-pt { padding-top: 150px; }
+  .sec-gap { gap: 40px; }
+}
+@media (max-width: 767.98px) {
+  .sec-py { padding-top: 60px; padding-bottom: 60px; }
+  .sec-pt { padding-top: 60px; }
+  .sec-pb { padding-bottom: 60px; }
+  .half-py { padding-top: 30px; padding-bottom: 30px; }
+  .half-pt { padding-top: 30px; }
+  .half-pb { padding-bottom: 30px; }
+  .hero-pt { padding-top: 125px; }
+  .sec-gap { gap: 32px; }
 }
 
 /* ---------- Layout ---------- */

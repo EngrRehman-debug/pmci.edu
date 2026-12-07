@@ -15,18 +15,22 @@ type Tab = { title: string; count: string; text: string; items: string[]; link: 
 
 export function FeatureTabs({ tabs }: { tabs: Tab[] }) {
   const [open, setOpen] = useState(0);
+  // Framer's phone variant opens the third program by default
+  useEffect(() => {
+    if (window.innerWidth < 768 && tabs.length > 2) setOpen(2);
+  }, [tabs.length]);
   return (
-    <div className="relative flex w-full flex-col gap-[32px] pt-[32px]">
+    <div className="relative flex w-full flex-col gap-[32px] pt-[32px] max-md:gap-[20px] max-md:pt-[20px]">
       <span className="absolute inset-x-0 top-0 h-px bg-line" />
       {tabs.map((t, i) => {
         const isOpen = i === open;
         return (
-          <div key={t.title} className="relative flex flex-col gap-[20px] pb-[32px]">
+          <div key={t.title} className="relative flex flex-col pb-[32px] max-md:pb-[20px]">
             <span className={cx("absolute inset-x-0 bottom-0 h-px", isOpen ? "bg-accent" : "bg-line")} />
-            <button type="button" onClick={() => setOpen(i)} className="flex w-full cursor-pointer items-start gap-[30px] text-left">
+            <button type="button" onClick={() => setOpen(i)} className="flex w-full cursor-pointer items-start gap-[30px] text-left max-md:gap-[12px]">
               <span className="flex flex-1 items-center gap-[12px]">
                 <span className="t-h4 flex-1 text-brand capitalize">{t.title}</span>
-                <span className="text-[18px] leading-[30.6px] text-gray max-md:hidden">{t.count}</span>
+                <span className="text-[18px] leading-[30.6px] whitespace-nowrap text-gray">{t.count}</span>
               </span>
               <span className="flex h-[28px] w-[16px] items-center pt-[12px] text-brand">
                 <Chevron className={cx("size-[16px] transition-transform duration-300", isOpen && "rotate-180")} />
@@ -34,7 +38,7 @@ export function FeatureTabs({ tabs }: { tabs: Tab[] }) {
             </button>
             <div className={cx("grid transition-[grid-template-rows] duration-500", isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]")}>
               <div className="overflow-hidden">
-                <div className="flex flex-col gap-[30px]">
+                <div className="flex flex-col gap-[30px] pt-[20px] max-md:gap-[16px]">
                   <p className="t-body max-w-[430px]">{t.text}</p>
                   <div className="flex flex-col gap-[50px]">
                     <div className="grid grid-cols-2 gap-[20px] max-md:grid-cols-1">
@@ -79,14 +83,25 @@ export function TextLink({ href, label, dim }: { href: string; label: string; di
 /* ------------------------------------------------------------------ */
 type QTag = { label: string; variant: string; x: number; y: number; rotate: number; damping: number; duration: number };
 
+// Tag positions on the tablet layout (720px wide headline), measured from the original.
+const TABLET_POS = [
+  { x: -4, y: -30 },
+  { x: 250, y: 125 },
+  { x: 590, y: 45 },
+  { x: 430, y: 330 },
+];
+
 export function QualitySection({ label, title, tags }: { label: string; title: string; tags: QTag[] }) {
   const ref = useRef<HTMLDivElement>(null);
   const [scrolled, setScrolled] = useState(-1e9);
+  const [bp, setBp] = useState<"desktop" | "tablet" | "phone">("desktop");
   useEffect(() => {
     const onScroll = () => {
       const el = ref.current;
       if (!el) return;
       setScrolled(-el.getBoundingClientRect().top);
+      const w = window.innerWidth;
+      setBp(w >= 1200 ? "desktop" : w >= 768 ? "tablet" : "phone");
     };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -96,37 +111,39 @@ export function QualitySection({ label, title, tags }: { label: string; title: s
       window.removeEventListener("resize", onScroll);
     };
   }, []);
+  // Framer: each tag is tied to a 900px scroll marker (first one 596px / 484px into the section, then every 910px)
+  const first = bp === "desktop" ? 596 : 484;
 
   return (
     <section className="relative bg-cream section-x">
-      <div ref={ref} className="container-x relative h-[4346px] py-[120px] max-xl:h-auto max-xl:py-[96px]">
+      <div ref={ref} className="container-x relative h-[4346px] py-[120px] max-xl:h-[4194px] max-xl:py-[80px] max-md:h-auto max-md:py-[60px]">
         <GuideLines />
-        <Reveal className="sticky top-[120px] flex flex-col items-center gap-[20px] max-xl:static">
+        <Reveal delay={0.2} className="sticky top-[120px] flex flex-col items-center gap-[20px] max-xl:top-[80px] max-md:static max-md:gap-[16px]">
           <SectionLabel>{label}</SectionLabel>
-          <div className="relative w-full max-w-[1200px]">
-            <h2 className="text-center text-[90px] leading-[108px] font-semibold tracking-[-1.8px] text-brand max-xl:text-[56px] max-xl:leading-[64px] max-md:text-[36px] max-md:leading-[44px] max-md:tracking-[-0.8px]">
-              {title}
-            </h2>
-            {tags.map((t, i) => {
-              // Framer: each tag is tied to a 900px scroll marker (596px + 910px * i into the section)
-              const shown = scrolled >= 596 + 910 * i - 120;
-              return (
-                <PopTag
-                  key={t.label}
-                  shown={shown}
-                  rotate={t.rotate}
-                  damping={t.damping}
-                  duration={t.duration}
-                  className={cx(
-                    "absolute rounded-[6px] px-[20px] py-[14px] text-[14px] leading-[14px] font-semibold whitespace-nowrap max-xl:hidden",
-                    t.variant === "accent" ? "bg-accent text-white" : "bg-white text-brand",
-                  )}
-                  style={{ left: t.x, top: t.y }}
-                >
-                  {t.label}
-                </PopTag>
-              );
-            })}
+          <div className="relative w-full max-w-[1200px] max-xl:max-w-[720px]">
+            <h2 className="t-quality text-center text-[90px] leading-[108px] font-semibold tracking-[-1.8px] text-brand">{title}</h2>
+            <div className="max-md:mt-[16px] max-md:flex max-md:flex-col max-md:gap-[16px]">
+              {tags.map((t, i) => {
+                const shown = bp === "phone" || scrolled >= first + 910 * i - 120;
+                const pos = bp === "tablet" ? TABLET_POS[i] ?? { x: t.x, y: t.y } : { x: t.x, y: t.y };
+                return (
+                  <PopTag
+                    key={t.label}
+                    shown={shown}
+                    rotate={bp === "phone" ? 0 : t.rotate}
+                    damping={t.damping}
+                    duration={t.duration}
+                    className={cx(
+                      "absolute rounded-[6px] px-[20px] py-[14px] text-[14px] leading-[14px] font-semibold whitespace-nowrap backdrop-blur-[20px] max-md:static max-md:block",
+                      t.variant === "accent" ? "bg-accent text-white" : "bg-white text-brand",
+                    )}
+                    style={bp === "phone" ? undefined : { left: pos.x, top: pos.y }}
+                  >
+                    {t.label}
+                  </PopTag>
+                );
+              })}
+            </div>
           </div>
         </Reveal>
       </div>
