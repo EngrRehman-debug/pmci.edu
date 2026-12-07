@@ -1,51 +1,56 @@
 import Link from "next/link";
-import type { BlogPost, EventItem, TeamMember } from "@/lib/content";
+import type { FacultyMember, NewsItem } from "@/lib/content";
 import { Dot, Img, cx } from "./ui";
 
-export function TeamCard({ m }: { m: TeamMember }) {
+/** Faculty card (clone "Team" card). */
+export function TeamCard({ m }: { m: FacultyMember }) {
   return (
-    <Link href={`/team/${m.slug}`} className="hairline card-shadow group flex flex-col gap-[30px] rounded-[10px] bg-white p-[30px] max-xl:gap-[20px] max-xl:p-[20px]">
+    <Link href={`/faculty/${m.slug}`} className="hairline card-shadow group flex h-full flex-col gap-[30px] rounded-[10px] bg-white p-[30px] max-xl:gap-[20px] max-xl:p-[20px]">
       <div className="relative aspect-square w-full overflow-hidden rounded-[10px]">
-        <Img src={m.image} alt={m.name} className="card-zoom absolute inset-0 h-full w-full object-cover" />
+        <Img src={m.image} alt={m.name} sizes="(max-width: 767px) 100vw, 420px" className="card-zoom absolute inset-0 h-full w-full object-cover" />
       </div>
-      <div className="flex flex-col gap-[20px]">
-        <h5 className="t-h5 text-brand capitalize">{m.name}</h5>
+      <div className="flex flex-1 flex-col justify-between gap-[20px]">
+        <div className="flex flex-col gap-[10px]">
+          <p className="text-[14px] leading-[14px] text-accent uppercase">{m.dept}</p>
+          <h3 className="t-h5 text-brand">{m.name}</h3>
+          <p className="t-body">{m.qualification}</p>
+        </div>
         <div className="t-spring6 flex items-center gap-[10px] rounded-[40px] bg-cream py-[8px] pr-[10px] pl-[14px] transition-colors group-hover:bg-accent">
-          <p className="t-spring6 flex-1 text-[14px] leading-[14px] font-medium text-brand transition-colors group-hover:text-white">{m.role}</p>
-          <span className="t-spring6 block size-[18px] rounded-full bg-accent transition-colors group-hover:bg-cream" />
+          <p className="t-spring6 flex-1 text-[14px] leading-[14px] font-medium text-brand transition-colors group-hover:text-white">{m.designation}</p>
+          <span className="t-spring6 block size-[18px] shrink-0 rounded-full bg-accent transition-colors group-hover:bg-cream" />
         </div>
       </div>
     </Link>
   );
 }
 
-export function EventCard({ e }: { e: EventItem }) {
+/** Facility card (clone "Event" card; the corner badge carries the facility tag). */
+export function FacilityCard({ f }: { f: { title: string; badge?: string; text?: string; image: string; href: string; meta?: string } }) {
   return (
-    <Link href={`/event/${e.slug}`} className="group flex flex-col gap-[30px] max-xl:gap-[20px]">
+    <Link href={f.href} className="group flex flex-col gap-[30px] max-xl:gap-[20px]">
       <div className="relative aspect-square w-full overflow-hidden rounded-[10px]">
-        <Img src={e.image} alt={e.title} className="card-zoom absolute inset-0 h-full w-full object-cover" />
-        <div className="t-spring6 absolute top-[20px] right-[20px] flex w-[75px] flex-col items-center rounded-[8px] bg-white px-[20px] py-[14px] transition-[top,right] group-hover:top-[32px] group-hover:right-[32px]">
-          <span className="t-h4 text-brand capitalize">{e.day}</span>
-          <span className="text-[14px] leading-[14px] text-gray capitalize">{e.month}</span>
-        </div>
+        <Img src={f.image} alt={f.title} sizes="(max-width: 767px) 100vw, 420px" className="card-zoom absolute inset-0 h-full w-full object-cover" />
+        {f.badge && (
+          <div className="t-spring6 absolute top-[20px] right-[20px] flex max-w-[60%] flex-col items-center rounded-[8px] bg-white px-[16px] py-[12px] text-center transition-[top,right] group-hover:top-[32px] group-hover:right-[32px]">
+            <span className="text-[16px] leading-[18px] font-semibold text-brand">{f.badge}</span>
+          </div>
+        )}
       </div>
       <div className="flex flex-col gap-[14px]">
-        <div className="flex items-center gap-[14px] text-[14px] leading-[14px] text-brand uppercase">
-          <span>{e.location}</span>
-          <Dot />
-          <span className="opacity-70">{e.category}</span>
-        </div>
-        <h5 className="t-spring6 t-h5 text-brand capitalize transition-colors group-hover:text-accent">{e.title}</h5>
+        {f.meta && <p className="text-[14px] leading-[14px] text-brand uppercase opacity-70">{f.meta}</p>}
+        <h3 className="t-spring6 t-h5 text-brand transition-colors group-hover:text-accent">{f.title}</h3>
+        {f.text && <p className="t-body">{f.text}</p>}
       </div>
     </Link>
   );
 }
 
-export function BlogCard({ p, tall }: { p: BlogPost; tall?: boolean }) {
+/** News card (clone "Blog" card). */
+export function NewsCard({ p, tall }: { p: NewsItem; tall?: boolean }) {
   return (
-    <Link href={`/blog/${p.slug}`} className="group flex flex-col gap-[30px] max-xl:gap-[20px]">
+    <Link href={`/news/${p.slug}`} className="group flex flex-col gap-[30px] max-xl:gap-[20px]">
       <div className={cx("relative w-full overflow-hidden rounded-[10px] max-md:h-[250px]", tall ? "h-[400px] max-xl:h-[329px]" : "h-[300px] max-xl:h-[329px]")}>
-        <Img src={p.image} alt={p.title} className="card-zoom absolute inset-0 h-full w-full object-cover" />
+        <Img src={p.image} alt={p.title} sizes="(max-width: 767px) 100vw, 420px" className="card-zoom absolute inset-0 h-full w-full object-cover" />
         <span
           className="hairline absolute top-[16px] right-[16px] rounded-[6px] bg-brand/[0.01] px-[12px] py-[8px] text-[14px] leading-[14px] text-white capitalize backdrop-blur-[20px]"
           style={{ ["--hl" as string]: "rgba(255,255,255,0.16)" }}
@@ -54,8 +59,8 @@ export function BlogCard({ p, tall }: { p: BlogPost; tall?: boolean }) {
         </span>
       </div>
       <div className="flex flex-col gap-[14px]">
-        <Meta author={p.author} date={p.date} />
-        <h5 className="t-h5 text-brand capitalize">{p.title}</h5>
+        <Meta author={p.label} date={p.category} />
+        <h3 className="t-h5 text-brand">{p.title}</h3>
       </div>
     </Link>
   );
@@ -67,31 +72,6 @@ export function Meta({ author, date, className }: { author: string; date: string
       <span>{author}</span>
       <Dot />
       <span>{date}</span>
-    </div>
-  );
-}
-
-export function SocialIcons({ socials }: { socials: { label: string; href: string; icon?: string; iconHover?: string }[] }) {
-  return (
-    <div className="flex items-center gap-[20px]">
-      <p className="text-[14px] leading-[14px] font-semibold text-brand capitalize">Follow:</p>
-      <div className="flex gap-[10px]">
-        {socials
-          .filter((s) => s.icon)
-          .map((s) => (
-            <a
-              key={s.label}
-              href={s.href}
-              target="_blank"
-              rel="noreferrer"
-              aria-label={s.label}
-              className="t-spring6 group relative flex size-[56px] items-center justify-center overflow-hidden rounded-full bg-brand/10 transition-colors hover:bg-brand"
-            >
-              <Img src={s.icon!} alt="" className="t-spring6 size-[24px] transition-transform group-hover:-translate-y-[46px]" />
-              <Img src={s.iconHover ?? s.icon!} alt="" className="t-spring6 absolute size-[24px] translate-y-[46px] transition-transform group-hover:translate-y-0" />
-            </a>
-          ))}
-      </div>
     </div>
   );
 }

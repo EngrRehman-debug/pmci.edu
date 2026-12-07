@@ -175,7 +175,7 @@ function ScrollChar({
  * Framer "Counter" code component (speed 0, startOnViewport off, restartOnViewport on):
  * counts from 0 at ~4.8 units/ms and restarts every time it re-enters the viewport.
  */
-export function Counter({ value, suffix, className, suffixClassName }: { value: number; suffix?: string; className?: string; suffixClassName?: string }) {
+export function Counter({ value, suffix, decimals = 0, className, suffixClassName }: { value: number; suffix?: string; decimals?: number; className?: string; suffixClassName?: string }) {
   const ref = useRef<HTMLSpanElement>(null);
   const inView = useInView(ref, { amount: 0 });
   const [n, setN] = useState(value);
@@ -184,17 +184,18 @@ export function Counter({ value, suffix, className, suffixClassName }: { value: 
     let raf = 0;
     const start = performance.now();
     const tick = (t: number) => {
-      const v = Math.min(value, Math.floor((t - start) * 4.8));
+      const f = 10 ** decimals;
+      const v = Math.min(value, Math.floor((t - start) * 4.8 * f) / f);
       setN(v);
       if (v < value) raf = requestAnimationFrame(tick);
     };
     setN(0);
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
-  }, [inView, value]);
+  }, [inView, value, decimals]);
   return (
     <span ref={ref} className={cx("ffs-normal inline-flex items-center", className)}>
-      <span>{n}</span>
+      <span>{n.toLocaleString("en-US", { minimumFractionDigits: decimals, maximumFractionDigits: decimals })}</span>
       {suffix ? <span className={suffixClassName}>{suffix}</span> : null}
     </span>
   );

@@ -1,4 +1,6 @@
+import Image from "next/image";
 import Link from "next/link";
+import { mediaInfo } from "@/lib/media";
 import type { CSSProperties, ReactNode } from "react";
 import { ArrowRight, Bracket } from "./icons";
 
@@ -41,6 +43,7 @@ const variants: Record<Variant, { bg: [string, string]; tx: [string, string]; ic
   outline: { bg: [W, BRAND], tx: [BRAND, W], ic: [BRAND, ACCENT], hl: [ACCENT, BRAND], blur: true },
 };
 
+/** Rendered by server and client components; onClick only works from client components. */
 export function ArrowButton({
   href,
   label,
@@ -48,6 +51,7 @@ export function ArrowButton({
   full,
   className,
   type,
+  onClick,
 }: {
   href?: string;
   label: string;
@@ -55,6 +59,7 @@ export function ArrowButton({
   full?: boolean;
   className?: string;
   type?: "submit" | "button";
+  onClick?: () => void;
 }) {
   const v = variants[variant];
   const inner = (
@@ -91,7 +96,7 @@ export function ArrowButton({
     );
   }
   return (
-    <button type={type ?? "button"} className={cx(cls, "cursor-pointer")} style={style}>
+    <button type={type ?? "button"} onClick={onClick} className={cx(cls, "cursor-pointer")} style={style}>
       {inner}
     </button>
   );
@@ -111,23 +116,42 @@ export function SectionLabel({ children, className, light }: { children: ReactNo
 }
 
 /* ------------------------------------------------------------------ */
-/* Plain <img> wrapper — sources come from the CMS (remote URLs)       */
+/* Image: next/image for local media (size from the media manifest),   */
+/* plain <img> for anything else                                       */
 /* ------------------------------------------------------------------ */
 export function Img({
   src,
-  alt = "",
+  alt,
   className,
   style,
   eager,
+  sizes = "(max-width: 767px) 100vw, (max-width: 1199px) 50vw, 660px",
 }: {
   src: string;
   alt?: string;
   className?: string;
   style?: CSSProperties;
   eager?: boolean;
+  sizes?: string;
 }) {
+  const info = src.startsWith("/") ? mediaInfo(src) : undefined;
+  const text = alt ?? info?.alt ?? "";
+  if (info) {
+    return (
+      <Image
+        src={src}
+        alt={text}
+        width={info.width}
+        height={info.height}
+        sizes={sizes}
+        className={className}
+        style={style}
+        priority={eager}
+      />
+    );
+  }
   // eslint-disable-next-line @next/next/no-img-element
-  return <img src={src} alt={alt} className={className} style={style} loading={eager ? "eager" : "lazy"} decoding="async" />;
+  return <img src={src} alt={text} className={className} style={style} loading={eager ? "eager" : "lazy"} decoding="async" />;
 }
 
 /** Dot separator used in meta rows */

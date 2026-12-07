@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
-import type { TeamMember } from "@/lib/content";
+import type { Doc, FacultyMember } from "@/lib/content";
 import { ArrowRight, Chevron, Cross, Plus } from "./icons";
 import { ArrowButton, Img, SectionLabel, Square, cx, GuideLines } from "./ui";
 import { TeamCard } from "./cards";
@@ -29,7 +29,7 @@ export function FeatureTabs({ tabs }: { tabs: Tab[] }) {
             <span className={cx("absolute inset-x-0 bottom-0 h-px transition-colors duration-[400ms] ease-[var(--ease-framer)]", isOpen ? "bg-accent" : "bg-line")} />
             <button type="button" onClick={() => setOpen(i)} className="flex w-full cursor-pointer items-start gap-[30px] text-left max-md:gap-[12px]">
               <span className="flex flex-1 items-center gap-[12px]">
-                <span className="t-h4 flex-1 text-brand capitalize">{t.title}</span>
+                <span className="t-h4 flex-1 text-brand">{t.title}</span>
                 <span className="text-[18px] leading-[30.6px] whitespace-nowrap text-gray">{t.count}</span>
               </span>
               {/* Framer "Icon Area": a plus on closed rows, empty while open */}
@@ -166,28 +166,41 @@ export function QualitySection({ label, title, tags }: { label: string; title: s
 /* ------------------------------------------------------------------ */
 /* FAQ accordion                                                       */
 /* ------------------------------------------------------------------ */
-export function FaqList({ items, initial = 1 }: { items: { q: string; a: string }[]; initial?: number }) {
+export function FaqList({ items, initial = 0, size = "lg" }: { items: { q: string; a?: string; list?: string[] }[]; initial?: number | null; size?: "lg" | "sm" }) {
   const [open, setOpen] = useState<number | null>(initial);
   return (
-    <div className="flex w-full flex-col gap-[30px] pt-[30px]">
+    <div className="flex w-full flex-col gap-[30px] pt-[30px] max-md:gap-[20px]">
       {items.map((it, i) => {
         const isOpen = open === i;
         return (
-          <div key={it.q} className="relative flex flex-col pb-[30px]">
+          <div key={it.q + i} className="relative flex flex-col pb-[30px] max-md:pb-[20px]">
             <span className="absolute inset-x-0 bottom-0 h-px bg-line" />
-            <button type="button" onClick={() => setOpen(isOpen ? null : i)} className="flex cursor-pointer gap-[16px] text-left">
-              <span className="t-h4 flex-1 text-brand capitalize">{it.q}</span>
-              <span className="pt-[2px] text-brand">
-                {isOpen ? (
-                  <Cross className={cx("opacity-30 transition-opacity", "duration-[400ms] ease-[var(--ease-framer)]")} />
-                ) : (
-                  <Plus className="transition-opacity duration-[400ms] ease-[var(--ease-framer)]" />
-                )}
-              </span>
-            </button>
-            <div className={cx("grid", isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]")}>
+            <h3>
+              <button type="button" aria-expanded={isOpen} onClick={() => setOpen(isOpen ? null : i)} className="flex w-full cursor-pointer gap-[16px] text-left">
+                <span className={cx("flex-1 text-brand", size === "lg" ? "t-h4" : "t-h5")}>{it.q}</span>
+                <span className="pt-[2px] text-brand">
+                  {isOpen ? (
+                    <Cross className="opacity-30 transition-opacity duration-[400ms] ease-[var(--ease-framer)]" />
+                  ) : (
+                    <Plus className="transition-opacity duration-[400ms] ease-[var(--ease-framer)]" />
+                  )}
+                </span>
+              </button>
+            </h3>
+            {/* answers stay in the DOM (crawlable); only the row height animates */}
+            <div className={cx("grid transition-[grid-template-rows] duration-[400ms] ease-[var(--ease-framer)]", isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]")}>
               <div className="overflow-hidden">
-                <p className="t-body max-w-[750px] pt-[30px]">{it.a}</p>
+                {it.a && <p className="t-body max-w-[850px] pt-[24px]">{it.a}</p>}
+                {it.list && (
+                  <ul className="flex max-w-[850px] flex-col gap-[12px] pt-[24px]">
+                    {it.list.map((l) => (
+                      <li key={l} className="flex gap-[10px]">
+                        <Square />
+                        <span className="t-body flex-1">{l}</span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
               </div>
             </div>
           </div>
@@ -196,138 +209,270 @@ export function FaqList({ items, initial = 1 }: { items: { q: string; a: string 
     </div>
   );
 }
-
 /* ------------------------------------------------------------------ */
-/* Pricing plans with monthly / yearly toggle                          */
+/* Pill filter row (faculty, gallery, downloads)                        */
 /* ------------------------------------------------------------------ */
-type Plan = { name: string; text: string; monthly: number; yearly: number; features: string[]; featured: boolean };
-
-export function PricingPlans({ plans }: { plans: Plan[] }) {
-  const [yearly, setYearly] = useState(false);
+export function FilterPills({ options, value, onChange }: { options: string[]; value: number; onChange: (i: number) => void }) {
   return (
-    <div className="flex w-full flex-col items-center gap-[30px] max-md:gap-[24px]">
-      <div className="flex items-center gap-[10px]">
-        <span className="text-[16px] leading-[16px] font-medium text-brand uppercase">Monthly</span>
+    <div className="flex flex-wrap gap-[10px]" role="tablist">
+      {options.map((o, i) => (
         <button
+          key={o}
           type="button"
-          aria-label="Toggle yearly pricing"
-          onClick={() => setYearly((v) => !v)}
-          className="hairline flex h-[26px] w-[55px] cursor-pointer items-center rounded-[50px] p-[3px]"
-          style={{ ["--hl" as string]: "#6f3533" }}
+          role="tab"
+          aria-selected={value === i}
+          onClick={() => onChange(i)}
+          className={cx(
+            "hairline t-spring6 cursor-pointer rounded-[6px] px-[16px] py-[12px] text-[14px] leading-[14px] font-medium uppercase transition-colors",
+            value === i ? "bg-brand text-white" : "bg-white text-brand hover:bg-cream",
+          )}
+          style={{ ["--hl" as string]: value === i ? "#6f3533" : "#e2e2e2" }}
         >
-          <span className={cx("block size-[20px] rounded-full bg-brand transition-transform duration-[400ms] ease-[var(--ease-framer)]", yearly && "translate-x-[29px]")} />
+          {o}
         </button>
-        <span className="text-[16px] leading-[16px] font-medium text-brand uppercase">Yearly</span>
-      </div>
-      <div className="grid w-full grid-cols-3 gap-[20px] max-xl:grid-cols-2 max-md:grid-cols-1">
-        {plans.map((p, i) => {
-          const dark = p.featured;
-          return (
-            <div
-              key={p.name}
-              className={cx("hairline flex flex-col gap-[50px] rounded-[10px] p-[30px] max-xl:gap-[40px] max-xl:p-[20px] max-md:gap-[32px]", i === plans.length - 1 && plans.length % 2 === 1 && "max-xl:col-span-2 max-md:col-span-1", dark ? "bg-brand" : "card-shadow bg-white")}
-              style={{ ["--hl" as string]: dark ? "transparent" : "#e2e2e2" }}
-            >
-              <div className="flex flex-col gap-[40px] max-xl:gap-[32px] max-md:gap-[24px]">
-                <div className="flex flex-col gap-[10px]">
-                  <h5 className={cx("t-h5 capitalize", dark ? "text-white" : "text-brand")}>{p.name}</h5>
-                  <p className={cx("t-body", dark && "!text-white opacity-70")}>{p.text}</p>
-                </div>
-                <div className="flex items-end gap-[8px]">
-                  <span className={cx("text-[64px] leading-[64px] font-semibold tracking-[-1.28px] max-xl:text-[48px] max-xl:leading-[48px] max-xl:tracking-[-0.96px] max-md:text-[36px] max-md:leading-[36px] max-md:tracking-[-0.72px]", dark ? "text-white" : "text-brand")}>
-                    ${yearly ? p.yearly : p.monthly}
-                  </span>
-                  <span className={cx("text-[20px] leading-[20px] font-medium", dark ? "text-white" : "text-brand")}>/ {yearly ? "year" : "month"}</span>
-                </div>
-              </div>
-              <ArrowButton href="/contact" label="Choose this plan" variant={dark ? "accent" : "ghost"} full />
-              <div className="flex flex-col gap-[16px]">
-                {p.features.map((f) => (
-                  <div key={f} className="flex gap-[10px]">
-                    <Square />
-                    <p className={cx("text-[16px] leading-[16px]", dark ? "text-white" : "text-brand")}>{f}</p>
-                  </div>
-                ))}
-              </div>
-            </div>
-          );
-        })}
-      </div>
+      ))}
     </div>
   );
 }
 
 /* ------------------------------------------------------------------ */
-/* Team page → search + department filter                              */
+/* Faculty page → search + category filter                               */
 /* ------------------------------------------------------------------ */
-export function TeamDirectory({
-  title,
-  placeholder,
-  departments,
-  members,
-}: {
-  title: string;
-  placeholder: string;
-  departments: string[];
-  members: TeamMember[];
-}) {
+export function TeamDirectory({ filters, placeholder, members }: { filters: string[]; placeholder: string; members: FacultyMember[] }) {
   const [q, setQ] = useState("");
-  const [dep, setDep] = useState("");
-  const list = useMemo(
-    () => members.filter((m) => (!dep || m.role === dep) && m.name.toLowerCase().includes(q.trim().toLowerCase())),
-    [members, q, dep],
-  );
+  const [f, setF] = useState(0);
+  const list = useMemo(() => {
+    const s = q.trim().toLowerCase();
+    return members.filter((m) => (f === 0 || m.category === filters[f]) && (!s || `${m.name} ${m.dept} ${m.designation}`.toLowerCase().includes(s)));
+  }, [members, q, f, filters]);
   return (
     <div className="flex flex-col gap-[50px] max-xl:gap-[40px] max-md:gap-[32px]">
-      <Reveal y={30} transition={{ type: "spring", damping: 30, stiffness: 400, mass: 1, delay: 0.2 }} className="flex items-start justify-between gap-[20px] max-md:flex-col">
-        <h4 className="t-h4 text-brand capitalize">{title}</h4>
-        <div className="flex items-center gap-[10px] max-md:w-full max-md:flex-col">
-          <label className="hairline flex h-[49px] w-[262px] items-center rounded-[10px] bg-white px-[24px] max-xl:w-[250px] max-md:w-full">
-            <svg viewBox="0 0 24 24" width={16} height={16} fill="none" stroke="#6f3533" strokeWidth={2} strokeLinecap="round" className="mr-[8px] shrink-0">
-              <circle cx="11" cy="11" r="7" />
-              <path d="m20 20-3.5-3.5" />
-            </svg>
-            <input
-              value={q}
-              onChange={(e) => setQ(e.target.value)}
-              placeholder={placeholder.toUpperCase()}
-              className="w-full bg-transparent text-[14px] leading-[14px] font-medium text-brand placeholder:text-brand"
-            />
-          </label>
-          <label className="hairline relative flex h-[49px] w-[210px] items-center rounded-[10px] bg-white max-md:w-full">
-            <select value={dep} onChange={(e) => setDep(e.target.value)} className="h-full w-full cursor-pointer px-[24px] text-[14px] text-brand uppercase">
-              <option value="">All Departments</option>
-              {departments.map((d) => (
-                <option key={d} value={d}>
-                  {d}
-                </option>
-              ))}
-            </select>
-            <Chevron className="pointer-events-none absolute right-[24px] size-[16px] text-brand" />
-          </label>
-        </div>
-      </Reveal>
+      <div className="flex items-start justify-between gap-[20px] max-md:flex-col">
+        <FilterPills options={filters} value={f} onChange={setF} />
+        <label className="hairline flex h-[49px] w-[300px] items-center rounded-[10px] bg-white px-[24px] max-md:w-full">
+          <svg viewBox="0 0 24 24" width={16} height={16} fill="none" stroke="#6f3533" strokeWidth={2} strokeLinecap="round" className="mr-[8px] shrink-0" aria-hidden>
+            <circle cx="11" cy="11" r="7" />
+            <path d="m20 20-3.5-3.5" />
+          </svg>
+          <span className="sr-only">{placeholder}</span>
+          <input value={q} onChange={(e) => setQ(e.target.value)} placeholder={placeholder} className="w-full bg-transparent text-[14px] leading-[14px] font-medium text-brand placeholder:text-brand" />
+        </label>
+      </div>
       <div className="grid grid-cols-3 gap-[20px] max-xl:grid-cols-2 max-md:grid-cols-1">
-        {list.map((m, i) => (
-          <Reveal key={m.slug} delay={i * 0.4}>
-            <TeamCard m={m} />
-          </Reveal>
+        {list.map((m) => (
+          <TeamCard key={m.slug} m={m} />
         ))}
-        {list.length === 0 && <p className="t-body col-span-full">No team members found.</p>}
       </div>
     </div>
   );
 }
 
-/* Spinning badge used on the video section */
+/* ------------------------------------------------------------------ */
+/* Documents list (downloads, policies, study guides …)                 */
+/* ------------------------------------------------------------------ */
+export function DocList({ docs, filters }: { docs: Doc[]; filters?: string[] }) {
+  const [f, setF] = useState(0);
+  const list = filters && f > 0 ? docs.filter((d) => d.category === filters[f]) : docs;
+  return (
+    <div className="flex flex-col gap-[30px]">
+      {filters && <FilterPills options={filters} value={f} onChange={setF} />}
+      {filters && (
+        <p className="text-[14px] leading-[14px] text-gray uppercase">
+          {list.length} / {docs.length}
+        </p>
+      )}
+      <ul className="grid grid-cols-2 gap-[20px] max-lg:grid-cols-1">
+        {list.map((d) => (
+          <li key={d.title + d.url}>
+            <a
+              href={d.url}
+              target="_blank"
+              rel="noopener"
+              className="hairline card-shadow group flex h-full items-center justify-between gap-[20px] rounded-[10px] bg-white p-[24px] max-md:p-[20px]"
+            >
+              <span className="flex min-w-0 flex-col gap-[12px]">
+                <span className="flex flex-wrap items-center gap-[10px] text-[14px] leading-[14px] text-brand uppercase">
+                  {[d.category, d.type, d.size, d.note].filter(Boolean).map((m, i) => (
+                    <span key={i} className={i === 0 ? "text-accent" : "opacity-70"}>
+                      {m}
+                    </span>
+                  ))}
+                </span>
+                <span className="t-spring6 text-[20px] leading-[26px] font-semibold text-brand transition-colors group-hover:text-accent">{d.title}</span>
+                {d.text && <span className="t-body">{d.text}</span>}
+              </span>
+              <span className="arrow-btn btn-host relative flex size-10 shrink-0 items-center justify-center overflow-hidden rounded-[8px] text-white" style={{ ["--ic" as string]: "#6f3533", backgroundColor: "#6f3533" }}>
+                <ArrowRight className="arrow-a rotate-90" />
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* Photo gallery with category filter                                   */
+/* ------------------------------------------------------------------ */
+export function Gallery({ images, filters }: { images: { src: string; alt: string; category?: string }[]; filters?: string[] }) {
+  const [f, setF] = useState(0);
+  const list = filters && f > 0 ? images.filter((g) => g.category?.startsWith(filters[f])) : images;
+  return (
+    <div className="flex flex-col gap-[40px] max-md:gap-[24px]">
+      {filters && <FilterPills options={filters} value={f} onChange={setF} />}
+      <div className="grid grid-cols-3 gap-[20px] max-xl:grid-cols-2 max-md:grid-cols-1">
+        {list.map((g) => (
+          <figure key={g.src} className="group flex flex-col gap-[16px]">
+            <div className="relative aspect-[4/3] overflow-hidden rounded-[10px]">
+              <Img src={g.src} alt={g.alt} sizes="(max-width: 767px) 100vw, 420px" className="card-zoom absolute inset-0 h-full w-full object-cover" />
+            </div>
+            <figcaption className="flex flex-col gap-[8px]">
+              {g.category && <span className="text-[14px] leading-[14px] text-accent uppercase">{g.category}</span>}
+              <span className="t-h5 text-brand">{g.alt}</span>
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* Data-driven forms (admission inquiry, contact inquiry, campus visit)  */
+/* ------------------------------------------------------------------ */
+type Field = { label: string; name: string; placeholder?: string; type?: string; options?: string[]; textarea?: boolean; wide?: boolean; step?: number };
+const underline = "relative after:absolute after:inset-x-0 after:bottom-0 after:h-px after:bg-line";
+
+function FormField({ f }: { f: Field }) {
+  return (
+    <label className={cx("flex min-w-0 flex-col gap-[20px] max-md:gap-[16px]", f.wide && "col-span-2 max-md:col-span-1")}>
+      <span className="text-[18px] leading-[22px] font-medium text-brand">{f.label}</span>
+      {f.options ? (
+        <div className={cx("relative", underline)}>
+          <select name={f.name} className="h-[31px] w-full cursor-pointer pb-[14px] text-[14px] text-brand">
+            {f.options.map((o) => (
+              <option key={o}>{o}</option>
+            ))}
+          </select>
+          <Chevron className="pointer-events-none absolute top-0 right-0 size-[16px] text-brand" />
+        </div>
+      ) : f.textarea ? (
+        <div className={cx("flex", underline)}>
+          <textarea name={f.name} placeholder={f.placeholder} className="h-[120px] w-full resize-none bg-transparent pb-[14px] text-[16px] text-brand" />
+        </div>
+      ) : (
+        <div className={cx("flex items-center pb-[14px]", underline)}>
+          <input name={f.name} type={f.type ?? "text"} placeholder={f.placeholder} className="h-[27px] w-full bg-transparent text-[16px] leading-[27.2px] text-brand" />
+        </div>
+      )}
+    </label>
+  );
+}
+
+export function SiteForm({ fields, submit, steps, consent, card = true }: { fields: Field[]; submit: string; steps?: string[]; consent?: string; card?: boolean }) {
+  return (
+    <form action="#" className={cx("flex w-full flex-col gap-[40px] bg-white max-md:gap-[24px]", card && "rounded-[10px] p-[40px] max-xl:p-[28px] max-md:p-[20px]")}>
+      {(steps ?? [""]).map((s, si) => (
+        <fieldset key={si} className="flex flex-col gap-[30px] max-md:gap-[20px]">
+          {s && <legend className="mb-[24px] text-[14px] leading-[14px] font-semibold text-accent uppercase">{s}</legend>}
+          <div className="grid grid-cols-2 gap-x-[20px] gap-y-[30px] max-md:grid-cols-1 max-md:gap-y-[20px]">
+            {fields
+              .filter((f) => (steps ? f.step === si : true))
+              .map((f) => (
+                <FormField key={f.name} f={f} />
+              ))}
+          </div>
+        </fieldset>
+      ))}
+      {consent && (
+        <label className="flex cursor-pointer items-start gap-[10px]">
+          <input type="checkbox" required className="mt-[4px] size-[20px] shrink-0 cursor-pointer appearance-none rounded-[4px] bg-white checked:bg-brand" style={{ border: "1px solid #6f3533" }} />
+          <span className="t-body">{consent}</span>
+        </label>
+      )}
+      <div>
+        <ArrowButton label={submit} variant="submit" type="submit" className="max-md:w-full max-md:justify-between" />
+      </div>
+    </form>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* Merit calculator: 10% SSC + 40% HSSC + 50% MDCAT                     */
+/* ------------------------------------------------------------------ */
+export function MeritCalculator({
+  parts,
+  obtained,
+  totalLabel,
+  button,
+  result,
+}: {
+  parts: { label: string; weight: number; total: number }[];
+  obtained: string;
+  totalLabel: string;
+  button: string;
+  result: string;
+}) {
+  const [vals, setVals] = useState(parts.map((p) => ({ got: "", total: String(p.total) })));
+  const [agg, setAgg] = useState<number | null>(null);
+  const calc = () =>
+    setAgg(
+      parts.reduce((sum, p, i) => {
+        const got = Number(vals[i].got) || 0;
+        const total = Number(vals[i].total) || p.total;
+        return sum + (Math.min(got, total) / total) * p.weight;
+      }, 0),
+    );
+  return (
+    <div className="hairline card-shadow flex flex-col gap-[40px] rounded-[10px] bg-white p-[40px] max-xl:p-[28px] max-md:gap-[24px] max-md:p-[20px]">
+      {parts.map((p, i) => (
+        <div key={p.label} className="flex flex-col gap-[20px]">
+          <p className="text-[20px] leading-[24px] font-semibold text-brand">{p.label}</p>
+          <div className="grid grid-cols-2 gap-[20px] max-md:grid-cols-1">
+            {(["got", "total"] as const).map((k) => (
+              <label key={k} className="flex flex-col gap-[12px]">
+                <span className="text-[16px] leading-[16px] font-medium text-brand">{k === "got" ? obtained : totalLabel}</span>
+                <span className={cx("flex pb-[14px]", underline)}>
+                  <input
+                    inputMode="numeric"
+                    value={vals[i][k]}
+                    onChange={(e) => setVals((v) => v.map((x, j) => (j === i ? { ...x, [k]: e.target.value.replace(/[^\d.]/g, "") } : x)))}
+                    className="h-[27px] w-full bg-transparent text-[16px] text-brand"
+                  />
+                </span>
+              </label>
+            ))}
+          </div>
+        </div>
+      ))}
+      <div className="flex items-center justify-between gap-[20px] max-md:flex-col max-md:items-start">
+        <ArrowButton label={button} variant="dark" onClick={calc} />
+        <p className="flex items-baseline gap-[12px] text-brand" aria-live="polite">
+          <span className="text-[14px] leading-[14px] uppercase">{result}</span>
+          <span className="ffs-normal text-[48px] leading-[48px] font-semibold">{agg == null ? "—" : `${agg.toFixed(2)}%`}</span>
+        </p>
+      </div>
+    </div>
+  );
+}
+
+/* Spinning badge used on the tour section: PMCI crest inside a rotating name ring */
 export function SpinBadge({ icon, ring }: { icon: string; ring: string }) {
   return (
     <div
       className="hairline absolute flex size-[135px] items-center justify-center rounded-full bg-black/[0.01] backdrop-blur-[30px]"
       style={{ ["--hl" as string]: "rgba(255,255,255,0.1)" }}
     >
-      <Img src={ring} alt="" className="absolute size-[100px] animate-[spin_15s_linear_infinite_reverse]" />
-      <Img src={icon} alt="" className="absolute size-[54px]" />
+      <svg viewBox="0 0 100 100" className="absolute size-[118px] animate-[spin_15s_linear_infinite_reverse] fill-white" aria-hidden>
+        <defs>
+          <path id="spin-ring" d="M50 50 m-40 0 a40 40 0 1 1 80 0 a40 40 0 1 1 -80 0" />
+        </defs>
+        <text fontSize="9.2" fontWeight={600} letterSpacing="1.4">
+          <textPath href="#spin-ring">{ring}</textPath>
+        </text>
+      </svg>
+      <Img src={icon} alt="" sizes="60px" className="absolute size-[54px] rounded-full object-contain" />
     </div>
   );
 }
