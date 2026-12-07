@@ -12,7 +12,7 @@
  *   - Rotating badge: rotate -360 in 15s linear, looped.
  */
 import { AnimatePresence, motion, useInView, type Transition } from "motion/react";
-import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { Fragment, useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import Lenis from "lenis";
 import { cx } from "./ui";
 
@@ -73,7 +73,9 @@ export function TextEffect({ text, as = "h1", className, style }: { text: string
   return (
     <T className={className} style={style} aria-label={text}>
       {words.map((w, wi) => (
-        <span key={wi} aria-hidden className="inline-block whitespace-nowrap">
+        <Fragment key={wi}>
+          {wi > 0 ? " " : null}
+          <span aria-hidden className="inline-block whitespace-nowrap">
           {[...w].map((ch, ci) => {
             const i = n++;
             return (
@@ -88,8 +90,8 @@ export function TextEffect({ text, as = "h1", className, style }: { text: string
               </motion.span>
             );
           })}
-          {wi < words.length - 1 ? " " : null}
-        </span>
+          </span>
+        </Fragment>
       ))}
     </T>
   );
@@ -158,14 +160,14 @@ export function RotatingWord({
   }, [i]);
   const word = words[i];
   return (
-    <motion.span
-      className="relative inline-block whitespace-nowrap align-bottom [perspective:600px]"
-      initial={false}
-      animate={w == null ? undefined : { width: w }}
-      transition={{ duration: 0.6, ease: "easeOut" }}
+    // auto → px (first measure) applies instantly; px → px (word changes) eases over .6s
+    <span
+      className="relative inline-block whitespace-nowrap align-bottom [perspective:600px] transition-[width] duration-[600ms] ease-out"
+      style={{ width: w ?? undefined }}
     >
       <span className="invisible">{"​"}</span>
-      <span ref={measure} className="invisible absolute top-0 left-0 whitespace-nowrap">
+      {/* in flow until measured, so the server render already reserves the first word's width */}
+      <span ref={measure} className={cx("invisible whitespace-nowrap", w != null && "absolute top-0 left-0")}>
         {word.text}
       </span>
       <AnimatePresence mode="wait" initial={false}>
@@ -180,7 +182,7 @@ export function RotatingWord({
           {word.text}
         </motion.span>
       </AnimatePresence>
-    </motion.span>
+    </span>
   );
 }
 
