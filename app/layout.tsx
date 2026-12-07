@@ -6,6 +6,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { getSite } from "@/lib/content";
 import { SITE_URL, meta, orgJsonLd } from "@/lib/seo";
 import { SmoothScroll } from "@/components/motion";
+import { HashRedirect } from "@/components/interactive";
 
 export async function generateMetadata(): Promise<Metadata> {
   const site = await getSite();
@@ -30,6 +31,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
       <body className="antialiased">
         <JsonLd data={orgJsonLd()} />
         <SmoothScroll />
+        <HashRedirect />
         <Header site={site} />
         <main>{children}</main>
         <Footer site={site} />

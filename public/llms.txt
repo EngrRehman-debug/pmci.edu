@@ -22,12 +22,15 @@ A premier healthcare institution of the Prime Institute of Health Sciences (PIHS
 - Key figures: 500+ Teaching Hospital Beds; 120+ Faculty Specialists; 3,500+ Graduates & Alumni; 24+ Clinical Departments; 98.4% Pass Percentage
 
 ## Programs
-- [MBBS (Bachelor of Medicine & Bachelor of Surgery)](https://pmci.edu.pk/programs/mbbs): 5 Years + 1 Year House Job. Minimum 60% in F.Sc (Pre-Medical) / A-Level equivalent + Minimum 55% in MDCAT. 100 Seats per Batch. Affiliated with SZABMU.
-- [BDS (Bachelor of Dental Surgery)](https://pmci.edu.pk/programs/bds): 4 Years + 1 Year House Job. Minimum 60% in F.Sc (Pre-Medical) + Minimum 50% in MDCAT. 50 Seats per Batch. Affiliated with SZABMU.
-- [BS Nursing (Generic BSN)](https://pmci.edu.pk/programs/bs-nursing): 4 Years + 1 Year Internship. F.Sc (Pre-Medical) with minimum 50% marks (Physics, Chemistry, Biology). 75 Seats per Batch. Nursing Council (PNC) Guidelines.
-- [Doctor of Physical Therapy (DPT)](https://pmci.edu.pk/programs/dpt): 5 Years. F.Sc (Pre-Medical) with minimum 60% marks. 60 Seats per Batch. HEC & National Health Bodies.
-- [Allied Health Sciences (BS Programs)](https://pmci.edu.pk/programs/allied-health-sciences): 4 Years (8 Semesters). F.Sc (Pre-Medical) with minimum 50% marks. 120 Seats per Batch. HEC Approved.
-- [BS Public Health (BSPH)](https://pmci.edu.pk/programs/bs-public-health): 4 Years. F.Sc (Pre-Medical / Pre-Engineering) or FA with 50% marks. 40 Seats per Batch. HEC Approved.
+- [MBBS (Bachelor of Medicine & Bachelor of Surgery)](https://pmci.edu.pk/programs/medicine/mbbs): 5 Years + 1 Year House Job. Minimum 60% in F.Sc (Pre-Medical) / A-Level equivalent + Minimum 55% in MDCAT. 100 Seats per Batch. Affiliated with SZABMU.
+- [BDS (Bachelor of Dental Surgery)](https://pmci.edu.pk/programs/dentistry/bds): 4 Years + 1 Year House Job. Minimum 60% in F.Sc (Pre-Medical) + Minimum 50% in MDCAT. 50 Seats per Batch. Affiliated with SZABMU.
+- [BS Nursing (Generic BSN)](https://pmci.edu.pk/programs/nursing/bs-nursing): 4 Years + 1 Year Internship. F.Sc (Pre-Medical) with minimum 50% marks (Physics, Chemistry, Biology). 75 Seats per Batch. Nursing Council (PNC) Guidelines.
+- [Doctor of Physical Therapy (DPT)](https://pmci.edu.pk/programs/rehabilitation-sciences/dpt): 5 Years. F.Sc (Pre-Medical) with minimum 60% marks. 60 Seats per Batch. HEC & National Health Bodies.
+- [BS Medical Laboratory Technology](https://pmci.edu.pk/programs/allied-health-sciences/bs-mlt): 4 Years (8 Semesters). F.Sc (Pre-Medical) with minimum 50% marks. 120 Seats per Batch. HEC Approved.
+- [BS Medical Imaging Technology (Radiology)](https://pmci.edu.pk/programs/allied-health-sciences/bs-mit): 4 Years (8 Semesters). F.Sc (Pre-Medical) with minimum 50% marks. 120 Seats per Batch. HEC Approved.
+- [BS Operation Theater Technology](https://pmci.edu.pk/programs/allied-health-sciences/bs-ott): 4 Years (8 Semesters). F.Sc (Pre-Medical) with minimum 50% marks. 120 Seats per Batch. HEC Approved.
+- [BS Human Nutrition & Dietetics](https://pmci.edu.pk/programs/allied-health-sciences/bs-hnd): 4 Years (8 Semesters). F.Sc (Pre-Medical) with minimum 50% marks. 120 Seats per Batch. HEC Approved.
+- [BS Public Health (BSPH)](https://pmci.edu.pk/programs/public-health/bsph): 4 Years. F.Sc (Pre-Medical / Pre-Engineering) or FA with 50% marks. 40 Seats per Batch. HEC Approved.
 
 ## Admissions
 - [Admissions Advisory & Notification](https://pmci.edu.pk/admissions/advisory): Formal admissions to undergraduate medical programs will be announced in accordance with national statutory regulations upon completion of formal inspection procedures. Prospective applicants and parents may submit their inquiry details below to receive official announcements directly.
@@ -43,29 +46,27 @@ A premier healthcare institution of the Prime Institute of Health Sciences (PIHS
 - [Admissions Information & Policy](https://pmci.edu.pk/admissions): Information regarding academic programs, proposed eligibility criteria, and admission inquiry procedures at Prime Medical & Dental College Islamabad.
 
 ## Academics
-- [MBBS Curriculum & Academic Portal](https://pmci.edu.pk/academics/mbbs-curriculum)
-- [Programme Outcomes](https://pmci.edu.pk/academics/mbbs-curriculum/programme-outcomes)
-- [Curriculum Outcomes](https://pmci.edu.pk/academics/mbbs-curriculum/curriculum-outcomes)
-- [Assessment Cell](https://pmci.edu.pk/academics/mbbs-curriculum/assessment-cell)
-- [Official Study Guides](https://pmci.edu.pk/academics/mbbs-curriculum/study-guides)
-- [Academic Calendar](https://pmci.edu.pk/academics/mbbs-curriculum/academic-calendar)
-- [Curriculum Map](https://pmci.edu.pk/academics/mbbs-curriculum/curriculum-map)
-- [Lesson Plan](https://pmci.edu.pk/academics/mbbs-curriculum/lesson-plans)
-- [Student Selected Component (SSC)](https://pmci.edu.pk/academics/mbbs-curriculum/student-selected-components)
-- [WBA Work Based Assessment](https://pmci.edu.pk/academics/mbbs-curriculum/work-based-assessment)
-- [Clinical Log Books](https://pmci.edu.pk/academics/mbbs-curriculum/clinical-log-books)
-- [Academic Committees & Terms of Reference (TORs)](https://pmci.edu.pk/academics/mbbs-curriculum/academic-committees)
-- [Clinical Rotational Planner](https://pmci.edu.pk/academics/mbbs-curriculum/clinical-rotations)
-- [Academic Departments](https://pmci.edu.pk/departments)
-- [Faculty](https://pmci.edu.pk/faculty)
+- [Academic Calendar](https://pmci.edu.pk/academics/academic-calendar)
+- [Academic Departments](https://pmci.edu.pk/academics/departments)
+- [PMCI Central Digital Medical Library](https://pmci.edu.pk/academics/library)
+- [School of Medicine](https://pmci.edu.pk/programs/medicine)
+- [School of Dentistry](https://pmci.edu.pk/programs/dentistry)
+- [School of Nursing](https://pmci.edu.pk/programs/nursing)
+- [School of Rehabilitation Sciences](https://pmci.edu.pk/programs/rehabilitation-sciences)
+- [School of Allied Health Sciences](https://pmci.edu.pk/programs/allied-health-sciences)
+- [School of Public Health](https://pmci.edu.pk/programs/public-health)
+- [Department of Medical Education (DME)](https://pmci.edu.pk/academics/medical-education)
+- [Academics](https://pmci.edu.pk/academics)
+- [Faculty](https://pmci.edu.pk/academics/faculty)
 
 ## Hospital & campus
 - [Clinical Mastery & Patient Healing](https://pmci.edu.pk/hospital): 500+ Bed Attached Teaching Hospital. Hands-on bedside learning, structured clinical clerkships, and house officer training under experienced senior medical consultants.
 - [Vibrant Campus Life & Modern Amenities](https://pmci.edu.pk/campus-life): From secure executive hostels and extensive transport routes to sports galas and student societies, PMCI offers a balanced environment for future physicians.
-- [PMCI Central Digital Medical Library](https://pmci.edu.pk/library): Our Central Medical Library serves as an intellectual hub for undergraduate scholars, faculty, and clinical researchers, housing over 15,000 bound medical volumes, specialized textbooks, and high-speed digital PERN research terminals.
+- [PMCI Central Digital Medical Library](https://pmci.edu.pk/academics/library): Our Central Medical Library serves as an intellectual hub for undergraduate scholars, faculty, and clinical researchers, housing over 15,000 bound medical volumes, specialized textbooks, and high-speed digital PERN research terminals.
 - [Research Cell](https://pmci.edu.pk/research): Promoting Research Excellence and Innovation in Medical Sciences at Prime Medical & Dental College Islamabad.
 - [Quality Enhancement Cell (QEC)](https://pmci.edu.pk/qec): Ensuring Excellence in Medical Education, Curriculum Audits & Regulatory Compliance at Prime Medical & Dental College Islamabad.
 - [Our Policies & Guidelines](https://pmci.edu.pk/policies): Prime Medical & Dental College is committed to maintaining the highest standards of academic excellence, ethical conduct, and institutional integrity.
+- [Research & Quality](https://pmci.edu.pk/research-quality): Research & Quality at PMCI Islamabad: Research Cell, Quality Enhancement Cell (QEC) and Our Policies & Guidelines.
 
 ## Optional
 - [About PMCI](https://pmci.edu.pk/about)

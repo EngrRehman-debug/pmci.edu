@@ -34,12 +34,12 @@ export default function Header({ site }: { site: Site }) {
             <Img src={site.logos.crest} alt={site.logos.alt} sizes="44px" eager className="size-[44px] rounded-full bg-white object-contain" />
             <span className={cx("flex flex-col leading-none", text)}>
               <span className="text-[20px] leading-[20px] font-semibold tracking-[-0.4px]">{site.shortName}</span>
-              <span className="text-[11px] leading-[14px] font-medium uppercase opacity-80 max-sm:hidden">{site.tagline}</span>
+              <span className="text-[11px] leading-[14px] font-medium uppercase opacity-80 max-sm:hidden min-[1360px]:hidden">{site.tagline}</span>
             </span>
           </Link>
 
           {/* Desktop links */}
-          <div className="hidden items-center gap-[26px] xl:flex" onMouseLeave={() => setOpen(null)}>
+          <div className="hidden items-center gap-[14px] min-[1360px]:flex min-[1600px]:gap-[20px]" onMouseLeave={() => setOpen(null)}>
             {site.nav.links.map((l) =>
               l.children ? (
                 <div key={l.label} className="relative py-[20px]" onMouseEnter={() => setOpen(l.label)}>
@@ -47,7 +47,7 @@ export default function Header({ site }: { site: Site }) {
                     type="button"
                     onClick={() => setOpen((v) => (v === l.label ? null : l.label))}
                     className={cx(
-                      "nav-link flex cursor-pointer items-center gap-[6px] text-[14px] leading-[14px] font-medium uppercase",
+                      "nav-link flex cursor-pointer items-center gap-[4px] text-[13px] leading-[14px] font-medium whitespace-nowrap uppercase",
                       open === l.label || isActive(l.href) ? "text-accent" : text,
                     )}
                     aria-expanded={open === l.label}
@@ -70,7 +70,7 @@ export default function Header({ site }: { site: Site }) {
                   </div>
                 </div>
               ) : (
-                <Link key={l.label} href={l.href} className={cx("nav-link text-[14px] leading-[14px] font-medium uppercase", isActive(l.href) ? "text-accent" : text)}>
+                <Link key={l.label} href={l.href} className={cx("nav-link text-[13px] leading-[14px] font-medium whitespace-nowrap uppercase", isActive(l.href) ? "text-accent" : text)}>
                   {l.label}
                 </Link>
               ),
@@ -81,7 +81,7 @@ export default function Header({ site }: { site: Site }) {
             <ArrowButton href={site.nav.cta.href} label={site.nav.cta.label} variant={overHero ? "light" : "dark"} className="hidden sm:inline-flex" />
             <button
               type="button"
-              className={cx("flex size-10 items-center justify-center xl:hidden", text)}
+              className={cx("flex size-10 items-center justify-center min-[1360px]:hidden", text)}
               onClick={() => setMobileOpen((v) => !v)}
               aria-label="Toggle menu"
               aria-expanded={mobileOpen}
@@ -93,7 +93,7 @@ export default function Header({ site }: { site: Site }) {
 
         {/* Mobile menu: Framer animates the header height with a 0.4s tween, ease [.44,0,.56,1] */}
         <div
-          className={cx("grid transition-[grid-template-rows] duration-[400ms] ease-[var(--ease-framer)] xl:hidden", mobileOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]")}
+          className={cx("grid transition-[grid-template-rows] duration-[400ms] ease-[var(--ease-framer)] min-[1360px]:hidden", mobileOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]")}
           inert={!mobileOpen}
         >
           <div className="overflow-hidden">

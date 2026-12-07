@@ -212,7 +212,7 @@ const deptSlug = (name) =>
     "Anesthesia & Critical Care": "anaesthesia",
   })[name];
 const hodOf = (name) => faculty.find((f) => f.name === name);
-const basicDepts = depts.basicSciences.map((d) => ({ ...d, slug: deptSlug(d.name), group: "basic-sciences" }));
+const basicDepts = depts.basicSciences.map((d) => ({ ...d, slug: deptSlug(d.name), group: "basic-medical-sciences" }));
 const clinicalDepts = depts.clinicalSciences.map((d) => ({ ...d, slug: deptSlug(d.name), group: "clinical-sciences" }));
 
 /* News -------------------------------------------------------------- */
@@ -623,12 +623,12 @@ page({
   description: deptHeading.text,
   images: [img(G(2), "Anatomy Dissection Hall & Practical Lab Stations"), img(G(6), "Teaching Hospital Inpatient Wards & Specialty Clinics")],
   sections: [
-    cards(T("academics", "Basic Medical Sciences (Years 1 & 2)"), basicDepts.map(deptCard), { columns: 2, more: { label: T("academics", "Basic Medical Sciences (Years 1 & 2)"), href: "/departments/basic-sciences" } }),
+    cards(T("academics", "Basic Medical Sciences (Years 1 & 2)"), basicDepts.map(deptCard), { columns: 2, more: { label: T("academics", "Basic Medical Sciences (Years 1 & 2)"), href: "/departments/basic-medical-sciences" } }),
     cards(T("academics", "Clinical Sciences (Years 3, 4 & 5)"), clinicalDepts.map(deptCard), { columns: 2, tone: "cream", more: { label: T("academics", "Clinical Sciences (Years 3, 4 & 5)"), href: "/departments/clinical-sciences" } }),
   ],
 });
 for (const [group, list, heading] of [
-  ["basic-sciences", basicDepts, T("academics", "Basic Medical Sciences (Years 1 & 2)")],
+  ["basic-medical-sciences", basicDepts, T("academics", "Basic Medical Sciences (Years 1 & 2)")],
   ["clinical-sciences", clinicalDepts, T("academics", "Clinical Sciences (Years 3, 4 & 5)")],
 ]) {
   page({
@@ -1442,31 +1442,20 @@ const site = {
   accreditations: inst.accreditations,
   stats: inst.stats,
   nav: {
+    // Sitemap v2 main menu; Programs children are filled in after the schools are built
     links: [
       {
         label: "About",
         href: "/about",
         children: [
-          { label: S("About PMCI"), href: "/about" },
-          { label: S("Our Mission"), href: "/about/mission" },
-          { label: S("Our Vision"), href: "/about/vision" },
+          { label: S("About PMCI"), href: "/about/overview" },
+          { label: "Mission & Vision", href: "/about/mission-vision" },
           { label: "Chairman", href: "/about/chairman-message" },
           { label: S("Principal Message"), href: "/about/principal-message" },
           { label: "Affiliations", href: "/about/affiliations" },
         ],
       },
-      { label: "Programs", href: "/programs", children: programs.map((p) => ({ label: p.shortTitle, href: `/programs/${p.slug}` })) },
-      {
-        label: "Academics",
-        href: "/academics/mbbs-curriculum",
-        children: [
-          { label: "MBBS Curriculum", href: "/academics/mbbs-curriculum" },
-          { label: W.studyGuide.title, href: "/academics/mbbs-curriculum/study-guides" },
-          { label: W.academicCalendar.title, href: "/academics/mbbs-curriculum/academic-calendar" },
-          { label: deptHeading.title, href: "/departments" },
-          { label: "Faculty", href: "/faculty" },
-        ],
-      },
+      { label: "Programs", href: "/programs", children: [] },
       {
         label: "Admissions",
         href: "/admissions",
@@ -1474,15 +1463,37 @@ const site = {
           { label: "Process", href: "/admissions/process" },
           { label: "Eligibility", href: "/admissions/eligibility" },
           { label: "Merit Calculator", href: "/admissions/merit-calculator" },
-          { label: "Fees", href: "/admissions/fee-structure" },
+          { label: "Fee Structure", href: "/admissions/fee-structure" },
+          { label: "Scholarships", href: "/admissions/scholarships" },
           { label: "Prospectus", href: "/admissions/prospectus" },
+          { label: "Admission Inquiry", href: "/admissions/inquiry" },
           { label: "FAQs", href: "/admissions/faqs" },
         ],
       },
-      { label: "Hospital", href: "/hospital" },
       {
-        label: "Research",
-        href: "/research",
+        label: "Academics",
+        href: "/academics",
+        children: [
+          { label: "Departments", href: "/academics/departments" },
+          { label: "Faculty", href: "/academics/faculty" },
+          { label: "Medical Education", href: "/academics/medical-education" },
+          { label: "Academic Calendar", href: "/academics/academic-calendar" },
+          { label: "Library", href: "/academics/library" },
+          { label: "MBBS Curriculum", href: "/programs/medicine/mbbs/curriculum" },
+        ],
+      },
+      {
+        label: "Hospital",
+        href: "/hospital",
+        children: [
+          { label: "Teaching Hospital", href: "/hospital" },
+          { label: "Clinical Training", href: "/hospital/clinical-training" },
+          { label: "Hospital Units", href: "/hospital/units" },
+        ],
+      },
+      {
+        label: "Research & Quality",
+        href: "/research-quality",
         children: [
           { label: rs.title, href: "/research" },
           { label: "QEC", href: "/qec" },
@@ -1497,18 +1508,28 @@ const site = {
           { label: "Hostels", href: "/campus-life/hostels" },
           { label: "Transport", href: "/campus-life/transport" },
           { label: "Societies", href: "/campus-life/societies" },
-          { label: "Library", href: "/library" },
           { label: "Virtual Tour", href: "/campus-life/virtual-tour" },
           { label: "Gallery", href: "/campus-life/gallery" },
         ],
       },
-      { label: "Contact", href: "/contact" },
+      {
+        label: "Contact",
+        href: "/contact",
+        children: [
+          { label: "Contact PMCI", href: "/contact" },
+          { label: "Inquiry", href: "/contact/inquiry" },
+          { label: "Book A Visit", href: "/contact/book-a-visit" },
+        ],
+      },
     ],
     utility: [
-      { label: "LMS", href: "https://lms.pmci.edu.pk" },
-      { label: "Downloads", href: "/downloads" },
-      { label: "Careers", href: "/careers" },
       { label: "News", href: "/news" },
+      { label: "Careers", href: "/careers" },
+      { label: "Downloads", href: "/downloads" },
+      { label: "Gallery", href: "/campus-life/gallery" },
+      { label: "FAQs", href: "/faqs" },
+      { label: "LMS", href: "/lms" },
+      { label: "Search", href: "/search" },
     ],
     cta: { label: T("home", "Admissions Info"), href: "/admissions" },
   },
@@ -1778,13 +1799,320 @@ const pagesOut = {
 pagesOut.home.admission.button = CTA_ADMISSIONS;
 
 /* ------------------------------------------------------------------ */
+/* Sitemap v2 (docs/PMCI-Sitemap.md): schools → courses, academics hub, */
+/* research & quality hub. Text is verbatim from the scrape; anything   */
+/* the live site does not publish is a marked placeholder section.      */
+/* ------------------------------------------------------------------ */
+const findPage = (p) => pages.find((x) => x.path === p);
+const dropPage = (p) => pages.splice(pages.indexOf(findPage(p)), 1);
+const PH = (text, title) => ({ type: "callout", placeholder: true, title, text });
+
+// About: mission + vision → one page; overview from the About story
+{
+  const m = findPage("about/mission");
+  const v = findPage("about/vision");
+  page({
+    path: "about/mission-vision",
+    title: "Mission & Vision",
+    label: `${m.label} · ${v.label}`,
+    text: m.text,
+    description: `${m.description} ${v.description}`,
+    sections: [...m.sections, ...v.sections],
+  });
+  dropPage("about/mission");
+  dropPage("about/vision");
+  const a = pagesOut.about;
+  page({
+    path: "about/overview",
+    title: a.story.title,
+    label: a.story.label,
+    text: a.hero.text,
+    description: a.story.text[0],
+    images: [a.story.image, a.unique.image],
+    sections: [
+      { type: "intro", label: a.story.label, title: a.story.title, text: a.story.text },
+      cards(a.unique.title, a.unique.items, { label: a.unique.label, columns: 3, tone: "cream" }),
+      { type: "stats", items: a.leadership.stats.map((s) => ({ value: `${s.value}${s.suffix}`, label: s.label })) },
+      { type: "links", links: pagesOut.about.tabs.slice(1).map((t) => ({ label: t.label, href: t.href })) },
+    ],
+  });
+}
+
+// Schools and courses
+const SCHOOLS = [
+  { slug: "medicine", title: "School of Medicine", program: "mbbs" },
+  { slug: "dentistry", title: "School of Dentistry", program: "bds" },
+  { slug: "nursing", title: "School of Nursing", program: "nursing" },
+  { slug: "rehabilitation-sciences", title: "School of Rehabilitation Sciences", program: "dpt" },
+  { slug: "allied-health-sciences", title: "School of Allied Health Sciences", program: "allied-health" },
+  { slug: "public-health", title: "School of Public Health", program: "public-health" },
+];
+const progById = Object.fromEntries(programs.map((p) => [p.id, p]));
+const unitImage = (u) => findPage(`hospital/units/${u}`).images?.[0];
+const ahs = progById["allied-health"];
+const ahsTracks = [
+  { slug: "bs-mlt", track: "Medical Laboratory Technology (MLT)", title: "BS Medical Laboratory Technology", short: "BS MLT", hl: 0, image: ahs.image },
+  { slug: "bs-mit", track: "Radiology & Imaging (MIT)", title: "BS Medical Imaging Technology (Radiology)", short: "BS MIT", hl: 1, image: unitImage("radiology")?.src ?? ahs.image },
+  { slug: "bs-ott", track: "Operation Theater Technology (OTT)", title: "BS Operation Theater Technology", short: "BS OTT", hl: 2, image: unitImage("operation-theaters")?.src ?? ahs.image },
+  { slug: "bs-hnd", track: "Human Nutrition & Dietetics (HND)", title: "BS Human Nutrition & Dietetics", short: "BS HND", hl: 3, image: G(5) },
+];
+for (const t of ahsTracks) if (!ahs.overview.includes(t.track)) throw new Error(`AHS track ${t.track}`);
+const courseSlug = { mbbs: "mbbs", bds: "bds", nursing: "bs-nursing", dpt: "dpt", "public-health": "bsph" };
+// Career text published on the live site (verbatim); other courses get a placeholder.
+const careerText = {
+  mbbs: [S("Guaranteed Paid 1-Year House Job for top graduates")],
+  "bs-nursing": [progById.nursing.highlights.find((h) => /placement/i.test(h))],
+  bsph: [progById["public-health"].overview],
+};
+const courses = [];
+for (const s of SCHOOLS) {
+  const p = progById[s.program];
+  const base = { school: s.slug, schoolTitle: s.title, category: p.category, discipline: srcCase(p.discipline), duration: p.duration, degree: p.degree, recognizedBy: p.recognizedBy, eligibility: p.eligibility };
+  if (s.program === "allied-health") {
+    for (const t of ahsTracks)
+      courses.push({ ...base, slug: t.slug, title: t.title, shortTitle: t.short, track: t.track, overview: ahs.overview, seats: ahs.seats, seatsShared: true, highlights: [ahs.highlights[t.hl]].filter(Boolean), image: t.image });
+  } else {
+    courses.push({ ...base, slug: courseSlug[s.program], title: p.title, shortTitle: p.shortTitle, overview: p.overview, seats: p.seats, highlights: p.highlights, image: p.image });
+  }
+}
+for (const c of courses) {
+  c.href = `/programs/${c.school}/${c.slug}`;
+  c.homeHighlights = c.highlights.slice(0, 3);
+  c.careers = careerText[c.slug]?.filter(Boolean);
+}
+
+const L = programLabels;
+const FEE_TITLE = T("admissions", "Fee Structure (PDF)");
+const APPLY = { label: S("Register Admission Inquiry"), href: "/admissions/inquiry" };
+const MERIT = { label: L.calculate, href: "/admissions/merit-calculator" };
+const mdcat = (c) => c.slug === "mbbs" || c.slug === "bds";
+const snapshotCards = (c) => [
+  { tag: L.duration.replace(/:$/, ""), title: c.duration },
+  { tag: L.degree.replace(/:$/, ""), title: c.degree },
+  { tag: L.seats.replace(/:$/, ""), title: c.seats, footer: c.seatsShared ? "Shared across Allied Health Sciences" : undefined },
+  { tag: L.recognition.replace(/:$/, ""), title: c.recognizedBy },
+];
+const eligibilityText = (c) => [c.eligibility, ...(mdcat(c) ? [L.mdcatNote] : [])];
+const feeSections = (c) => [
+  docsSection(FEE_TITLE, [feeDoc]),
+  PH([`Course-wise fee figures for ${c.shortTitle} are not published on the live site; the official Fee Structure PDF above applies until PMCI confirms them.`], "Fee — to be confirmed with PMCI"),
+];
+const facilityFor = { medicine: ["anatomy-dissection-hall", "clinical-skills-simulation", "teaching-hospital"], dentistry: ["clinical-skills-simulation", "teaching-hospital", "library"] };
+const courseQa = (c) => [
+  { q: `How long is the ${c.shortTitle} program at PMCI?`, a: c.duration },
+  { q: `What is the eligibility for ${c.shortTitle} admission at PMCI?`, a: eligibilityText(c).join(" ") },
+  { q: `How many ${c.shortTitle} seats does PMCI offer?`, a: c.seatsShared ? `${c.seats} (shared across the Allied Health Sciences degrees).` : c.seats },
+  { q: `Which degree is awarded after ${c.shortTitle}?`, a: c.degree },
+  { q: `Who recognizes the ${c.shortTitle} program?`, a: c.recognizedBy },
+];
+const deptSection = (c) =>
+  c.school === "medicine"
+    ? { type: "links", title: "Departments & Faculty", links: [
+        { label: T("academics", "Basic Medical Sciences (Years 1 & 2)"), href: "/academics/departments/basic-medical-sciences" },
+        { label: T("academics", "Clinical Sciences (Years 3, 4 & 5)"), href: "/academics/departments/clinical-sciences" },
+        { label: "Faculty Directory", href: "/academics/faculty" },
+      ] }
+    : c.school === "dentistry"
+      ? { type: "links", title: "Departments & Faculty", links: [{ label: "Dental Sciences", href: "/academics/departments/dental-sciences" }, { label: "Faculty Directory", href: "/academics/faculty" }] }
+      : PH([`The departments and faculty that teach ${c.shortTitle} are not listed on the live site yet.`], "Departments & faculty — to be confirmed with PMCI");
+
+for (const c of courses) {
+  const school = SCHOOLS.find((s) => s.slug === c.school);
+  const related = [...courses.filter((o) => o.school === c.school && o !== c), ...courses.filter((o) => o.school !== c.school)].slice(0, 4);
+  const facs = (facilityFor[c.school] ?? ["clinical-skills-simulation", "teaching-hospital", "library"]).map((sl) => facilities.find((f) => f.slug === sl));
+  page({
+    path: `programs/${c.school}/${c.slug}`,
+    title: c.title,
+    label: c.discipline,
+    text: `${school.title} · ${c.duration} · ${c.recognizedBy}`,
+    description: `${c.title} at Prime Medical & Dental College Islamabad. ${c.track ? `${c.track} track. ` : ""}${c.overview} ${c.duration}. ${c.eligibility}.`,
+    images: [img(c.image, c.title)],
+    buttons: [APPLY, MERIT],
+    course: { name: c.title, description: c.overview, duration: c.duration, credential: c.degree },
+    sections: [
+      { type: "intro", label: L.overview, title: c.title, text: [c.overview, ...(c.track ? [`Track: ${c.track}`] : [])] },
+      c.highlights.length ? { type: "list", title: L.highlights, items: c.highlights, columns: 2 } : PH(["Curricular highlights for this track are not published on the live site yet."], L.highlights),
+      cards(L.snapshot, snapshotCards(c), { columns: 4, small: true, tone: "cream" }),
+      { type: "intro", title: L.eligibility, text: eligibilityText(c), more: MERIT },
+      ...feeSections(c),
+      cards(FACILITY_HEADING.label, facs.map((f) => ({ tag: f.badge, title: f.title, text: f.text, image: img(f.image, f.title), href: `/campus-life/facilities/${f.slug}` })), { columns: 3, media: true, more: { label: hosp.title, href: "/hospital" } }),
+      deptSection(c),
+      c.careers?.length ? { type: "list", title: "Career Pathways", items: c.careers } : PH([`Career pathways for ${c.shortTitle} graduates are not published on the live site yet.`], "Career pathways — to be confirmed with PMCI"),
+      qa(`${c.shortTitle} — Frequently Asked Questions`, courseQa(c)),
+      { type: "links", title: "Curriculum & Admission", links: [
+        { label: `${c.shortTitle} Curriculum`, href: `${c.href}/curriculum`, tag: "Curriculum" },
+        { label: `${c.shortTitle} Admission`, href: `${c.href}/admission`, tag: "Admission" },
+      ] },
+      { type: "links", title: "Related Courses", links: related.map((o) => ({ label: o.title, href: o.href, tag: o.schoolTitle })) },
+    ],
+  });
+  if (c.slug !== "mbbs") {
+    page({
+      path: `programs/${c.school}/${c.slug}/curriculum`,
+      title: `${c.shortTitle} Curriculum`,
+      label: c.discipline,
+      text: c.title,
+      description: `${c.title} curriculum at Prime Medical & Dental College Islamabad. ${c.overview}`,
+      sections: [
+        c.highlights.length ? { type: "list", title: L.highlights, items: c.highlights, columns: 2 } : null,
+        PH([`The detailed ${c.shortTitle} curriculum (study guides, outcomes, assessment) has not been published on the live site; today its "View Curriculum" button opens the MBBS portal. This page will carry the ${c.shortTitle} curriculum documents once PMCI supplies them.`], "Curriculum — to be confirmed with PMCI"),
+        { type: "cta", title: c.title, buttons: [{ label: c.title, href: c.href }, APPLY] },
+      ].filter(Boolean),
+    });
+  }
+  page({
+    path: `programs/${c.school}/${c.slug}/admission`,
+    title: `${c.shortTitle} Admission`,
+    label: c.discipline,
+    text: c.title,
+    description: `${c.title} admission at PMCI Islamabad: ${eligibilityText(c).join(" ")} ${c.seats}.`,
+    buttons: [APPLY, MERIT],
+    sections: [
+      cards(L.snapshot, snapshotCards(c), { columns: 4, small: true }),
+      { type: "callout", title: L.eligibility, text: eligibilityText(c) },
+      ...(mdcat(c) ? [{ type: "merit" }] : [PH([`Merit criteria specific to ${c.shortTitle} are not published on the live site yet.`], "Merit criteria — to be confirmed with PMCI")]),
+      ...feeSections(c),
+      { type: "steps", label: roadmap.label, title: roadmap.title, text: roadmap.text, steps: stages },
+      { type: "cta", title: S("Register Admission Inquiry"), buttons: [APPLY, { label: T("admissions", "Download Prospectus"), href: prospectus.url }] },
+    ],
+  });
+}
+for (const s of SCHOOLS) {
+  const list = courses.filter((c) => c.school === s.slug);
+  const p = progById[s.program];
+  page({
+    path: `programs/${s.slug}`,
+    title: s.title,
+    label: srcCase(p.discipline),
+    text: p.overview,
+    description: `${s.title} at Prime Medical & Dental College Islamabad: ${list.map((c) => c.title).join(", ")}. ${p.overview}`,
+    images: [img(p.image, s.title)],
+    sections: [
+      cards(undefined, list.map((c) => ({ tag: c.duration, title: c.title, text: c.track ?? c.overview, items: c.homeHighlights, image: img(c.image, c.title), href: c.href })), { columns: Math.min(list.length, 2), media: true }),
+      PH([`School names are provisional: the live site calls this group "${srcCase(p.discipline)}".`], "School name — to be confirmed with PMCI"),
+    ],
+  });
+}
+
+// Academics hub, dental sciences, medical education, research & quality hub
+{
+  const dentalNames = ["Oral & Maxillofacial Surgery", "Orthodontics", "Periodontology", "Prosthodontics"];
+  const bds = progById.bds;
+  for (const n of dentalNames) if (!bds.overview.toLowerCase().includes(n.toLowerCase())) throw new Error(`dental ${n}`);
+  page({
+    path: "departments/dental-sciences",
+    title: "Dental Sciences",
+    label: deptHeading.title,
+    text: bds.overview,
+    description: `Dental Sciences at Prime Medical & Dental College Islamabad: ${dentalNames.join(", ")}.`,
+    sections: [
+      cards(undefined, dentalNames.map((n) => ({ title: n, text: progById.bds.title })), { columns: 2 }),
+      PH(["The live site names these dental specialties on the BDS tab only; their heads of department, labs and faculty are not published yet."], "Dental departments — to be confirmed with PMCI"),
+    ],
+  });
+  const dept = findPage("departments");
+  dept.sections.push(cards("Dental Sciences", dentalNames.map((n) => ({ title: n })), { columns: 4, small: true, more: { label: "Dental Sciences", href: "/departments/dental-sciences" } }));
+
+  const dme = findPage("departments/basic-medical-sciences/medical-education");
+  const ac = findPage("academics/mbbs-curriculum/assessment-cell");
+  page({
+    path: "academics/medical-education",
+    title: dme.title,
+    label: deptHeading.label,
+    text: dme.text,
+    description: `${dme.title} and ${ac.title}. ${ac.description}`,
+    sections: [
+      ...dme.sections,
+      { type: "intro", label: ac.label, title: ac.title, text: [ac.description] },
+      ...ac.sections,
+    ],
+  });
+  dropPage("academics/mbbs-curriculum/assessment-cell");
+
+  page({
+    path: "academics",
+    title: "Academics",
+    label: deptHeading.label,
+    text: deptHeading.text,
+    description: `Academics at Prime Medical & Dental College Islamabad: ${deptHeading.text}`,
+    images: [img(G(4), "Smart Multimedia Amphitheater & Lecture Hall"), img(G(5), "Central Digital Medical Library & Reading Cubicles")],
+    sections: [
+      { type: "links", links: [
+        { label: deptHeading.title, href: "/academics/departments", tag: deptHeading.label },
+        { label: pagesOut.faculty.title, href: "/academics/faculty", tag: pagesOut.faculty.label },
+        { label: dme.title, href: "/academics/medical-education", tag: ac.title },
+        { label: W.academicCalendar.title, href: "/academics/academic-calendar", tag: "Academic Calendar" },
+        { label: lib.title, href: "/academics/library", tag: lib.label },
+        { label: "MBBS Curriculum & Academic Portal", href: "/programs/medicine/mbbs/curriculum", tag: "MBBS" },
+      ] },
+      cards("Programs", courses.map((c) => ({ tag: c.schoolTitle, title: c.title, text: c.duration, href: c.href })), { columns: 3, small: true, tone: "cream" }),
+    ],
+  });
+
+  const r = findPage("research");
+  const qec = findPage("qec");
+  const pl = findPage("policies");
+  page({
+    path: "research-quality",
+    title: "Research & Quality",
+    label: r.label,
+    text: r.text,
+    description: `Research & Quality at PMCI Islamabad: ${r.title}, ${qec.title} and ${pl.title}.`,
+    images: r.images,
+    sections: [
+      { type: "links", links: [r, qec, pl].map((x) => ({ label: x.title, href: `/${x.path}`, tag: x.label, text: x.text })) },
+      { type: "links", title: r.title, links: childLinks("research") },
+      { type: "links", title: qec.title, links: childLinks("qec") },
+    ],
+  });
+}
+
+// Path remap (v1 paths → v2) applied to page paths and every internal href
+const REMAP = [
+  ["academics/mbbs-curriculum/academic-calendar", "academics/academic-calendar"],
+  ["academics/mbbs-curriculum/assessment-cell", "academics/medical-education"],
+  ["academics/mbbs-curriculum", "programs/medicine/mbbs/curriculum"],
+  ["departments/clinical-sciences", "academics/departments/clinical-sciences"],
+  ["departments/dental-sciences", "academics/departments/dental-sciences"],
+  ["departments", "academics/departments"],
+  ["library", "academics/library"],
+  ["faculty", "academics/faculty"],
+  ["about/mission", "about/mission-vision"],
+  ["about/vision", "about/mission-vision"],
+  ["programs/mbbs", "programs/medicine/mbbs"],
+  ["programs/bds", "programs/dentistry/bds"],
+  ["programs/bs-nursing", "programs/nursing/bs-nursing"],
+  ["programs/dpt", "programs/rehabilitation-sciences/dpt"],
+  ["programs/bs-public-health", "programs/public-health/bsph"],
+];
+const remapPath = (p) => {
+  for (const [from, to] of REMAP) if (p === from || p.startsWith(from + "/")) return to + p.slice(from.length);
+  return p;
+};
+const remapAll = (v, key) => {
+  if (typeof v === "string") return (key === "href" || key === "more" || key === "url") && v.startsWith("/") && !v.startsWith("/media/") ? "/" + remapPath(v.slice(1)) : v;
+  if (Array.isArray(v)) return v.map((x) => remapAll(x));
+  if (v && typeof v === "object") return Object.fromEntries(Object.entries(v).map(([k, x]) => [k, k === "path" && typeof x === "string" && !x.startsWith("/") ? remapPath(x) : remapAll(x, k)]));
+  return v;
+};
+
+/* ------------------------------------------------------------------ */
 /* Write                                                                */
 /* ------------------------------------------------------------------ */
-const out = {
+site.nav.links.find((l) => l.label === "Programs").children = [{ label: "All Programs", href: "/programs" }, ...SCHOOLS.map((x) => ({ label: x.title, href: `/programs/${x.slug}` }))];
+// v2 merged Mission + Vision: keep one tab per page
+{
+  const seen = new Set();
+  pagesOut.about.tabs = remapAll(pagesOut.about.tabs).filter((t) => !seen.has(t.href) && seen.add(t.href));
+  const mv = pagesOut.about.tabs.find((t) => t.href === "/about/mission-vision");
+  if (mv) mv.label = "Mission & Vision";
+}
+const out = remapAll({
   site,
   pages: pagesOut,
   collections: {
-    programs,
+    schools: SCHOOLS.map((x) => ({ ...x, href: `/programs/${x.slug}` })),
+    programs: courses,
     faculty,
     departments: [...basicDepts, ...clinicalDepts],
     news,
@@ -1797,7 +2125,7 @@ const out = {
     policies,
     contentPages: pages,
   },
-};
+});
 fs.writeFileSync(path.join(ROOT, "content/site.json"), JSON.stringify(out, null, 2) + "\n");
 
 /* Media manifest: source URL → local path → alt → pages ------------- */

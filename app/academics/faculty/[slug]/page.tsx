@@ -19,14 +19,14 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const m = await getItem("faculty", (await params).slug);
   if (!m) return {};
-  return meta({ title: `${m.name}, ${m.designation} (${m.dept})`, description: `${m.name} — ${m.designation}, ${m.dept}, Prime Medical & Dental College. ${m.qualification}. ${m.experience}.`, path: `/faculty/${m.slug}`, image: m.image, type: "profile" });
+  return meta({ title: `${m.name}, ${m.designation} (${m.dept})`, description: `${m.name} — ${m.designation}, ${m.dept}, Prime Medical & Dental College. ${m.qualification}. ${m.experience}.`, path: `/academics/faculty/${m.slug}`, image: m.image, type: "profile" });
 }
 
 export default async function FacultyDetail({ params }: Props) {
   const { slug } = await params;
   const [m, all, departments] = await Promise.all([getItem("faculty", slug), getCollection("faculty"), getCollection("departments")]);
   if (!m) notFound();
-  const crumbs = crumbsFor(`faculty/${m.slug}`, m.name);
+  const crumbs = crumbsFor(`academics/faculty/${m.slug}`, m.name);
   const dept = departments.find((d) => d.name.endsWith(m.dept) || d.hod === m.name);
   const peers = all.filter((x) => x.slug !== m.slug && x.category === m.category).slice(0, 3);
   const facts = [
@@ -38,7 +38,7 @@ export default async function FacultyDetail({ params }: Props) {
   ];
   return (
     <>
-      <JsonLd data={[breadcrumbJsonLd(crumbs), personJsonLd({ name: m.name, jobTitle: m.designation, image: m.image, path: `/faculty/${m.slug}`, knowsAbout: m.dept })]} />
+      <JsonLd data={[breadcrumbJsonLd(crumbs), personJsonLd({ name: m.name, jobTitle: m.designation, image: m.image, path: `/academics/faculty/${m.slug}`, knowsAbout: m.dept })]} />
       <section className="section-x hero-pt half-pb">
         <Reveal delay={0.2} className="container-x flex justify-between gap-[50px] max-md:flex-col max-md:gap-[32px]">
           <div className="relative aspect-square w-[450px] shrink-0 overflow-hidden rounded-[10px] max-lg:w-[40%] max-md:w-full">
@@ -61,7 +61,7 @@ export default async function FacultyDetail({ params }: Props) {
             </dl>
             {dept && (
               <div>
-                <ArrowButton href={`/departments/${dept.group}/${dept.slug}`} label={dept.name} />
+                <ArrowButton href={`/academics/departments/${dept.group}/${dept.slug}`} label={dept.name} />
               </div>
             )}
           </div>

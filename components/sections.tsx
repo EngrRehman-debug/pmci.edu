@@ -39,6 +39,7 @@ const TOP: Record<string, string> = {
   policies: "Policies",
   library: "Library",
   departments: "Departments",
+  "research-quality": "Research & Quality",
 };
 
 export function Breadcrumbs({ items, center }: { items: Crumb[]; center?: boolean }) {
@@ -498,7 +499,15 @@ async function SectionView({ s }: { s: Section }) {
     case "callout":
       return (
         <Shell>
-          <Reveal className="flex flex-col gap-[12px] rounded-[10px] border-l-[4px] border-accent bg-cream p-[30px] max-md:p-[20px]">
+          <Reveal
+            className={cx(
+              "flex flex-col gap-[12px] rounded-[10px] p-[30px] max-md:p-[20px]",
+              s.placeholder ? "border-2 border-dashed border-brand/30 bg-white" : "border-l-[4px] border-accent bg-cream",
+            )}
+          >
+            {s.placeholder && (
+              <span className="w-fit rounded-[6px] bg-brand px-[10px] py-[6px] text-[12px] leading-[12px] font-semibold text-white uppercase">Placeholder · to be confirmed with PMCI</span>
+            )}
             {s.title && <h2 className="t-h5 text-brand">{s.title}</h2>}
             <Paras text={s.text} />
           </Reveal>

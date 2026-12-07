@@ -5,7 +5,7 @@ import { Dot, Img, cx } from "./ui";
 /** Faculty card (clone "Team" card). */
 export function TeamCard({ m }: { m: FacultyMember }) {
   return (
-    <Link href={`/faculty/${m.slug}`} className="hairline card-shadow group flex h-full flex-col gap-[30px] rounded-[10px] bg-white p-[30px] max-xl:gap-[20px] max-xl:p-[20px]">
+    <Link href={`/academics/faculty/${m.slug}`} className="hairline card-shadow group flex h-full flex-col gap-[30px] rounded-[10px] bg-white p-[30px] max-xl:gap-[20px] max-xl:p-[20px]">
       <div className="relative aspect-square w-full overflow-hidden rounded-[10px]">
         <Img src={m.image} alt={m.name} sizes="(max-width: 767px) 100vw, 420px" className="card-zoom absolute inset-0 h-full w-full object-cover" />
       </div>

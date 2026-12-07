@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getContentPage, getContentPages } from "@/lib/content";
-import { breadcrumbJsonLd, faqJsonLd, hospitalJsonLd, meta, personJsonLd } from "@/lib/seo";
+import { breadcrumbJsonLd, courseJsonLd, faqJsonLd, hospitalJsonLd, meta, personJsonLd } from "@/lib/seo";
 import { ContentPageView, crumbsFor } from "@/components/sections";
 import { JsonLd } from "@/components/JsonLd";
 
@@ -27,6 +27,7 @@ export default async function ContentRoute({ params }: Props) {
   const faqs = page.sections.flatMap((s) => (s.type === "accordion" && s.faq ? s.items : []));
   if (faqs.length) ld.push(faqJsonLd(faqs));
   if (page.schema === "Hospital") ld.push(hospitalJsonLd({ name: page.title, description: page.description, path: `/${page.path}`, image: page.images?.[0]?.src }));
+  if (page.course) ld.push(courseJsonLd({ ...page.course, path: `/${page.path}` }));
   if (page.person) ld.push(personJsonLd({ ...page.person, path: `/${page.path}`, description: page.description }));
   return (
     <>

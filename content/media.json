@@ -106,7 +106,10 @@
       "/hospital/units/nicu-picu",
       "/hospital/units/opd",
       "/hospital/units/operation-theaters",
-      "/hospital/units/radiology"
+      "/hospital/units/radiology",
+      "/programs/allied-health-sciences",
+      "/programs/allied-health-sciences/bs-mit",
+      "/programs/allied-health-sciences/bs-ott"
     ]
   },
   "/media/pmci/faculty/faculty-portrait-1537368910025-700350fe46c7.jpg": {
@@ -117,7 +120,7 @@
     "bytes": 14690,
     "pages": [
       "/departments",
-      "/departments/basic-sciences",
+      "/departments/basic-medical-sciences",
       "/departments/clinical-sciences",
       "/faculty/abdul-halim",
       "/faculty/abul-haq-khan-wazir",
@@ -133,7 +136,7 @@
     "bytes": 33379,
     "pages": [
       "/departments",
-      "/departments/basic-sciences",
+      "/departments/basic-medical-sciences",
       "/departments/clinical-sciences",
       "/faculty/ambreen-asad",
       "/faculty/nusrat-khalid",
@@ -148,7 +151,7 @@
     "bytes": 38632,
     "pages": [
       "/departments",
-      "/departments/basic-sciences",
+      "/departments/basic-medical-sciences",
       "/departments/clinical-sciences",
       "/faculty/farooq-ahmed-noor",
       "/faculty/muhammad-bakhsh",
@@ -163,7 +166,7 @@
     "bytes": 15019,
     "pages": [
       "/departments",
-      "/departments/basic-sciences",
+      "/departments/basic-medical-sciences",
       "/departments/clinical-sciences",
       "/faculty/sajid-ejaz-rao",
       "/faculty/shafi-ullah",
@@ -178,7 +181,7 @@
     "bytes": 26761,
     "pages": [
       "/departments",
-      "/departments/basic-sciences",
+      "/departments/basic-medical-sciences",
       "/departments/clinical-sciences",
       "/faculty/khalid-aftab",
       "/faculty/muhammad-iqbal-wahid",
@@ -206,7 +209,9 @@
       "/campus-life/gallery",
       "/campus-life/gallery/campus",
       "/contact",
-      "/programs/bs-public-health"
+      "/programs/bs-public-health",
+      "/programs/public-health",
+      "/programs/public-health/bsph"
     ]
   },
   "/media/pmci/gallery/pmci-02-anatomy-dissection-hall.jpeg": {
@@ -230,7 +235,9 @@
       "/departments",
       "/news/purpose-built-campus-complex",
       "/programs",
-      "/programs/mbbs"
+      "/programs/mbbs",
+      "/programs/medicine",
+      "/programs/medicine/mbbs"
     ]
   },
   "/media/pmci/gallery/pmci-03-clinical-skills-simulation-suite.jpeg": {
@@ -255,7 +262,17 @@
       "/hospital",
       "/hospital/clinical-training",
       "/programs",
-      "/programs/bds"
+      "/programs/allied-health-sciences/bs-hnd",
+      "/programs/allied-health-sciences/bs-mit",
+      "/programs/allied-health-sciences/bs-mlt",
+      "/programs/allied-health-sciences/bs-ott",
+      "/programs/bds",
+      "/programs/dentistry",
+      "/programs/dentistry/bds",
+      "/programs/medicine/mbbs",
+      "/programs/nursing/bs-nursing",
+      "/programs/public-health/bsph",
+      "/programs/rehabilitation-sciences/dpt"
     ]
   },
   "/media/pmci/gallery/pmci-04-smart-amphitheater-lecture-hall.jpeg": {
@@ -266,6 +283,8 @@
     "bytes": 137791,
     "pages": [
       "/about",
+      "/about/overview",
+      "/academics",
       "/academics/mbbs-curriculum",
       "/campus-life",
       "/campus-life/facilities",
@@ -288,6 +307,7 @@
     "bytes": 151045,
     "pages": [
       "/about",
+      "/academics",
       "/campus-life",
       "/campus-life/facilities",
       "/campus-life/facilities/academic-blocks",
@@ -300,7 +320,16 @@
       "/campus-life/gallery/library",
       "/faqs",
       "/library",
-      "/news/community-outreach-and-free-healthcare-screening-camp"
+      "/news/community-outreach-and-free-healthcare-screening-camp",
+      "/programs/allied-health-sciences",
+      "/programs/allied-health-sciences/bs-hnd",
+      "/programs/allied-health-sciences/bs-mit",
+      "/programs/allied-health-sciences/bs-mlt",
+      "/programs/allied-health-sciences/bs-ott",
+      "/programs/dentistry/bds",
+      "/programs/nursing/bs-nursing",
+      "/programs/public-health/bsph",
+      "/programs/rehabilitation-sciences/dpt"
     ]
   },
   "/media/pmci/gallery/pmci-06-teaching-hospital-wards.jpeg": {
@@ -324,7 +353,17 @@
       "/campus-life/gallery/hospital",
       "/departments",
       "/hospital",
-      "/programs/bs-nursing"
+      "/programs/allied-health-sciences/bs-hnd",
+      "/programs/allied-health-sciences/bs-mit",
+      "/programs/allied-health-sciences/bs-mlt",
+      "/programs/allied-health-sciences/bs-ott",
+      "/programs/bs-nursing",
+      "/programs/dentistry/bds",
+      "/programs/medicine/mbbs",
+      "/programs/nursing",
+      "/programs/nursing/bs-nursing",
+      "/programs/public-health/bsph",
+      "/programs/rehabilitation-sciences/dpt"
     ]
   },
   "/media/pmci/gallery/pmci-07-faculty-mentorship-discussion-room.jpeg": {
@@ -341,7 +380,10 @@
       "/careers",
       "/faculty",
       "/programs/dpt",
-      "/research"
+      "/programs/rehabilitation-sciences",
+      "/programs/rehabilitation-sciences/dpt",
+      "/research",
+      "/research-quality"
     ]
   },
   "/media/pmci/gallery/pmci-08-pathology-histology-lab.jpeg": {
@@ -355,7 +397,9 @@
       "/campus-life/gallery",
       "/campus-life/gallery/laboratories",
       "/programs/allied-health-sciences",
-      "/research"
+      "/programs/allied-health-sciences/bs-mlt",
+      "/research",
+      "/research-quality"
     ]
   },
   "/media/pmci/gallery/pmci-09-administrative-wing-student-affairs.jpeg": {
@@ -395,7 +439,8 @@
     "pages": [
       "/",
       "/about",
-      "/about/chairman-message"
+      "/about/chairman-message",
+      "/about/overview"
     ]
   },
   "/media/pmci/leadership/principal-prof-dr-farmanullah-wazir.png": {

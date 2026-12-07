@@ -9,12 +9,12 @@ import { breadcrumbJsonLd, meta } from "@/lib/seo";
 
 export async function generateMetadata(): Promise<Metadata> {
   const page = await getPage("faculty");
-  return meta({ title: `Faculty: ${page.title}`, description: page.text, path: "/faculty", image: page.image.src });
+  return meta({ title: `Faculty: ${page.title}`, description: page.text, path: "/academics/faculty", image: page.image.src });
 }
 
 export default async function FacultyPage() {
   const [page, faculty] = await Promise.all([getPage("faculty"), getCollection("faculty")]);
-  const crumbs = crumbsFor("faculty", "Faculty");
+  const crumbs = crumbsFor("academics/faculty", "Faculty");
   const c = page.careers;
   return (
     <>

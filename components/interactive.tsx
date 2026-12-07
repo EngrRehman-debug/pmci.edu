@@ -476,3 +476,108 @@ export function SpinBadge({ icon, ring }: { icon: string; ring: string }) {
     </div>
   );
 }
+
+/* ------------------------------------------------------------------ */
+/* Programs hub: all courses with a school filter                       */
+/* ------------------------------------------------------------------ */
+type CourseCard = { slug: string; school: string; schoolTitle: string; title: string; discipline: string; duration: string; overview: string; track?: string; homeHighlights: string[]; image: string; href: string };
+export function ProgramGrid({ courses, schools, linkLabel }: { courses: CourseCard[]; schools: { slug: string; title: string }[]; linkLabel: string }) {
+  const [f, setF] = useState(0);
+  const options = ["All Programs", ...schools.map((s) => s.title)];
+  const list = f === 0 ? courses : courses.filter((c) => c.school === schools[f - 1].slug);
+  return (
+    <div className="flex flex-col gap-[40px] max-md:gap-[24px]">
+      <FilterPills options={options} value={f} onChange={setF} />
+      <div className="grid grid-cols-2 gap-[20px] max-md:grid-cols-1">
+        {list.map((p) => (
+          <div key={p.slug} className="hairline card-shadow flex flex-col gap-[32px] rounded-[10px] bg-white p-[30px] max-lg:gap-[24px] max-lg:p-[20px]">
+            <div className="flex items-start justify-between gap-[20px]">
+              <div className="flex flex-col gap-[12px] pt-[8px] max-lg:pt-0">
+                <div className="flex flex-wrap items-center gap-[10px] text-[14px] leading-[14px]">
+                  <span className="text-accent">{p.schoolTitle}</span>
+                  <span className="block size-[6px] rounded-full bg-brand/10" />
+                  <span className="text-gray">{p.duration}</span>
+                </div>
+                <h2 className="t-h4 text-brand">
+                  <Link href={p.href} className="foot-link">
+                    {p.title}
+                  </Link>
+                </h2>
+              </div>
+              <div className="relative size-[96px] shrink-0 overflow-hidden rounded-[10px] max-lg:size-[64px]">
+                <Img src={p.image} alt="" sizes="96px" className="absolute inset-0 h-full w-full object-cover" />
+              </div>
+            </div>
+            <p className="t-body">{p.track ? `${p.track} — ${p.overview}` : p.overview}</p>
+            <ul className="flex flex-col gap-[14px]">
+              {p.homeHighlights.map((it) => (
+                <li key={it} className="flex gap-[10px] text-[16px] leading-[22px] font-medium text-brand">
+                  <span className="mt-[6px] block size-[10px] shrink-0 bg-accent" />
+                  {it}
+                </li>
+              ))}
+            </ul>
+            <div className="mt-auto">
+              <TextLink href={p.href} label={linkLabel} dim />
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* Site search over page titles and descriptions                        */
+/* ------------------------------------------------------------------ */
+export function SiteSearch({ index, placeholder }: { index: { title: string; href: string; text: string; tag?: string }[]; placeholder: string }) {
+  const [q, setQ] = useState("");
+  useEffect(() => {
+    const p = new URLSearchParams(window.location.search).get("q");
+    if (p) setQ(p);
+  }, []);
+  const terms = q.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  const list = terms.length ? index.filter((i) => terms.every((t) => `${i.title} ${i.text} ${i.tag ?? ""}`.toLowerCase().includes(t))).slice(0, 50) : [];
+  return (
+    <div className="flex flex-col gap-[30px]">
+      <label className="hairline flex h-[60px] items-center rounded-[10px] bg-white px-[24px]">
+        <span className="sr-only">{placeholder}</span>
+        <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder={placeholder} autoFocus className="w-full bg-transparent text-[18px] text-brand placeholder:text-brand/50" />
+      </label>
+      {terms.length > 0 && (
+        <p className="text-[14px] leading-[14px] text-gray uppercase" aria-live="polite">
+          {list.length} results
+        </p>
+      )}
+      <ul className="flex flex-col gap-[16px]">
+        {list.map((r) => (
+          <li key={r.href}>
+            <Link href={r.href} className="hairline group flex flex-col gap-[8px] rounded-[10px] bg-white p-[24px] max-md:p-[20px]">
+              {r.tag && <span className="text-[13px] leading-[13px] text-accent uppercase">{r.tag}</span>}
+              <span className="t-spring6 text-[20px] leading-[26px] font-semibold text-brand transition-colors group-hover:text-accent">{r.title}</span>
+              <span className="t-body line-clamp-2">{r.text}</span>
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+/* Old live-site hash URLs (#/mission …) → their new pages (sitemap v2 §6) */
+const HASH_ROUTES: Record<string, string> = {
+  home: "/", about: "/about", "about-pmci": "/about/overview", mission: "/about/mission-vision", vision: "/about/mission-vision",
+  principal: "/about/principal-message", academics: "/programs", "mbbs-curriculum": "/programs/medicine/mbbs/curriculum",
+  faculty: "/academics/faculty", admissions: "/admissions", hospital: "/hospital", "campus-life": "/campus-life",
+  gallery: "/campus-life/gallery", library: "/academics/library", research: "/research", "research-cell": "/research",
+  qec: "/qec", policy: "/policies", downloads: "/downloads", contact: "/contact", lms: "/lms",
+};
+export function HashRedirect() {
+  useEffect(() => {
+    const m = window.location.hash.match(/^#\/?([\w-]*)/);
+    if (!m) return;
+    const to = HASH_ROUTES[m[1] || "home"];
+    if (to && window.location.pathname === "/") window.location.replace(to);
+  }, []);
+  return null;
+}

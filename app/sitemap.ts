@@ -4,12 +4,12 @@ import { abs } from "@/lib/seo";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const [pages, programs, faculty, news] = await Promise.all([getContentPages(), getCollection("programs"), getCollection("faculty"), getCollection("news")]);
-  const top = ["/", "/about", "/programs", "/admissions", "/hospital", "/faculty", "/news", "/careers", "/contact", "/faqs"];
+  const top = ["/", "/about", "/programs", "/admissions", "/hospital", "/academics/faculty", "/news", "/careers", "/contact", "/faqs"];
   const paths = new Set<string>([
     ...top,
     ...pages.map((p) => `/${p.path}`),
-    ...programs.map((p) => `/programs/${p.slug}`),
-    ...faculty.map((p) => `/faculty/${p.slug}`),
+    ...programs.map((p) => p.href),
+    ...faculty.map((p) => `/academics/faculty/${p.slug}`),
     ...news.map((p) => `/news/${p.slug}`),
   ]);
   return [...paths].map((p) => {

@@ -13,6 +13,7 @@ export type Pages = SiteContent["pages"];
 export type Collections = Omit<SiteContent["collections"], "contentPages">;
 
 export type Program = Collections["programs"][number];
+export type School = Collections["schools"][number];
 export type FacultyMember = Collections["faculty"][number];
 export type NewsItem = Collections["news"][number];
 export type Career = Collections["careers"][number];
@@ -47,7 +48,7 @@ export type Section = Head &
     | { type: "people"; slugs: string[] }
     | { type: "links"; links: { label: string; href: string; tag?: string; text?: string }[] }
     | { type: "cta"; buttons: Link[] }
-    | { type: "callout"; text: string | string[] }
+    | { type: "callout"; text: string | string[]; placeholder?: boolean }
     | { type: "committee"; members: string[]; clauses: string[] }
     | { type: "form"; form: "inquiry" | "contact" | "visit" }
     | { type: "merit" }
@@ -61,6 +62,7 @@ export type ContentPage = {
   images?: Image[];
   buttons?: Link[];
   schema?: "Hospital";
+  course?: { name: string; description: string; duration: string; credential: string };
   person?: { name: string; jobTitle: string; image: string };
   sections: Section[];
 };
