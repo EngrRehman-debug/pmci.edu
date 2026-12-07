@@ -17,7 +17,7 @@ export function TextField({ label, name, placeholder, type = "text" }: { label: 
   return (
     <Field label={label}>
       <div className={cx("flex items-center pb-[14px]", underline)}>
-        <input name={name} type={type} placeholder={placeholder} className="h-[27px] w-full bg-transparent text-[16px] text-brand" />
+        <input name={name} type={type} placeholder={placeholder} className="h-[27px] w-full bg-transparent text-[16px] leading-[27.2px] text-brand" />
       </div>
     </Field>
   );
@@ -51,7 +51,7 @@ export function TextAreaField({ label, name, placeholder }: { label: string; nam
 export function Checkbox({ label }: { label: string }) {
   return (
     <label className="flex cursor-pointer items-center gap-[10px]">
-      <input type="checkbox" className="hairline size-[20px] shrink-0 cursor-pointer appearance-none rounded-[4px] bg-white checked:bg-brand" style={{ border: "1px solid #e2e2e2" }} />
+      <input type="checkbox" className="hairline size-[20px] shrink-0 cursor-pointer appearance-none rounded-[4px] bg-white checked:bg-brand" style={{ border: "1px solid #6f3533" }} />
       <span className="t-body">{label}</span>
     </label>
   );
@@ -64,12 +64,14 @@ export function AdmissionForm({
   submitLabel,
   card = true,
   withConsent = false,
+  submitVariant = "submit",
 }: {
   subjects: string[];
   programs: string[];
   submitLabel: string;
   card?: boolean;
   withConsent?: boolean;
+  submitVariant?: "submit" | "secondary";
 }) {
   return (
     <form
@@ -93,7 +95,7 @@ export function AdmissionForm({
         {withConsent && <Checkbox label="Save my name, email, and website in this browser for the next time I comment" />}
       </div>
       <div>
-        <ArrowButton label={submitLabel} variant="submit" type="submit" />
+        <ArrowButton label={submitLabel} variant={submitVariant} type="submit" />
       </div>
     </form>
   );

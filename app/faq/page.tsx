@@ -11,8 +11,8 @@ export default async function FaqPage() {
   const page = await getPage("faq");
   return (
     <>
-      <SplitHero image={page.hero.image} title={page.hero.title} text={page.hero.text} button={page.hero.button} bottom />
-      <section className="section-x pb-[120px] max-md:pb-[80px]">
+      <SplitHero image={page.hero.image} title={page.hero.title} text={page.hero.text} button={page.hero.button} align="end" titleGap={16} textWidth={650} />
+      <section className="section-x pt-[60px] pb-[120px] max-md:pt-[40px] max-md:pb-[80px]">
         <Reveal delay={0.2} className="container-x flex items-end max-lg:flex-col-reverse max-lg:items-stretch max-lg:gap-[50px]">
           <div className="flex w-[400px] max-w-full shrink-0 flex-col gap-[30px] rounded-[10px] bg-brand p-[40px] max-lg:w-full max-md:p-[24px]">
             <div className="flex flex-col gap-[14px]">

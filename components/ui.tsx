@@ -10,7 +10,7 @@ export function cx(...c: (string | false | null | undefined)[]) {
 /* Arrow button (every CTA in the design uses this shape)              */
 /* ------------------------------------------------------------------ */
 
-type Variant = "primary" | "secondary" | "light" | "dark" | "accent" | "ghost" | "submit";
+type Variant = "primary" | "secondary" | "light" | "dark" | "accent" | "ghost" | "submit" | "outline";
 
 const variants: Record<Variant, { wrap: string; text: string; icon: string; line: string }> = {
   // Hero button: glassy, white text, accent icon
@@ -22,8 +22,10 @@ const variants: Record<Variant, { wrap: string; text: string; icon: string; line
   // Header on inner pages
   dark: { wrap: "bg-brand backdrop-blur-[20px]", text: "text-white", icon: "bg-accent", line: "#6f3533" },
   accent: { wrap: "bg-accent backdrop-blur-[20px]", text: "text-white", icon: "bg-brand", line: "#ff6c48" },
-  ghost: { wrap: "bg-white/[0.01] backdrop-blur-[20px]", text: "text-brand", icon: "bg-brand", line: "#6f3533" },
+  ghost: { wrap: "bg-white/[0.01] backdrop-blur-[20px]", text: "text-brand", icon: "bg-brand", line: "#ff6c48" },
   submit: { wrap: "bg-white", text: "text-ink", icon: "bg-brand", line: "#6f3533" },
+  // "Button 01": white with accent outline
+  outline: { wrap: "bg-white backdrop-blur-[20px]", text: "text-brand", icon: "bg-brand", line: "#ff6c48" },
 };
 
 export function ArrowButton({

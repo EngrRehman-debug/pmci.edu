@@ -212,7 +212,7 @@ export default async function Home() {
             <Reveal delay={0.4} className="relative h-[500px] w-[430px] shrink-0 overflow-hidden rounded-[10px] max-lg:w-full max-md:h-[360px]">
               <Img src={admission.image} alt="Admission Image" className="absolute inset-0 h-full w-full object-cover" />
             </Reveal>
-            <Reveal delay={0.6} className="w-[850px] max-w-full pl-[50px] max-lg:pl-0">
+            <Reveal delay={0.6} className="w-[800px] max-w-full">
               <AdmissionForm subjects={site.forms.subjects} programs={site.forms.programs} submitLabel={admission.submitLabel} />
             </Reveal>
           </div>
@@ -238,7 +238,7 @@ export default async function Home() {
             </div>
           </Reveal>
           <Squiggle className="top-[-29px] left-[273px] h-[610px] w-[700px] max-lg:hidden" />
-          <Reveal delay={0.4} className="relative mt-[50px] h-[737px] w-[440px] shrink-0 overflow-hidden max-lg:mt-0 max-lg:h-[520px] max-lg:w-full">
+          <Reveal delay={0.4} className="relative h-[737px] w-[440px] shrink-0 overflow-hidden max-lg:mt-0 max-lg:h-[520px] max-lg:w-full">
             <Img src={growth.image} alt="Growth Image" className="absolute inset-0 h-full w-full object-cover" />
           </Reveal>
           <Reveal delay={0.6} x={50} y={0} className="flex w-[410px] max-w-full flex-col gap-[30px] pt-[120px] pl-[30px] max-lg:pt-0 max-lg:pl-0 max-lg:pb-[80px]">
@@ -280,10 +280,10 @@ export default async function Home() {
             <SectionLabel>{home.blog.label}</SectionLabel>
             <h3 className="t-h2 text-center text-brand">{home.blog.title}</h3>
           </Reveal>
-          <div className="grid w-full grid-cols-3 gap-[20px] max-lg:grid-cols-2 max-md:grid-cols-1">
+          <div className="grid w-full grid-cols-3 items-center gap-[20px] max-lg:grid-cols-2 max-md:grid-cols-1">
             {blog.slice(0, home.blog.count).map((p, i) => (
               <Reveal key={p.slug} delay={0.4 + i * 0.2}>
-                <BlogCard p={p} />
+                <BlogCard p={p} tall={i === 1} />
               </Reveal>
             ))}
           </div>

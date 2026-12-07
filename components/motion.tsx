@@ -10,7 +10,7 @@
  *   - Ticker enters from y:30.
  *   - Rotating badge: rotate -360 in 15s linear, looped.
  */
-import { motion, useInView, type Transition } from "motion/react";
+import { AnimatePresence, motion, useInView, type Transition } from "motion/react";
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { cx } from "./ui";
 
@@ -85,24 +85,29 @@ export function Counter({ value, suffix, className, suffixClassName }: { value: 
   );
 }
 
-/** Word that cycles through a list (about hero). */
+/** Word that cycles through a list (about hero): Framer "flip" effect, 0.6s, every 2.5s. */
 export function RotatingWord({ words, className }: { words: string[]; className?: string }) {
   const [i, setI] = useState(0);
   useEffect(() => {
-    const t = setInterval(() => setI((v) => (v + 1) % words.length), 2200);
+    const t = setInterval(() => setI((v) => (v + 1) % words.length), 2500);
     return () => clearInterval(t);
   }, [words.length]);
   return (
-    <span className={cx("relative inline-block overflow-hidden align-bottom", className)}>
-      <motion.span
-        key={i}
-        className="inline-block"
-        initial={{ opacity: 0, y: "60%" }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ type: "tween", duration: 0.6, ease: [0.44, 0, 0.56, 1] }}
-      >
-        {words[i]}
-      </motion.span>
+    <span className={cx("relative inline-grid align-bottom [perspective:600px]", className)}>
+      {/* reserve the widest word so the line does not jump */}
+      <span className="invisible col-start-1 row-start-1">{words.reduce((a, w) => (w.length > a.length ? w : a), "")}</span>
+      <AnimatePresence initial={false}>
+        <motion.span
+          key={i}
+          className="col-start-1 row-start-1 inline-block origin-center text-center [backface-visibility:hidden]"
+          initial={{ rotateX: -90, opacity: 1 }}
+          animate={{ rotateX: 0, opacity: 1 }}
+          exit={{ rotateX: 90, opacity: 1 }}
+          transition={{ type: "tween", duration: 0.6, ease: [0.44, 0, 0.56, 1] }}
+        >
+          {words[i]}
+        </motion.span>
+      </AnimatePresence>
     </span>
   );
 }

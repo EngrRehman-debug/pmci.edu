@@ -43,12 +43,14 @@ body {
   overflow-x: hidden;
 }
 
-input,
-select,
-textarea,
-button {
-  font: inherit;
-  font-feature-settings: inherit;
+@layer base {
+  input,
+  select,
+  textarea,
+  button {
+    font: inherit;
+    font-feature-settings: inherit;
+  }
 }
 
 /* ---------- Typography presets (measured from the original) ---------- */
@@ -142,6 +144,8 @@ button {
   .marquee, .squiggle path { animation: none; }
 }
 
-select { appearance: none; -webkit-appearance: none; background: transparent; }
-input::placeholder, textarea::placeholder { color: var(--color-gray); opacity: 1; }
-input:focus, select:focus, textarea:focus { outline: none; }
+@layer base {
+  select { appearance: none; -webkit-appearance: none; background: transparent; }
+  input::placeholder, textarea::placeholder { color: var(--color-gray); opacity: 1; }
+  input:focus, select:focus, textarea:focus { outline: none; }
+}
