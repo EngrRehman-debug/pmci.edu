@@ -1,0 +1,147 @@
+@import "tailwindcss";
+
+/* Exact font files used by the original Framer site (Inter Display, latin) */
+@font-face { font-family: "Inter Display"; src: url("https://framerusercontent.com/assets/CnMzVKZxLPB68RITfNGUfLe65m4.woff2") format("woff2"); font-display: swap; font-style: normal; font-weight: 300; }
+@font-face { font-family: "Inter Display"; src: url("https://framerusercontent.com/assets/bHYNJqzTyl2lqvmMiRRS6Y16Es.woff2") format("woff2"); font-display: swap; font-style: normal; font-weight: 400; }
+@font-face { font-family: "Inter Display"; src: url("https://framerusercontent.com/assets/iwWTDc49ENF2tCHbqlNARXw6Ug.woff2") format("woff2"); font-display: swap; font-style: normal; font-weight: 500; }
+@font-face { font-family: "Inter Display"; src: url("https://framerusercontent.com/assets/PfdOpgzFf7N2Uye9JX7xRKYTgSc.woff2") format("woff2"); font-display: swap; font-style: normal; font-weight: 600; }
+@font-face { font-family: "Inter Display"; src: url("https://framerusercontent.com/assets/qITWJ2WdG0wrgQPDb8lvnYnTXDg.woff2") format("woff2"); font-display: swap; font-style: normal; font-weight: 700; }
+
+/* Framer breakpoints: desktop ≥1200, tablet 768–1199, phone <768 */
+@theme {
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 1200px;
+  --breakpoint-xl: 1200px;
+}
+
+@theme inline {
+  --color-brand: #6f3533;
+  --color-brand-2: #783f3d;
+  --color-accent: #ff6c48;
+  --color-cream: #fff2d8;
+  --color-gray: #666666;
+  --color-line: #e2e2e2;
+  --color-soft: #f3f3f3;
+  --color-ink: #060606;
+  --font-sans: "Inter Display", "Inter", sans-serif;
+}
+
+:root {
+  --container: 1300px;
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background: #fff;
+  color: var(--color-brand);
+  font-family: var(--font-sans);
+  font-feature-settings: "blwf" on, "cv03" on, "cv04" on, "cv09" on, "cv11" on;
+  overflow-x: hidden;
+}
+
+input,
+select,
+textarea,
+button {
+  font: inherit;
+  font-feature-settings: inherit;
+}
+
+/* ---------- Typography presets (measured from the original) ---------- */
+.t-h1 { font-size: 80px; line-height: 80px; font-weight: 600; letter-spacing: -2.4px; }
+.t-h1-sm { font-size: 64px; line-height: 64px; font-weight: 600; letter-spacing: -1.28px; }
+.t-h2 { font-size: 48px; line-height: 57.6px; font-weight: 600; letter-spacing: -0.96px; }
+.t-h3 { font-size: 36px; line-height: 43.2px; font-weight: 600; }
+.t-h4 { font-size: 32px; line-height: 38.4px; font-weight: 600; letter-spacing: -0.64px; }
+.t-h5 { font-size: 24px; line-height: 28.8px; font-weight: 600; letter-spacing: -0.48px; }
+.t-body { font-size: 16px; line-height: 27.2px; font-weight: 400; color: var(--color-gray); }
+.t-label { font-size: 14px; line-height: 14px; }
+.t-link18 { font-size: 18px; line-height: 18px; font-weight: 500; }
+
+@media (max-width: 1199px) {
+  .t-h1 { font-size: 64px; line-height: 64px; letter-spacing: -1.6px; }
+  .t-h2 { font-size: 40px; line-height: 48px; letter-spacing: -0.8px; }
+}
+@media (max-width: 767.98px) {
+  .t-h1 { font-size: 44px; line-height: 48px; letter-spacing: -1.2px; }
+  .t-h1-sm { font-size: 40px; line-height: 44px; letter-spacing: -0.8px; }
+  .t-h2 { font-size: 32px; line-height: 38.4px; letter-spacing: -0.64px; }
+  .t-h3 { font-size: 28px; line-height: 34px; }
+  .t-h4 { font-size: 24px; line-height: 30px; letter-spacing: -0.48px; }
+  .t-h5 { font-size: 20px; line-height: 26px; }
+}
+
+/* ---------- Layout ---------- */
+.container-x {
+  width: 100%;
+  max-width: var(--container);
+  margin-left: auto;
+  margin-right: auto;
+}
+.section-x {
+  padding-left: 30px;
+  padding-right: 30px;
+}
+@media (max-width: 767.98px) {
+  .section-x { padding-left: 20px; padding-right: 20px; }
+}
+
+/* 1px hairline borders drawn like Framer (inside, on top of content) */
+.hairline { position: relative; }
+.hairline::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1px solid var(--hl, var(--color-line));
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.card-shadow { box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1); }
+
+/* ---------- Rich text (CMS bodies) ---------- */
+.rich { color: var(--color-gray); font-size: 16px; line-height: 27.2px; }
+.rich h3 { font-size: 48px; line-height: 57.6px; font-weight: 600; letter-spacing: -0.96px; color: var(--color-brand); }
+.rich h4 { font-size: 32px; line-height: 38.4px; font-weight: 600; letter-spacing: -0.64px; color: var(--color-brand); text-transform: capitalize; }
+.rich strong { color: var(--color-brand); font-weight: 600; }
+.rich ul { list-style: disc; padding-left: 19.6px; }
+.rich img { width: 100%; height: 700px; object-fit: cover; border-radius: 10px; display: block; }
+.rich .rich-card { background: #fff; border-radius: 10px; padding: 30px; box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1); position: relative; }
+.rich .rich-card::after { content: ""; position: absolute; inset: 0; border: 1px solid var(--color-line); border-radius: inherit; pointer-events: none; }
+@media (max-width: 767.98px) {
+  .rich h3 { font-size: 32px; line-height: 38px; }
+  .rich h4 { font-size: 24px; line-height: 30px; }
+  .rich img { height: 320px; }
+}
+
+/* ---------- Motion ---------- */
+.reveal { opacity: 0; transform: translate3d(var(--rx, 0), var(--ry, 50px), 0); transition: opacity 0.8s cubic-bezier(0.44, 0, 0.56, 1), transform 0.8s cubic-bezier(0.44, 0, 0.56, 1); transition-delay: var(--rd, 0s); }
+.reveal.is-in { opacity: 1; transform: none; }
+
+@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.marquee { display: flex; width: max-content; animation: marquee var(--speed, 40s) linear infinite; }
+
+@keyframes draw { 0% { stroke-dashoffset: calc(var(--len, 1748) * 1px); } 45%, 55% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: calc(var(--len, 1748) * -1px); } }
+.squiggle path { stroke-dasharray: calc(var(--len, 1748) * 1px) calc(var(--len, 1748) * 1px); animation: draw 7s cubic-bezier(0.65, 0, 0.35, 1) infinite; }
+
+/* Arrow-button hover: arrow slides out and a new one slides in */
+.arrow-btn .arrow-a, .arrow-btn .arrow-b { transition: transform 0.4s cubic-bezier(0.44, 0, 0.56, 1); }
+.arrow-btn .arrow-b { position: absolute; transform: translate(-36px, 0); }
+.arrow-btn:hover .arrow-a { transform: translate(36px, 0); }
+.arrow-btn:hover .arrow-b { transform: translate(0, 0); }
+
+.nav-link { position: relative; transition: color 0.3s; }
+.nav-link:hover { color: var(--color-accent) !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; transition: none; }
+  .marquee, .squiggle path { animation: none; }
+}
+
+select { appearance: none; -webkit-appearance: none; background: transparent; }
+input::placeholder, textarea::placeholder { color: var(--color-gray); opacity: 1; }
+input:focus, select:focus, textarea:focus { outline: none; }

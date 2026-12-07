@@ -1,0 +1,547 @@
+{
+  "site": {
+    "name": "Eduvera",
+    "title": "Eduvera",
+    "description": "Discover a supportive learning environment where knowledge, creativity, and opportunity come together.",
+    "logos": {
+      "light": "https://framerusercontent.com/images/27itWguc6nF0gpsQOLKOcLWAg.svg",
+      "dark": "https://framerusercontent.com/images/eaFtzGI1ecGMnr8AG6nZvZcdtA.svg",
+      "footer": "https://framerusercontent.com/images/huEWjzlLY2qebL7efQj5psg6hi8.svg"
+    },
+    "contact": {
+      "phone": "+489 1234 567 890",
+      "email": "eduverainfo@gmail.com",
+      "address": "1250 Market Street, Suite 400 San Co-Francisco, CA 94102, USA.",
+      "shortAddress": "1250 University, Camb 02138",
+      "website": "www.eduvera.com",
+      "mapUrl": "https://maps.app.goo.gl/sWA5sBUD8dDcizka9",
+      "mapEmbed": "https://maps.google.com/maps?q=new%20york%20new%20jersey%20&z=15&output=embed"
+    },
+    "socials": [
+      { "label": "Facebook", "href": "https://www.facebook.com/", "icon": "https://framerusercontent.com/images/aqvgBC8a5HYwGJrgMw9zWpv1bDc.svg", "iconHover": "https://framerusercontent.com/images/BqFfqIncKzV9EeMbS220bM5S1jU.svg" },
+      { "label": "Instagram", "href": "https://www.instagram.com/" },
+      { "label": "X/Twitter", "href": "https://x.com/", "icon": "https://framerusercontent.com/images/bTn7Ms3s22Bf9zqZZ8XbwAUkFNo.svg", "iconHover": "https://framerusercontent.com/images/5AI0pUTouzJmj4tgRuicla8.svg" },
+      { "label": "Linkedin", "href": "https://www.linkedin.com/", "icon": "https://framerusercontent.com/images/viKIrVIh3GWSmvhEXmqQuh0c6Eg.svg", "iconHover": "https://framerusercontent.com/images/2RTtelMJGIn2S4RnYpdyti6co0g.svg" },
+      { "label": "Youtube", "href": "https://www.youtube.com/", "icon": "https://framerusercontent.com/images/RnwRfZ52GSrxSqwOXUPXA6aO4.svg", "iconHover": "https://framerusercontent.com/images/2nnMhXhQoGez6BkoFSGDDEbAj8.svg" }
+    ],
+    "nav": {
+      "links": [
+        { "label": "Home", "href": "/" },
+        { "label": "About", "href": "/about" },
+        { "label": "Pages", "children": true },
+        { "label": "Blog", "href": "/blog" },
+        { "label": "Contact", "href": "/contact" }
+      ],
+      "pages": [
+        [
+          { "label": "Homepage", "href": "/" },
+          { "label": "Pricing", "href": "/pricing" },
+          { "label": "About", "href": "/about" },
+          { "label": "Event [CMS]", "href": "/event" },
+          { "label": "Event Details [CMS]", "href": "/event/student-research-excellence-awards" },
+          { "label": "Blog [CMS]", "href": "/blog" },
+          { "label": "Blog Details [CMS]", "href": "/blog/how-modern-universities-prepare-students-with-essential-skills-practical" },
+          { "label": "Contact", "href": "/contact" }
+        ],
+        [
+          { "label": "FAQ", "href": "/faq" },
+          { "label": "Programs", "href": "/programs" },
+          { "label": "Class [CMS]", "href": "/class" },
+          { "label": "Class Details [CMS]", "href": "/class/phychology" },
+          { "label": "Team [CMS]", "href": "/team" },
+          { "label": "Team Details [CMS]", "href": "/team/jonathan-w-anderson" },
+          { "label": "Career [CMS]", "href": "/career" },
+          { "label": "Career Details [CMS]", "href": "/career/associate-professor" },
+          { "label": "404 [Error]", "href": "/404" }
+        ]
+      ],
+      "cta": { "label": "Apply Now", "href": "/contact" }
+    },
+    "footer": {
+      "contactTitle": "Contact Us",
+      "addressTitle": "Address",
+      "menus": [
+        {
+          "title": "Essential Pages",
+          "links": [
+            { "label": "Hero", "href": "/" },
+            { "label": "About Us", "href": "/about" },
+            { "label": "Programs", "href": "/programs" },
+            { "label": "Admissions", "href": "/class" },
+            { "label": "Campus Life", "href": "/event" },
+            { "label": "Resources", "href": "/blog" },
+            { "label": "Contact Us", "href": "/contact" }
+          ]
+        },
+        {
+          "title": "Socials Info",
+          "links": [
+            { "label": "Facebook", "href": "https://www.facebook.com/" },
+            { "label": "Instagram", "href": "https://www.instagram.com/" },
+            { "label": "X/Twitter", "href": "https://x.com/" },
+            { "label": "Linkedin", "href": "https://www.linkedin.com/" },
+            { "label": "Youtube", "href": "https://www.youtube.com/" }
+          ]
+        }
+      ],
+      "copyright": "© 2026 Eduvera University. All rights reserved.",
+      "legal": [
+        { "label": "Terms & Conditions", "href": "/contact" },
+        { "label": "Privacy Policy", "href": "/contact" }
+      ]
+    },
+    "forms": {
+      "subjects": ["Scholarship Information", "Scholarship Opportunities", "Student Admission Information", "University Application Guide", "Education & Career Guidance", "International Student Services", "Tuition Fee Information"],
+      "programs": ["Business & Management", "Business Information", "Business Development", "Entrepreneurship Guide", "Marketing & Branding", "Financial Management", "Business Consulting"]
+    }
+  },
+
+  "pages": {
+    "home": {
+      "hero": {
+        "image": "https://framerusercontent.com/images/FBVOQ1NFELuOUTDW2rFDCC7HPCI.png",
+        "title": "A better future begins here.",
+        "text": "Discover a supportive learning environment where knowledge, creativity, and opportunity come together.",
+        "button": { "label": "Explore Programs", "href": "/event" }
+      },
+      "about": {
+        "icon": "https://framerusercontent.com/images/TqtehIpk59uMMWNj5ktBwnUbzd4.svg",
+        "label": "Who we are",
+        "title": "Empowering curious minds through meaningful education, inspiring experiences, and a supportive community that builds confidence.",
+        "text": "We are committed to creating a welcoming and inspiring learning environment where every student is encouraged to explore, learn, and grow. Our approach combines strong.",
+        "cards": [
+          { "title": "Knowledge Opportunity", "text": "Our university connects quality education with meaningful opportunities, helping..." },
+          { "title": "Inspiring Leaders", "text": "Through experienced educators, engaging programs, and diverse learning experiences." },
+          { "title": "Education With Purpose", "text": "We believe education should inspire curiosity, encourage personal and information growth." },
+          { "title": "Learn Grow With Lead", "text": "We provide a supportive and inspiring academic environment where students." }
+        ]
+      },
+      "ticker": {
+        "icon": "https://framerusercontent.com/images/pV9KzwWjBL15z7YwE9bu3ddXs.svg",
+        "items": ["Architecture & Design", "Medical Education", "Science & Technology", "Architecture & Design"]
+      },
+      "featured": {
+        "label": "Featured Programs",
+        "title": "Explore programs designed for every learning journey.",
+        "image": "https://framerusercontent.com/images/fEsBhFpnNdPDPliN6W3LThHIU.png",
+        "tabs": [
+          { "title": "Science & Technology", "count": "16 Programs", "text": "Our Business & Management programs prepare students to understand how organizations operate.", "items": ["Business Administration", "Entrepreneurship", "International Business", "Banking & Insurance"], "link": { "label": "Enroll Today", "href": "/contact" } },
+          { "title": "Arts & Humanities", "count": "16 Programs", "text": "Our Arts & Humanities programs help students explore culture, history, language and creative expression.", "items": ["Literature & Languages", "History & Culture", "Fine Arts", "Philosophy"], "link": { "label": "Enroll Today", "href": "/contact" } },
+          { "title": "Business & Management", "count": "16 Programs", "text": "Our Business & Management programs prepare students to understand how organizations operate.", "items": ["Business Administration", "Entrepreneurship", "International Business", "Banking & Insurance"], "link": { "label": "Enroll Today", "href": "/contact" } },
+          { "title": "Health & Life Sciences", "count": "16 Programs", "text": "Our Health & Life Sciences programs build a strong foundation for careers in healthcare and research.", "items": ["Nursing", "Public Health", "Biomedical Science", "Nutrition"], "link": { "label": "Enroll Today", "href": "/contact" } }
+        ],
+        "button": { "label": "Explore Programs", "href": "/event" }
+      },
+      "quality": {
+        "label": "Quality education for all",
+        "title": "We provide a supportive learning environment where students develop knowledge, creativity, confidence.",
+        "tags": [
+          { "label": "Quality Education", "variant": "light", "x": 50, "y": -9, "rotate": -15, "damping": 80, "duration": 0.3 },
+          { "label": "On-Demand Course", "variant": "accent", "x": 339, "y": 206, "rotate": -23, "damping": 80, "duration": 0.4 },
+          { "label": "World-Class Mentor", "variant": "accent", "x": 1031, "y": 101, "rotate": 30, "damping": 60, "duration": 0.4 },
+          { "label": "Core Research", "variant": "light", "x": 866, "y": 394, "rotate": 17, "damping": 60, "duration": 0.5 }
+        ]
+      },
+      "facts": {
+        "label": "Fun facts about institute",
+        "title": "Our growing community reflects  educational Excellence, thousands of ambitious students, dedicated and faculty.",
+        "items": [
+          { "value": 50, "suffix": "K+", "label": "Years of excellence", "icon": "https://framerusercontent.com/images/A6vVIvX4ZJHsWcoZI3Zgbk7gW8.svg", "style": "outline" },
+          { "value": 8, "suffix": "K+", "label": "Active student community", "icon": "https://framerusercontent.com/images/Ny3N9VgeFOMnNmXwmIj1pouk2Vw.svg", "style": "cream" },
+          { "value": 350, "suffix": "+", "label": "Experienced faculty members", "icon": "https://framerusercontent.com/images/N9NnToIwyJantzNgPnL6a2G198.svg", "style": "image", "image": "https://framerusercontent.com/images/wBZWgbja4q00u06433kwUY7hNic.png" }
+        ]
+      },
+      "video": {
+        "src": "https://framerusercontent.com/assets/Lb8SohRYtWmlH8rK2oAf2AWdqI.mp4",
+        "title": "Eduvera University",
+        "badgeIcon": "https://framerusercontent.com/images/qT9lx4zXAYIJsfxgyuajfqo5KcQ.svg",
+        "badgeRing": "https://framerusercontent.com/images/p1mNpOJovyNCzWgZPytq7w7iE.svg"
+      },
+      "team": {
+        "label": "Best Mentors",
+        "title": "Meet the dedicated minds behind our academic excellence.",
+        "button": { "label": "Meet the team", "href": "/team" },
+        "count": 3
+      },
+      "brands": {
+        "label": "100+ backers ready to support",
+        "logos": [
+          "https://framerusercontent.com/images/XrbrJ1tbHJTRqBZUZWW9cTVA6w.svg",
+          "https://framerusercontent.com/images/XrbrJ1tbHJTRqBZUZWW9cTVA6w.svg",
+          "https://framerusercontent.com/images/ZqQ7jVRA1c9qMn3hYq2mx8v3s.svg",
+          "https://framerusercontent.com/images/uI4lPnmoUMLrStelyY71gIF3xpE.svg",
+          "https://framerusercontent.com/images/Xcsuk9wLLkmsQ1vhPN7QD7royyY.svg",
+          "https://framerusercontent.com/images/HLoF1pxKo2x0G6p4imIoy9yxL8A.svg",
+          "https://framerusercontent.com/images/pdbY5tnAVUKuvoMsTyui7H8BcQ.svg",
+          "https://framerusercontent.com/images/XrbrJ1tbHJTRqBZUZWW9cTVA6w.svg"
+        ]
+      },
+      "admission": {
+        "label": "Get Admission",
+        "title": "Apply today for your\nnext journey",
+        "image": "https://framerusercontent.com/images/GHXnG7gGAevtlQtFaYwcT2CdW8.png",
+        "submitLabel": "Get a Quote"
+      },
+      "growth": {
+        "label": "Grow with Eduvera",
+        "title": "A modern platform built around student.",
+        "subtitle": "Powerful Features For A Better Academic Experience.",
+        "text": "Our platform brings essential academic resources, learning tools, communication features, and student services together in one convenient.",
+        "button": { "label": "Get Prospectus", "href": "/contact" },
+        "image": "https://framerusercontent.com/images/yRSSkzOQMj5aNJrXOoVOYaIcoq0.png",
+        "boxes": [
+          { "title": "Smart Learning", "text": "Access organized learning resources, interactive materials, and useful academic tools that make it easier for students to explore subjects, understand.", "dark": true },
+          { "title": "Progress Tracking", "text": "Keep track of academic activities, learning progress, important updates, and achievements through a simple digital experience designed.", "dark": false }
+        ]
+      },
+      "events": {
+        "label": "Get Admission",
+        "title": "Discover upcoming education events & learning experiences",
+        "slugs": ["student-creativity-innovation-awards", "student-research-innovation-showcase", "annual-student-research-excellence-copy"]
+      },
+      "blog": {
+        "label": "Blog & Insights",
+        "title": "Get weekly updates from here anyway.",
+        "count": 3
+      }
+    },
+
+    "about": {
+      "hero": {
+        "titleStart": "Shaping Minds, Inspiring",
+        "rotatingWords": ["Brighter", "Stronger", "Lighter"],
+        "titleEnd": "Hope Futures.",
+        "text": "Discover a supportive learning environment where knowledge, creativity, and opportunity come together.",
+        "button": { "label": "Our Story", "href": "/about#about" },
+        "awards": [
+          { "image": "https://framerusercontent.com/images/UnBlUYM9fUGI24NwX0lgpGLkPNc.svg", "year": "1990", "w": 144, "h": 60 },
+          { "image": "https://framerusercontent.com/images/bJonsW9VbnYrtM1aADA107Vdf5s.svg", "year": "2005", "w": 126, "h": 60 },
+          { "image": "https://framerusercontent.com/images/g4SoBEoTj0Zwvc46SYMNQXllk7U.svg", "year": "2026", "w": 70, "h": 57 }
+        ]
+      },
+      "about": {
+        "label": "Who we are",
+        "title": "Empowering curious minds through meaningful education, inspiring experiences, and a supportive community that builds confidence.",
+        "text": "We are committed to creating a welcoming and inspiring learning environment where every student is encouraged to explore, learn, and grow. Our approach combines strong.",
+        "leftStat": "25+ Years \nof Excellence",
+        "rightStat": "5,000+ Students Empowered",
+        "image": "https://framerusercontent.com/images/Ul3NzMcXjFjnPza1sppuWdaos.png",
+        "button": { "label": "Read our story", "href": "/about#about" }
+      },
+      "research": {
+        "label": "Research Centre",
+        "title": "Where ideas become impact.",
+        "image": "https://framerusercontent.com/images/T8iHpliE85S41R5F12YCpJYVDI8.png",
+        "items": [
+          { "title": "AI & Technology", "text": "Exploring intelligent systems & emerging tech." },
+          { "title": "Health & Life Sciences", "text": "Advancing healthcare through scientific discovery." },
+          { "title": "Sustainability", "text": "Developing solutions for a resilient future." }
+        ]
+      },
+      "choose": {
+        "label": "Why choose us",
+        "title": "Empowering students through excellence and opportunity.",
+        "left": [
+          { "value": 50, "suffix": "%", "label": "Graduate Success", "icon": "https://framerusercontent.com/images/JB8XCwPII7RVFW4PjonGt0QakxA.svg" },
+          { "value": 250, "suffix": "+", "label": "Years Of Excellence", "icon": "https://framerusercontent.com/images/otsLF4chNZqgaBPVNUG8bC2S4.svg" }
+        ],
+        "right": [
+          { "value": 280, "suffix": "+", "label": "Years Of Excellence", "icon": "https://framerusercontent.com/images/c6iNcPKHobSckCPIb7LQuwvgnHg.svg" },
+          { "value": 40, "suffix": "+", "label": "Global Partnerships", "icon": "https://framerusercontent.com/images/N9NnToIwyJantzNgPnL6a2G198.svg", "dark": true }
+        ],
+        "testimonial": {
+          "name": "Harrison C. Blake",
+          "role": "Student, Accounting 2026",
+          "avatar": "https://framerusercontent.com/images/Ys6ojduKHyeoiALh4atA2WsXJI.png",
+          "quote": "“ A truly supportive learning environment where I gained confidence, knowledge, and the skills to pursue my goals. ”",
+          "avatars": [
+            "https://framerusercontent.com/images/V4S8WAZeJOB1XzrCIHxJq5SjdM.png",
+            "https://framerusercontent.com/images/JmXZZeAiL0zXQL6JEgQwlh2Gro.png",
+            "https://framerusercontent.com/images/BLUTwbpDs9gyACRGwWgcq3gpQ.png",
+            "https://framerusercontent.com/images/SxTwzcVttzUKHUimIaqPBrF1Q.png"
+          ],
+          "ratingText": "Trusted By Students Worldwide"
+        }
+      },
+      "gallery": [
+        { "title": "Playground", "image": "https://framerusercontent.com/images/cI1SnT8LhZFyVLIgao5QYQtM6PU.png" },
+        { "title": "Campus overview", "image": "https://framerusercontent.com/images/QAyAVjGDLmMsAyrLss2FWecmkrI.png" },
+        { "title": "Class room", "image": "https://framerusercontent.com/images/ydIY3jXhbJnuDYN4XTZr9I4Bo.png" },
+        { "title": "Lab Room", "image": "https://framerusercontent.com/images/T8iHpliE85S41R5F12YCpJYVDI8.png" }
+      ],
+      "cta": {
+        "newsletterIcon": "https://framerusercontent.com/images/0USVhoYzfcQUkixuSUY215KoSk.svg",
+        "newsletterPlaceholder": "info@gmail.com",
+        "newsletterTitle": "Shape Your Future",
+        "newsletterText": "A truly supportive learning environment where I gained confidence, knowledge, and the skills to pursue.",
+        "title": "Build your future today!",
+        "button": { "label": "Explore Programs", "href": "/event" },
+        "image": "https://framerusercontent.com/images/6x7zw1Rnu0b8dQ5aD9QyKvheptg.png"
+      }
+    },
+
+    "programs": {
+      "title": "Explore Academic Programs",
+      "images": ["https://framerusercontent.com/images/Rrtxsk9kH1n5u2nM6gYBzky1Pe4.png", "https://framerusercontent.com/images/vJN36jjC9W8nRnLfpJ4lXH33Al4.png"]
+    },
+
+    "class": {
+      "title": "Discover academic classes",
+      "images": ["https://framerusercontent.com/images/Rrtxsk9kH1n5u2nM6gYBzky1Pe4.png", "https://framerusercontent.com/images/vJN36jjC9W8nRnLfpJ4lXH33Al4.png"],
+      "detail": {
+        "title": "Shape Your Future",
+        "text": "Discover a learning experience designed to build knowledge, develop practical skills, and prepare you for the opportunities ahead.",
+        "applyButton": { "label": "Apply Today", "href": "/contact" }
+      }
+    },
+
+    "event": {
+      "hero": {
+        "image": "https://framerusercontent.com/images/lVi99cBrW6SGtSEAlk1xdENEnjI.png",
+        "title": "University events",
+        "text": "Meet the dedicated faculty and academic professionals who bring knowledge, experience, and fresh perspectives into every learning experience. Our faculty members.",
+        "button": { "label": "Book a slot", "href": "/contact" }
+      },
+      "convocation": {
+        "label": "Upcoming Convocation",
+        "title": "Annual Convocation 2026",
+        "images": [
+          "https://framerusercontent.com/images/T8iHpliE85S41R5F12YCpJYVDI8.png",
+          "https://framerusercontent.com/images/4Bx2yoBzeupCQquyCJEGgLiE05s.png",
+          "https://framerusercontent.com/images/2s5Jzdyl7YbhBY2svFtNrQFsd1Q.png",
+          "https://framerusercontent.com/images/zBc9yf18dpDi8mdm4v51L6jRvA0.png"
+        ],
+        "date": "Date to be announced",
+        "place": "University campus",
+        "admissionImage": "https://framerusercontent.com/images/aQH9xwziQP41mxQfD3T7HuQXaY8.png"
+      }
+    },
+
+    "team": {
+      "hero": {
+        "image": "https://framerusercontent.com/images/oIZc1timD7QTg5w7YhQjHCCmyoI.png",
+        "title": "Meet the people who inspire our future.",
+        "text": "Meet the dedicated faculty and academic professionals who bring knowledge, experience, and fresh perspectives into every learning experience. Our faculty members.",
+        "button": { "label": "Contact with us", "href": "/contact" }
+      },
+      "filterTitle": "Filter by department",
+      "searchPlaceholder": "Search ny name",
+      "detail": {
+        "title": "Meet our expert faculty",
+        "text": "With diverse expertise across different disciplines, they create an environment where students can explore ideas, develop valuable skills, and prepare confidently for future."
+      }
+    },
+
+    "blog": {
+      "label": "Serving since 1990",
+      "title": "Explore inspiring stories,\nexpert insights, academic\ndiscoveries, student.",
+      "text": "Discover the latest ideas, insights, and stories from our academic community. Explore helpful resources, student experiences, research highlights.",
+      "detail": {
+        "title": "Education insights hub",
+        "text": "Explore thoughtful perspectives, practical guidance, and inspiring ideas designed to support students throughout their academic journey. From learning strategies.",
+        "relatedLabel": "Who we are",
+        "relatedTitle": "Discover insights to inspire your academic journey.",
+        "commentTitle": "Add Comment:"
+      }
+    },
+
+    "contact": {
+      "hero": {
+        "image": "https://framerusercontent.com/images/xKG9o1LlINthkmGpVp5nPzQQ1Bw.png",
+        "title": "Let’s connect and talk",
+        "text": "Have questions about our academic programs, admissions, campus life, or student services? Our team is here to provide the information and guidance you need."
+      },
+      "image": "https://framerusercontent.com/images/s8AuwBA07tjmOgbOxqMkOpTs1o.png",
+      "submitLabel": "Send Massage"
+    },
+
+    "pricing": {
+      "titleParts": [
+        { "text": "Choose the right ", "tone": "brand" },
+        { "text": "learning plan ", "tone": "faded" },
+        { "text": "with ", "tone": "brand" },
+        { "text": "flexible features, ", "tone": "accent" },
+        { "text": "resources, and support for your academic ", "tone": "brand" },
+        { "text": "journey.", "tone": "accent" }
+      ],
+      "plans": [
+        { "name": "Essential Plan", "text": "Access essential courses, resources.", "monthly": 59, "yearly": 590, "features": ["Access to selected courses", "Digital learning resources", "Student community access", "Basic academic support"], "featured": false },
+        { "name": "Professional Plan", "text": "Enjoy complete learning resources & support.", "monthly": 99, "yearly": 990, "features": ["Full course library access", "Personalized learning support", "Advanced study resources", "Career development sessions", "Priority academic assistance"], "featured": true },
+        { "name": "Premium Plan", "text": "Get personalized mentoring workshops.", "monthly": 199, "yearly": 1990, "features": ["Everything in Professional", "One-on-one mentoring", "Exclusive workshops", "Career guidance and planning", "Dedicated student support", "Monthly progress reports"], "featured": false }
+      ],
+      "compare": {
+        "label": "Compare plan",
+        "title": "Compare plans and find the right learning option.",
+        "columns": ["Melvin", "Google", "eduvera"],
+        "checkIcon": "https://framerusercontent.com/images/Qa8scdNhqkfPzTpGeg2Hf0SwSso.svg",
+        "crossIcon": "https://framerusercontent.com/images/h9YfVAjbahG60wM5nQoo55UUZc8.svg",
+        "rows": [
+          { "feature": "Compare Plans And Find Your Perfect Fit.", "values": [true, true, true] },
+          { "feature": "Explore Features Across All Available Plans.", "values": [true, true, true] },
+          { "feature": "Find The Plan Matching Your Goals.", "values": [true, true, true] },
+          { "feature": "Compare Benefits Before Making Your Choice.", "values": [true, true, true] },
+          { "feature": "Discover What Each Plan Includes Today.", "values": [false, true, true] },
+          { "feature": "Choose Features That Support Your Learning.", "values": [false, true, true] },
+          { "feature": "See Differences Between Every Pricing Plan.", "values": [false, false, true] },
+          { "feature": "Find More Value With Every Plan.", "values": [true, true, true] },
+          { "feature": "Compare Resources, Support, And Features.", "values": [true, true, true] }
+        ]
+      }
+    },
+
+    "faq": {
+      "hero": {
+        "image": "https://framerusercontent.com/images/WK0TpFVTxBpSBZiYoyIomgXFYM.png",
+        "title": "Frequently asked questions.",
+        "text": "Meet the dedicated faculty and academic professionals who bring knowledge, experience, and fresh perspectives into every learning experience. Our faculty members.",
+        "button": { "label": "Contact with us", "href": "/contact" }
+      },
+      "box": {
+        "title": "Can’t Find Your Answer?",
+        "text": "If you didn’t find the information you were looking for, don’t worry.",
+        "button": { "label": "Let’s Talk", "href": "/contact" }
+      },
+      "items": [
+        { "q": "What Programs Does The University Offer?", "a": "We offer a wide range of undergraduate and postgraduate programs across business, technology, arts, health sciences and more, each designed to build practical skills and academic depth." },
+        { "q": "How Can I Apply For Admission?", "a": "Applying for admission is a straightforward process designed to make your journey toward higher education easier. Explore our academic programs, choose the course that aligns with your interests, and complete the online application form with the necessary personal and educational details." },
+        { "q": "What Are The Admission Requirements?", "a": "Requirements vary by program, but generally include previous academic transcripts, a completed application form, proof of identity and, for some programs, an interview or entrance assessment." },
+        { "q": "Are Scholarships Available For Students?", "a": "Yes. We offer merit-based and need-based scholarships along with financial guidance to help students access quality education." },
+        { "q": "Can I Visit The University Campus?", "a": "Absolutely. Campus tours are available throughout the year. Contact our admissions team to book a visit at a time that suits you." },
+        { "q": "How Can I Contact The Admissions Team?", "a": "You can reach our admissions team by phone, email or through the contact form on our website. We usually respond within one working day." }
+      ]
+    },
+
+    "career": {
+      "title": "Build your future with us",
+      "images": ["https://framerusercontent.com/images/9iW2jo8CYiViha8nkBwXbchDrk.png", "https://framerusercontent.com/images/Rtis5EfBS8CGfGujGDSFKG7Om9I.png"],
+      "detail": {
+        "title": "Join our University team",
+        "text": "With diverse expertise across different disciplines, they create an environment where students can explore ideas, develop valuable skills, and prepare confidently for future.",
+        "fitTitle": "Think You Are Good Fit?",
+        "joinButton": { "label": "Join Now", "href": "/contact" },
+        "moreButton": { "label": "More Opportunities", "href": "/career" }
+      }
+    },
+
+    "notFound": {
+      "image": "https://framerusercontent.com/images/vHnO4ObKjFx9Ay1dOOem7qAupd8.svg",
+      "text": "The page you’re looking for doesn’t exist or has been moved.",
+      "button": { "label": "Back to home", "href": "/" }
+    }
+  },
+
+  "collections": {
+    "programs": [
+      { "slug": "business-management", "title": "Business & Management", "count": "14 Programs", "duration": "4 Years", "icon": "https://framerusercontent.com/images/loYOQskmoGzZylMWaJO0A0Fz7k.svg", "items": ["Business Administration", "Entrepreneurship", "International Business", "Banking & Insurance"], "link": { "label": "14 Programs", "href": "/contact" } },
+      { "slug": "computer-science", "title": "Computer Science", "count": "16 Programs", "duration": "3 Years", "icon": "https://framerusercontent.com/images/q9xjHKzGgtRiZPG8MdG0O3ovRdI.svg", "items": ["Web Development", "Machine Learning", "Software Engineering", "Cloud Computing"], "link": { "label": "14 Programs", "href": "/contact" } },
+      { "slug": "economics-finance", "title": "Economics & Finance", "count": "19 Programs", "duration": "3 Years", "icon": "https://framerusercontent.com/images/QrTxA7UB3DaC6te4BDIwYZ8fECo.svg", "items": ["Financial Management", "Investment Planning", "Economic Analysis", "Market Research"], "link": { "label": "14 Programs", "href": "/contact" } },
+      { "slug": "media-communication", "title": "Media & Communication", "count": "08 Programs", "duration": "5 Years", "icon": "https://framerusercontent.com/images/zSZUBAFebI2kzthE9sLZBk8xUg.svg", "items": ["Media Production", "Journalism Studies", "Public Relations", "Creative Writing"], "link": { "label": "14 Programs", "href": "/contact" } },
+      { "slug": "architecture-design", "title": "Architecture & Design", "count": "08 Programs", "duration": "2 Years", "icon": "https://framerusercontent.com/images/q9xjHKzGgtRiZPG8MdG0O3ovRdI.svg", "items": ["Interior Design", "Digital Rendering", "Technical Drawing", "Landscape Design"], "link": { "label": "14 Programs", "href": "/contact" } },
+      { "slug": "environmental-studies", "title": "Environmental Studies", "count": "10 Programs", "duration": "6 Years", "icon": "https://framerusercontent.com/images/q9xjHKzGgtRiZPG8MdG0O3ovRdI.svg", "items": ["Conservation Studies", "Waste Management", "Ecological Research", "Water Resources"], "link": { "label": "14 Programs", "href": "/contact" } }
+    ],
+
+    "classes": [
+      { "slug": "phychology", "title": "Phychology", "icon": "https://framerusercontent.com/images/HYJm3zAQC3nbwKCPGl6arXuezhg.svg" },
+      { "slug": "sociology", "title": "Sociology", "icon": "https://framerusercontent.com/images/jCWue620HaAhA1bviJQngmsszL4.svg" },
+      { "slug": "politicial-science", "title": "Politicial Science", "icon": "https://framerusercontent.com/images/ejwJZP0Qyuedo5Mu6j6GvL4m70.svg" },
+      { "slug": "anthropology", "title": "Anthropology", "icon": "https://framerusercontent.com/images/6GYaE1C7twaM38XOtG5Lmu2rsvQ.svg" },
+      { "slug": "mathematics", "title": "Mathematics", "icon": "https://framerusercontent.com/images/wocETwT8EywCbqnEtNZU8JcKAIg.svg" },
+      { "slug": "economics", "title": "Economics", "icon": "https://framerusercontent.com/images/v0L4Hlj1FgqsOMn8osTy7xTxvQ.svg" },
+      { "slug": "international-relations", "title": "International Relations", "icon": "https://framerusercontent.com/images/LSlV4zupqh1mg4pLqPmIlo34.svg" },
+      { "slug": "geography", "title": "Geography", "icon": "https://framerusercontent.com/images/kefY8igI18OBq8SVln2j3EFSdA.svg" }
+    ],
+
+    "classDetailDefaults": {
+      "excerpt": "Psychology is the scientific study of human behavior, mental processes, and emotional experiences. It seeks to understand how individuals think, feel, learn, and behave in different situations and social environments. The field encompasses a wide range of topics, from cognitive development and personality to emotional well-being and human relationships, and it can be applied in various areas, such as mental health, education, counseling, workplace development, and behavioral research.",
+      "bodyHtml": "<h4>Research Methods In Psychology</h4><p><strong>Experiments:</strong> Controlled settings to test hypotheses and establish cause-and-effect relationships. Gathering self-reported data from large groups of people. Observing and recording behavior in natural settings.</p><p><strong>Case studies:</strong> Controlled settings to test hypotheses and establish cause-and-effect relationships. Gathering self-reported data from large groups of people. Observing and recording behavior in natural settings.</p><p><strong>Sigmoid:</strong> Maps input to a value between 0 and 1.</p><p><strong>ReLU (Rectified Linear Unit):</strong> Outputs the input directly if it’s positive; otherwise, it outputs zero.</p><p><strong>Tanh:</strong> Maps input to a value between -1 and 1.</p><p><strong>Loss function:</strong> Controlled settings to test hypotheses and establish cause-and-effect relationships. Gathering self-reported data from large groups of people. Observing and recording behavior in natural settings. ups of people. Observing and recording behavior in natural settings.</p><p>A framework where two neural networks, a generator and a discriminator, are trained simultaneously. The generator tries to create data that looks real, while the discriminator tries to distinguish between real and fake data. When a model performs well on training data but poorly on unseen data. Techniques like regularization, dropout, and cross-validation are used to mitigate this.</p>",
+      "image": "https://framerusercontent.com/images/PTcYbUIqhMRBISMZrjiqUYdfWQ.png",
+      "curriculum": ["Undergraduate Curriculum:", "Mathematics (often statistics)", "Natural Sciences (e.g., Biology)", "Social Sciences ()", "Humanities (e.g., )", "Electives (may include f"],
+      "requirements": ["English Composition", "Mathematics (often statistics)", "Natural Sciences (e.g., Biology)", "Social Sciences ()", "Humanities (e.g., )", "Electives (may include f"],
+      "advancedTitle": "Advanced Topics",
+      "advancedText": "Behavior refers to the actions or reactions of an individual, often in response to external stimuli. Psychologists study how behavior is influenced by various factors such as genetics, environmental conditions, past experiences, and current mental states. Behavioral studies explore everything from basic reflex actions to complex decision-making processes, shedding light on how habits form, why people act in certain ways under stress, and how different environments can shape behavioral outcomes. Mental processes include a wide range of cognitive functions that occur in the mind, such as perception, memory, reasoning, learning, and problem-solving. Psychologists investigate how individuals perceive the world be ok.",
+      "summary": "<strong>Summary:</strong> Controlled settings to test hypotheses and establish cause-and-effect relationships. Gathering self-reported data from large groups of people. Observing and recording behavior in natural settings. ups of people. Observing and recording behavior in natural settings. Gathering self-reported data from large groups of people. Observing and recording behavior in natural settings. ups of people. Observing and recording behavior in natural settings.",
+      "gallery": ["https://framerusercontent.com/images/lCHPQU5Vo1QlF03jEJCwlsQLO0.png", "https://framerusercontent.com/images/ro3yJZX1qmMB7IeafedzLwek.png"]
+    },
+
+    "events": [
+      { "slug": "student-research-excellence-awards", "title": "Student Research Excellence Awards", "day": "31", "month": "Dec", "location": "24/E, NYC", "category": "Ceremony", "image": "https://framerusercontent.com/images/pbFRRObOToIYCxP6H0sKHjUAdM.png" },
+      { "slug": "student-creativity-innovation-awards", "title": "Student Creativity & Innovation Awards", "day": "21", "month": "Dec", "location": "56/C, NYC", "category": "Fundraising", "image": "https://framerusercontent.com/images/wW4MwTfy0Sz9nEE1LbjAv7J5Qw.png" },
+      { "slug": "student-research-innovation-showcase", "title": "Student Research & Innovation Showcase", "day": "18", "month": "Dec", "location": "36/D, NYC", "category": "Celebration", "image": "https://framerusercontent.com/images/32zF9wDh1w4EDrnsd4wZam3594.png" },
+      { "slug": "annual-student-research-excellence-copy", "title": "Annual Student Research Excellence Copy", "day": "24", "month": "Dec", "location": "18/A, NYC", "category": "Networking", "image": "https://framerusercontent.com/images/Q9HJDdWXi4iW1Qe5Cgo8HjfKedA.png" },
+      { "slug": "annual-scientific-discovery-forum", "title": "Annual Scientific Discovery Forum", "day": "15", "month": "Dec", "location": "55/C, NY", "category": "Seminar", "image": "https://framerusercontent.com/images/1oEPVakFdJWCNnY2DJVr86kOk.png" },
+      { "slug": "student-innovation-discovery-summit", "title": "Student Innovation & Discovery Summit", "day": "10", "month": "Dec", "location": "45/C, NY", "category": "Workshop", "image": "https://framerusercontent.com/images/TeyXaLjWEDFKttv3SZOiBylXTKI.png" },
+      { "slug": "annual-academic-research-conference", "title": "Annual Academic Research Conference", "day": "10", "month": "Dec", "location": "24/B, NYC", "category": "Conference", "image": "https://framerusercontent.com/images/wayQFBTajUIydLNTjnkL5dtV8Yk.png" },
+      { "slug": "annual-student-research-innovation", "title": "Annual Student Research Innovation", "day": "31", "month": "Dec", "location": "12/A, NY", "category": "Gathering", "image": "https://framerusercontent.com/images/4pKxw2giuJ1TIJccgM4T0taeQoE.png" }
+    ],
+
+    "eventDetailDefaults": {
+      "excerpt": "Develop valuable skills, explore new perspectives, and take the next step toward achieving your ambitions.",
+      "bodyHtml": "<h3>Key areas of psychology:</h3><p>Psychology is the scientific study of behavior, mental processes, and emotions. It seeks to understand how individuals think, feel, and behave, both as individuals and within groups. The field encompasses a wide range of topics, from basic neural processes to complex social interactions, and it can be applied in various areas, such as mental health, education, work, and relationships. Psychology is the scientific study of behavior, mental processes, and emotions. It seeks to understand how individuals think, feel, and behave, both as individuals and within groups.</p>",
+      "contentHtml": "<h4>Research Methods In Psychology</h4><p><strong>Case studies:</strong> Controlled settings to test hypotheses and establish cause-and-effect relationships. Gathering self-reported data from large groups of people. Observing and recording behavior in natural settings.<br><br><strong>Sigmoid:</strong> Maps input to a value between 0 and 1.<br><br><strong>ReLU (Rectified Linear Unit):</strong> Outputs the input directly if it’s positive; otherwise, it outputs zero.<br><br><strong>Tanh:</strong> Maps input to a value between -1 and 1.<br><br><strong>Loss function:</strong> Controlled settings to test hypotheses and establish cause-and-effect relationships. Gathering self-reported data from large groups of people. Observing and recording behavior in natural settings. ups of people. Observing and recording behavior in natural settings. Loss function: Controlled settings to test hypotheses and establish cause-and-effect relationships. Gathering self-reported data from.</p><br><img src=\"https://framerusercontent.com/images/QhnuQuMdbhG62IjijYAj0z2tA.png\" alt=\"\"><br><h4>Advanced Topics</h4><br><div class=\"rich-card\"><p>Behavior refers to the actions or reactions of an individual, often in response to external stimuli. Psychologists study how behavior is influenced by various factors such as genetics, environmental conditions, past experiences, and current mental states. Behavioral studies explore everything from basic reflex actions to complex decision-making processes, shedding light on how habits form, why people act in certain ways under stress, and how different environments can shape behavioral outcomes. Mental processes include a wide range of cognitive functions that occur in the mind, such as perception, memory, reasoning, learning, and problem-solving. Psychologists investigate how individuals perceive the world be ok.</p></div><p><br><br></p><p><strong>Summary:</strong> Controlled settings to test hypotheses and establish cause-and-effect relationships. Gathering self-reported data from large groups of people. Observing and recording behavior in natural settings. ups of people. Observing and recording behavior in natural settings. Gathering self-reported data from large groups of people. Observing and recording behavior in natural settings. ups of people. Observing and recording behavior in natural settings.</p>",
+      "button": { "label": "Get in touch", "href": "/contact" }
+    },
+
+    "team": [
+      { "slug": "jonathan-w-anderson", "name": "Jonathan W. Anderson", "role": "Academic Director", "image": "https://framerusercontent.com/images/k7WNjqt1FMST5DewAIblzZLVKI.png" },
+      { "slug": "professor-mic-bennett", "name": "Professor Mic. Bennett", "role": "Program Coordinator", "image": "https://framerusercontent.com/images/6RyvPZYV8GYcsMnV03PZOCID4.png" },
+      { "slug": "james-chr-harrison", "name": "James Chr. Harrison", "role": "Student Counselor", "image": "https://framerusercontent.com/images/aROb3PNdAgRboAaMWcK3QBzNaM.png" },
+      { "slug": "layla-ses-griffin", "name": "Layla Ses. Griffin", "role": "Marketing Student", "image": "https://framerusercontent.com/images/kg8OMkHhzGIaeJOhVKnUB8nqs2Y.png" },
+      { "slug": "violet-bot-lawson", "name": "Violet Bot. Lawson", "role": "Business Student", "image": "https://framerusercontent.com/images/PkgaO1M31SkrbuW6KkB1krsQ7aE.png" },
+      { "slug": "carter-lan-hudson", "name": "Carter Lan. Hudson", "role": "Business Student", "image": "https://framerusercontent.com/images/yX20wvYJztxcYXkFbMRAUlBROI.png" }
+    ],
+
+    "teamDepartments": ["Academic Director", "Program Coordinator", "Student Counselor", "Marketing Student", "Medical Student", "Business Student"],
+
+    "teamDetailDefaults": {
+      "bio": "{name} is an experienced academic professional dedicated to fostering meaningful learning experiences, promoting educational excellence, and supporting student success. With a strong focus on curriculum development and innovative teaching, he strives to create an engaging and inclusive academic environment.",
+      "responsibility": "Student Counselor",
+      "experienceYears": "15+ Years",
+      "email": "infopetcare@gmail.com",
+      "experience": "With extensive experience in academic leadership and higher education, {name} has worked across curriculum development, faculty coordination, student engagement, and institutional academic initiatives. His professional experience includes supporting innovative teaching practices.",
+      "follow": "Stay connected with {name} for the latest academic insights, educational updates, professional perspectives."
+    },
+
+    "blog": [
+      { "slug": "how-modern-universities-prepare-students-with-essential-skills-practical", "title": "How Modern Universities Prepare Students With Essential Skills, Practical.", "category": "Education", "author": "Charlotte K. Benson", "date": "Oct 29, 2026", "image": "https://framerusercontent.com/images/t46w8n6eNDlaQxQ9J7587DCRhmQ.png" },
+      { "slug": "essential-study-strategies-every-university-student-should-know-today", "title": "Essential Study Strategies Every University Student Should Know Today.", "category": "Finance", "author": "Aria G. Sutton", "date": "Oct 29, 2026", "image": "https://framerusercontent.com/images/COwUKbZRs8yinTcK40Z7VFAXTk.png" },
+      { "slug": "how-campus-life-shapes-personal-growth-and-professional-confidence", "title": "How Campus Life Shapes Personal Growth And Professional Confidence.", "category": "Learning", "author": "Madeline J. Shaw", "date": "Oct 29, 2026", "image": "https://framerusercontent.com/images/BnQGJmqNvJZscDMI03YliIRHi14.png" },
+      { "slug": "top-benefits-of-joining-university-clubs-and-student-organizations", "title": "Top Benefits Of Joining University Clubs And Student Organizations.", "category": "Technology", "author": "Harrison C. Blake", "date": "Oct 29, 2026", "image": "https://framerusercontent.com/images/2lfqRkI9MPo2krZlmtSgqAchqtM.png" },
+      { "slug": "exploring-innovative-learning-methods-for-todays-university-students", "title": "Exploring Innovative Learning Methods For Today’s University Students.", "category": "Learning", "author": "Logan P. Hayes", "date": "Oct 29, 2026", "image": "https://framerusercontent.com/images/JNsO72jKDBWgMw9WF27pgRls.png" },
+      { "slug": "how-technology-is-transforming-modern-higher-education-experiences", "title": "How Technology Is Transforming Modern Higher Education Experiences.", "category": "Innovation", "author": "Scarlett P. Moore", "date": "Oct 29, 2026", "image": "https://framerusercontent.com/images/Ksbv48ydjJxl1ApjASB6PKTkkJk.png" },
+      { "slug": "preparing-students-for-global-opportunities-through-quality-education", "title": "Preparing Students For Global Opportunities Through Quality Education.", "category": "Scholarships", "author": "Liam C. Rhodes", "date": "Oct 29, 2026", "image": "https://framerusercontent.com/images/PAMyEo4boNbs11WH6fnwwlUnoDw.png" },
+      { "slug": "discovering-career-opportunities-through-university-networking-and-mentorship", "title": "Discovering Career Opportunities Through University Networking And Mentorship.", "category": "Leadership", "author": "Charlotte K. Benson", "date": "Oct 29, 2026", "image": "https://framerusercontent.com/images/R9CqAzhG1pb2Tne1ryHRjzhdI.png" }
+    ],
+
+    "blogDetailDefaults": {
+      "introHtml": "<p>Modern universities play an important role in preparing students for a changing professional world. Beyond traditional classroom learning, universities provide opportunities to develop practical skills, explore new ideas, collaborate with diverse communities, and gain valuable experience through projects, internships, research, and extracurricular activities. Students can strengthen essential abilities such as communication, critical thinking, teamwork, leadership, problem-solving, and digital literacy while working on real-world challenges.</p><p><br>Global opportunities also give students the chance to learn from different cultures, participate in international programs, connect with professionals, and develop a broader perspective on their chosen fields. By combining academic knowledge with practical.</p>",
+      "quoteIcon": "https://framerusercontent.com/images/eWeRh5JMoXsqV6CtY4plEdFw8.svg",
+      "quote": "“The Research Opportunities At This University Have Expanded My Knowledge And Curiosity. Working With Experienced Faculty Has Encouraged Me To Ask Questions, Explore Ideas, And Pursue Academic Excellence.”",
+      "quoteAuthor": "Charlotte E. Morgan",
+      "quoteRole": "Research Student",
+      "keyPointsHtml": "<h4>Key Point About Blog:</h4><p><br>Pre-planning is the most critical phase of any successful event. It establishes a clear vision, aligns your team, and creates a roadmap for every task that follows. Skipping or rushing this stage often leads to miscommunication, budget overruns, or logistical problems during the event. Careful pre-planning also helps anticipate challenges, allocate resources efficiently, define clear roles and responsibilities, set realistic timelines, identify potential risks, and ensure smooth coordination among vendors, speakers, and staff, ultimately resulting in a seamless and professional event experience.<br><br></p><ul><li>Practical learning helps students transform classroom knowledge into valuable skills for their future.</li><li>Universities create opportunities for students to develop confidence, leadership, communication.</li><li>Global learning opportunities help students understand diverse cultures while developing valuable perspectives.</li><li>Collaborative projects teach students how to communicate effectively, share responsibilities.</li><li>Internships provide valuable professional experience while helping students understand workplace.<br><br></li></ul>",
+      "gallery": ["https://framerusercontent.com/images/R2rR1il9wR6IwiodTGKwCuxvUQI.png", "https://framerusercontent.com/images/3U3R23xAa6LBW7EViFVX3pUbAX4.png"],
+      "howHtml": "<h4>How It’s Work?</h4><p><br>Our learning approach is designed to make every step of the university journey clear, engaging, and meaningful. From choosing the right academic program to gaining practical experience, students receive the guidance and resources they need to move forward with confidence. Discover academic programs, course options, and learning pathways that match your interests, goals, and future career plans.<br><br>Join an engaging learning environment where experienced faculty, modern resources, and collaborative activities support your academic development.  Apply classroom knowledge through projects, research, internships, workshops, and extracurricular activities designed to build practical skills. Develop professional confidence, expand your network, and prepare for meaningful career opportunities with the knowledge.</p>",
+      "image": "https://framerusercontent.com/images/fOgXTga8FwqG0b7o0HNmUeJKOEY.png",
+      "tags": ["Education", "Leadership", "Knowledge"]
+    },
+
+    "careers": [
+      { "slug": "associate-professor", "title": "Associate Professor", "text": "Support teaching and research initiatives while mentoring contributing to academic programs, and working with faculty.", "type": "Full Time", "experience": "2+ Years Experience", "salary": "$2000 - $2500" },
+      { "slug": "lab-technician", "title": "Lab Technician", "text": "Prepare laboratory equipment, support practical classes, maintain safety procedures, and assist students and faculty during.", "type": "part time", "experience": "6+ Years Experience", "salary": "$4000 - $5500" },
+      { "slug": "administrative-officer", "title": "Administrative Officer", "text": "Manage daily administrative operations, maintain records  departmental activities, and support staff and students with efficient.", "type": "part time", "experience": "5+ Years Experience", "salary": "$3000 - $4000" },
+      { "slug": "career-counselor", "title": "Career Counselor", "text": "Help students explore career options, develop professional skills, prepare for employment opportunities, and make informed decisions.", "type": "Full Time", "experience": "2+ Years Experience", "salary": "$1000 - $1500" },
+      { "slug": "finance-officer", "title": "Finance Officer", "text": "Support financial operations by managing records, processing transactions, preparing reports, and helping maintain accurate.", "type": "Full Time", "experience": "6+ Years Experience", "salary": "$2500 - $3500" },
+      { "slug": "hr-coordinator", "title": "HR Coordinator", "text": "Support recruitment, employee records, onboarding, staff communication, and other human-resource activities while helping.", "type": "part time", "experience": "1.5+ Years Experience", "salary": "$2000 - $3000" },
+      { "slug": "marketing-coordinator", "title": "Marketing Coordinator", "text": "Develop and coordinate marketing initiatives, create communications, support university campaigns, and help strengthen.", "type": "part time", "experience": "1+ Years Experience", "salary": "$2300 - $2500" }
+    ],
+
+    "careerDetailDefaults": {
+      "sections": [
+        { "title": "Responsibilities:", "items": ["Teach courses and deliver engaging lectures aligned with academic program objectives.", "Mentor students and provide guidance throughout their academic development.", "Conduct research and contribute meaningful findings to academic disciplines.", "Develop curriculum materials that support effective student learning experiences.", "Supervise student research projects and provide constructive academic feedback.", "Collaborate with faculty members on academic programs and initiatives.", "Participate actively in departmental meetings, committees, and university activities."] },
+        { "title": "Requirements:", "items": ["Doctoral degree in a relevant academic discipline or equivalent qualification.", "Several years of teaching experience in higher education environments.", "Strong research background with relevant scholarly publications.", "Excellent communication and interpersonal skills for effective teaching.", "Experience supervising students and academic research projects.", "Strong knowledge of curriculum development and academic planning.", "Ability to collaborate effectively with faculty and university departments."] },
+        { "title": "Bonus Skilled:", "items": ["Demonstrates strong leadership skills while supporting faculty and student development.", "Communicates complex academic concepts clearly through engaging classroom discussions.", "Uses innovative teaching methods to create meaningful student learning experiences.", "Builds collaborative relationships with colleagues across different academic departments.", "Applies advanced research skills to meaningful academic projects successfully.", "Provides effective mentorship while encouraging students to achieve academic goals.", "Uses digital tools to improve modern teaching and research practices."] },
+        { "title": "What We Offers:", "items": ["Discover thoughtful solutions designed to support your goals and growth.", "Explore flexible services created to deliver meaningful results for everyone.", "We provide practical solutions that make learning, growth, and success easier.", "Access trusted services built around quality, innovation, and real-world needs.", "Everything you need to grow, achieve, and move forward confidently.", "Explore opportunities, resources, and services designed for your future success.", "Our offerings combine expertise, innovation, and support to create lasting value."] }
+      ]
+    }
+  }
+}

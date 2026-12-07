@@ -1,0 +1,300 @@
+"use client";
+
+import Link from "next/link";
+import { useEffect, useMemo, useRef, useState } from "react";
+import type { TeamMember } from "@/lib/content";
+import { ArrowRight, Chevron, Plus } from "./icons";
+import { ArrowButton, Img, SectionLabel, Square, cx, GuideLines } from "./ui";
+import { TeamCard } from "./cards";
+import { PopTag, Reveal } from "./motion";
+
+/* ------------------------------------------------------------------ */
+/* Home → Featured programs accordion tabs                             */
+/* ------------------------------------------------------------------ */
+type Tab = { title: string; count: string; text: string; items: string[]; link: { label: string; href: string } };
+
+export function FeatureTabs({ tabs }: { tabs: Tab[] }) {
+  const [open, setOpen] = useState(0);
+  return (
+    <div className="relative flex w-full flex-col gap-[32px] pt-[32px]">
+      <span className="absolute inset-x-0 top-0 h-px bg-line" />
+      {tabs.map((t, i) => {
+        const isOpen = i === open;
+        return (
+          <div key={t.title} className="relative flex flex-col gap-[20px] pb-[32px]">
+            <span className={cx("absolute inset-x-0 bottom-0 h-px", isOpen ? "bg-accent" : "bg-line")} />
+            <button type="button" onClick={() => setOpen(i)} className="flex w-full cursor-pointer items-start gap-[30px] text-left">
+              <span className="flex flex-1 items-center gap-[12px]">
+                <span className="t-h4 flex-1 text-brand capitalize">{t.title}</span>
+                <span className="text-[18px] leading-[30.6px] text-gray max-md:hidden">{t.count}</span>
+              </span>
+              <span className="flex h-[28px] w-[16px] items-center pt-[12px] text-brand">
+                <Chevron className={cx("size-[16px] transition-transform duration-300", isOpen && "rotate-180")} />
+              </span>
+            </button>
+            <div className={cx("grid transition-[grid-template-rows] duration-500", isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]")}>
+              <div className="overflow-hidden">
+                <div className="flex flex-col gap-[30px]">
+                  <p className="t-body max-w-[430px]">{t.text}</p>
+                  <div className="flex flex-col gap-[50px]">
+                    <div className="grid grid-cols-2 gap-[20px] max-md:grid-cols-1">
+                      {t.items.map((it) => (
+                        <div key={it} className="flex gap-[10px]">
+                          <Square />
+                          <p className="text-[18px] leading-[18px] font-medium text-brand">{it}</p>
+                        </div>
+                      ))}
+                    </div>
+                    <TextLink href={t.link.href} label={t.link.label} />
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
+export function TextLink({ href, label, dim }: { href: string; label: string; dim?: boolean }) {
+  return (
+    <Link href={href} className={cx("group relative inline-flex w-fit flex-col gap-[4px] overflow-hidden", dim && "opacity-40 transition-opacity hover:opacity-100")}>
+      <span className="flex items-center gap-[8px]">
+        <span className="text-[14px] leading-[14px] font-semibold text-brand capitalize">{label}</span>
+        <span className="relative size-[16px] overflow-hidden text-brand">
+          <ArrowRight className="absolute transition-transform duration-300 group-hover:translate-x-[16px]" />
+          <ArrowRight className="absolute -translate-x-[16px] transition-transform duration-300 group-hover:translate-x-0" />
+        </span>
+      </span>
+      <span className="relative h-px w-full bg-ink/50">
+        <span className="absolute inset-0 -translate-x-full bg-brand transition-transform duration-500 group-hover:translate-x-0" />
+      </span>
+    </Link>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* Home → Quality section (sticky headline, tags pop in on scroll)     */
+/* ------------------------------------------------------------------ */
+type QTag = { label: string; variant: string; x: number; y: number; rotate: number; damping: number; duration: number };
+
+export function QualitySection({ label, title, tags }: { label: string; title: string; tags: QTag[] }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [scrolled, setScrolled] = useState(-1e9);
+  useEffect(() => {
+    const onScroll = () => {
+      const el = ref.current;
+      if (!el) return;
+      setScrolled(-el.getBoundingClientRect().top);
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
+  }, []);
+
+  return (
+    <section className="relative bg-cream section-x">
+      <div ref={ref} className="container-x relative h-[4346px] py-[120px] max-xl:h-auto max-xl:py-[96px]">
+        <GuideLines />
+        <Reveal className="sticky top-[120px] flex flex-col items-center gap-[20px] max-xl:static">
+          <SectionLabel>{label}</SectionLabel>
+          <div className="relative w-full max-w-[1200px]">
+            <h2 className="text-center text-[90px] leading-[108px] font-semibold tracking-[-1.8px] text-brand max-xl:text-[56px] max-xl:leading-[64px] max-md:text-[36px] max-md:leading-[44px] max-md:tracking-[-0.8px]">
+              {title}
+            </h2>
+            {tags.map((t, i) => {
+              // Framer: each tag is tied to a 900px scroll marker (596px + 910px * i into the section)
+              const shown = scrolled >= 596 + 910 * i - 120;
+              return (
+                <PopTag
+                  key={t.label}
+                  shown={shown}
+                  rotate={t.rotate}
+                  damping={t.damping}
+                  duration={t.duration}
+                  className={cx(
+                    "absolute rounded-[6px] px-[20px] py-[14px] text-[14px] leading-[14px] font-semibold whitespace-nowrap max-xl:hidden",
+                    t.variant === "accent" ? "bg-accent text-white" : "bg-white text-brand",
+                  )}
+                  style={{ left: t.x, top: t.y }}
+                >
+                  {t.label}
+                </PopTag>
+              );
+            })}
+          </div>
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* FAQ accordion                                                       */
+/* ------------------------------------------------------------------ */
+export function FaqList({ items, initial = 1 }: { items: { q: string; a: string }[]; initial?: number }) {
+  const [open, setOpen] = useState<number | null>(initial);
+  return (
+    <div className="flex w-full flex-col gap-[30px] pt-[30px]">
+      {items.map((it, i) => {
+        const isOpen = open === i;
+        return (
+          <div key={it.q} className="relative flex flex-col pb-[30px]">
+            <span className="absolute inset-x-0 bottom-0 h-px bg-line" />
+            <button type="button" onClick={() => setOpen(isOpen ? null : i)} className="flex cursor-pointer gap-[16px] text-left">
+              <span className="t-h4 flex-1 text-brand capitalize">{it.q}</span>
+              <span className="pt-[2px] text-brand">
+                <Plus className={cx("transition-all duration-300", isOpen && "rotate-45 opacity-30")} />
+              </span>
+            </button>
+            <div className={cx("grid transition-[grid-template-rows] duration-500", isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]")}>
+              <div className="overflow-hidden">
+                <p className="t-body max-w-[750px] pt-[30px]">{it.a}</p>
+              </div>
+            </div>
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* Pricing plans with monthly / yearly toggle                          */
+/* ------------------------------------------------------------------ */
+type Plan = { name: string; text: string; monthly: number; yearly: number; features: string[]; featured: boolean };
+
+export function PricingPlans({ plans }: { plans: Plan[] }) {
+  const [yearly, setYearly] = useState(false);
+  return (
+    <div className="flex w-full flex-col items-center gap-[30px]">
+      <div className="flex items-center gap-[10px]">
+        <span className="text-[16px] leading-[16px] font-medium text-brand uppercase">Monthly</span>
+        <button
+          type="button"
+          aria-label="Toggle yearly pricing"
+          onClick={() => setYearly((v) => !v)}
+          className="hairline flex h-[26px] w-[55px] cursor-pointer items-center rounded-[50px] p-[3px]"
+          style={{ ["--hl" as string]: "#6f3533" }}
+        >
+          <span className={cx("block size-[20px] rounded-full bg-brand transition-transform duration-300", yearly && "translate-x-[29px]")} />
+        </button>
+        <span className="text-[16px] leading-[16px] font-medium text-brand uppercase">Yearly</span>
+      </div>
+      <div className="grid w-full grid-cols-3 gap-[20px] max-lg:grid-cols-1">
+        {plans.map((p) => {
+          const dark = p.featured;
+          return (
+            <div
+              key={p.name}
+              className={cx("hairline flex flex-col gap-[50px] rounded-[10px] p-[30px]", dark ? "bg-brand" : "card-shadow bg-white")}
+              style={{ ["--hl" as string]: dark ? "transparent" : "#e2e2e2" }}
+            >
+              <div className="flex flex-col gap-[40px]">
+                <div className="flex flex-col gap-[10px]">
+                  <h5 className={cx("t-h5 capitalize", dark ? "text-white" : "text-brand")}>{p.name}</h5>
+                  <p className={cx("t-body", dark && "!text-white opacity-70")}>{p.text}</p>
+                </div>
+                <div className="flex items-end gap-[8px]">
+                  <span className={cx("text-[64px] leading-[64px] font-semibold tracking-[-1.28px]", dark ? "text-white" : "text-brand")}>
+                    ${yearly ? p.yearly : p.monthly}
+                  </span>
+                  <span className={cx("text-[20px] leading-[20px] font-medium", dark ? "text-white" : "text-brand")}>/ {yearly ? "year" : "month"}</span>
+                </div>
+              </div>
+              <ArrowButton href="/contact" label="Choose this plan" variant={dark ? "accent" : "ghost"} full />
+              <div className="flex flex-col gap-[16px]">
+                {p.features.map((f) => (
+                  <div key={f} className="flex gap-[10px]">
+                    <Square />
+                    <p className={cx("text-[16px] leading-[16px]", dark ? "text-white" : "text-brand")}>{f}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* Team page → search + department filter                              */
+/* ------------------------------------------------------------------ */
+export function TeamDirectory({
+  title,
+  placeholder,
+  departments,
+  members,
+}: {
+  title: string;
+  placeholder: string;
+  departments: string[];
+  members: TeamMember[];
+}) {
+  const [q, setQ] = useState("");
+  const [dep, setDep] = useState("");
+  const list = useMemo(
+    () => members.filter((m) => (!dep || m.role === dep) && m.name.toLowerCase().includes(q.trim().toLowerCase())),
+    [members, q, dep],
+  );
+  return (
+    <div className="flex flex-col gap-[50px]">
+      <div className="flex items-start justify-between gap-[20px] max-lg:flex-col">
+        <h4 className="t-h4 text-brand capitalize">{title}</h4>
+        <div className="flex items-center gap-[10px] max-md:w-full max-md:flex-col">
+          <label className="hairline flex h-[49px] w-[262px] items-center rounded-[10px] bg-white px-[24px] max-md:w-full">
+            <svg viewBox="0 0 24 24" width={16} height={16} fill="none" stroke="#6f3533" strokeWidth={2} strokeLinecap="round" className="mr-[8px] shrink-0">
+              <circle cx="11" cy="11" r="7" />
+              <path d="m20 20-3.5-3.5" />
+            </svg>
+            <input
+              value={q}
+              onChange={(e) => setQ(e.target.value)}
+              placeholder={placeholder.toUpperCase()}
+              className="w-full bg-transparent text-[14px] text-brand uppercase placeholder:text-brand"
+            />
+          </label>
+          <label className="hairline relative flex h-[49px] w-[210px] items-center rounded-[10px] bg-white max-md:w-full">
+            <select value={dep} onChange={(e) => setDep(e.target.value)} className="h-full w-full cursor-pointer px-[24px] text-[14px] text-brand uppercase">
+              <option value="">All Departments</option>
+              {departments.map((d) => (
+                <option key={d} value={d}>
+                  {d}
+                </option>
+              ))}
+            </select>
+            <Chevron className="pointer-events-none absolute right-[24px] size-[16px] text-brand" />
+          </label>
+        </div>
+      </div>
+      <div className="grid grid-cols-3 gap-[20px] max-lg:grid-cols-2 max-md:grid-cols-1">
+        {list.map((m, i) => (
+          <Reveal key={m.slug} delay={(i % 3) * 0.1}>
+            <TeamCard m={m} />
+          </Reveal>
+        ))}
+        {list.length === 0 && <p className="t-body col-span-full">No team members found.</p>}
+      </div>
+    </div>
+  );
+}
+
+/* Spinning badge used on the video section */
+export function SpinBadge({ icon, ring }: { icon: string; ring: string }) {
+  return (
+    <div
+      className="hairline absolute flex size-[135px] items-center justify-center rounded-full bg-black/[0.01] backdrop-blur-[30px]"
+      style={{ ["--hl" as string]: "rgba(255,255,255,0.1)" }}
+    >
+      <Img src={ring} alt="" className="absolute size-[100px] animate-[spin_15s_linear_infinite_reverse]" />
+      <Img src={icon} alt="" className="absolute size-[54px]" />
+    </div>
+  );
+}
