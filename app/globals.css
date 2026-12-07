@@ -160,26 +160,71 @@ body {
 }
 
 /* ---------- Motion ---------- */
-.reveal { opacity: 0; transform: translate3d(var(--rx, 0), var(--ry, 50px), 0); transition: opacity 0.8s cubic-bezier(0.44, 0, 0.56, 1), transform 0.8s cubic-bezier(0.44, 0, 0.56, 1); transition-delay: var(--rd, 0s); }
-.reveal.is-in { opacity: 1; transform: none; }
+/* Easings scraped from the Framer bundle. Framer's duration-based springs are reproduced with CSS
+   linear() curves sampled from motion's own spring solver (scripts in the commit message). */
+:root {
+  /* tween ease [.44, 0, .56, 1] — Framer's default "ease in out" */
+  --ease-framer: cubic-bezier(0.44, 0, 0.56, 1);
+  /* spring { bounce: 0 } — identical normalised curve for any duration (use with 0.4s / 0.5s / 0.6s) */
+  --spring: linear(0, 0.0387, 0.1271, 0.2361, 0.3486, 0.4551, 0.5509, 0.6342, 0.7049, 0.7638, 0.8122, 0.8515, 0.8832, 0.9085, 0.9286, 0.9445, 0.957, 0.9667, 0.9743, 0.9802, 0.9848, 0.9884, 0.9911, 0.9932, 0.9948, 0.996, 0.997, 0.9977, 0.9983, 0.9987, 1);
+  /* spring { bounce: 0.2, duration: 0.4 } */
+  --spring-b2: linear(0, 0.0383, 0.1301, 0.2486, 0.3752, 0.4978, 0.6093, 0.706, 0.7867, 0.8518, 0.9025, 0.9409, 0.9688, 0.9883, 1.0012, 1.0091, 1.0133, 1.015, 1.015, 1.0139, 1.0123, 1.0104, 1.0085, 1.0067, 1.0051, 1.0038, 1.0027, 1.0018, 1.0011, 1.0007, 1);
+  /* spring { damping: 100, stiffness: 400, mass: 1 } (overlays), settles in 0.99s */
+  --spring-overlay: linear(0, 0.0909, 0.2063, 0.3084, 0.3974, 0.4749, 0.5425, 0.6014, 0.6527, 0.6974, 0.7363, 0.7702, 0.7998, 0.8256, 0.848, 0.8676, 0.8846, 0.8995, 0.9124, 0.9237, 0.9335, 0.9421, 0.9495, 0.956, 0.9617, 0.9666, 0.9709, 0.9746, 0.9779, 0.9807, 1);
+}
 
+/* Framer ticker: constant px/s, duration set by <Marquee> from the measured width */
 @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
-.marquee { display: flex; width: max-content; animation: marquee var(--speed, 40s) linear infinite; }
+.marquee { display: flex; width: max-content; animation: marquee var(--dur, 40s) linear infinite; will-change: transform; }
 
-@keyframes draw { 0% { stroke-dashoffset: calc(var(--len, 1748) * 1px); } 45%, 55% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: calc(var(--len, 1748) * -1px); } }
-.squiggle path { stroke-dasharray: calc(var(--len, 1748) * 1px) calc(var(--len, 1748) * 1px); animation: draw 7s cubic-bezier(0.65, 0, 0.35, 1) infinite; }
+/* Framer SVG stroke effect: dash = gap = path length, loop "continuous", tween 2.2s ease [.44,0,.56,1] per step */
+@keyframes draw {
+  0% { stroke-dashoffset: 0; }
+  50% { stroke-dashoffset: calc(var(--len, 1748) * -1px); }
+  100% { stroke-dashoffset: calc(var(--len, 1748) * -2px); }
+}
+.squiggle path {
+  stroke-dasharray: calc(var(--len, 1748) * 1px) calc(var(--len, 1748) * 1px);
+  animation: draw 4.4s var(--ease-framer) infinite;
+}
 
-/* Arrow-button hover: arrow slides out and a new one slides in */
-.arrow-btn .arrow-a, .arrow-btn .arrow-b { transition: transform 0.4s cubic-bezier(0.44, 0, 0.56, 1); }
-.arrow-btn .arrow-b { position: absolute; transform: translate(-36px, 0); }
-.arrow-btn:hover .arrow-a { transform: translate(36px, 0); }
-.arrow-btn:hover .arrow-b { transform: translate(0, 0); }
+/* ---------- Arrow button (Framer "Button" component: spring bounce 0, 0.5s) ---------- */
+.arrow-btn { background-color: var(--bg); transition: background-color var(--bd, 0.5s) var(--be, var(--spring)); }
+.arrow-btn.hairline::after { border-color: var(--hl); transition: border-color var(--bd, 0.5s) var(--be, var(--spring)); }
+.arrow-btn .ab-label { color: var(--tx); transition: color var(--bd, 0.5s) var(--be, var(--spring)); }
+.arrow-btn .ab-icon { background-color: var(--ic); transition: background-color var(--bd, 0.5s) var(--be, var(--spring)); }
+.arrow-btn .arrow-a, .arrow-btn .arrow-b { transition: transform var(--bd, 0.5s) var(--be, var(--spring)); }
+.arrow-btn .arrow-b { position: absolute; transform: translateX(-36px); }
+:is(.arrow-btn:hover, .btn-host:hover .arrow-btn) { background-color: var(--bg-h); }
+:is(.arrow-btn:hover, .btn-host:hover .arrow-btn).hairline::after { border-color: var(--hl-h); }
+:is(.arrow-btn:hover, .btn-host:hover .arrow-btn) .ab-label { color: var(--tx-h); }
+:is(.arrow-btn:hover, .btn-host:hover .arrow-btn) .ab-icon { background-color: var(--ic-h); }
+:is(.arrow-btn:hover, .btn-host:hover .arrow-btn) .arrow-a { transform: translateX(36px); }
+:is(.arrow-btn:hover, .btn-host:hover .arrow-btn) .arrow-b { transform: translateX(0); }
 
-.nav-link { position: relative; transition: color 0.3s; }
+/* Nav links (Framer "Nav Link": spring bounce .2, 0.4s) and footer links (spring bounce 0, 0.6s) */
+.nav-link { transition: color 0.4s var(--spring-b2); }
 .nav-link:hover { color: var(--color-accent) !important; }
+.foot-link { transition: color 0.6s var(--spring); }
+.foot-link:hover { color: var(--color-accent) !important; }
+
+/* Cards (spring bounce 0, 0.6s): image zooms to 1.1 */
+.card-zoom { transition: transform 0.6s var(--spring); }
+.group:hover .card-zoom { transform: scale(1.1); }
+.t-spring6 { transition-duration: 0.6s; transition-timing-function: var(--spring); }
+
+/* Lenis (Framer "Smooth Scroll") */
+html.lenis, html.lenis body { height: auto; }
+.lenis:not(.lenis-autoToggle).lenis-stopped { overflow: clip; }
+.lenis [data-lenis-prevent], .lenis [data-lenis-prevent-wheel], .lenis [data-lenis-prevent-touch], .lenis [data-lenis-prevent-vertical], .lenis [data-lenis-prevent-horizontal] { overscroll-behavior: contain; }
+.lenis.lenis-smooth iframe { pointer-events: none; }
+.lenis.lenis-autoToggle { transition-property: overflow; transition-duration: 1ms; transition-behavior: allow-discrete; }
+
+/* Framer code components (counters, multi-colour titles) and form fields render without the
+   site-wide font-feature-settings */
+.ffs-normal, input, textarea, select { font-feature-settings: normal; }
 
 @media (prefers-reduced-motion: reduce) {
-  .reveal { opacity: 1; transform: none; transition: none; }
   .marquee, .squiggle path { animation: none; }
 }
 

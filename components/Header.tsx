@@ -41,13 +41,15 @@ export default function Header({ site }: { site: Site }) {
                     aria-expanded={pagesOpen}
                   >
                     {l.label}
-                    <Chevron className={cx("size-[14px] transition-transform duration-300", pagesOpen && "rotate-180")} />
+                    <Chevron className={cx("size-[14px] transition-transform duration-[400ms] ease-[var(--spring-b2)]", pagesOpen && "rotate-180")} />
                   </button>
+                  {/* Framer overlay: {opacity:0, y:30} -> {opacity:1, y:0}, spring damping 100 / stiffness 400 */}
                   <div
                     className={cx(
-                      "absolute top-[46px] left-[-159px] grid w-[500px] grid-cols-2 gap-[24px] rounded-[10px] bg-brand p-[20px] transition-all duration-300",
-                      pagesOpen ? "visible translate-y-0 opacity-100" : "invisible -translate-y-2 opacity-0",
+                      "absolute top-[46px] left-[-159px] grid w-[500px] grid-cols-2 gap-[24px] rounded-[10px] bg-brand p-[20px] transition-[opacity,transform,visibility] duration-[990ms] ease-[var(--spring-overlay)]",
+                      pagesOpen ? "visible translate-y-0 opacity-100" : "invisible translate-y-[30px] opacity-0",
                     )}
+                    style={{ transitionDelay: pagesOpen ? "0s" : "0s, 0s, 990ms" }}
                   >
                     {site.nav.pages.map((col, ci) => (
                       <div key={ci} className="flex flex-col gap-[16px]">
@@ -86,25 +88,33 @@ export default function Header({ site }: { site: Site }) {
           </div>
         </div>
 
-        {/* Mobile menu */}
-        {mobileOpen && (
-          <div className="mt-[10px] flex flex-col gap-[16px] rounded-[10px] bg-brand p-[20px] xl:hidden">
-            {site.nav.links
-              .filter((l) => !l.children)
-              .map((l) => (
-                <Link key={l.label} href={l.href!} onClick={() => setMobileOpen(false)} className="text-[14px] font-medium text-white uppercase">
-                  {l.label}
+        {/* Mobile menu: Framer animates the header height with a 0.4s tween, ease [.44,0,.56,1] */}
+        <div
+          className={cx(
+            "grid transition-[grid-template-rows] duration-[400ms] ease-[var(--ease-framer)] xl:hidden",
+            mobileOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]",
+          )}
+          inert={!mobileOpen}
+        >
+          <div className="overflow-hidden">
+            <div className="mt-[10px] flex flex-col gap-[16px] rounded-[10px] bg-brand p-[20px]">
+              {site.nav.links
+                .filter((l) => !l.children)
+                .map((l) => (
+                  <Link key={l.label} href={l.href!} onClick={() => setMobileOpen(false)} className="nav-link text-[14px] font-medium text-white uppercase">
+                    {l.label}
+                  </Link>
+                ))}
+              <div className="h-px bg-white/20" />
+              {site.nav.pages.flat().map((p) => (
+                <Link key={p.href + p.label} href={p.href} onClick={() => setMobileOpen(false)} className="nav-link text-[13px] font-medium text-white/80 uppercase">
+                  {p.label}
                 </Link>
               ))}
-            <div className="h-px bg-white/20" />
-            {site.nav.pages.flat().map((p) => (
-              <Link key={p.href + p.label} href={p.href} onClick={() => setMobileOpen(false)} className="text-[13px] font-medium text-white/80 uppercase">
-                {p.label}
-              </Link>
-            ))}
-            <ArrowButton href={site.nav.cta.href} label={site.nav.cta.label} variant="light" className="mt-[8px] sm:hidden" />
+              <ArrowButton href={site.nav.cta.href} label={site.nav.cta.label} variant="light" className="mt-[8px] sm:hidden" />
+            </div>
           </div>
-        )}
+        </div>
       </nav>
     </header>
   );

@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { TeamMember } from "@/lib/content";
-import { ArrowRight, Chevron, Plus } from "./icons";
+import { ArrowRight, Chevron, Cross, Plus } from "./icons";
 import { ArrowButton, Img, SectionLabel, Square, cx, GuideLines } from "./ui";
 import { TeamCard } from "./cards";
 import { PopTag, Reveal } from "./motion";
@@ -26,17 +26,17 @@ export function FeatureTabs({ tabs }: { tabs: Tab[] }) {
         const isOpen = i === open;
         return (
           <div key={t.title} className="relative flex flex-col pb-[32px] max-md:pb-[20px]">
-            <span className={cx("absolute inset-x-0 bottom-0 h-px", isOpen ? "bg-accent" : "bg-line")} />
+            <span className={cx("absolute inset-x-0 bottom-0 h-px transition-colors duration-[400ms] ease-[var(--ease-framer)]", isOpen ? "bg-accent" : "bg-line")} />
             <button type="button" onClick={() => setOpen(i)} className="flex w-full cursor-pointer items-start gap-[30px] text-left max-md:gap-[12px]">
               <span className="flex flex-1 items-center gap-[12px]">
                 <span className="t-h4 flex-1 text-brand capitalize">{t.title}</span>
                 <span className="text-[18px] leading-[30.6px] whitespace-nowrap text-gray">{t.count}</span>
               </span>
               <span className="flex h-[28px] w-[16px] items-center pt-[12px] text-brand">
-                <Chevron className={cx("size-[16px] transition-transform duration-300", isOpen && "rotate-180")} />
+                <Chevron className={cx("size-[16px] transition-transform duration-[400ms] ease-[var(--ease-framer)]", isOpen && "rotate-180")} />
               </span>
             </button>
-            <div className={cx("grid transition-[grid-template-rows] duration-500", isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]")}>
+            <div className={cx("grid transition-[grid-template-rows] duration-[400ms] ease-[var(--ease-framer)]", isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]")}>
               <div className="overflow-hidden">
                 <div className="flex flex-col gap-[30px] pt-[20px] max-md:gap-[16px]">
                   <p className="t-body max-w-[430px]">{t.text}</p>
@@ -61,18 +61,29 @@ export function FeatureTabs({ tabs }: { tabs: Tab[] }) {
   );
 }
 
+/**
+ * Underlined text link with a sliding arrow.
+ * - default (home feature tabs): base line ink/50, brand line and arrows slide in, tween 0.4s ease [.44,0,.56,1]
+ * - dim (program cards): 40% opacity -> 1, accent line slides in, 14px icon, spring bounce 0 / 0.6s
+ */
 export function TextLink({ href, label, dim }: { href: string; label: string; dim?: boolean }) {
+  const t = dim ? "t-spring6" : "duration-[400ms] ease-[var(--ease-framer)]";
+  const icon = dim ? 14 : 16;
+  const shift = dim ? 16 : 20;
   return (
-    <Link href={href} className={cx("group relative inline-flex w-fit flex-col gap-[4px] overflow-hidden", dim && "opacity-40 transition-opacity hover:opacity-100")}>
-      <span className="flex items-center gap-[8px]">
+    <Link
+      href={href}
+      className={cx("group relative inline-flex w-fit flex-col overflow-hidden", dim ? "t-spring6 gap-[5px] opacity-40 transition-opacity hover:opacity-100" : "gap-[4px]")}
+    >
+      <span className={cx("flex items-center", dim ? "gap-[10px]" : "gap-[8px]")}>
         <span className="text-[14px] leading-[14px] font-semibold text-brand capitalize">{label}</span>
-        <span className="relative size-[16px] overflow-hidden text-brand">
-          <ArrowRight className="absolute transition-transform duration-300 group-hover:translate-x-[16px]" />
-          <ArrowRight className="absolute -translate-x-[16px] transition-transform duration-300 group-hover:translate-x-0" />
+        <span className="relative shrink-0 overflow-hidden text-brand" style={{ width: icon, height: icon, ["--s" as string]: `${shift}px` }}>
+          <ArrowRight className={cx("absolute inset-0 size-full transition-transform group-hover:translate-x-[var(--s)]", t)} />
+          <ArrowRight className={cx("absolute inset-0 size-full -translate-x-[var(--s)] transition-transform group-hover:translate-x-0", t)} />
         </span>
       </span>
-      <span className="relative h-px w-full bg-ink/50">
-        <span className="absolute inset-0 -translate-x-full bg-brand transition-transform duration-500 group-hover:translate-x-0" />
+      <span className={cx("relative h-px w-full", !dim && "bg-ink/50")}>
+        <span className={cx("absolute inset-0 -translate-x-full transition-transform group-hover:translate-x-0", dim ? "bg-accent" : "bg-brand", t)} />
       </span>
     </Link>
   );
@@ -118,7 +129,7 @@ export function QualitySection({ label, title, tags }: { label: string; title: s
     <section className="relative bg-cream section-x">
       <div ref={ref} className="container-x relative h-[4346px] py-[120px] max-xl:h-[4194px] max-xl:py-[80px] max-md:h-auto max-md:py-[60px]">
         <GuideLines />
-        <Reveal delay={0.2} className="sticky top-[120px] flex flex-col items-center gap-[20px] max-xl:top-[80px] max-md:static max-md:gap-[16px]">
+        <Reveal delay={0.2} once={false} className="sticky top-[120px] flex flex-col items-center gap-[20px] max-xl:top-[80px] max-md:static max-md:gap-[16px]">
           <SectionLabel>{label}</SectionLabel>
           <div className="relative w-full max-w-[1200px] max-xl:max-w-[720px]">
             <h2 className="t-quality text-center text-[90px] leading-[108px] font-semibold tracking-[-1.8px] text-brand">{title}</h2>
@@ -134,7 +145,7 @@ export function QualitySection({ label, title, tags }: { label: string; title: s
                     damping={t.damping}
                     duration={t.duration}
                     className={cx(
-                      "absolute rounded-[6px] px-[20px] py-[14px] text-[14px] leading-[14px] font-semibold whitespace-nowrap backdrop-blur-[20px] max-md:static max-md:block",
+                      "absolute rounded-[6px] px-[20px] py-[14px] text-[14px] leading-[14px] font-semibold whitespace-nowrap capitalize backdrop-blur-[20px] max-md:static max-md:block",
                       t.variant === "accent" ? "bg-accent text-white" : "bg-white text-brand",
                     )}
                     style={bp === "phone" ? undefined : { left: pos.x, top: pos.y }}
@@ -166,10 +177,14 @@ export function FaqList({ items, initial = 1 }: { items: { q: string; a: string 
             <button type="button" onClick={() => setOpen(isOpen ? null : i)} className="flex cursor-pointer gap-[16px] text-left">
               <span className="t-h4 flex-1 text-brand capitalize">{it.q}</span>
               <span className="pt-[2px] text-brand">
-                <Plus className={cx("transition-all duration-300", isOpen && "rotate-45 opacity-30")} />
+                {isOpen ? (
+                  <Cross className={cx("opacity-30 transition-opacity", "duration-[400ms] ease-[var(--ease-framer)]")} />
+                ) : (
+                  <Plus className="transition-opacity duration-[400ms] ease-[var(--ease-framer)]" />
+                )}
               </span>
             </button>
-            <div className={cx("grid transition-[grid-template-rows] duration-500", isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]")}>
+            <div className={cx("grid", isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]")}>
               <div className="overflow-hidden">
                 <p className="t-body max-w-[750px] pt-[30px]">{it.a}</p>
               </div>
@@ -199,7 +214,7 @@ export function PricingPlans({ plans }: { plans: Plan[] }) {
           className="hairline flex h-[26px] w-[55px] cursor-pointer items-center rounded-[50px] p-[3px]"
           style={{ ["--hl" as string]: "#6f3533" }}
         >
-          <span className={cx("block size-[20px] rounded-full bg-brand transition-transform duration-300", yearly && "translate-x-[29px]")} />
+          <span className={cx("block size-[20px] rounded-full bg-brand transition-transform duration-[400ms] ease-[var(--ease-framer)]", yearly && "translate-x-[29px]")} />
         </button>
         <span className="text-[16px] leading-[16px] font-medium text-brand uppercase">Yearly</span>
       </div>
@@ -263,7 +278,7 @@ export function TeamDirectory({
   );
   return (
     <div className="flex flex-col gap-[50px] max-xl:gap-[40px] max-md:gap-[32px]">
-      <div className="flex items-start justify-between gap-[20px] max-md:flex-col">
+      <Reveal y={30} transition={{ type: "spring", damping: 30, stiffness: 400, mass: 1, delay: 0.2 }} className="flex items-start justify-between gap-[20px] max-md:flex-col">
         <h4 className="t-h4 text-brand capitalize">{title}</h4>
         <div className="flex items-center gap-[10px] max-md:w-full max-md:flex-col">
           <label className="hairline flex h-[49px] w-[262px] items-center rounded-[10px] bg-white px-[24px] max-xl:w-[250px] max-md:w-full">
@@ -275,7 +290,7 @@ export function TeamDirectory({
               value={q}
               onChange={(e) => setQ(e.target.value)}
               placeholder={placeholder.toUpperCase()}
-              className="w-full bg-transparent text-[14px] text-brand uppercase placeholder:text-brand"
+              className="w-full bg-transparent text-[14px] leading-[14px] font-medium text-brand placeholder:text-brand"
             />
           </label>
           <label className="hairline relative flex h-[49px] w-[210px] items-center rounded-[10px] bg-white max-md:w-full">
@@ -290,10 +305,10 @@ export function TeamDirectory({
             <Chevron className="pointer-events-none absolute right-[24px] size-[16px] text-brand" />
           </label>
         </div>
-      </div>
+      </Reveal>
       <div className="grid grid-cols-3 gap-[20px] max-xl:grid-cols-2 max-md:grid-cols-1">
         {list.map((m, i) => (
-          <Reveal key={m.slug} delay={(i % 3) * 0.1}>
+          <Reveal key={m.slug} delay={i * 0.4}>
             <TeamCard m={m} />
           </Reveal>
         ))}

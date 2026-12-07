@@ -20,8 +20,8 @@ export default function Footer({ site }: { site: Site }) {
             <div className="flex items-center justify-between gap-[10px] max-md:flex-col max-md:items-start">
               <h4 className="t-h4 text-brand capitalize">{f.contactTitle}</h4>
               <div className="flex flex-col items-end gap-[10px] max-md:items-start">
-                <a href={`tel:${c.phone}`} className="nav-link t-link18 text-brand">{c.phone}</a>
-                <a href={`mailto:${c.email}`} className="nav-link t-link18 text-brand">{c.email}</a>
+                <a href={`tel:${c.phone}`} className="foot-link t-link18 text-brand">{c.phone}</a>
+                <a href={`mailto:${c.email}`} className="foot-link t-link18 text-brand">{c.email}</a>
               </div>
             </div>
             <div className="flex items-center justify-between gap-[20px] max-md:flex-col max-md:items-start max-md:gap-[10px]">
@@ -38,7 +38,7 @@ export default function Footer({ site }: { site: Site }) {
               <h4 className="t-h4 shrink-0 text-brand capitalize">{m.title}</h4>
               <div className="flex flex-1 flex-col items-end gap-[14px]">
                 {m.links.map((l) => (
-                  <Link key={l.label} href={l.href} className="nav-link t-link18 text-brand">
+                  <Link key={l.label} href={l.href} className="foot-link t-link18 text-brand">
                     {l.label}
                   </Link>
                 ))}
@@ -53,7 +53,7 @@ export default function Footer({ site }: { site: Site }) {
           <p className="text-[16px] leading-[27.2px] text-brand">{f.copyright}</p>
           <div className="flex gap-[14px]">
             {f.legal.map((l) => (
-              <Link key={l.label} href={l.href} className="nav-link t-link18 text-brand">
+              <Link key={l.label} href={l.href} className="foot-link t-link18 text-brand">
                 {l.label}
               </Link>
             ))}

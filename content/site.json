@@ -209,7 +209,7 @@
     "about": {
       "hero": {
         "titleStart": "Shaping Minds, Inspiring",
-        "rotatingWords": ["Brighter", "Stronger", "Lighter"],
+        "rotatingWords": [{ "text": "Brighter" }, { "text": "Lighter" }, { "text": "Smarter" }, { "text": "Stronger", "active": true }],
         "titleEnd": "Hope Futures.",
         "text": "Discover a supportive learning environment where knowledge, creativity, and opportunity come together.",
         "button": { "label": "Our Story", "href": "/about#about" },

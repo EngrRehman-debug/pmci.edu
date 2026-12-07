@@ -35,16 +35,22 @@ export function TitleImagesHero({
     <section className="section-x hero-pt sec-pb">
       <div className="container-x flex flex-col gap-[var(--g)] max-lg:gap-[var(--gt)] max-md:gap-[var(--gp)]" style={vars}>
         <div className="flex flex-col gap-[var(--tg)] max-lg:gap-[var(--tgt)] max-md:gap-[var(--tgp)]">
-          <Reveal delay={0.2} as="h1" className={cx(small ? "t-h1-sm" : "t-h1", "text-center text-brand")}>
+          <Reveal delay={small ? 0 : 0.2} y={20} as="h1" className={cx(small ? "t-h1-sm" : "t-h1", "text-center text-brand")}>
             {title}
           </Reveal>
-          <Reveal delay={0.4} className="grid grid-cols-2 gap-[20px] max-md:gap-[16px]">
-            {images.slice(0, 2).map((src) => (
-              <div key={src} className="relative h-[440px] overflow-hidden rounded-[10px] max-lg:aspect-[640/440] max-lg:h-auto">
+          <div className="grid grid-cols-2 gap-[20px] max-md:gap-[16px]">
+            {images.slice(0, 2).map((src, i) => (
+              <Reveal
+                key={src}
+                delay={i ? 0.6 : 0.4}
+                x={i ? 50 : -50}
+                y={0}
+                className="relative h-[440px] overflow-hidden rounded-[10px] max-lg:aspect-[640/440] max-lg:h-auto"
+              >
                 <Img src={src} alt="" eager className="absolute inset-0 h-full w-full object-cover" />
-              </div>
+              </Reveal>
             ))}
-          </Reveal>
+          </div>
         </div>
         {children}
       </div>
@@ -64,6 +70,7 @@ export function SplitHero({
   titleGap = 8,
   textWidth = 800,
   tabletPad = 50,
+  fadeOnly,
 }: {
   image: string;
   title: string;
@@ -76,19 +83,19 @@ export function SplitHero({
   textWidth?: number;
   /** Left padding of the text column on tablet (it stays beside the image there). */
   tabletPad?: number;
+  /** Team page: the hero container only fades in (no y offset). */
+  fadeOnly?: boolean;
 }) {
   return (
     <section className="section-x hero-pt half-pb">
-      <div className="container-x flex justify-between max-md:flex-col max-md:gap-[32px]">
-        <Reveal
-          delay={0.2}
+      <Reveal delay={0.2} y={fadeOnly ? 0 : 50} className="container-x flex justify-between max-md:flex-col max-md:gap-[32px]">
+        <div
           className="relative h-[520px] shrink-0 overflow-hidden rounded-[10px] max-md:h-auto max-md:!w-full"
           style={{ width: imageWidth, aspectRatio: `${imageWidth} / 520` }}
         >
           <Img src={image} alt="" eager className="absolute inset-0 h-full w-full object-cover" />
-        </Reveal>
-        <Reveal
-          delay={0.4}
+        </div>
+        <div
           className={cx(
             "flex max-w-full flex-col gap-[50px] pl-[50px] max-lg:!w-auto max-lg:min-w-0 max-lg:flex-1 max-lg:gap-[32px] max-lg:pl-[var(--tp)] max-md:!w-full max-md:flex-none max-md:gap-[24px] max-md:pl-0 max-md:self-start",
             align === "start" ? "self-start" : align === "center" ? "self-center" : "self-end",
@@ -104,8 +111,8 @@ export function SplitHero({
           <div>
             <ArrowButton href={button.href} label={button.label} />
           </div>
-        </Reveal>
-      </div>
+        </div>
+      </Reveal>
     </section>
   );
 }

@@ -15,7 +15,7 @@ export default async function PricingPage() {
     <>
       <section className="section-x hero-pt half-pb">
         <div className="container-x flex flex-col items-center gap-[120px] max-lg:gap-[80px] max-md:gap-[60px]">
-          <Reveal delay={0.2} as="h1" className="t-h1 w-[1000px] max-w-full text-center !tracking-[-0.02em]">
+          <Reveal delay={0.2} y={30} as="h1" className="ffs-normal t-h1 w-[1000px] max-w-full text-center !tracking-[-0.02em]">
             {page.titleParts.map((p, i) => (
               <span key={i} className={tone[p.tone as keyof typeof tone]}>
                 {p.text}
@@ -33,7 +33,7 @@ export default async function PricingPage() {
             <SectionLabel>{cmp.label}</SectionLabel>
             <h3 className="t-h2 text-brand">{cmp.title}</h3>
           </Reveal>
-          <Reveal delay={0.6} className="overflow-x-auto">
+          <Reveal delay={0.6} threshold={0.5} className="overflow-x-auto">
             <div className="flex min-w-[720px] flex-col gap-[20px] max-lg:min-w-[1140px]">
               <div className="flex items-center justify-between text-[20px] leading-[20px] font-semibold text-brand">
                 <span className="w-[300px]">Features</span>

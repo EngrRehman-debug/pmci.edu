@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Fragment } from "react";
 import { getPage, getSite } from "@/lib/content";
-import { Counter, Reveal, RotatingWord } from "@/components/motion";
+import { Marquee, Reveal, RotatingWord } from "@/components/motion";
 import { ABOUT_SQUIGGLE, ArrowButton, GuideLines, Img, SectionLabel, Squiggle, cx } from "@/components/ui";
 import { ArrowRight, Mail, Phone } from "@/components/icons";
 
@@ -16,8 +16,8 @@ function StatCard({ s }: { s: Stat }) {
       style={s.dark ? { ["--hl" as string]: "#6f3533" } : undefined}
     >
       <div className="flex flex-col gap-[10px]">
-        <span className={cx("text-[48px] leading-[59px] font-semibold", s.dark ? "text-white" : "text-brand")}>
-          <Counter value={s.value} suffix={s.suffix} suffixClassName="text-accent" />
+        <span className={cx("ffs-normal text-[48px] leading-normal font-semibold", s.dark ? "text-white" : "text-brand")}>
+          {s.value}<span className="text-accent">{s.suffix}</span>
         </span>
         <p className={cx("text-[16px] leading-[16px] font-medium", s.dark ? "text-white" : "text-brand")}>{s.label}</p>
       </div>
@@ -43,7 +43,7 @@ export default async function AboutPage() {
           <Reveal delay={0.2} className="flex w-full flex-col items-center gap-[50px] px-[15px] text-center max-lg:gap-[28px] max-md:gap-[24px] max-md:px-0">
             <div className="flex max-w-[600px] flex-col items-center gap-[8px]">
               <h1 className="text-[64px] leading-[1.2] font-semibold tracking-[-0.02em] text-brand max-lg:text-[48px] max-md:text-[36px]">
-                {hero.titleStart} <RotatingWord words={hero.rotatingWords} className="text-brand/[0.14]" /> {hero.titleEnd}
+                {hero.titleStart} <RotatingWord words={hero.rotatingWords} className="text-brand/[0.14]" activeClassName="text-accent" /> {hero.titleEnd}
               </h1>
               <p className="t-body max-w-[500px]">{hero.text}</p>
             </div>
@@ -114,7 +114,7 @@ export default async function AboutPage() {
             <h3 className="t-h2 text-brand">{research.title}</h3>
           </Reveal>
           <div className="relative">
-            <Reveal delay={0.4} className="relative h-[701px] overflow-hidden rounded-[10px] max-lg:aspect-[940/507] max-lg:h-auto">
+            <Reveal delay={0.4} y={0} className="relative h-[701px] overflow-hidden rounded-[10px] max-lg:aspect-[940/507] max-lg:h-auto">
               <Img src={research.image} alt="" className="absolute inset-0 h-full w-full object-cover" />
             </Reveal>
             <div className="absolute inset-x-[30px] bottom-[30px] flex rounded-[10px] bg-white p-[30px] max-lg:inset-x-[20px] max-lg:bottom-[20px] max-lg:flex-wrap max-lg:gap-[24px] max-lg:p-[20px] max-md:static max-md:mt-[10px] max-md:flex-col max-md:gap-[20px]">
@@ -191,7 +191,7 @@ export default async function AboutPage() {
 
       {/* Gallery */}
       <Reveal as="section" delay={0.2} className="overflow-hidden half-py">
-        <div className="marquee" style={{ ["--speed" as string]: "45s" }}>
+        <Marquee speed={65}>
           {[0, 1].map((dup) => (
             <div key={dup} className="flex shrink-0 gap-[50px] pr-[50px] max-md:gap-[40px] max-md:pr-[40px]" aria-hidden={dup === 1}>
               {gallery.map((g) => (
@@ -204,7 +204,7 @@ export default async function AboutPage() {
               ))}
             </div>
           ))}
-        </div>
+        </Marquee>
       </Reveal>
 
       {/* CTA */}

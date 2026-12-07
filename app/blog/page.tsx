@@ -20,8 +20,8 @@ export default async function BlogPage() {
             </div>
           </Reveal>
           <div className="grid grid-cols-3 gap-x-[20px] gap-y-[60px] max-lg:grid-cols-2 max-lg:gap-y-[40px] max-md:grid-cols-1 max-md:gap-y-[32px]">
-            {posts.map((p, i) => (
-              <Reveal key={p.slug} delay={0.4 + (i % 3) * 0.2}>
+            {posts.map((p) => (
+              <Reveal key={p.slug} delay={0.4}>
                 <BlogCard p={p} />
               </Reveal>
             ))}

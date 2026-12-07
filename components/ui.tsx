@@ -12,20 +12,33 @@ export function cx(...c: (string | false | null | undefined)[]) {
 
 type Variant = "primary" | "secondary" | "light" | "dark" | "accent" | "ghost" | "submit" | "outline";
 
-const variants: Record<Variant, { wrap: string; text: string; icon: string; line: string }> = {
-  // Hero button: glassy, white text, accent icon
-  primary: { wrap: "bg-white/[0.01] backdrop-blur-[20px]", text: "text-white", icon: "bg-accent", line: "rgba(255,255,255,0.3)" },
-  // Default on light backgrounds
-  secondary: { wrap: "bg-white backdrop-blur-[20px]", text: "text-brand", icon: "bg-brand", line: "#6f3533" },
-  // Header on the home hero
-  light: { wrap: "bg-white backdrop-blur-[20px]", text: "text-brand", icon: "bg-brand", line: "#ffffff" },
-  // Header on inner pages
-  dark: { wrap: "bg-brand backdrop-blur-[20px]", text: "text-white", icon: "bg-accent", line: "#6f3533" },
-  accent: { wrap: "bg-accent backdrop-blur-[20px]", text: "text-white", icon: "bg-brand", line: "#ff6c48" },
-  ghost: { wrap: "bg-white/[0.01] backdrop-blur-[20px]", text: "text-brand", icon: "bg-brand", line: "#ff6c48" },
-  submit: { wrap: "bg-white", text: "text-ink", icon: "bg-brand", line: "#6f3533" },
+const W = "#ffffff";
+const BRAND = "#6f3533";
+const ACCENT = "#ff6c48";
+const INK = "#060606";
+const GLASS = "rgba(255,255,255,0.01)";
+
+/**
+ * Colours of each Framer button variant at rest and on hover (read from the original with
+ * getComputedStyle before/after hover). bg = fill, tx = label, ic = icon box, hl = 1px border.
+ */
+const variants: Record<Variant, { bg: [string, string]; tx: [string, string]; ic: [string, string]; hl: [string, string]; blur?: boolean; tween?: boolean }> = {
+  // "Primary": hero button — only the arrows move
+  primary: { bg: [GLASS, GLASS], tx: [W, W], ic: [ACCENT, ACCENT], hl: ["rgba(255,255,255,0.3)", "rgba(255,255,255,0.3)"], blur: true },
+  // "Secondary": default on light backgrounds
+  secondary: { bg: [W, BRAND], tx: [BRAND, W], ic: [BRAND, ACCENT], hl: [BRAND, BRAND], blur: true },
+  // "Header": header CTA on the home hero
+  light: { bg: [W, ACCENT], tx: [BRAND, W], ic: [BRAND, INK], hl: [W, ACCENT], blur: true },
+  // "Button 03": header CTA on inner pages
+  dark: { bg: [BRAND, ACCENT], tx: [W, W], ic: [ACCENT, BRAND], hl: [BRAND, ACCENT], blur: true },
+  // "Button 04": featured pricing plan
+  accent: { bg: [ACCENT, W], tx: [W, BRAND], ic: [BRAND, ACCENT], hl: [ACCENT, W], blur: true },
+  // "Button 05": other pricing plans
+  ghost: { bg: [GLASS, ACCENT], tx: [BRAND, W], ic: [BRAND, BRAND], hl: [ACCENT, ACCENT], blur: true },
+  // Form submit (separate Framer component: tween 0.6s ease [.44,0,.56,1])
+  submit: { bg: [W, ACCENT], tx: [INK, W], ic: [BRAND, BRAND], hl: [BRAND, BRAND], tween: true },
   // "Button 01": white with accent outline
-  outline: { wrap: "bg-white backdrop-blur-[20px]", text: "text-brand", icon: "bg-brand", line: "#ff6c48" },
+  outline: { bg: [W, BRAND], tx: [BRAND, W], ic: [BRAND, ACCENT], hl: [ACCENT, BRAND], blur: true },
 };
 
 export function ArrowButton({
@@ -46,8 +59,8 @@ export function ArrowButton({
   const v = variants[variant];
   const inner = (
     <>
-      <span className={cx("text-[14px] leading-[14px] font-semibold uppercase whitespace-nowrap", v.text)}>{label}</span>
-      <span className={cx("relative flex size-10 items-center justify-center overflow-hidden rounded-[8px] text-white", v.icon)}>
+      <span className="ab-label text-[14px] leading-[14px] font-semibold uppercase whitespace-nowrap">{label}</span>
+      <span className="ab-icon relative flex size-10 items-center justify-center overflow-hidden rounded-[8px] text-white">
         <ArrowRight className="arrow-a" />
         <ArrowRight className="arrow-b" />
       </span>
@@ -56,10 +69,20 @@ export function ArrowButton({
   const cls = cx(
     "arrow-btn hairline inline-flex h-[52px] items-center rounded-[10px] py-[6px] pr-[6px] pl-[24px]",
     full ? "w-full justify-between" : "gap-[24px]",
-    v.wrap,
+    v.blur && "backdrop-blur-[20px]",
     className,
   );
-  const style = { "--hl": v.line } as CSSProperties;
+  const style = {
+    "--bg": v.bg[0],
+    "--bg-h": v.bg[1],
+    "--tx": v.tx[0],
+    "--tx-h": v.tx[1],
+    "--ic": v.ic[0],
+    "--ic-h": v.ic[1],
+    "--hl": v.hl[0],
+    "--hl-h": v.hl[1],
+    ...(v.tween ? { "--bd": "0.6s", "--be": "var(--ease-framer)" } : null),
+  } as CSSProperties;
   if (href) {
     return (
       <Link href={href} className={cls} style={style}>

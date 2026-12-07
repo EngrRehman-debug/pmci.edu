@@ -1,6 +1,6 @@
 import { getCollection, getPage, getSite } from "@/lib/content";
 import { ArrowButton, Img, SectionLabel, Squiggle } from "@/components/ui";
-import { Counter, Reveal, TWEEN_1S } from "@/components/motion";
+import { Counter, Marquee, Reveal, TextEffect, TWEEN_1S } from "@/components/motion";
 import { BlogCard, EventCard, TeamCard } from "@/components/cards";
 import { FeatureTabs, QualitySection, SpinBadge } from "@/components/interactive";
 import { AdmissionForm } from "@/components/forms";
@@ -25,9 +25,7 @@ export default async function Home() {
         <div className="absolute inset-0 max-xl:hidden" style={{ background: "linear-gradient(rgba(6,6,6,0) 0%, rgba(6,6,6,0) 46.07%, #060606 100%)" }} />
         <div className="absolute inset-0 xl:hidden" style={{ background: "linear-gradient(rgba(6,6,6,0.3) 0%, rgba(6,6,6,0.6) 46.0656%, #060606 100%)" }} />
         <div className="container-x relative flex items-start justify-between gap-[40px] max-md:flex-col max-md:items-center max-md:gap-[16px] max-md:text-center">
-          <Reveal as="h1" once={false} transition={TWEEN_1S} className="t-h1 w-[500px] max-w-full text-white">
-            {hero.title}
-          </Reveal>
+          <TextEffect text={hero.title} className="t-h1 w-[500px] max-w-full text-white" />
           <Reveal once={false} transition={TWEEN_1S} className="flex w-[450px] max-w-full flex-col items-start gap-[30px] max-xl:w-[320px] max-xl:gap-[24px] max-md:w-full max-md:items-center max-md:gap-[20px] max-md:pt-0">
             <p className="t-body !text-white opacity-80">{hero.text}</p>
             <ArrowButton href={hero.button.href} label={hero.button.label} variant="primary" />
@@ -51,7 +49,7 @@ export default async function Home() {
           <Squiggle className="top-[415px] left-[625px] z-0 h-[641px] w-[735px] max-xl:top-[214px] max-xl:left-[290px] max-xl:h-[567px] max-xl:w-[650px] max-md:hidden" />
           <div className="relative grid grid-cols-4 items-start gap-[20px] max-xl:grid-cols-2 max-md:grid-cols-1 max-md:gap-[16px]">
             {about.cards.map((c, i) => (
-              <Reveal key={c.title} delay={0.4 + i * 0.2} style={{ paddingTop: i * 30 }} className="max-xl:!pt-0">
+              <Reveal key={c.title} delay={0.2 + i * 0.2} style={{ paddingTop: i * 30 }} className="max-xl:!pt-0">
                 <div className="hairline card-shadow flex h-[343px] flex-col justify-between rounded-[10px] bg-white p-[30px] max-xl:h-auto max-xl:gap-[60px] max-xl:p-[20px]">
                   <h4 className="t-h4 w-[220px] text-brand capitalize max-xl:w-auto">{c.title}</h4>
                   <p className="t-body">{c.text}</p>
@@ -64,7 +62,7 @@ export default async function Home() {
 
       {/* ---------------- Ticker ---------------- */}
       <Reveal as="section" delay={0.2} y={30} className="h-[80px] overflow-hidden max-xl:h-[68px] max-md:h-[42px]">
-        <div className="marquee" style={{ ["--speed" as string]: "30s" }}>
+        <Marquee speed={50}>
           {[0, 1].map((dup) => (
             <div key={dup} className="flex shrink-0 items-center gap-[80px] pr-[80px] max-xl:gap-[60px] max-xl:pr-[60px] max-md:gap-[32px] max-md:pr-[32px]" aria-hidden={dup === 1}>
               {ticker.items.map((t, i) => (
@@ -75,7 +73,7 @@ export default async function Home() {
               ))}
             </div>
           ))}
-        </div>
+        </Marquee>
       </Reveal>
 
       {/* ---------------- Featured programs ---------------- */}
@@ -129,7 +127,7 @@ export default async function Home() {
                       <Counter
                         value={f.value}
                         suffix={f.suffix}
-                        className={cx("text-[100px] leading-[121px] font-semibold max-xl:text-[80px] max-xl:leading-[97px] max-md:text-[60px] max-md:leading-[72px]", img ? "text-white" : "text-brand")}
+                        className={cx("text-[100px] leading-normal font-semibold max-xl:text-[80px] max-md:text-[60px]", img ? "text-white" : "text-brand")}
                       />
                       <p className={cx("text-center text-[20px] leading-[20px]", img ? "text-white" : "text-gray")}>{f.label}</p>
                     </div>
@@ -171,8 +169,8 @@ export default async function Home() {
           </Reveal>
           <Squiggle className="top-[219px] left-[-70px] h-[593px] w-[680px] max-xl:hidden" />
           <div className="relative grid grid-cols-3 gap-[20px] max-xl:grid-cols-2 max-md:grid-cols-1">
-            {team.slice(0, home.team.count).map((m, i) => (
-              <Reveal key={m.slug} delay={0.4 + i * 0.2}>
+            {team.slice(0, home.team.count).map((m) => (
+              <Reveal key={m.slug} delay={0.4}>
                 <TeamCard m={m} />
               </Reveal>
             ))}
@@ -182,7 +180,7 @@ export default async function Home() {
 
       {/* ---------------- Brands ---------------- */}
       <section className="section-x sec-pb">
-        <Reveal delay={0.4} className="container-x flex flex-col items-center gap-[26px] max-md:gap-[20px]">
+        <Reveal delay={0.2} className="container-x flex flex-col items-center gap-[26px] max-md:gap-[20px]">
           <SectionLabel>{brands.label}</SectionLabel>
           <div className="hairline grid w-full grid-cols-4 overflow-hidden rounded-[10px] max-md:grid-cols-2">
             {brands.logos.map((src, i) => (
@@ -262,7 +260,7 @@ export default async function Home() {
           </Reveal>
           <div className="grid w-full grid-cols-3 gap-x-[50px] gap-y-[60px] max-xl:grid-cols-2 max-xl:gap-[40px] max-md:grid-cols-1 max-md:gap-[32px]">
             {homeEvents.map((e, i) => (
-              <Reveal key={e.slug} delay={0.4 + i * 0.2}>
+              <Reveal key={e.slug} delay={i * 0.4}>
                 <EventCard e={e} />
               </Reveal>
             ))}

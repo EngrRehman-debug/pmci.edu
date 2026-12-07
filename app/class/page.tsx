@@ -12,8 +12,8 @@ export default async function ClassPage() {
     <>
       <TitleImagesHero title={page.title} images={page.images} small gaps={[120, 60, 40]}>
         <div className="grid grid-cols-4 gap-[20px] max-lg:grid-cols-2 max-md:grid-cols-1">
-          {classes.map((c, i) => (
-            <Reveal key={c.slug} delay={0.2 + (i % 4) * 0.2} className="hairline card-shadow flex flex-col gap-[100px] rounded-[10px] bg-white p-[30px] max-lg:gap-[32px] max-lg:p-[20px]">
+          {classes.map((c) => (
+            <Reveal key={c.slug} delay={0.2} className="btn-host hairline card-shadow flex flex-col gap-[100px] rounded-[10px] bg-white p-[30px] max-lg:gap-[32px] max-lg:p-[20px]">
               <h5 className="t-h5 text-brand capitalize">{c.title}</h5>
               <div className="flex flex-col items-center gap-[70px] max-lg:gap-[32px]">
                 <Img src={c.icon} alt="" className="size-[80px]" />

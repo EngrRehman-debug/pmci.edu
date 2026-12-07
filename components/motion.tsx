@@ -5,13 +5,15 @@
  * Values were extracted from the Framer site's compiled page modules:
  *   - Scroll "appear": from {opacity:0, y:50} → spring {damping:70, stiffness:400, mass:1}
  *     with staggered delays 0 / .2 / .4 / .6 / .8, animate once, threshold 0.
- *   - Hero text: tween 1s, ease [.44,0,.56,1] (re-plays, animateOnce:false).
+ *   - Home hero h1: per-character blur/fade/y text effect (see TextEffect); the hero
+ *     "Text & Button" block: tween 1s, ease [.44,0,.56,1] (re-plays, animateOnce:false).
  *   - Left/right panels enter from x:-50 / x:50.
  *   - Ticker enters from y:30.
  *   - Rotating badge: rotate -360 in 15s linear, looped.
  */
 import { AnimatePresence, motion, useInView, type Transition } from "motion/react";
-import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import Lenis from "lenis";
 import { cx } from "./ui";
 
 export const SPRING = (delay = 0): Transition => ({ type: "spring", damping: 70, stiffness: 400, mass: 1, delay });
@@ -59,57 +61,167 @@ export function Reveal({
   );
 }
 
-/** Number that counts up once visible. */
+/**
+ * Framer "Text" appear effect (home hero h1): tokenization "character", each glyph from
+ * {opacity:.001, filter:blur(10px), y:10} → rest with spring {bounce:0, duration:.4},
+ * staggered .05s per character, trigger onMount. Words stay unbroken (nowrap wrappers).
+ */
+export function TextEffect({ text, as = "h1", className, style }: { text: string; as?: Tag; className?: string; style?: CSSProperties }) {
+  const T = as as "h1";
+  let n = 0;
+  const words = text.split(" ");
+  return (
+    <T className={className} style={style} aria-label={text}>
+      {words.map((w, wi) => (
+        <span key={wi} aria-hidden className="inline-block whitespace-nowrap">
+          {[...w].map((ch, ci) => {
+            const i = n++;
+            return (
+              <motion.span
+                key={ci}
+                className="inline-block"
+                initial={{ opacity: 0.001, filter: "blur(10px)", y: 10 }}
+                animate={{ opacity: 1, filter: "blur(0px)", y: 0 }}
+                transition={{ type: "spring", bounce: 0, duration: 0.4, delay: i * 0.05 }}
+              >
+                {ch}
+              </motion.span>
+            );
+          })}
+          {wi < words.length - 1 ? " " : null}
+        </span>
+      ))}
+    </T>
+  );
+}
+
+/**
+ * Framer "Counter" code component (speed 0, startOnViewport off, restartOnViewport on):
+ * counts from 0 at ~4.8 units/ms and restarts every time it re-enters the viewport.
+ */
 export function Counter({ value, suffix, className, suffixClassName }: { value: number; suffix?: string; className?: string; suffixClassName?: string }) {
   const ref = useRef<HTMLSpanElement>(null);
-  const inView = useInView(ref, { once: true, amount: 0.5 });
-  const [n, setN] = useState(0);
+  const inView = useInView(ref, { amount: 0 });
+  const [n, setN] = useState(value);
   useEffect(() => {
     if (!inView) return;
     let raf = 0;
     const start = performance.now();
-    const dur = 2000;
     const tick = (t: number) => {
-      const p = Math.min(1, (t - start) / dur);
-      setN(Math.round(value * (1 - Math.pow(1 - p, 3))));
-      if (p < 1) raf = requestAnimationFrame(tick);
+      const v = Math.min(value, Math.floor((t - start) * 4.8));
+      setN(v);
+      if (v < value) raf = requestAnimationFrame(tick);
     };
+    setN(0);
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
   }, [inView, value]);
   return (
-    <span ref={ref} className={cx("inline-flex items-center", className)}>
+    <span ref={ref} className={cx("ffs-normal inline-flex items-center", className)}>
       <span>{n}</span>
       {suffix ? <span className={suffixClassName}>{suffix}</span> : null}
     </span>
   );
 }
 
-/** Word that cycles through a list (about hero): Framer "flip" effect, 0.6s, every 2.5s. */
-export function RotatingWord({ words, className }: { words: string[]; className?: string }) {
+export type RotatingWordItem = { text: string; active?: boolean };
+
+/**
+ * About hero rotating word (Framer "Text Rotator", effect "flip", duration .6, interval 2.5):
+ * the old word flips out to rotateX 90 / opacity 0, then the new one flips in from -90
+ * (AnimatePresence "wait"); the box width animates to the next word as soon as it changes.
+ */
+export function RotatingWord({
+  words,
+  className,
+  activeClassName,
+}: {
+  words: RotatingWordItem[];
+  className?: string;
+  activeClassName?: string;
+}) {
   const [i, setI] = useState(0);
+  const [w, setW] = useState<number | null>(null);
+  const measure = useRef<HTMLSpanElement>(null);
   useEffect(() => {
     const t = setInterval(() => setI((v) => (v + 1) % words.length), 2500);
     return () => clearInterval(t);
   }, [words.length]);
+  useLayoutEffect(() => {
+    const el = measure.current;
+    if (!el) return;
+    const update = () => setW(el.getBoundingClientRect().width);
+    update();
+    const ro = new ResizeObserver(update);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [i]);
+  const word = words[i];
   return (
-    <span className={cx("relative inline-grid align-bottom [perspective:600px]", className)}>
-      {/* reserve the widest word so the line does not jump */}
-      <span className="invisible col-start-1 row-start-1">{words.reduce((a, w) => (w.length > a.length ? w : a), "")}</span>
-      <AnimatePresence initial={false}>
+    <motion.span
+      className="relative inline-block whitespace-nowrap align-bottom [perspective:600px]"
+      initial={false}
+      animate={w == null ? undefined : { width: w }}
+      transition={{ duration: 0.6, ease: "easeOut" }}
+    >
+      <span className="invisible">{"​"}</span>
+      <span ref={measure} className="invisible absolute top-0 left-0 whitespace-nowrap">
+        {word.text}
+      </span>
+      <AnimatePresence mode="wait" initial={false}>
         <motion.span
           key={i}
-          className="col-start-1 row-start-1 inline-block origin-center text-center [backface-visibility:hidden]"
-          initial={{ rotateX: -90, opacity: 1 }}
+          className={cx("absolute top-0 left-0 origin-center whitespace-nowrap", word.active ? activeClassName : className)}
+          initial={{ rotateX: -90, opacity: 0 }}
           animate={{ rotateX: 0, opacity: 1 }}
-          exit={{ rotateX: 90, opacity: 1 }}
-          transition={{ type: "tween", duration: 0.6, ease: [0.44, 0, 0.56, 1] }}
+          exit={{ rotateX: 90, opacity: 0 }}
+          transition={{ duration: 0.6, ease: "easeInOut" }}
         >
-          {words[i]}
+          {word.text}
         </motion.span>
       </AnimatePresence>
-    </span>
+    </motion.span>
   );
+}
+
+/**
+ * Framer "Ticker": constant px/s leftward scroll. Children must contain the content twice
+ * (the CSS keyframes translate by -50%); duration is derived from the measured width.
+ */
+export function Marquee({ speed, className, children }: { speed: number; className?: string; children: ReactNode }) {
+  const ref = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const update = () => el.style.setProperty("--dur", `${el.scrollWidth / 2 / speed}s`);
+    update();
+    const ro = new ResizeObserver(update);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [speed]);
+  return (
+    <div ref={ref} className={cx("marquee", className)}>
+      {children}
+    </div>
+  );
+}
+
+/** Framer "Smooth Scroll" component: Lenis with intensity 15 (duration 1.5s). */
+export function SmoothScroll() {
+  useEffect(() => {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const lenis = new Lenis({
+      duration: 1.5,
+      smoothWheel: true,
+      autoRaf: true,
+      anchors: true,
+      allowNestedScroll: true,
+      autoToggle: true,
+      stopInertiaOnNavigate: true,
+    });
+    return () => lenis.destroy();
+  }, []);
+  return null;
 }
 
 /** Pop-in on scroll (Quality section tags): scale 0 → 1 with Framer's spring. */

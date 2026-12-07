@@ -37,6 +37,15 @@ export function Plus(props: P) {
   );
 }
 
+/** FAQ "open" icon: the plus is swapped for an X (Framer mask, 12px diagonals from 6,6 to 18,18). */
+export function Cross(props: P) {
+  return (
+    <svg viewBox="0 0 24 24" width={32} height={32} fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" aria-hidden {...props}>
+      <path d="M18 6 6 18M6 6l12 12" />
+    </svg>
+  );
+}
+
 export function Star(props: P) {
   return (
     <svg viewBox="0 0 16 16" width={16} height={16} fill="currentColor" aria-hidden {...props}>

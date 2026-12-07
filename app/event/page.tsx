@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { getCollection, getPage } from "@/lib/content";
 import { SplitHero } from "@/components/page-parts";
-import { Reveal } from "@/components/motion";
+import { Marquee, Reveal } from "@/components/motion";
 import { EventCard } from "@/components/cards";
 import { Img, SectionLabel } from "@/components/ui";
 import { Calendar, MapPin } from "@/components/icons";
@@ -15,11 +15,13 @@ export default async function EventPage() {
     <>
       <SplitHero image={hero.image} title={hero.title} text={hero.text} button={hero.button} imageWidth={420} />
       <section className="section-x half-pt sec-pb">
-        <Reveal delay={0.4} className="container-x grid grid-cols-3 gap-x-[50px] gap-y-[60px] max-lg:grid-cols-2 max-lg:gap-[40px] max-md:grid-cols-1 max-md:gap-[32px]">
+        <div className="container-x grid grid-cols-3 gap-x-[50px] gap-y-[60px] max-lg:grid-cols-2 max-lg:gap-[40px] max-md:grid-cols-1 max-md:gap-[32px]">
           {events.map((e) => (
-            <EventCard key={e.slug} e={e} />
+            <Reveal key={e.slug} delay={0.4}>
+              <EventCard e={e} />
+            </Reveal>
           ))}
-        </Reveal>
+        </div>
       </section>
       <section className="hairline overflow-hidden sec-py max-lg:!py-[60px]" style={{ ["--hl" as string]: "#ff6c48" }}>
         <div className="flex flex-col sec-gap">
@@ -29,7 +31,7 @@ export default async function EventPage() {
           </Reveal>
           <Reveal delay={0.4} className="flex flex-col gap-[30px] max-lg:gap-[24px] max-md:gap-[20px]">
             <div className="overflow-hidden">
-              <div className="marquee" style={{ ["--speed" as string]: "40s" }}>
+              <Marquee speed={60}>
                 {[0, 1].map((dup) => (
                   <div key={dup} className="flex shrink-0 gap-[60px] pr-[60px] max-lg:gap-[50px] max-lg:pr-[50px] max-md:gap-[24px] max-md:pr-[24px]" aria-hidden={dup === 1}>
                     {c.images.map((src) => (
@@ -39,7 +41,7 @@ export default async function EventPage() {
                     ))}
                   </div>
                 ))}
-              </div>
+              </Marquee>
             </div>
             <div className="section-x flex flex-wrap items-center justify-center gap-[14px] text-[14px] leading-[14px] text-gray uppercase max-md:flex-col max-md:gap-[10px] max-md:!px-[30px]">
               <span className="flex items-center gap-[6px]">
