@@ -172,13 +172,3 @@ export function Square() {
   );
 }
 
-/** Four faint vertical guide lines (Quality / About sections) */
-export function GuideLines({ className }: { className?: string }) {
-  return (
-    <div className={cx("pointer-events-none absolute inset-0 flex justify-between", className)} aria-hidden>
-      {[0, 1, 2, 3].map((i) => (
-        <span key={i} className="block h-full w-px bg-brand/10" />
-      ))}
-    </div>
-  );
-}
