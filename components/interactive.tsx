@@ -14,17 +14,24 @@ import { rankSearch } from "./NavSearch";
 /* Home → Featured programs accordion tabs                             */
 /* ------------------------------------------------------------------ */
 type Tab = { title: string; count: string; text: string; items: string[]; link: { label: string; href: string } };
+const PROGRAM_HOLD_TOP = 130; // just under the floating nav
+const PROGRAM_STEP = 220; // scroll (px) per program while the block is held
 
 /**
- * Home programs accordion (original look) with a matching photo on the left.
- * On wide screens (≥1280px) the photo stays put while the list scrolls; scrolling through the list
- * opens the next program and swaps the photo. Clicking a row still works everywhere.
+ * Home programs accordion (original look) with a matching photo on the left. Clicking a row works everywhere.
+ * Laptop+ (≥1280px): when the photo and list fit under the nav, the block is held on screen while the page
+ * scrolls through a spacer and each PROGRAM_STEP of scroll opens the next program. On a screen too short
+ * to hold it, the photo stays put while the list scrolls and scrolling through the list opens the next one.
  */
 export function FeatureTabs({ tabs, images, button }: { tabs: Tab[]; images: { src: string; alt: string }[]; button?: { label: string; href: string } }) {
   const [open, setOpen] = useState(0);
   const [wide, setWide] = useState(false);
+  const [holdTop, setHoldTop] = useState<number | null>(null);
+  const track = useRef<HTMLDivElement>(null);
   const list = useRef<HTMLDivElement>(null);
+  const reduce = useReducedMotion();
   const n = tabs.length;
+  const pin = wide && !reduce && holdTop !== null;
 
   useEffect(() => {
     const mq = window.matchMedia("(min-width: 1280px)");
@@ -36,29 +43,50 @@ export function FeatureTabs({ tabs, images, button }: { tabs: Tab[]; images: { s
     return () => mq.removeEventListener("change", on);
   }, [n]);
 
-  // Scroll position → open row. Measured from the list's top (which never moves when rows open or
-  // close) in fixed steps, with a little hysteresis so a row never flickers at a boundary.
+  // Height of the block with its tallest program open (closed rows + the biggest panel), so the
+  // decision to hold it never changes as the open row swaps. Held only if that fits under the nav.
   useEffect(() => {
-    if (!wide) return;
-    const STEP = 200;
-    const on = () => {
+    if (!wide || reduce) return setHoldTop(null);
+    const fit = () => {
       const el = list.current;
       if (!el) return;
-      const pos = window.innerHeight * 0.6 - el.getBoundingClientRect().top;
-      const raw = pos / STEP;
-      setOpen((cur) => {
-        if (raw > cur - 0.15 && raw < cur + 1.15) return cur;
-        return Math.min(n - 1, Math.max(0, Math.floor(raw)));
-      });
+      const panels = [...el.querySelectorAll<HTMLElement>("[data-panel]")];
+      const shown = panels.reduce((sum, p) => sum + (p.parentElement?.offsetHeight ?? 0), 0);
+      const biggest = Math.max(0, ...panels.map((p) => p.offsetHeight));
+      const tallest = Math.max(550, el.offsetHeight - shown + biggest);
+      const top = Math.min(PROGRAM_HOLD_TOP, window.innerHeight - tallest - 16);
+      setHoldTop(top >= 84 ? top : null); // 84 ≈ bottom of the floating nav
+    };
+    fit();
+    window.addEventListener("resize", fit);
+    return () => window.removeEventListener("resize", fit);
+  }, [wide, reduce]);
+
+  // Scroll position → open row.
+  useEffect(() => {
+    if (!wide) return;
+    const on = () => {
+      if (pin) {
+        const el = track.current;
+        if (!el || holdTop === null) return;
+        const step = Math.floor((holdTop - el.getBoundingClientRect().top) / PROGRAM_STEP);
+        setOpen(Math.min(n - 1, Math.max(0, step)));
+        return;
+      }
+      // Not held: measured from the list's top in fixed steps, with a little hysteresis
+      const el = list.current;
+      if (!el) return;
+      const raw = (window.innerHeight * 0.6 - el.getBoundingClientRect().top) / 200;
+      setOpen((cur) => (raw > cur - 0.15 && raw < cur + 1.15 ? cur : Math.min(n - 1, Math.max(0, Math.floor(raw)))));
     };
     on();
     window.addEventListener("scroll", on, { passive: true });
     return () => window.removeEventListener("scroll", on);
-  }, [wide, n]);
+  }, [wide, pin, holdTop, n]);
 
-  return (
-    <div className="flex justify-between gap-[40px] max-xl:flex-col max-md:gap-[32px]">
-      <div className="relative h-[550px] w-[460px] shrink-0 overflow-hidden rounded-[18px] max-xl:h-[600px] max-xl:w-full max-md:h-[418px] xl:sticky xl:top-[140px] xl:self-start">
+  const row = (
+    <div style={pin ? { top: holdTop ?? 0 } : undefined} className={cx("flex justify-between gap-[40px] max-xl:flex-col max-md:gap-[32px]", pin && "sticky")}>
+      <div className={cx("relative h-[550px] w-[460px] shrink-0 overflow-hidden rounded-[18px] max-xl:h-[600px] max-xl:w-full max-md:h-[418px] xl:self-start", !pin && "xl:sticky xl:top-[140px]")}>
         {tabs.map((t, i) => {
           const img = images[i] ?? images[0];
           return (
@@ -72,12 +100,12 @@ export function FeatureTabs({ tabs, images, button }: { tabs: Tab[]; images: { s
         })}
       </div>
       <div className="flex w-[760px] max-w-full flex-col gap-[50px] pl-[40px] max-xl:w-full max-xl:gap-[40px] max-xl:pl-0 max-md:gap-[32px]">
-        <div ref={list} className="relative flex w-full flex-col gap-[32px] pt-[32px] max-md:gap-[20px] max-md:pt-[20px]">
+        <div ref={list} className="relative flex w-full flex-col gap-[32px] pt-[32px] max-md:gap-[20px] max-md:pt-[20px] xl:gap-[16px] xl:pt-[16px]">
           <span className="absolute inset-x-0 top-0 h-px bg-line" />
           {tabs.map((t, i) => {
             const isOpen = i === open;
             return (
-              <div key={t.title} className="relative flex flex-col pb-[32px] max-md:pb-[20px]">
+              <div key={t.title} className="relative flex flex-col pb-[32px] max-md:pb-[20px] xl:pb-[16px]">
                 <span className={cx("absolute inset-x-0 bottom-0 h-px transition-colors duration-[400ms] ease-[var(--ease-framer)]", isOpen ? "bg-accent" : "bg-line")} />
                 <button type="button" onClick={() => setOpen(i)} aria-expanded={isOpen} className="flex w-full cursor-pointer items-start gap-[30px] text-left max-md:gap-[12px]">
                   <span className="flex min-w-0 flex-1 items-center gap-[12px] max-md:flex-col max-md:items-start max-md:gap-[6px]">
@@ -89,9 +117,9 @@ export function FeatureTabs({ tabs, images, button }: { tabs: Tab[]; images: { s
                 </button>
                 <div className={cx("grid transition-[grid-template-rows] duration-[400ms] ease-[var(--ease-framer)]", isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]")}>
                   <div className="overflow-hidden">
-                    <div className="flex flex-col gap-[30px] pt-[20px] max-md:gap-[16px]">
+                    <div data-panel className="flex flex-col gap-[30px] pt-[20px] max-md:gap-[16px] xl:gap-[20px] xl:pt-[14px]">
                       <p className="t-body max-w-[430px]">{t.text}</p>
-                      <div className="flex flex-col gap-[50px] max-md:gap-[24px]">
+                      <div className="flex flex-col gap-[50px] max-md:gap-[24px] xl:gap-[26px]">
                         <div className="grid grid-cols-2 gap-x-[40px] gap-y-[24px] max-md:grid-cols-1 max-md:gap-[14px]">
                           {t.items.map((it) => (
                             <div key={it} className="flex items-start gap-[12px]">
@@ -109,12 +137,29 @@ export function FeatureTabs({ tabs, images, button }: { tabs: Tab[]; images: { s
             );
           })}
         </div>
-        {button && (
+        {button && !pin && (
           <div>
             <ArrowButton href={button.href} label={button.label} />
           </div>
         )}
       </div>
+    </div>
+  );
+
+  if (!pin) return row;
+  return (
+    <div className="flex flex-col gap-[50px]">
+      <div ref={track} className="relative">
+        {row}
+        <div style={{ height: n * PROGRAM_STEP }} aria-hidden />
+      </div>
+      {button && (
+        <div className="flex justify-end">
+          <div className="w-[760px] max-w-full pl-[40px]">
+            <ArrowButton href={button.href} label={button.label} />
+          </div>
+        </div>
+      )}
     </div>
   );
 }
