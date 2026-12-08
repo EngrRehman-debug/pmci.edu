@@ -320,7 +320,7 @@ page({
   person: { name: principal.name, jobTitle: principal.role, image: M.principal },
   sections: [
     { type: "quote", quote: principalMessage, name: principal.name, role: principal.role, meta: principal.org, image: principal.image },
-    cards(T("principal", "Principal’s Key Focus Areas"), pillars("principal", ["Qualified Faculty", "Interactive Teaching", "Professional Excellence"])),
+    cards(T("principal", "Principal’s Key Focus Areas"), pillars("principal", ["Qualified Faculty", "Interactive Teaching", "Professional Excellence"]), { variant: "stagger" }),
   ],
 });
 const chairman = {
