@@ -508,7 +508,17 @@ async function SectionView({ s }: { s: Section }) {
         );
       return (
         <Shell tone={s.tone}>
-          <Head s={s} />
+          {/* The section's own link sits on the heading's line (below it on phones), so it reads as part of this section */}
+          {s.more && (s.title || s.label) ? (
+            <div className="flex items-end justify-between gap-[32px] max-md:flex-col max-md:items-start max-md:gap-[20px]">
+              <Head s={s} />
+              <Reveal delay={0.15} className="shrink-0">
+                <ArrowButton href={s.more.href} label={s.more.label} />
+              </Reveal>
+            </div>
+          ) : (
+            <Head s={s} />
+          )}
           <div className={colsCls(s.columns ?? Math.min(s.cards.length, 3))}>
             {s.cards.map((c, i) => (
               // One after another: each card rises in once the previous one is on its way
@@ -517,7 +527,7 @@ async function SectionView({ s }: { s: Section }) {
               </Reveal>
             ))}
           </div>
-          {s.more && (
+          {s.more && !s.title && !s.label && (
             <div>
               <ArrowButton href={s.more.href} label={s.more.label} />
             </div>
