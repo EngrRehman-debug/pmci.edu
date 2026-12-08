@@ -1,19 +1,26 @@
 import { getPage, getSite } from "@/lib/content";
-import { Reveal } from "@/components/motion";
-import { ArrowButton, Img } from "@/components/ui";
+import ErrorScreen from "@/components/ErrorScreen";
+import { ArrowButton } from "@/components/ui";
+
+const SUGGEST = ["School of Medicine", "School of Dentistry", "Fee Structure", "Merit Calculator", "Faculty", "Hostels"];
 
 export default async function NotFound() {
   const [page, site] = await Promise.all([getPage("notFound"), getSite()]);
+  const children = site.nav.links.flatMap((l) => l.children ?? []);
+  const links = SUGGEST.map((label) => children.find((c) => c.label === label)).filter((l): l is { label: string; href: string } => !!l);
   return (
-    <section className="section-x py-[250px] max-lg:pt-[150px] max-lg:pb-[80px] max-md:pt-[125px] max-md:pb-[60px]">
-      <Reveal delay={0.2} className="mx-auto flex w-[570px] max-w-full flex-col items-center gap-[50px] text-center max-lg:gap-[40px] max-md:gap-[32px]">
-        <div className="flex flex-col items-center gap-[16px]">
-          <Img src={site.logos.crest} alt={site.logos.alt} sizes="160px" eager className="size-[160px] object-contain" />
-          <h1 className="text-[160px] leading-[160px] font-semibold tracking-[-4px] text-brand max-md:text-[100px] max-md:leading-[100px]">404</h1>
-          <p className="t-body">{page.text}</p>
-        </div>
-        <ArrowButton href={page.button.href} label={page.button.label} variant="outline" />
-      </Reveal>
-    </section>
+    <ErrorScreen
+      code="404"
+      label="Error 404"
+      title="Page not found"
+      text={page.text}
+      links={links}
+      actions={
+        <>
+          <ArrowButton href={page.button.href} label={page.button.label} variant="accent" />
+          <ArrowButton href="/contact" label="Contact us" variant="outline" />
+        </>
+      }
+    />
   );
 }
