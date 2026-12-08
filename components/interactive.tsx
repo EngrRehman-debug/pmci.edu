@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useId, useMemo, useRef, useState } from "react";
-import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
 import type { Doc, FacultyMember } from "@/lib/content";
 import { ArrowRight, Chevron, Cross, Plus } from "./icons";
 import { ArrowButton, Img, Square, cx } from "./ui";
@@ -35,10 +35,25 @@ export function FeatureTabs({ tabs, images, button }: { tabs: Tab[]; images: { s
     return () => mq.removeEventListener("change", on);
   }, [n]);
 
-  const { scrollYProgress } = useScroll({ target: list, offset: ["start 65%", "end 65%"] });
-  useMotionValueEvent(scrollYProgress, "change", (v) => {
-    if (wide) setOpen(Math.min(n - 1, Math.max(0, Math.floor(v * n))));
-  });
+  // Scroll position → open row. Measured from the list's top (which never moves when rows open or
+  // close) in fixed steps, with a little hysteresis so a row never flickers at a boundary.
+  useEffect(() => {
+    if (!wide) return;
+    const STEP = 150;
+    const on = () => {
+      const el = list.current;
+      if (!el) return;
+      const pos = window.innerHeight * 0.6 - el.getBoundingClientRect().top;
+      const raw = pos / STEP;
+      setOpen((cur) => {
+        if (raw > cur - 0.15 && raw < cur + 1.15) return cur;
+        return Math.min(n - 1, Math.max(0, Math.floor(raw)));
+      });
+    };
+    on();
+    window.addEventListener("scroll", on, { passive: true });
+    return () => window.removeEventListener("scroll", on);
+  }, [wide, n]);
 
   return (
     <div className="flex justify-between gap-[40px] max-xl:flex-col max-md:gap-[32px]">
