@@ -1,5 +1,5 @@
 import Link from "next/link";
-import type { ReactNode } from "react";
+import { Fragment, type ReactNode } from "react";
 import { getCollection, getSite, pageTitle, type Card, type ContentPage, type Image, type Link as LinkT, type Section } from "@/lib/content";
 import { Counter, Reveal, ZoomIn } from "./motion";
 import { ArrowButton, Img, SectionLabel, Square, cx } from "./ui";
@@ -54,13 +54,21 @@ function HomeIcon({ className }: { className?: string }) {
 /** One-line trail: home icon, › separators; long labels end in "…" (full text on hover). */
 export function Breadcrumbs({ items, center, light }: { items: Crumb[]; center?: boolean; light?: boolean }) {
   return (
-    <nav aria-label="Breadcrumb" className={cx("flex min-w-0", center && "justify-center")}>
+    <nav aria-label="Breadcrumb" className={cx("flex w-full max-w-full min-w-0", center && "justify-center")}>
       <ol className={cx("flex min-w-0 max-w-full flex-nowrap items-center gap-[8px] text-[12.5px] leading-[16px] font-semibold tracking-[0.3px] whitespace-nowrap uppercase", light ? "text-slate-200" : "text-brand")}>
         {items.map((c, i) => {
           const last = i === items.length - 1;
           const home = i === 0 && c.href === "/";
+          // Phones: Home › … › parent › current — the middle levels collapse into an ellipsis
+          const collapsed = !home && !last && i < items.length - 2;
           return (
-            <li key={c.href} className={cx("flex min-w-0 items-center gap-[8px]", last ? "shrink" : home ? "shrink-0" : "max-w-[42%] shrink-0 max-md:max-w-[34%]")}>
+            <Fragment key={c.href}>
+            {collapsed && i === 1 && (
+              <li className="flex shrink-0 items-center gap-[8px] md:hidden" aria-hidden>
+                <Chevron className="size-[13px] shrink-0 -rotate-90 text-gold" />…
+              </li>
+            )}
+            <li className={cx("flex min-w-0 items-center gap-[8px]", last ? "shrink" : home ? "shrink-0" : "max-w-[42%] shrink-0 max-md:max-w-[45%] max-md:shrink", collapsed && "max-md:hidden")}>
               {i > 0 && <Chevron className="size-[13px] shrink-0 -rotate-90 text-gold" aria-hidden />}
               {last ? (
                 <span aria-current="page" title={c.label} className="truncate opacity-70">
@@ -72,6 +80,7 @@ export function Breadcrumbs({ items, center, light }: { items: Crumb[]; center?:
                 </Link>
               )}
             </li>
+            </Fragment>
           );
         })}
       </ol>
