@@ -20,16 +20,16 @@ export default async function AboutPage() {
     <>
       <JsonLd data={breadcrumbJsonLd(crumbs)} />
       {/* Hero */}
-      <section className="section-x hero-pt sec-pb">
-        <div className="mx-auto flex w-[860px] max-w-full flex-col items-center sec-gap">
+      <section className="hero-band relative overflow-hidden section-x hero-pt pb-[64px] max-md:pb-[44px]">
+        <div className="relative mx-auto flex w-[860px] max-w-full flex-col items-center sec-gap">
           <Reveal delay={0.2} className="flex w-full flex-col items-center gap-[40px] text-center max-lg:gap-[28px] max-md:gap-[24px]">
-            <Breadcrumbs items={crumbs} center />
+            <Breadcrumbs items={crumbs} center light />
             <div className="flex w-full flex-col items-center gap-[16px]">
-              <p className="text-[20px] leading-[1.2] font-semibold text-brand max-md:text-[16px]" aria-hidden>
-                <RotatingWord words={hero.rotatingWords} className="text-brand/[0.14]" activeClassName="text-accent" />
+              <p className="text-[20px] leading-[1.2] font-semibold text-white max-md:text-[16px]" aria-hidden>
+                <RotatingWord words={hero.rotatingWords} className="text-white/[0.18]" activeClassName="text-gold-light" />
               </p>
-              <h1 className="text-[64px] leading-[1.2] font-semibold tracking-[-0.02em] text-brand max-lg:text-[48px] max-md:text-[36px]">{hero.title}</h1>
-              <p className="t-body max-w-[600px]">{hero.text}</p>
+              <h1 className="t-h1-sm text-white">{hero.title}</h1>
+              <p className="t-body max-w-[600px] !text-slate-300">{hero.text}</p>
             </div>
             <nav aria-label="About sections" className="flex flex-wrap justify-center gap-[10px]">
               {tabs.map((t, i) => (
@@ -37,8 +37,8 @@ export default async function AboutPage() {
                   key={t.href}
                   href={t.href}
                   className={cx(
-                    "hairline t-spring6 rounded-[6px] px-[16px] py-[12px] text-[14px] leading-[14px] font-medium uppercase transition-colors",
-                    i === 0 ? "bg-brand text-white" : "bg-white text-brand hover:bg-cream",
+                    "t-spring6 rounded-[10px] px-[16px] py-[12px] text-[13px] leading-[14px] font-bold uppercase transition-colors",
+                    i === 0 ? "bg-gold text-brand" : "bg-white/10 text-white hover:bg-white/20",
                   )}
                   aria-current={i === 0 ? "page" : undefined}
                 >
@@ -68,7 +68,7 @@ export default async function AboutPage() {
             <p className="t-h3 w-[220px] shrink-0 text-brand max-md:w-full">{story.leftStat}</p>
             <div className="ml-auto flex w-[900px] max-w-full items-center max-lg:w-auto max-lg:flex-1 max-md:ml-0 max-md:w-full max-md:flex-col max-md:items-stretch max-md:gap-[24px]">
               <figure className="flex w-[500px] shrink-0 flex-col items-center gap-[30px] max-lg:w-[440px] max-md:w-full max-md:items-start max-md:gap-[20px]">
-                <div className="relative h-[600px] w-full overflow-hidden rounded-[10px] max-lg:h-[528px] max-md:h-[420px]">
+                <div className="relative h-[600px] w-full overflow-hidden rounded-[18px] max-lg:h-[528px] max-md:h-[420px]">
                   <Img src={story.image.src} alt={story.image.alt} className="absolute inset-0 h-full w-full object-cover object-top" />
                 </div>
                 <figcaption className="t-body text-center max-md:text-left">{story.caption}</figcaption>
@@ -95,10 +95,10 @@ export default async function AboutPage() {
             <h2 className="t-h2 text-brand">{unique.title}</h2>
           </Reveal>
           <div className="relative">
-            <Reveal delay={0.4} y={0} className="relative h-[701px] overflow-hidden rounded-[10px] max-lg:aspect-[940/507] max-lg:h-auto">
+            <Reveal delay={0.4} y={0} className="relative h-[701px] overflow-hidden rounded-[18px] max-lg:aspect-[940/507] max-lg:h-auto">
               <Img src={unique.image.src} alt={unique.image.alt} sizes="100vw" className="absolute inset-0 h-full w-full object-cover" />
             </Reveal>
-            <div className="absolute inset-x-[30px] bottom-[30px] flex rounded-[10px] bg-white p-[30px] max-lg:inset-x-[20px] max-lg:bottom-[20px] max-lg:flex-wrap max-lg:gap-[24px] max-lg:p-[20px] max-md:static max-md:mt-[10px] max-md:flex-col max-md:gap-[20px]">
+            <div className="absolute inset-x-[30px] bottom-[30px] flex rounded-[18px] bg-white p-[30px] max-lg:inset-x-[20px] max-lg:bottom-[20px] max-lg:flex-wrap max-lg:gap-[24px] max-lg:p-[20px] max-md:static max-md:mt-[10px] max-md:flex-col max-md:gap-[20px]">
               {unique.items.map((it, i) => (
                 <Reveal
                   key={it.title}
@@ -127,7 +127,7 @@ export default async function AboutPage() {
                 <Stat key={s.label} s={s} dark={i === 1} />
               ))}
             </Reveal>
-            <Reveal delay={0.6} y={80} className="hairline card-shadow flex flex-col justify-between gap-[40px] rounded-[10px] bg-white p-[30px] max-md:gap-[32px] max-md:p-[20px]">
+            <Reveal delay={0.6} y={80} className="hairline card-shadow flex flex-col justify-between gap-[40px] rounded-[18px] bg-white p-[30px] max-md:gap-[32px] max-md:p-[20px]">
               <div className="flex flex-col gap-[20px] max-md:gap-[16px]">
                 <div className="flex items-center gap-[12px]">
                   <Img src={leadership.image.src} alt={leadership.image.alt} sizes="50px" className="size-[50px] rounded-full object-cover object-top" />
@@ -159,7 +159,7 @@ export default async function AboutPage() {
             <div key={dup} className="flex shrink-0 gap-[50px] pr-[50px] max-md:gap-[40px] max-md:pr-[40px]" aria-hidden={dup === 1}>
               {gallery.map((g) => (
                 <figure key={g.image} className="flex w-[800px] shrink-0 flex-col items-center gap-[30px] max-lg:w-[500px] max-md:w-[350px]">
-                  <div className="relative h-[500px] w-full overflow-hidden rounded-[10px] max-lg:h-[313px] max-md:h-[219px]">
+                  <div className="relative h-[500px] w-full overflow-hidden rounded-[18px] max-lg:h-[313px] max-md:h-[219px]">
                     <Img src={g.image} alt={g.title} sizes="(max-width: 767px) 350px, 800px" className="absolute inset-0 h-full w-full object-cover" />
                   </div>
                   <figcaption className="t-h3 text-center text-brand">{g.title}</figcaption>
@@ -173,7 +173,7 @@ export default async function AboutPage() {
       {/* CTA */}
       <section className="section-x half-pt sec-pb">
         <div className="container-x flex gap-[20px] max-lg:flex-col max-lg:gap-[50px] max-md:gap-[20px]">
-          <Reveal delay={0.2} className="flex w-[400px] shrink-0 flex-col justify-between gap-[80px] rounded-[10px] bg-brand p-[30px] max-lg:w-full max-lg:gap-[40px] max-md:p-[20px]">
+          <Reveal delay={0.2} className="flex w-[400px] shrink-0 flex-col justify-between gap-[80px] rounded-[18px] bg-brand p-[30px] max-lg:w-full max-lg:gap-[40px] max-md:p-[20px]">
             <h2 className="t-h5 text-white">{cta.hoursTitle}</h2>
             <ul className="flex flex-col gap-[12px]">
               {site.contact.hours.map((h) => (
@@ -183,7 +183,7 @@ export default async function AboutPage() {
               ))}
             </ul>
           </Reveal>
-          <Reveal delay={0.4} className="hairline card-shadow relative flex flex-1 justify-between rounded-[10px] bg-white p-[30px] max-md:flex-col max-md:gap-[40px] max-md:px-[20px] max-md:pt-[20px] max-md:pb-0">
+          <Reveal delay={0.4} className="hairline card-shadow relative flex flex-1 justify-between rounded-[18px] bg-white p-[30px] max-md:flex-col max-md:gap-[40px] max-md:px-[20px] max-md:pt-[20px] max-md:pb-0">
             <div className="flex min-h-[346px] w-[400px] max-w-full flex-col justify-between gap-[60px] max-lg:min-h-0 max-lg:justify-start max-lg:gap-[80px] max-md:gap-[32px]">
               <div className="flex flex-col gap-[16px]">
                 <a href={`tel:${site.contact.phoneIntl.replace(/-/g, "")}`} className="flex items-center gap-[8px] t-link18 text-brand transition-colors duration-300 hover:text-accent">
@@ -202,7 +202,7 @@ export default async function AboutPage() {
                 </div>
               </div>
             </div>
-            <div className="absolute right-[30px] bottom-[30px] h-[365px] w-[307px] overflow-hidden rounded-[10px] max-lg:h-[300px] max-lg:w-[250px] max-md:relative max-md:right-auto max-md:bottom-auto max-md:mb-[20px] max-md:h-[300px] max-md:w-full">
+            <div className="absolute right-[30px] bottom-[30px] h-[365px] w-[307px] overflow-hidden rounded-[18px] max-lg:h-[300px] max-lg:w-[250px] max-md:relative max-md:right-auto max-md:bottom-auto max-md:mb-[20px] max-md:h-[300px] max-md:w-full">
               <Img src={cta.image.src} alt={cta.image.alt} className="absolute inset-0 h-full w-full object-cover" />
             </div>
           </Reveal>
@@ -215,8 +215,8 @@ export default async function AboutPage() {
 function Stat({ s, dark }: { s: { value: number; suffix: string; label: string }; dark?: boolean }) {
   return (
     <div
-      className={cx("hairline relative flex h-[253px] flex-col justify-end rounded-[10px] p-[30px] max-md:h-[213px] max-md:p-[20px]", dark ? "bg-brand" : "card-shadow bg-white")}
-      style={dark ? { ["--hl" as string]: "#6f3533" } : undefined}
+      className={cx("hairline relative flex h-[253px] flex-col justify-end rounded-[18px] p-[30px] max-md:h-[213px] max-md:p-[20px]", dark ? "bg-brand" : "card-shadow bg-white")}
+      style={dark ? { ["--hl" as string]: "#0c2340" } : undefined}
     >
       <Counter value={s.value} suffix={s.suffix} className={cx("text-[48px] leading-normal font-semibold", dark ? "text-white" : "text-brand")} suffixClassName="text-accent" />
       <p className={cx("text-[16px] leading-[16px] font-medium", dark ? "text-white" : "text-brand")}>{s.label}</p>

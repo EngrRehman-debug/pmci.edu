@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { mediaInfo } from "@/lib/media";
 import type { CSSProperties, ReactNode } from "react";
-import { ArrowRight, Bracket } from "./icons";
+import { ArrowRight } from "./icons";
 
 export function cx(...c: (string | false | null | undefined)[]) {
   return c.filter(Boolean).join(" ");
@@ -15,9 +15,9 @@ export function cx(...c: (string | false | null | undefined)[]) {
 type Variant = "primary" | "secondary" | "light" | "dark" | "accent" | "ghost" | "submit" | "outline";
 
 const W = "#ffffff";
-const BRAND = "#6f3533";
-const ACCENT = "#ff6c48";
-const INK = "#060606";
+const BRAND = "#0c2340";
+const ACCENT = "#c59b27"; // PMCI gold
+const ROYAL = "#1e40af";
 const GLASS = "rgba(255,255,255,0.01)";
 
 /**
@@ -26,19 +26,19 @@ const GLASS = "rgba(255,255,255,0.01)";
  */
 const variants: Record<Variant, { bg: [string, string]; tx: [string, string]; ic: [string, string]; hl: [string, string]; blur?: boolean; tween?: boolean }> = {
   // "Primary": hero button — only the arrows move
-  primary: { bg: [GLASS, GLASS], tx: [W, W], ic: [ACCENT, ACCENT], hl: ["rgba(255,255,255,0.3)", "rgba(255,255,255,0.3)"], blur: true },
+  primary: { bg: [GLASS, "rgba(255,255,255,0.12)"], tx: [W, W], ic: [ROYAL, ROYAL], hl: ["rgba(255,255,255,0.3)", "rgba(255,255,255,0.3)"], blur: true },
   // "Secondary": default on light backgrounds
-  secondary: { bg: [W, BRAND], tx: [BRAND, W], ic: [BRAND, ACCENT], hl: [BRAND, BRAND], blur: true },
+  secondary: { bg: [W, BRAND], tx: [BRAND, W], ic: [BRAND, ACCENT], hl: ["#cbd5e1", BRAND], blur: true },
   // "Header": header CTA on the home hero
-  light: { bg: [W, ACCENT], tx: [BRAND, W], ic: [BRAND, INK], hl: [W, ACCENT], blur: true },
+  light: { bg: [W, ACCENT], tx: [BRAND, BRAND], ic: [BRAND, BRAND], hl: [W, ACCENT], blur: true },
   // "Button 03": header CTA on inner pages
-  dark: { bg: [BRAND, ACCENT], tx: [W, W], ic: [ACCENT, BRAND], hl: [BRAND, ACCENT], blur: true },
+  dark: { bg: [BRAND, ROYAL], tx: [W, W], ic: [ACCENT, BRAND], hl: [BRAND, ROYAL], blur: true },
   // "Button 04": featured pricing plan
-  accent: { bg: [ACCENT, W], tx: [W, BRAND], ic: [BRAND, ACCENT], hl: [ACCENT, W], blur: true },
+  accent: { bg: [ACCENT, W], tx: [BRAND, BRAND], ic: [BRAND, ACCENT], hl: [ACCENT, W], blur: true },
   // "Button 05": other pricing plans
-  ghost: { bg: [GLASS, ACCENT], tx: [BRAND, W], ic: [BRAND, BRAND], hl: [ACCENT, ACCENT], blur: true },
+  ghost: { bg: [GLASS, ACCENT], tx: [BRAND, BRAND], ic: [BRAND, BRAND], hl: [ACCENT, ACCENT], blur: true },
   // Form submit (separate Framer component: tween 0.6s ease [.44,0,.56,1])
-  submit: { bg: [W, ACCENT], tx: [INK, W], ic: [BRAND, BRAND], hl: [BRAND, BRAND], tween: true },
+  submit: { bg: [BRAND, ROYAL], tx: [W, W], ic: [ACCENT, BRAND], hl: [BRAND, ROYAL], tween: true },
   // "Button 01": white with accent outline
   outline: { bg: [W, BRAND], tx: [BRAND, W], ic: [BRAND, ACCENT], hl: [ACCENT, BRAND], blur: true },
 };
@@ -64,15 +64,15 @@ export function ArrowButton({
   const v = variants[variant];
   const inner = (
     <>
-      <span className="ab-label text-[14px] leading-[14px] font-semibold uppercase whitespace-nowrap">{label}</span>
-      <span className="ab-icon relative flex size-10 items-center justify-center overflow-hidden rounded-[8px] text-white">
+      <span className="ab-label text-[13px] leading-[14px] font-bold tracking-[0.3px] uppercase whitespace-nowrap">{label}</span>
+      <span className="ab-icon relative flex size-10 items-center justify-center overflow-hidden rounded-[9px] text-white">
         <ArrowRight className="arrow-a" />
         <ArrowRight className="arrow-b" />
       </span>
     </>
   );
   const cls = cx(
-    "arrow-btn hairline inline-flex h-[52px] items-center rounded-[10px] py-[6px] pr-[6px] pl-[24px]",
+    "arrow-btn hairline inline-flex h-[50px] items-center rounded-[12px] py-[5px] pr-[5px] pl-[20px] shadow-sm",
     full ? "w-full justify-between" : "gap-[24px]",
     v.blur && "backdrop-blur-[20px]",
     className,
@@ -107,10 +107,14 @@ export function ArrowButton({
 /* ------------------------------------------------------------------ */
 export function SectionLabel({ children, className, light }: { children: ReactNode; className?: string; light?: boolean }) {
   return (
-    <div className={cx("flex items-center gap-[5px]", className)}>
-      <Bracket className="text-accent" />
-      <span className={cx("text-[14px] leading-[14px] uppercase", light ? "text-white" : "text-brand")}>{children}</span>
-      <Bracket flip className="text-accent" />
+    <div
+      className={cx(
+        "w-fit text-[12.5px] leading-[16px] font-extrabold tracking-[1.4px] uppercase",
+        light ? "text-gold-light" : "text-royal",
+        className,
+      )}
+    >
+      {children}
     </div>
   );
 }
@@ -185,7 +189,7 @@ export const ABOUT_SQUIGGLE = {
 export function Squiggle({
   className,
   style,
-  color = "#ff6c48",
+  color = "#c59b27",
   d = HOME_PATH,
   viewBox = "0 0 735 641",
   translate = "translate(39 52.41)",
@@ -202,7 +206,7 @@ export function Squiggle({
   return (
     <svg
       viewBox={viewBox}
-      className={cx("squiggle pointer-events-none absolute", className)}
+      className={cx("squiggle pointer-events-none absolute opacity-[0.16]", className)}
       style={{ ...style, ["--len" as string]: length }}
       aria-hidden
     >

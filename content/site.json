@@ -1105,7 +1105,7 @@
       },
       "facilities": {
         "label": "Campus Infrastructure",
-        "title": "State-of-the-art dental clinical training covering oral & maxillofacial surgery, orthodontics, periodontology, and prosthodontics.",
+        "title": "State-Of-The-Art Learning Facilities",
         "text": "High-fidelity dissection halls, simulation labs, 500+ bed hospital wards, and separate executive hostels."
       },
       "news": {
@@ -2915,7 +2915,8 @@
                 "text": "Accredited for Post-Graduate Training"
               }
             ],
-            "columns": 3
+            "columns": 3,
+            "variant": "logos"
           }
         ]
       },
@@ -7016,7 +7017,7 @@
       },
       {
         "path": "campus-life/facilities",
-        "title": "State-of-the-art dental clinical training covering oral & maxillofacial surgery, orthodontics, periodontology, and prosthodontics.",
+        "title": "State-Of-The-Art Learning Facilities",
         "label": "Campus Infrastructure",
         "text": "High-fidelity dissection halls, simulation labs, 500+ bed hospital wards, and separate executive hostels.",
         "description": "High-fidelity dissection halls, simulation labs, 500+ bed hospital wards, and separate executive hostels.",
@@ -7129,7 +7130,7 @@
           },
           {
             "type": "cards",
-            "title": "State-of-the-art dental clinical training covering oral & maxillofacial surgery, orthodontics, periodontology, and prosthodontics.",
+            "title": "State-Of-The-Art Learning Facilities",
             "cards": [
               {
                 "tag": "Anatomy Dissection",
@@ -7221,7 +7222,7 @@
           },
           {
             "type": "cards",
-            "title": "State-of-the-art dental clinical training covering oral & maxillofacial surgery, orthodontics, periodontology, and prosthodontics.",
+            "title": "State-Of-The-Art Learning Facilities",
             "cards": [
               {
                 "tag": "500+ Bed",
@@ -7313,7 +7314,7 @@
           },
           {
             "type": "cards",
-            "title": "State-of-the-art dental clinical training covering oral & maxillofacial surgery, orthodontics, periodontology, and prosthodontics.",
+            "title": "State-Of-The-Art Learning Facilities",
             "cards": [
               {
                 "tag": "500+ Bed",
@@ -7382,7 +7383,7 @@
         "sections": [
           {
             "type": "cards",
-            "title": "State-of-the-art dental clinical training covering oral & maxillofacial surgery, orthodontics, periodontology, and prosthodontics.",
+            "title": "State-Of-The-Art Learning Facilities",
             "cards": [
               {
                 "tag": "500+ Bed",
@@ -7474,7 +7475,7 @@
           },
           {
             "type": "cards",
-            "title": "State-of-the-art dental clinical training covering oral & maxillofacial surgery, orthodontics, periodontology, and prosthodontics.",
+            "title": "State-Of-The-Art Learning Facilities",
             "cards": [
               {
                 "tag": "500+ Bed",
@@ -7543,7 +7544,7 @@
         "sections": [
           {
             "type": "cards",
-            "title": "State-of-the-art dental clinical training covering oral & maxillofacial surgery, orthodontics, periodontology, and prosthodontics.",
+            "title": "State-Of-The-Art Learning Facilities",
             "cards": [
               {
                 "tag": "500+ Bed",
@@ -12011,26 +12012,9 @@
           {
             "src": "/media/pmci/facilities/teaching-hospital.jpg",
             "alt": "PMCI Teaching Hospital Ward"
-          },
-          {
-            "src": "/media/pmci/gallery/pmci-06-teaching-hospital-wards.jpeg",
-            "alt": "Teaching Hospital Inpatient Wards & Specialty Clinics"
           }
         ],
         "sections": [
-          {
-            "type": "intro",
-            "label": "Teaching Hospital Wing",
-            "title": "Where Future Physicians Gain Hands-On Clinical Acumen",
-            "text": [
-              "Prime Medical & Dental College is supported by a full-fledged multi-specialty teaching hospital that caters to thousands of patients across Islamabad, Rawalpindi, and Northern Punjab.",
-              "Medical students transition seamlessly from pre-clinical lecture halls to ward rounds, grand clinical meetings, emergency triage, and surgical assistantships, ensuring graduates enter their house job with superior clinical confidence."
-            ],
-            "image": {
-              "src": "/media/pmci/gallery/pmci-03-clinical-skills-simulation-suite.jpeg",
-              "alt": "Clinical Skills Training & Bedside Simulation Suite"
-            }
-          },
           {
             "type": "stats",
             "items": [
@@ -12050,53 +12034,66 @@
           },
           {
             "type": "cards",
-            "title": "Clinical Units & Facilities",
             "cards": [
               {
-                "slug": "emergency-trauma",
-                "title": "24/7 Emergency & Trauma Center",
-                "tag": "50 Beds",
-                "text": "Equipped for resuscitation, polytrauma management, stroke protocol, and immediate cardiac interventions with dedicated minor OT.",
-                "href": "/hospital/units/emergency-trauma"
+                "tag": "Teaching Hospital Wing",
+                "title": "Where Future Physicians Gain Hands-On Clinical Acumen",
+                "text": "Prime Medical & Dental College is supported by a full-fledged multi-specialty teaching hospital that caters to thousands of patients across Islamabad, Rawalpindi, and Northern Punjab.",
+                "image": {
+                  "src": "/media/pmci/gallery/pmci-03-clinical-skills-simulation-suite.jpeg",
+                  "alt": "Clinical Skills Training & Bedside Simulation Suite"
+                },
+                "href": "/hospital/clinical-training"
               },
               {
-                "slug": "operation-theaters",
-                "title": "Advanced Modular Operation Theaters",
-                "tag": "8 Modular Suites",
-                "text": "High-efficiency particulate air (HEPA) filtration, laparoscopic towers, C-arm fluoroscopy, and anesthesia workstations.",
-                "href": "/hospital/units/operation-theaters"
-              },
-              {
-                "slug": "icu-ccu",
-                "title": "Intensive & Coronary Care (ICU/CCU)",
-                "tag": "40 Critical Beds",
-                "text": "Dedicated adult ICU, surgical step-down, coronary care unit, and 24/7 mechanical ventilator support.",
-                "href": "/hospital/units/icu-ccu"
-              },
-              {
-                "slug": "nicu-picu",
-                "title": "Neonatal & Paediatric ICU (NICU/PICU)",
-                "tag": "30 Critical Beds",
-                "text": "Equipped with radiant warmers, neonatal incubators, phototherapy units, and pediatric multi-parameter monitors.",
-                "href": "/hospital/units/nicu-picu"
-              },
-              {
-                "slug": "radiology",
-                "title": "Diagnostic Imaging & Interventional Radiology",
-                "tag": "Full Facility",
-                "text": "1.5 Tesla Superconductive MRI, 128-Slice High-Resolution CT, color Doppler ultrasonography, and digital mammography.",
-                "href": "/hospital/units/radiology"
-              },
-              {
-                "slug": "opd",
-                "title": "Comprehensive Outpatient Clinics (OPD)",
-                "tag": "1,500+ Daily Patients",
-                "text": "Daily consultant clinics covering Internal Medicine, General Surgery, Gynaecology, Paediatrics, Eye, ENT, and Orthopaedics.",
-                "href": "/hospital/units/opd"
+                "tag": "Specialized Departments",
+                "title": "Clinical Units & Facilities",
+                "text": "24/7 Emergency & Trauma Center · Advanced Modular Operation Theaters · Intensive & Coronary Care (ICU/CCU) · Neonatal & Paediatric ICU (NICU/PICU) · Diagnostic Imaging & Interventional Radiology · Comprehensive Outpatient Clinics (OPD)",
+                "image": {
+                  "src": "/media/pmci/gallery/pmci-06-teaching-hospital-wards.jpeg",
+                  "alt": "Teaching Hospital Inpatient Wards & Specialty Clinics"
+                },
+                "href": "/hospital/units"
               }
             ],
-            "label": "Specialized Departments",
-            "columns": 3
+            "columns": 2,
+            "media": true
+          },
+          {
+            "type": "links",
+            "title": "Clinical Units & Facilities",
+            "links": [
+              {
+                "label": "24/7 Emergency & Trauma Center",
+                "href": "/hospital/units/emergency-trauma",
+                "tag": "50 Beds"
+              },
+              {
+                "label": "Advanced Modular Operation Theaters",
+                "href": "/hospital/units/operation-theaters",
+                "tag": "8 Modular Suites"
+              },
+              {
+                "label": "Intensive & Coronary Care (ICU/CCU)",
+                "href": "/hospital/units/icu-ccu",
+                "tag": "40 Critical Beds"
+              },
+              {
+                "label": "Neonatal & Paediatric ICU (NICU/PICU)",
+                "href": "/hospital/units/nicu-picu",
+                "tag": "30 Critical Beds"
+              },
+              {
+                "label": "Diagnostic Imaging & Interventional Radiology",
+                "href": "/hospital/units/radiology",
+                "tag": "Full Facility"
+              },
+              {
+                "label": "Comprehensive Outpatient Clinics (OPD)",
+                "href": "/hospital/units/opd",
+                "tag": "1,500+ Daily Patients"
+              }
+            ]
           }
         ]
       },
@@ -12118,154 +12115,69 @@
         ],
         "sections": [
           {
-            "type": "intro",
-            "label": "On-Campus Living",
-            "title": "Secure Executive Hostels For Male & Female Scholars",
-            "text": [
-              "PMCI provides separate, well-appointed residential facilities with single, bi-seater, and tri-seater accommodations. Each hostel is supervised by resident wardens, CCTV surveillance, and 24/7 security personnel."
-            ],
-            "image": {
-              "src": "/media/pmci/facilities/student-hostel.jpg",
-              "alt": "PMCI Student Residence"
-            },
-            "items": [
-              "24/7 Uninterrupted Electricity Backup & High-Speed Wi-Fi",
-              "Hygienic Dining Mess providing nutritious meals 3 times a day",
-              "Quiet Air-Conditioned Study Lounges & Common Rooms",
-              "On-Campus Laundry & Housekeeping Services",
-              "Biometric Access & 24/7 Guarded Gated Security"
-            ],
-            "more": {
-              "label": "Secure Executive Hostels For Male & Female Scholars",
-              "href": "/campus-life/hostels"
-            }
-          },
-          {
-            "type": "intro",
-            "label": "Safe Commute",
-            "title": "Twin Cities Comprehensive Bus Transit",
-            "text": [
-              "A modern fleet of air-conditioned buses shuttles students safely across all major sectors of Islamabad, Rawalpindi, Wah Cantt, and Taxila on fixed schedules matching class and clinical timings."
-            ],
-            "image": {
-              "src": "/media/pmci/facilities/campus-transport-bus.jpg",
-              "alt": "College Transport Buses"
-            },
-            "reverse": true,
-            "cards": [
-              {
-                "title": "Islamabad Routes",
-                "text": "Sectors F, G, H, I & DHA"
-              },
-              {
-                "title": "Rawalpindi Routes",
-                "text": "Saddar, Bahria Town, Chaklala"
-              }
-            ],
-            "more": {
-              "label": "Twin Cities Comprehensive Bus Transit",
-              "href": "/campus-life/transport"
-            }
-          },
-          {
             "type": "cards",
-            "title": "Active Student Societies",
             "cards": [
               {
-                "slug": "red-crescent-blood-donation",
-                "title": "Prime Red Crescent & Blood Donation Society",
-                "text": "Student-led voluntary society organizing blood camps and emergency donor drives for hospital patients.",
-                "href": "/campus-life/societies/red-crescent-blood-donation"
-              },
-              {
-                "slug": "literary-debating",
-                "title": "Literary & Debating Society",
-                "text": "Promoting eloquence, parliamentary debates, declamations, and annual bilingual speech competitions.",
-                "href": "/campus-life/societies/literary-debating"
-              },
-              {
-                "slug": "sports-athletics",
-                "title": "Sports & Athletics Club",
-                "text": "Organizing the Annual Sports Gala featuring cricket, badminton, futsal, table tennis, and athletics.",
-                "href": "/campus-life/societies/sports-athletics"
-              },
-              {
-                "slug": "arts-cultural",
-                "title": "Arts & Cultural Society",
-                "text": "Fostering creative expressions, photography exhibitions, drama festivals, and campus decor.",
-                "href": "/campus-life/societies/arts-cultural"
-              }
-            ],
-            "label": "Co-Curricular Clubs",
-            "columns": 2,
-            "tone": "cream"
-          },
-          {
-            "type": "cards",
-            "title": "State-of-the-art dental clinical training covering oral & maxillofacial surgery, orthodontics, periodontology, and prosthodontics.",
-            "cards": [
-              {
-                "tag": "500+ Bed",
-                "title": "500+ Bed Affiliated Teaching Hospital",
-                "text": "Multi-disciplinary tertiary care teaching hospital equipped with 24/7 emergency trauma center, 8 modular operation theaters, and specialized ICUs.",
+                "tag": "Campus Infrastructure",
+                "title": "State-Of-The-Art Learning Facilities",
+                "text": "High-fidelity dissection halls, simulation labs, 500+ bed hospital wards, and separate executive hostels.",
                 "image": {
                   "src": "/media/pmci/gallery/pmci-06-teaching-hospital-wards.jpeg",
                   "alt": "500+ Bed Affiliated Teaching Hospital"
                 },
-                "href": "/campus-life/facilities/teaching-hospital"
+                "href": "/campus-life/facilities"
               },
               {
-                "tag": "Anatomy Dissection",
-                "title": "Anatomy Dissection Hall & Practical Stations",
-                "text": "Modern anatomy department featuring well-preserved human cadaveric resources, high-definition histology stations, and comprehensive specimen libraries.",
+                "tag": "On-Campus Living",
+                "title": "Secure Executive Hostels For Male & Female Scholars",
+                "text": "PMCI provides separate, well-appointed residential facilities with single, bi-seater, and tri-seater accommodations. Each hostel is supervised by resident wardens, CCTV surveillance, and 24/7 security personnel.",
                 "image": {
-                  "src": "/media/pmci/gallery/pmci-02-anatomy-dissection-hall.jpeg",
-                  "alt": "Anatomy Dissection Hall & Practical Stations"
+                  "src": "/media/pmci/facilities/student-hostel.jpg",
+                  "alt": "PMCI Student Residence"
                 },
-                "href": "/campus-life/facilities/anatomy-dissection-hall"
+                "href": "/campus-life/hostels"
               },
               {
-                "tag": "Central Digital",
-                "title": "Central Digital Library & Research Center",
-                "text": "Access to over 15,000 medical books, high-speed PERN connectivity, HINARI database access, research workstations, and silent study cubicles.",
+                "tag": "Safe Commute",
+                "title": "Twin Cities Comprehensive Bus Transit",
+                "text": "A modern fleet of air-conditioned buses shuttles students safely across all major sectors of Islamabad, Rawalpindi, Wah Cantt, and Taxila on fixed schedules matching class and clinical timings.",
                 "image": {
-                  "src": "/media/pmci/gallery/pmci-05-central-digital-library.jpeg",
-                  "alt": "Central Digital Library & Research Center"
+                  "src": "/media/pmci/facilities/campus-transport-bus.jpg",
+                  "alt": "College Transport Buses"
                 },
-                "href": "/campus-life/facilities/library"
+                "href": "/campus-life/transport"
               },
               {
-                "tag": "Clinical Skills",
-                "title": "Clinical Skills & Simulation Center",
-                "text": "Hands-on training suite with clinical manikins, pediatric simulators, suturing stations, and catheterization models for comprehensive bedside preparation.",
+                "tag": "Co-Curricular Clubs",
+                "title": "Active Student Societies",
+                "text": "Prime Red Crescent & Blood Donation Society · Literary & Debating Society · Sports & Athletics Club · Arts & Cultural Society",
                 "image": {
-                  "src": "/media/pmci/gallery/pmci-03-clinical-skills-simulation-suite.jpeg",
-                  "alt": "Clinical Skills & Simulation Center"
+                  "src": "/media/pmci/gallery/pmci-10-campus-courtyard-green-zone.jpeg",
+                  "alt": "Campus Courtyard & Green Student Recreational Zone"
                 },
-                "href": "/campus-life/facilities/clinical-skills-simulation"
+                "href": "/campus-life/societies"
               },
               {
-                "tag": "Smart Multimedia",
-                "title": "Smart Multimedia Amphitheater & Lecture Halls",
-                "text": "Acoustically designed tiered lecture halls with smart interactive podiums, audiovisual lecture capture, and climate-controlled seating.",
+                "tag": "Interactive Walkthrough",
+                "title": "Explore PMCI Labs & Wards Virtually",
+                "text": "Take a 360° virtual tour of our Anatomy Dissection Hall, Dental Phantom Simulator Lab, ICU, and Central Library.",
                 "image": {
-                  "src": "/media/pmci/gallery/pmci-04-smart-amphitheater-lecture-hall.jpeg",
-                  "alt": "Smart Multimedia Amphitheater & Lecture Halls"
+                  "src": "/media/pmci/facilities/anatomy-dissection-simulation-lab.jpg",
+                  "alt": "High-Fidelity Anatomy Dissection & Simulation Lab"
                 },
-                "href": "/campus-life/facilities/lecture-halls"
+                "href": "/campus-life/virtual-tour"
               },
               {
-                "tag": "Campus Infrastructure",
-                "title": "Campus Infrastructure & Academic Blocks",
-                "text": "Purpose-built multi-storey academic complex situated prominently on Srinagar Highway Sector H-15 Islamabad with comprehensive student facilities.",
+                "tag": "Campus Life & Facilities",
+                "title": "Official PMCI Photo Gallery",
+                "text": "Explore our state-of-the-art facilities, clinical laboratories, lecture halls, and vibrant campus life.",
                 "image": {
                   "src": "/media/pmci/gallery/pmci-01-campus-academic-blocks.jpeg",
-                  "alt": "Campus Infrastructure & Academic Blocks"
+                  "alt": "PMCI Campus Infrastructure & Academic Blocks"
                 },
-                "href": "/campus-life/facilities/academic-blocks"
+                "href": "/campus-life/gallery"
               }
             ],
-            "label": "Campus Infrastructure",
             "columns": 3,
             "media": true
           },
@@ -12274,7 +12186,7 @@
             "title": "Vibrant Campus Life & Modern Amenities",
             "links": [
               {
-                "label": "State-of-the-art dental clinical training covering oral & maxillofacial surgery, orthodontics, periodontology, and prosthodontics.",
+                "label": "State-Of-The-Art Learning Facilities",
                 "href": "/campus-life/facilities",
                 "tag": "Campus Infrastructure",
                 "text": "High-fidelity dissection halls, simulation labs, 500+ bed hospital wards, and separate executive hostels."

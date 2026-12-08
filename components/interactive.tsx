@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useId, useMemo, useRef, useState } from "react";
+import { AnimatePresence, motion } from "motion/react";
 import type { Doc, FacultyMember } from "@/lib/content";
 import { ArrowRight, Chevron, Cross, Plus } from "./icons";
 import { ArrowButton, Img, SectionLabel, Square, cx, GuideLines } from "./ui";
@@ -133,7 +134,7 @@ export function QualitySection({ label, title, tags }: { label: string; title: s
         <Reveal delay={0.2} once={false} className="sticky top-[120px] flex flex-col items-center gap-[20px] max-xl:top-[80px] max-md:static max-md:gap-[16px]">
           <SectionLabel>{label}</SectionLabel>
           <div className="relative w-full max-w-[1200px] max-xl:max-w-[720px]">
-            <h2 className="t-quality text-center text-[90px] leading-[108px] font-semibold tracking-[-1.8px] text-brand">{title}</h2>
+            <h2 className="t-quality text-center font-serif text-[56px] leading-[70px] font-black tracking-[-1px] text-brand">{title}</h2>
             <div className="max-md:mt-[16px] max-md:flex max-md:flex-col max-md:gap-[16px]">
               {tags.map((t, i) => {
                 const shown = bp === "phone" || scrolled >= first + 910 * i - 120;
@@ -212,25 +213,33 @@ export function FaqList({ items, initial = 0, size = "lg" }: { items: { q: strin
 /* ------------------------------------------------------------------ */
 /* Pill filter row (faculty, gallery, downloads)                        */
 /* ------------------------------------------------------------------ */
-export function FilterPills({ options, value, onChange }: { options: string[]; value: number; onChange: (i: number) => void }) {
+export function FilterPills({ options, value, onChange, counts }: { options: string[]; value: number; onChange: (i: number) => void; counts?: number[] }) {
+  const id = useId();
   return (
-    <div className="flex flex-wrap gap-[10px]" role="tablist">
-      {options.map((o, i) => (
-        <button
-          key={o}
-          type="button"
-          role="tab"
-          aria-selected={value === i}
-          onClick={() => onChange(i)}
-          className={cx(
-            "hairline t-spring6 cursor-pointer rounded-[6px] px-[16px] py-[12px] text-[14px] leading-[14px] font-medium uppercase transition-colors",
-            value === i ? "bg-brand text-white" : "bg-white text-brand hover:bg-cream",
-          )}
-          style={{ ["--hl" as string]: value === i ? "#6f3533" : "#e2e2e2" }}
-        >
-          {o}
-        </button>
-      ))}
+    <div className="-mx-[20px] overflow-x-auto px-[20px] [scrollbar-width:none] md:mx-0 md:px-0" data-lenis-prevent-horizontal>
+      <div className="flex w-max gap-[6px] rounded-[16px] border border-line bg-soft p-[6px] md:w-auto md:flex-wrap" role="tablist">
+        {options.map((o, i) => (
+          <button
+            key={o}
+            type="button"
+            role="tab"
+            aria-selected={value === i}
+            onClick={() => onChange(i)}
+            className={cx(
+              "relative cursor-pointer rounded-[11px] px-[16px] py-[10px] text-[13.5px] leading-[18px] font-semibold whitespace-nowrap transition-colors duration-300",
+              value === i ? "text-white" : "text-brand hover:bg-white",
+            )}
+          >
+            {value === i && <motion.span layoutId={`pill-${id}`} className="absolute inset-0 rounded-[11px] bg-brand shadow-[0_8px_18px_-8px_rgba(12,35,64,0.6)]" transition={{ type: "spring", bounce: 0.2, duration: 0.5 }} />}
+            <span className="relative flex items-center gap-[8px]">
+              {o}
+              {counts && (
+                <span className={cx("rounded-full px-[7px] py-[1px] text-[11px] font-bold", value === i ? "bg-gold text-brand" : "bg-white text-gray")}>{counts[i]}</span>
+              )}
+            </span>
+          </button>
+        ))}
+      </div>
     </div>
   );
 }
@@ -249,8 +258,8 @@ export function TeamDirectory({ filters, placeholder, members }: { filters: stri
     <div className="flex flex-col gap-[50px] max-xl:gap-[40px] max-md:gap-[32px]">
       <div className="flex items-start justify-between gap-[20px] max-md:flex-col">
         <FilterPills options={filters} value={f} onChange={setF} />
-        <label className="hairline flex h-[49px] w-[300px] items-center rounded-[10px] bg-white px-[24px] max-md:w-full">
-          <svg viewBox="0 0 24 24" width={16} height={16} fill="none" stroke="#6f3533" strokeWidth={2} strokeLinecap="round" className="mr-[8px] shrink-0" aria-hidden>
+        <label className="hairline flex h-[49px] w-[300px] items-center rounded-[12px] bg-white px-[24px] max-md:w-full">
+          <svg viewBox="0 0 24 24" width={16} height={16} fill="none" stroke="#0c2340" strokeWidth={2} strokeLinecap="round" className="mr-[8px] shrink-0" aria-hidden>
             <circle cx="11" cy="11" r="7" />
             <path d="m20 20-3.5-3.5" />
           </svg>
@@ -288,7 +297,7 @@ export function DocList({ docs, filters }: { docs: Doc[]; filters?: string[] }) 
               href={d.url}
               target="_blank"
               rel="noopener"
-              className="hairline card-shadow group flex h-full items-center justify-between gap-[20px] rounded-[10px] bg-white p-[24px] max-md:p-[20px]"
+              className="hairline card-shadow group flex h-full items-center justify-between gap-[20px] rounded-[18px] bg-white p-[24px] max-md:p-[20px]"
             >
               <span className="flex min-w-0 flex-col gap-[12px]">
                 <span className="flex flex-wrap items-center gap-[10px] text-[14px] leading-[14px] text-brand uppercase">
@@ -301,7 +310,7 @@ export function DocList({ docs, filters }: { docs: Doc[]; filters?: string[] }) 
                 <span className="t-spring6 text-[20px] leading-[26px] font-semibold text-brand transition-colors group-hover:text-accent">{d.title}</span>
                 {d.text && <span className="t-body">{d.text}</span>}
               </span>
-              <span className="arrow-btn btn-host relative flex size-10 shrink-0 items-center justify-center overflow-hidden rounded-[8px] text-white" style={{ ["--ic" as string]: "#6f3533", backgroundColor: "#6f3533" }}>
+              <span className="arrow-btn btn-host relative flex size-10 shrink-0 items-center justify-center overflow-hidden rounded-[8px] text-white" style={{ ["--ic" as string]: "#0c2340", backgroundColor: "#0c2340" }}>
                 <ArrowRight className="arrow-a rotate-90" />
               </span>
             </a>
@@ -324,11 +333,11 @@ export function Gallery({ images, filters }: { images: { src: string; alt: strin
       <div className="grid grid-cols-3 gap-[20px] max-xl:grid-cols-2 max-md:grid-cols-1">
         {list.map((g) => (
           <figure key={g.src} className="group flex flex-col gap-[16px]">
-            <div className="relative aspect-[4/3] overflow-hidden rounded-[10px]">
+            <div className="relative aspect-[4/3] overflow-hidden rounded-[18px]">
               <Img src={g.src} alt={g.alt} sizes="(max-width: 767px) 100vw, 420px" className="card-zoom absolute inset-0 h-full w-full object-cover" />
             </div>
             <figcaption className="flex flex-col gap-[8px]">
-              {g.category && <span className="text-[14px] leading-[14px] text-accent uppercase">{g.category}</span>}
+              {g.category && <span className="text-[12px] leading-[15px] font-extrabold tracking-[0.8px] text-accent uppercase">{g.category}</span>}
               <span className="t-h5 text-brand">{g.alt}</span>
             </figcaption>
           </figure>
@@ -372,7 +381,7 @@ function FormField({ f }: { f: Field }) {
 
 export function SiteForm({ fields, submit, steps, consent, card = true }: { fields: Field[]; submit: string; steps?: string[]; consent?: string; card?: boolean }) {
   return (
-    <form action="#" className={cx("flex w-full flex-col gap-[40px] bg-white max-md:gap-[24px]", card && "rounded-[10px] p-[40px] max-xl:p-[28px] max-md:p-[20px]")}>
+    <form action="#" className={cx("flex w-full flex-col gap-[40px] bg-white max-md:gap-[24px]", card && "rounded-[18px] p-[40px] max-xl:p-[28px] max-md:p-[20px]")}>
       {(steps ?? [""]).map((s, si) => (
         <fieldset key={si} className="flex flex-col gap-[30px] max-md:gap-[20px]">
           {s && <legend className="mb-[24px] text-[14px] leading-[14px] font-semibold text-accent uppercase">{s}</legend>}
@@ -387,7 +396,7 @@ export function SiteForm({ fields, submit, steps, consent, card = true }: { fiel
       ))}
       {consent && (
         <label className="flex cursor-pointer items-start gap-[10px]">
-          <input type="checkbox" required className="mt-[4px] size-[20px] shrink-0 cursor-pointer appearance-none rounded-[4px] bg-white checked:bg-brand" style={{ border: "1px solid #6f3533" }} />
+          <input type="checkbox" required className="mt-[4px] size-[20px] shrink-0 cursor-pointer appearance-none rounded-[4px] bg-white checked:bg-brand" style={{ border: "1px solid #0c2340" }} />
           <span className="t-body">{consent}</span>
         </label>
       )}
@@ -425,7 +434,7 @@ export function MeritCalculator({
       }, 0),
     );
   return (
-    <div className="hairline card-shadow flex flex-col gap-[40px] rounded-[10px] bg-white p-[40px] max-xl:p-[28px] max-md:gap-[24px] max-md:p-[20px]">
+    <div className="hairline card-shadow flex flex-col gap-[40px] rounded-[18px] bg-white p-[40px] max-xl:p-[28px] max-md:gap-[24px] max-md:p-[20px]">
       {parts.map((p, i) => (
         <div key={p.label} className="flex flex-col gap-[20px]">
           <p className="text-[20px] leading-[24px] font-semibold text-brand">{p.label}</p>
@@ -483,46 +492,61 @@ export function SpinBadge({ icon, ring }: { icon: string; ring: string }) {
 type CourseCard = { slug: string; school: string; schoolTitle: string; title: string; discipline: string; duration: string; overview: string; track?: string; homeHighlights: string[]; image: string; href: string };
 export function ProgramGrid({ courses, schools, linkLabel }: { courses: CourseCard[]; schools: { slug: string; title: string }[]; linkLabel: string }) {
   const [f, setF] = useState(0);
-  const options = ["All Programs", ...schools.map((s) => s.title)];
+  const options = ["All Programs", ...schools.map((s) => s.title.replace(/^School of /, ""))];
+  const counts = [courses.length, ...schools.map((s) => courses.filter((c) => c.school === s.slug).length)];
   const list = f === 0 ? courses : courses.filter((c) => c.school === schools[f - 1].slug);
   return (
-    <div className="flex flex-col gap-[40px] max-md:gap-[24px]">
-      <FilterPills options={options} value={f} onChange={setF} />
-      <div className="grid grid-cols-2 gap-[20px] max-md:grid-cols-1">
-        {list.map((p) => (
-          <div key={p.slug} className="hairline card-shadow flex flex-col gap-[32px] rounded-[10px] bg-white p-[30px] max-lg:gap-[24px] max-lg:p-[20px]">
-            <div className="flex items-start justify-between gap-[20px]">
-              <div className="flex flex-col gap-[12px] pt-[8px] max-lg:pt-0">
-                <div className="flex flex-wrap items-center gap-[10px] text-[14px] leading-[14px]">
-                  <span className="text-accent">{p.schoolTitle}</span>
-                  <span className="block size-[6px] rounded-full bg-brand/10" />
-                  <span className="text-gray">{p.duration}</span>
+    <div className="flex flex-col gap-[36px] max-md:gap-[24px]">
+      <FilterPills options={options} value={f} onChange={setF} counts={counts} />
+      <motion.div layout className="grid grid-cols-3 gap-[22px] max-xl:grid-cols-2 max-md:grid-cols-1">
+        <AnimatePresence mode="popLayout">
+          {list.map((p, i) => (
+            <motion.div
+              key={p.slug}
+              layout
+              initial={{ opacity: 0, y: 30, scale: 0.97 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, scale: 0.95 }}
+              transition={{ type: "spring", bounce: 0.15, duration: 0.6, delay: (i % 3) * 0.06 }}
+            >
+              <Link
+                href={p.href}
+                className="group relative flex h-full flex-col overflow-hidden rounded-[22px] border border-line bg-white transition-[transform,box-shadow,border-color] duration-500 ease-[var(--spring)] hover:-translate-y-[6px] hover:border-gold/50 hover:shadow-[0_28px_50px_-24px_rgba(12,35,64,0.4)]"
+              >
+                <div className="relative aspect-[16/10] overflow-hidden">
+                  <Img src={p.image} alt={p.title} sizes="(max-width: 767px) 100vw, (max-width: 1199px) 50vw, 420px" className="card-zoom absolute inset-0 h-full w-full object-cover" />
+                  <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(8,23,44,0.05)_30%,rgba(8,23,44,0.75))]" />
+                  <span className="absolute top-[14px] left-[14px] rounded-full bg-white/95 px-[12px] py-[5px] text-[11px] leading-[14px] font-extrabold tracking-[0.6px] text-brand uppercase shadow-sm">{p.schoolTitle}</span>
+                  <span className="absolute right-[16px] bottom-[14px] left-[16px] flex items-center gap-[8px] text-[13px] leading-[18px] font-semibold text-white">
+                    <span className="block size-[6px] rounded-full bg-gold" />
+                    {p.duration}
+                  </span>
                 </div>
-                <h2 className="t-h4 text-brand">
-                  <Link href={p.href} className="foot-link">
-                    {p.title}
-                  </Link>
-                </h2>
-              </div>
-              <div className="relative size-[96px] shrink-0 overflow-hidden rounded-[10px] max-lg:size-[64px]">
-                <Img src={p.image} alt="" sizes="96px" className="absolute inset-0 h-full w-full object-cover" />
-              </div>
-            </div>
-            <p className="t-body">{p.track ? `${p.track} — ${p.overview}` : p.overview}</p>
-            <ul className="flex flex-col gap-[14px]">
-              {p.homeHighlights.map((it) => (
-                <li key={it} className="flex gap-[10px] text-[16px] leading-[22px] font-medium text-brand">
-                  <span className="mt-[6px] block size-[10px] shrink-0 bg-accent" />
-                  {it}
-                </li>
-              ))}
-            </ul>
-            <div className="mt-auto">
-              <TextLink href={p.href} label={linkLabel} dim />
-            </div>
-          </div>
-        ))}
-      </div>
+                <div className="flex flex-1 flex-col gap-[14px] p-[24px] max-md:p-[20px]">
+                  <h2 className="font-serif text-[20px] leading-[28px] font-bold text-brand transition-colors group-hover:text-royal">{p.title}</h2>
+                  <p className="t-body line-clamp-3 !text-[15px] !leading-[24px]">{p.track ? `${p.track} — ${p.overview}` : p.overview}</p>
+                  <ul className="flex flex-col gap-[8px]">
+                    {p.homeHighlights.slice(0, 3).map((it) => (
+                      <li key={it} className="flex gap-[10px] text-[14px] leading-[21px] text-brand">
+                        <svg viewBox="0 0 20 20" width={15} height={15} className="mt-[3px] shrink-0 text-gold" fill="none" stroke="currentColor" strokeWidth={2.4} strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                          <path d="M4.5 10.5l3.5 3.5 7.5-8" />
+                        </svg>
+                        {it}
+                      </li>
+                    ))}
+                  </ul>
+                  <div className="mt-auto flex items-center justify-between border-t border-line pt-[14px]">
+                    <span className="text-[13px] font-bold text-royal">{linkLabel}</span>
+                    <span className="flex size-[34px] items-center justify-center rounded-full bg-cream text-royal transition-all duration-500 ease-[var(--spring)] group-hover:translate-x-[3px] group-hover:bg-gold group-hover:text-brand">
+                      <ArrowRight className="size-[14px]" />
+                    </span>
+                  </div>
+                </div>
+              </Link>
+            </motion.div>
+          ))}
+        </AnimatePresence>
+      </motion.div>
     </div>
   );
 }
@@ -540,7 +564,7 @@ export function SiteSearch({ index, placeholder }: { index: { title: string; hre
   const list = terms.length ? index.filter((i) => terms.every((t) => `${i.title} ${i.text} ${i.tag ?? ""}`.toLowerCase().includes(t))).slice(0, 50) : [];
   return (
     <div className="flex flex-col gap-[30px]">
-      <label className="hairline flex h-[60px] items-center rounded-[10px] bg-white px-[24px]">
+      <label className="hairline flex h-[60px] items-center rounded-[12px] bg-white px-[24px]">
         <span className="sr-only">{placeholder}</span>
         <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder={placeholder} autoFocus className="w-full bg-transparent text-[18px] text-brand placeholder:text-brand/50" />
       </label>
@@ -552,8 +576,8 @@ export function SiteSearch({ index, placeholder }: { index: { title: string; hre
       <ul className="flex flex-col gap-[16px]">
         {list.map((r) => (
           <li key={r.href}>
-            <Link href={r.href} className="hairline group flex flex-col gap-[8px] rounded-[10px] bg-white p-[24px] max-md:p-[20px]">
-              {r.tag && <span className="text-[13px] leading-[13px] text-accent uppercase">{r.tag}</span>}
+            <Link href={r.href} className="hairline group flex flex-col gap-[8px] rounded-[18px] bg-white p-[24px] max-md:p-[20px]">
+              {r.tag && <span className="text-[12px] leading-[15px] font-extrabold tracking-[0.8px] text-accent uppercase">{r.tag}</span>}
               <span className="t-spring6 text-[20px] leading-[26px] font-semibold text-brand transition-colors group-hover:text-accent">{r.title}</span>
               <span className="t-body line-clamp-2">{r.text}</span>
             </Link>

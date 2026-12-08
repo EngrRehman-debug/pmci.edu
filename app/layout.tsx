@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { Inter, Merriweather } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -22,12 +23,15 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-export const viewport: Viewport = { themeColor: "#6f3533" };
+const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
+const merriweather = Merriweather({ subsets: ["latin"], weight: ["400", "700", "900"], variable: "--font-merriweather", display: "swap" });
+
+export const viewport: Viewport = { themeColor: "#0c2340" };
 
 export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   const site = await getSite();
   return (
-    <html lang="en-PK">
+    <html lang="en-PK" className={`${inter.variable} ${merriweather.variable}`}>
       <body className="antialiased">
         <JsonLd data={orgJsonLd()} />
         <SmoothScroll />

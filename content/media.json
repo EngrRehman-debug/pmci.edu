@@ -27,6 +27,7 @@
     "bytes": 176191,
     "pages": [
       "/",
+      "/campus-life",
       "/campus-life/facilities/anatomy-dissection-hall",
       "/campus-life/virtual-tour"
     ]
@@ -222,7 +223,6 @@
     "bytes": 115435,
     "pages": [
       "/about",
-      "/campus-life",
       "/campus-life/facilities",
       "/campus-life/facilities/academic-blocks",
       "/campus-life/facilities/anatomy-dissection-hall",
@@ -249,7 +249,6 @@
     "pages": [
       "/",
       "/about",
-      "/campus-life",
       "/campus-life/facilities",
       "/campus-life/facilities/academic-blocks",
       "/campus-life/facilities/anatomy-dissection-hall",
@@ -286,7 +285,6 @@
       "/about/overview",
       "/academics",
       "/academics/mbbs-curriculum",
-      "/campus-life",
       "/campus-life/facilities",
       "/campus-life/facilities/academic-blocks",
       "/campus-life/facilities/anatomy-dissection-hall",
@@ -308,7 +306,6 @@
     "pages": [
       "/about",
       "/academics",
-      "/campus-life",
       "/campus-life/facilities",
       "/campus-life/facilities/academic-blocks",
       "/campus-life/facilities/anatomy-dissection-hall",

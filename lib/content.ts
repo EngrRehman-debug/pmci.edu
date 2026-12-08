@@ -30,13 +30,14 @@ export type Card = {
   footer?: string;
   href?: string;
   image?: Image;
+  logo?: string;
   links?: { label: string; href?: string; meta?: string }[];
 };
 type Head = { label?: string; title?: string; text?: string };
 export type Section = Head &
   (
     | { type: "intro"; text?: string | string[]; image?: Image; items?: string[]; cards?: Card[]; reverse?: boolean; more?: Link }
-    | { type: "cards"; cards: Card[]; columns?: number; tone?: "cream"; media?: boolean; small?: boolean; more?: Link }
+    | { type: "cards"; cards: Card[]; columns?: number; tone?: "cream"; media?: boolean; small?: boolean; more?: Link; variant?: "logos" }
     | { type: "steps"; steps: { title: string; text?: string; tag?: string; meta?: string[] }[] }
     | { type: "list"; items: string[]; columns?: number; numbered?: boolean }
     | { type: "accordion"; items: { q: string; a?: string; list?: string[] }[]; faq?: boolean }

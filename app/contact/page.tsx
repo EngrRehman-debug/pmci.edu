@@ -19,11 +19,11 @@ export default async function ContactPage() {
   return (
     <>
       <JsonLd data={breadcrumbJsonLd(crumbs)} />
-      <section className="relative overflow-hidden section-x pt-[460px] pb-[100px] max-lg:pt-[300px] max-lg:pb-[80px] max-md:pt-[200px] max-md:pb-[60px]">
+      <section className="relative overflow-hidden section-x pt-[400px] pb-[90px] max-lg:pt-[300px] max-lg:pb-[70px] max-md:pt-[200px] max-md:pb-[50px]">
         <Img src={page.heroImage.src} alt={page.heroImage.alt} sizes="100vw" eager className="absolute inset-0 h-full w-full object-cover" />
-        <div className="absolute inset-0 bg-[linear-gradient(rgba(0,0,0,0)_0%,rgba(0,0,0,0.1)_40%,#6f3533_100%)]" />
+        <div className="absolute inset-0 bg-[linear-gradient(rgba(10,30,54,0.25)_0%,rgba(13,40,79,0.6)_45%,#0a1e36_100%)]" />
         <Reveal delay={0.2} className="container-x relative flex flex-col items-center gap-[12px] text-center [&_a]:!text-white [&_li]:!text-white">
-          <Breadcrumbs items={crumbs} center />
+          <Breadcrumbs items={crumbs} center light />
           <SectionLabel light>{page.label}</SectionLabel>
           <h1 className="t-h1-sm max-w-[1000px] text-white">{page.title}</h1>
           <p className="t-body max-w-[640px] !text-white opacity-80">{page.text}</p>
@@ -34,7 +34,7 @@ export default async function ContactPage() {
       <section className="section-x sec-pt half-pb">
         <div className="container-x grid grid-cols-4 gap-[20px] max-xl:grid-cols-2 max-md:grid-cols-1">
           {page.blocks.map((b, i) => (
-            <Reveal key={b.title} delay={i * 0.15} className="hairline card-shadow flex flex-col gap-[16px] rounded-[10px] bg-white p-[30px] max-md:p-[20px]">
+            <Reveal key={b.title} delay={i * 0.15} className="hairline card-shadow flex flex-col gap-[16px] rounded-[18px] bg-white p-[30px] max-md:p-[20px]">
               <h2 className="t-h5 text-brand">{b.title}</h2>
               <ul className="flex flex-col gap-[10px]">
                 {b.items.map((it) => {
@@ -68,7 +68,7 @@ export default async function ContactPage() {
               <h2 className="t-h2 text-brand">{page.inquiryTitle}</h2>
               <p className="t-body">{page.inquiryText}</p>
             </div>
-            <div className="relative h-[420px] overflow-hidden rounded-[10px] max-lg:h-[360px] max-md:h-[260px]">
+            <div className="relative h-[420px] overflow-hidden rounded-[18px] max-lg:h-[360px] max-md:h-[260px]">
               <Img src={page.image.src} alt={page.image.alt} className="absolute inset-0 h-full w-full object-cover" />
             </div>
           </Reveal>
@@ -102,7 +102,7 @@ export default async function ContactPage() {
             </div>
             <ArrowButton href={c.mapUrl} label={page.mapButton} variant="outline" />
           </div>
-          <iframe src={c.mapEmbed} title={c.mapTitle} loading="lazy" referrerPolicy="no-referrer-when-downgrade" className="h-[560px] w-full rounded-[10px] border-0 max-lg:h-[420px] max-md:h-[320px]" />
+          <iframe src={c.mapEmbed} title={c.mapTitle} loading="lazy" referrerPolicy="no-referrer-when-downgrade" className="h-[560px] w-full rounded-[18px] border-0 max-lg:h-[420px] max-md:h-[320px]" />
         </Reveal>
       </section>
     </>

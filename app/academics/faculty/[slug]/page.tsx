@@ -41,7 +41,7 @@ export default async function FacultyDetail({ params }: Props) {
       <JsonLd data={[breadcrumbJsonLd(crumbs), personJsonLd({ name: m.name, jobTitle: m.designation, image: m.image, path: `/academics/faculty/${m.slug}`, knowsAbout: m.dept })]} />
       <section className="section-x hero-pt half-pb">
         <Reveal delay={0.2} className="container-x flex justify-between gap-[50px] max-md:flex-col max-md:gap-[32px]">
-          <div className="relative aspect-square w-[450px] shrink-0 overflow-hidden rounded-[10px] max-lg:w-[40%] max-md:w-full">
+          <div className="relative aspect-square w-[450px] shrink-0 overflow-hidden rounded-[18px] max-lg:w-[40%] max-md:w-full">
             <Img src={m.image} alt={m.name} eager sizes="(max-width: 767px) 100vw, 450px" className="absolute inset-0 h-full w-full object-cover" />
           </div>
           <div className="flex w-[760px] max-w-full flex-col gap-[32px] max-md:gap-[24px]">
@@ -53,7 +53,7 @@ export default async function FacultyDetail({ params }: Props) {
             </div>
             <dl className="grid grid-cols-2 gap-[16px] max-md:grid-cols-1">
               {facts.map(([k, v]) => (
-                <div key={k} className="hairline flex flex-col gap-[8px] rounded-[10px] bg-white p-[20px]">
+                <div key={k} className="hairline flex flex-col gap-[8px] rounded-[18px] bg-white p-[20px]">
                   <dt className="text-[14px] leading-[14px] text-gray uppercase">{k}</dt>
                   <dd className="text-[16px] leading-[22px] font-medium text-brand">{v}</dd>
                 </div>

@@ -5,13 +5,13 @@ import { Dot, Img, cx } from "./ui";
 /** Faculty card (clone "Team" card). */
 export function TeamCard({ m }: { m: FacultyMember }) {
   return (
-    <Link href={`/academics/faculty/${m.slug}`} className="hairline card-shadow group flex h-full flex-col gap-[30px] rounded-[10px] bg-white p-[30px] max-xl:gap-[20px] max-xl:p-[20px]">
-      <div className="relative aspect-square w-full overflow-hidden rounded-[10px]">
+    <Link href={`/academics/faculty/${m.slug}`} className="hairline card-shadow group flex h-full flex-col gap-[30px] rounded-[18px] bg-white p-[30px] max-xl:gap-[20px] max-xl:p-[20px]">
+      <div className="relative aspect-square w-full overflow-hidden rounded-[18px]">
         <Img src={m.image} alt={m.name} sizes="(max-width: 767px) 100vw, 420px" className="card-zoom absolute inset-0 h-full w-full object-cover" />
       </div>
       <div className="flex flex-1 flex-col justify-between gap-[20px]">
         <div className="flex flex-col gap-[10px]">
-          <p className="text-[14px] leading-[14px] text-accent uppercase">{m.dept}</p>
+          <p className="text-[12px] leading-[15px] font-extrabold tracking-[0.8px] text-accent uppercase">{m.dept}</p>
           <h3 className="t-h5 text-brand">{m.name}</h3>
           <p className="t-body">{m.qualification}</p>
         </div>
@@ -28,7 +28,7 @@ export function TeamCard({ m }: { m: FacultyMember }) {
 export function FacilityCard({ f }: { f: { title: string; badge?: string; text?: string; image: string; href: string; meta?: string } }) {
   return (
     <Link href={f.href} className="group flex flex-col gap-[30px] max-xl:gap-[20px]">
-      <div className="relative aspect-square w-full overflow-hidden rounded-[10px]">
+      <div className="relative aspect-square w-full overflow-hidden rounded-[18px]">
         <Img src={f.image} alt={f.title} sizes="(max-width: 767px) 100vw, 420px" className="card-zoom absolute inset-0 h-full w-full object-cover" />
         {f.badge && (
           <div className="t-spring6 absolute top-[20px] right-[20px] flex max-w-[60%] flex-col items-center rounded-[8px] bg-white px-[16px] py-[12px] text-center transition-[top,right] group-hover:top-[32px] group-hover:right-[32px]">
@@ -49,7 +49,7 @@ export function FacilityCard({ f }: { f: { title: string; badge?: string; text?:
 export function NewsCard({ p, tall }: { p: NewsItem; tall?: boolean }) {
   return (
     <Link href={`/news/${p.slug}`} className="group flex flex-col gap-[30px] max-xl:gap-[20px]">
-      <div className={cx("relative w-full overflow-hidden rounded-[10px] max-md:h-[250px]", tall ? "h-[400px] max-xl:h-[329px]" : "h-[300px] max-xl:h-[329px]")}>
+      <div className={cx("relative w-full overflow-hidden rounded-[18px] max-md:h-[250px]", tall ? "h-[400px] max-xl:h-[329px]" : "h-[300px] max-xl:h-[329px]")}>
         <Img src={p.image} alt={p.title} sizes="(max-width: 767px) 100vw, 420px" className="card-zoom absolute inset-0 h-full w-full object-cover" />
         <span
           className="hairline absolute top-[16px] right-[16px] rounded-[6px] bg-brand/[0.01] px-[12px] py-[8px] text-[14px] leading-[14px] text-white capitalize backdrop-blur-[20px]"

@@ -256,7 +256,7 @@ const docsSection = (title, list, extra = {}) => ({ type: "docs", title, docs: l
 const cards = (title, list, extra = {}) => ({ type: "cards", title, cards: list, ...extra });
 const qa = (title, items, extra = {}) => ({ type: "accordion", title, items, faq: true, ...extra });
 
-const FACILITY_HEADING = { label: T("home", "Campus Infrastructure"), title: T("home", "State-Of-The-Art"), text: T("home", "High-fidelity dissection halls") };
+const FACILITY_HEADING = { label: T("home", "Campus Infrastructure"), title: T("home", "State-Of-The-Art Learning"), text: T("home", "High-fidelity dissection halls") };
 const CTA_ADMISSIONS = { label: T("home", "Admissions Information"), href: "/admissions" };
 
 /* About ---------------------------------------------------------------- */
@@ -345,7 +345,17 @@ page({
   label: T("home", "University Link"),
   text: T("home", "Affiliated with Shaheed Zulfiqar Ali Bhutto Medical University (SZABMU) & Prime Institute"),
   description: T("home", "Affiliated with Shaheed Zulfiqar Ali Bhutto Medical University (SZABMU) & Prime Institute"),
-  sections: [cards(undefined, inst.accreditations.map((a) => ({ title: a.name, text: a.detail })), { columns: 3 })],
+  // Official logos go in public/media/pmci/affiliations/<name>.png (the live site publishes none); a monogram shows until then
+  sections: [
+    cards(
+      undefined,
+      inst.accreditations.map((a) => {
+        const file = `/media/pmci/affiliations/${a.name.toLowerCase()}.png`;
+        return { title: a.name, text: a.detail, logo: fs.existsSync(path.join(ROOT, "public", file)) ? file : undefined };
+      }),
+      { columns: 3, variant: "logos" },
+    ),
+  ],
 });
 
 /* Programs ---------------------------------------------------------- */
@@ -1296,11 +1306,19 @@ page({
   text: hosp.text,
   description: `${hosp.label}. ${hosp.text}`,
   schema: "Hospital",
-  images: [hospitalImage, img(G(6), "Teaching Hospital Inpatient Wards & Specialty Clinics")],
+  images: [hospitalImage],
+  // Hub only: the full texts live on /hospital/clinical-training and /hospital/units
   sections: [
-    { type: "intro", label: hosp.wingLabel, title: hosp.wingTitle, text: hosp.wingText, image: img(G(3), "Clinical Skills Training & Bedside Simulation Suite") },
     { type: "stats", items: hosp.stats },
-    cards(hosp.unitsTitle, units, { label: hosp.unitsLabel, columns: 3 }),
+    cards(
+      undefined,
+      [
+        { tag: hosp.wingLabel, title: hosp.wingTitle, text: hosp.wingText[0], image: img(G(3), "Clinical Skills Training & Bedside Simulation Suite"), href: "/hospital/clinical-training" },
+        { tag: hosp.unitsLabel, title: hosp.unitsTitle, text: units.map((u) => u.title).join(" · "), image: img(G(6), "Teaching Hospital Inpatient Wards & Specialty Clinics"), href: "/hospital/units" },
+      ],
+      { columns: 2, media: true },
+    ),
+    { type: "links", title: hosp.unitsTitle, links: units.map((u) => ({ label: u.title, href: u.href, tag: u.tag })) },
   ],
 });
 page({
@@ -1311,10 +1329,19 @@ page({
   description: camp.text,
   images: [img(G(10), "Campus Courtyard & Green Student Recreational Zone"), img(G(1), "PMCI Campus Infrastructure & Academic Blocks")],
   sections: [
-    { type: "intro", label: hostels.label, title: hostels.title, text: [hostels.text], image: hostels.image, items: hostels.items, more: { label: hostels.title, href: "/campus-life/hostels" } },
-    { type: "intro", label: transport.label, title: transport.title, text: [transport.text], image: transport.image, reverse: true, cards: transport.routes, more: { label: transport.title, href: "/campus-life/transport" } },
-    cards(societiesHeading.title, societies, { label: societiesHeading.label, columns: 2, tone: "cream" }),
-    cards(FACILITY_HEADING.title, facilities.map((f) => ({ tag: f.badge, title: f.title, text: f.text, image: img(f.image, f.title), href: `/campus-life/facilities/${f.slug}` })), { label: FACILITY_HEADING.label, columns: 3, media: true }),
+    // Hub only: each card opens the full page
+    cards(
+      undefined,
+      [
+        { tag: FACILITY_HEADING.label, title: FACILITY_HEADING.title, text: FACILITY_HEADING.text, image: img(facilities[0].image, facilities[0].title), href: "/campus-life/facilities" },
+        { tag: hostels.label, title: hostels.title, text: hostels.text, image: hostels.image, href: "/campus-life/hostels" },
+        { tag: transport.label, title: transport.title, text: transport.text, image: transport.image, href: "/campus-life/transport" },
+        { tag: societiesHeading.label, title: societiesHeading.title, text: societies.map((x) => x.title).join(" · "), image: img(G(10), "Campus Courtyard & Green Student Recreational Zone"), href: "/campus-life/societies" },
+        { tag: tour.label, title: tour.title, text: tour.text, image: tour.stops[0].image, href: "/campus-life/virtual-tour" },
+        { tag: galleryHeading.label, title: galleryHeading.title, text: galleryHeading.text, image: img(gallery[0].src, gallery[0].alt), href: "/campus-life/gallery" },
+      ],
+      { columns: 3, media: true },
+    ),
     { type: "links", title: camp.title, links: [...childLinks("campus-life"), { label: lib.title, href: "/library", tag: lib.label }] },
   ],
 });
