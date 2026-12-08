@@ -94,7 +94,7 @@ export default async function Home() {
             <div key={dup} className="flex shrink-0 items-center gap-[80px] pr-[80px] max-xl:gap-[60px] max-xl:pr-[60px] max-md:gap-[32px] max-md:pr-[32px]" aria-hidden={dup === 1}>
               {ticker.items.map((t, i) => (
                 <div key={i} className="flex shrink-0 items-center gap-[80px] max-xl:gap-[60px] max-md:gap-[32px]">
-                  <Img src={site.logos.crest} alt="" sizes="68px" className="size-[68px] object-contain max-xl:size-[58px] max-md:size-[40px]" />
+                  <span className="block size-[16px] shrink-0 rotate-45 rounded-[3px] bg-gold max-md:size-[10px]" aria-hidden />
                   <span className={cx("t-h1 whitespace-nowrap", i % 2 ? "text-accent" : "text-brand")}>{t}</span>
                 </div>
               ))}
