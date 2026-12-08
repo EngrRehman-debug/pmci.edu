@@ -119,6 +119,38 @@ function DocButton({ label, href, type }: { label: string; href: string; type: s
   );
 }
 
+/** A document on a light background: file type, name and size, "View" (PDFs) and "Download". */
+function FileCard({ label, href, size }: { label: string; href: string; size?: string }) {
+  const type = docType(href) ?? "FILE";
+  const name = label.replace(/^Download\s+/i, "").replace(/\s*\((PDF|DOCX?)\)$/i, "");
+  return (
+    <div className="flex flex-wrap items-center gap-x-[14px] gap-y-[12px] rounded-[16px] border border-brand/10 bg-white p-[14px] shadow-[0_14px_30px_-24px_rgba(12,35,64,0.4)]">
+      <span className="flex size-[48px] shrink-0 items-center justify-center rounded-[10px] bg-brand text-[11px] font-extrabold tracking-[0.6px] text-gold" aria-hidden>
+        {type}
+      </span>
+      <div className="flex min-w-0 flex-1 flex-col gap-[2px]">
+        <span className="font-serif text-[18px] leading-[24px] font-bold text-brand">{name}</span>
+        <span className="text-[13px] leading-[18px] text-gray">
+          {type}
+          {size && ` · ${size}`}
+        </span>
+      </div>
+      <div className="flex items-center gap-[6px] max-sm:w-full">
+        {type === "PDF" && (
+          <a href={href} target="_blank" rel="noopener noreferrer" className="flex h-[40px] items-center justify-center gap-[6px] rounded-[10px] border border-brand/15 px-[14px] text-[13px] font-bold text-brand transition-colors hover:border-brand hover:bg-brand hover:text-white max-sm:flex-1">
+            View
+            <ArrowRight className="size-[12px] -rotate-45" />
+          </a>
+        )}
+        <a href={`/api/file?u=${encodeURIComponent(href)}`} download className="flex h-[40px] items-center justify-center gap-[6px] rounded-[10px] bg-gold px-[14px] text-[13px] font-bold text-brand transition-colors hover:bg-gold-light max-sm:flex-1">
+          Download
+          <ArrowRight className="size-[12px] rotate-90" />
+        </a>
+      </div>
+    </div>
+  );
+}
+
 export function PageHero({
   title,
   label,
@@ -610,6 +642,13 @@ async function SectionView({ s }: { s: Section }) {
                 {s.label && <SectionLabel>{s.label}</SectionLabel>}
                 {s.title && <h2 className="t-h2 text-brand">{s.title}</h2>}
                 {s.text && <p className="t-body">{s.text}</p>}
+                {s.files && s.files.length > 0 && (
+                  <div className="mt-[8px] flex flex-col gap-[12px]">
+                    {s.files.map((f) => (
+                      <FileCard key={f.href} {...f} />
+                    ))}
+                  </div>
+                )}
               </Reveal>
               <ul className="grid gap-[12px] md:grid-cols-2">
                 {s.items.map((it, i) => (

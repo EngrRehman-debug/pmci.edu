@@ -786,38 +786,41 @@ export function StepsTrack({ steps }: { steps: Step[] }) {
   useMotionValueEvent(scrollYProgress, "change", (v) => setActive(v <= 0.02 ? -1 : Math.min(steps.length - 1, Math.floor(v * steps.length))));
   const row = steps.length <= 5;
   return (
-    <ol ref={ref} className={cx("relative flex flex-col gap-[16px]", row && "lg:grid lg:gap-[20px]")} style={row ? { gridTemplateColumns: `repeat(${steps.length}, minmax(0, 1fr))` } : undefined}>
+    <ol ref={ref} className={cx("relative flex flex-col gap-[16px]", row && "lg:grid lg:gap-[24px]")} style={row ? { gridTemplateColumns: `repeat(${steps.length}, minmax(0, 1fr))` } : undefined}>
       {/* rail (stacked) */}
-      <span className={cx("absolute top-[30px] bottom-[30px] left-[7px] w-[2px] bg-line", row && "lg:hidden")} aria-hidden>
+      <span className={cx("absolute top-[34px] bottom-[34px] left-[10px] w-[3px] rounded-full bg-line", row && "lg:hidden")} aria-hidden>
         <motion.span className="absolute inset-0 origin-top bg-gold" style={{ scaleY: scrollYProgress }} />
       </span>
       {/* track (row) */}
       {row && (
-        <span className="absolute top-[7px] right-0 left-0 hidden h-[2px] bg-line lg:block" aria-hidden>
+        <span className="absolute top-[10px] right-0 left-0 hidden h-[3px] rounded-full bg-line lg:block" aria-hidden>
           <motion.span className="absolute inset-0 origin-left bg-gold" style={{ scaleX: scrollYProgress }} />
         </span>
       )}
       {steps.map((st, i) => {
         const on = i <= active;
         return (
-          <li key={i} className={cx("relative pl-[36px]", row && "lg:pt-[40px] lg:pl-0")}>
+          <li key={i} className={cx("relative pl-[42px]", row && "lg:pt-[52px] lg:pl-0")}>
             <span
               className={cx(
-                "absolute top-[24px] left-0 size-[16px] rounded-[5px] border-2 transition-colors duration-500",
+                "absolute top-[24px] left-0 flex size-[23px] items-center justify-center rounded-[7px] border-2 transition-[background-color,border-color,box-shadow] duration-500",
                 row && "lg:top-0",
-                on ? "border-gold bg-gold" : "border-line bg-white",
+                on ? "border-gold bg-gold shadow-[0_0_0_6px_rgba(197,155,39,0.18)]" : "border-line bg-white",
               )}
               aria-hidden
-            />
+            >
+              <span className={cx("size-[7px] rounded-[2px] transition-colors duration-500", on ? "bg-white" : "bg-line")} />
+            </span>
             <div
               className={cx(
-                "flex h-full flex-col gap-[10px] rounded-[18px] border p-[24px] transition-[background-color,border-color,box-shadow] duration-500 max-md:p-[20px]",
-                on ? "border-brand bg-brand text-white shadow-[0_24px_48px_-28px_rgba(12,35,64,0.6)]" : "border-line bg-white text-brand",
+                "flex h-full flex-col gap-[14px] rounded-[20px] border p-[32px] transition-[background-color,border-color,box-shadow] duration-500 max-md:gap-[10px] max-md:p-[22px]",
+                row && "lg:min-h-[280px]",
+                on ? "border-brand bg-brand text-white shadow-[0_30px_60px_-30px_rgba(12,35,64,0.65)]" : "border-transparent bg-cream text-brand",
               )}
             >
-              {st.tag && <p className={cx("text-[12px] leading-[15px] font-extrabold tracking-[1px] uppercase transition-colors duration-500", on ? "text-gold-light" : "text-accent")}>{st.tag}</p>}
-              <h3 className="font-serif text-[20px] leading-[28px] font-bold max-md:text-[18px] max-md:leading-[26px]">{st.title}</h3>
-              {st.text && <p className={cx("text-[15px] leading-[24px] transition-colors duration-500", on ? "text-slate-300" : "text-gray")}>{st.text}</p>}
+              {st.tag && <p className={cx("text-[13px] leading-[16px] font-extrabold tracking-[1.2px] uppercase transition-colors duration-500", on ? "text-gold-light" : "text-accent")}>{st.tag}</p>}
+              <h3 className="font-serif text-[26px] leading-[34px] font-bold max-xl:text-[23px] max-xl:leading-[31px] max-md:text-[20px] max-md:leading-[28px]">{st.title}</h3>
+              {st.text && <p className={cx("text-[16px] leading-[26px] transition-colors duration-500 max-md:text-[15px] max-md:leading-[24px]", row && "lg:mt-auto", on ? "text-slate-300" : "text-gray")}>{st.text}</p>}
               {st.meta && st.meta.length > 0 && (
                 <ul className="flex flex-wrap gap-[8px] pt-[4px]">
                   {st.meta.map((m) => (

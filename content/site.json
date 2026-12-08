@@ -11623,14 +11623,6 @@
           {
             "label": "Register Admission Inquiry",
             "href": "/admissions/inquiry"
-          },
-          {
-            "label": "Download Prospectus",
-            "href": "https://pmci.edu.pk/assets/pdfs/Prospectus_PMCI.docx"
-          },
-          {
-            "label": "Fee Structure (PDF)",
-            "href": "https://pmci.edu.pk/assets/pdfs/Fee%20Structure%20%281%29.pdf"
           }
         ],
         "sections": [
@@ -11688,7 +11680,19 @@
               "Medical Fitness Certificate from a Registered Physician"
             ],
             "columns": 2,
-            "variant": "checklist"
+            "variant": "checklist",
+            "files": [
+              {
+                "label": "Download Prospectus",
+                "href": "https://pmci.edu.pk/assets/pdfs/Prospectus_PMCI.docx",
+                "size": "2.2 MB"
+              },
+              {
+                "label": "Fee Structure (PDF)",
+                "href": "https://pmci.edu.pk/assets/pdfs/Fee%20Structure%20%281%29.pdf",
+                "size": "497 KB"
+              }
+            ]
           },
           {
             "type": "table",

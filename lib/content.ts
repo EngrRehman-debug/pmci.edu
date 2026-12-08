@@ -39,7 +39,7 @@ export type Section = Head &
     | { type: "intro"; text?: string | string[]; image?: Image; items?: string[]; cards?: Card[]; reverse?: boolean; more?: Link; lead?: boolean }
     | { type: "cards"; cards: Card[]; columns?: number; tone?: "cream"; media?: boolean; small?: boolean; more?: Link; variant?: "logos" | "text" | "photo" | "facility" }
     | { type: "steps"; steps: { title: string; text?: string; tag?: string; meta?: string[] }[] }
-    | { type: "list"; items: string[]; columns?: number; numbered?: boolean; variant?: "checklist" }
+    | { type: "list"; items: string[]; columns?: number; numbered?: boolean; variant?: "checklist"; files?: { label: string; href: string; size?: string }[] }
     | { type: "accordion"; items: { q: string; a?: string; list?: string[] }[]; faq?: boolean; help?: { title: string; phones: { label: string; value: string }[]; email?: { label: string; value: string }; apply: Link } }
     | { type: "table"; columns: string[]; rows: string[][]; variant?: "rows"; more?: Link }
     | { type: "docs"; docs: Doc[]; filters?: string[] }

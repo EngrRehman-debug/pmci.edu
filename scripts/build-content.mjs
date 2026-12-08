@@ -1287,13 +1287,14 @@ page({
   images: [img(G(9), "College Administrative Wing & Student Affairs"), img(G(1), "PMCI Campus Infrastructure & Academic Blocks")],
   buttons: [
     { label: S("Register Admission Inquiry"), href: "/admissions/inquiry" },
-    { label: T("admissions", "Download Prospectus"), href: prospectus.url },
-    { label: T("admissions", "Fee Structure (PDF)"), href: feeDoc.url },
   ],
   sections: [
     { type: "intro", label: advisory.label, text: [advisory.text], lead: true },
     { type: "steps", id: "process", label: roadmap.label, title: roadmap.title, text: roadmap.text, steps: stages },
-    { type: "list", id: "documents", title: reqTitle, text: T("admissions", "Applicants must submit"), items: requiredDocs, columns: 2, variant: "checklist" },
+    { type: "list", id: "documents", title: reqTitle, text: T("admissions", "Applicants must submit"), items: requiredDocs, columns: 2, variant: "checklist", files: [
+      { label: T("admissions", "Download Prospectus"), href: prospectus.url, size: prospectus.size },
+      { label: T("admissions", "Fee Structure (PDF)"), href: feeDoc.url, size: feeDoc.size },
+    ] },
     { type: "table", variant: "rows", id: "eligibility", more: { label: programLabels.calculate, href: "/admissions/merit-calculator" }, title: programLabels.eligibility, text: programLabels.mdcatNote, columns: ["Program", programLabels.eligibility, programLabels.seats.replace(/:$/, "")], rows: programs.map((p) => [p.title, p.eligibility, p.seats]) },
     qa(T("home", "Frequently Asked Questions"), faqRaw, { id: "faqs", label: T("home", "Admissions & Policies") }),
   ],
