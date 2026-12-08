@@ -1844,7 +1844,16 @@ const PH = (text, title) => ({ type: "callout", placeholder: true, title, text }
     label: `${m.label} · ${v.label}`,
     text: m.text,
     description: `${m.description} ${v.description}`,
-    sections: [...m.sections, ...v.sections],
+    // Home "about" structure for each half: crest beside the statement, then cards rising in one by one
+    sections: [m, v].flatMap((p, half) =>
+      p.sections.map((s) =>
+        s.type === "quote"
+          ? { ...s, variant: "crest", label: p.label, reverse: half === 1 }
+          : s.type === "cards"
+            ? { ...s, variant: "stagger" }
+            : s,
+      ),
+    ),
   });
   dropPage("about/mission");
   dropPage("about/vision");

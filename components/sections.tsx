@@ -229,6 +229,15 @@ function CheckIcon() {
 function InfoCard({ c, media, small, index, wide }: { c: Card; media?: boolean; small?: boolean; index?: number; wide?: boolean }) {
   const hasImg = media && c.image;
   const chips = c.items && c.items.length > 0 && c.items.every((it) => it.length <= 42);
+  // Title + text only: a tall card with the title on top and the text settled at the bottom
+  const plain = !hasImg && !c.tag && !c.items?.length && !c.links?.length && !c.href && !c.footer;
+  if (plain)
+    return (
+      <div className="card-shadow flex h-full min-h-[280px] flex-col justify-between gap-[48px] rounded-[20px] border border-line bg-white p-[32px] max-xl:min-h-[240px] max-xl:p-[26px] max-md:min-h-0 max-md:gap-[32px] max-md:p-[22px]">
+        <h3 className="font-serif text-[22px] leading-[30px] font-bold text-brand max-md:text-[19px] max-md:leading-[26px]">{c.title}</h3>
+        {c.text && <p className="t-body !text-[15.5px] !leading-[26px]">{c.text}</p>}
+      </div>
+    );
   const body = (
     <>
       {hasImg && (
@@ -308,7 +317,6 @@ function InfoCard({ c, media, small, index, wide }: { c: Card; media?: boolean; 
   const cls = cx(
     "group relative flex h-full overflow-hidden rounded-[22px] border border-line bg-white transition-[transform,box-shadow,border-color] duration-500 ease-[var(--spring)]",
     "hover:-translate-y-[6px] hover:border-gold/50 hover:shadow-[0_28px_50px_-24px_rgba(12,35,64,0.35)]",
-    "before:absolute before:inset-x-0 before:top-0 before:z-[1] before:h-[3px] before:origin-left before:scale-x-0 before:bg-gold before:transition-transform before:duration-700 before:ease-[var(--spring)] hover:before:scale-x-100",
     hasImg ? (wide ? "flex-col md:flex-row" : "flex-col") : "flex-col p-[28px] max-xl:p-[24px] max-md:p-[20px]",
   );
   return c.href ? (
@@ -471,8 +479,9 @@ async function SectionView({ s }: { s: Section }) {
           <Head s={s} />
           <div className={colsCls(s.columns ?? Math.min(s.cards.length, 3))}>
             {s.cards.map((c, i) => (
-              <Reveal key={i} delay={(i % 3) * 0.12} y={40} className="h-full">
-                {s.variant === "logos" ? <LogoCard c={c} /> : <InfoCard c={c} media={s.media} small={s.small} index={s.media ? undefined : i} wide={s.media && (s.columns ?? 3) === 1} />}
+              // One after another: each card rises in once the previous one is on its way
+              <Reveal key={i} y={60} threshold={0.3} transition={{ duration: 0.85, delay: 0.1 + (i % 3) * 0.3, ease: [0.22, 1, 0.36, 1] }} className="h-full">
+                {s.variant === "logos" ? <LogoCard c={c} /> : <InfoCard c={c} media={s.media} small={s.small} wide={s.media && (s.columns ?? 3) === 1} />}
               </Reveal>
             ))}
           </div>
@@ -564,6 +573,40 @@ async function SectionView({ s }: { s: Section }) {
         </Shell>
       );
     case "quote":
+      if (s.variant === "crest") {
+        // Home "about" intro structure: crest on one side, label + statement title + statement on the other
+        const site = await getSite();
+        return (
+          <Shell>
+            <div className={cx("grid grid-cols-[minmax(0,0.8fr)_minmax(0,1.6fr)] items-center gap-[64px] max-xl:gap-[44px] max-lg:grid-cols-1 max-lg:gap-[32px]", s.reverse && "lg:grid-cols-[minmax(0,1.6fr)_minmax(0,0.8fr)]")}>
+              <Reveal y={0} transition={{ duration: 1.1, ease: [0.22, 1, 0.36, 1] }} className={cx("flex justify-center max-lg:justify-start", s.reverse && "lg:order-2")}>
+                <ZoomIn className="rounded-full">
+                  <Img src={site.logos.crest} alt={site.logos.alt} sizes="260px" className="size-[260px] object-contain max-xl:size-[220px] max-md:size-[140px]" />
+                </ZoomIn>
+              </Reveal>
+              <div className="flex flex-col gap-[20px]">
+                <Reveal delay={0.1}>
+                  <p className="text-[13px] font-extrabold tracking-[1.4px] text-royal uppercase">{s.label}</p>
+                </Reveal>
+                <Reveal delay={0.2}>
+                  <h2 className="t-h2 text-brand">{s.name}</h2>
+                </Reveal>
+                {s.quote.map((q, i) => (
+                  <Reveal key={i} delay={0.3 + i * 0.1}>
+                    <p className="t-body !text-[17px] !leading-[29px] max-md:!text-[16px] max-md:!leading-[27px]">{q}</p>
+                  </Reveal>
+                ))}
+                <Reveal delay={0.45}>
+                  <p className="flex items-center gap-[10px] text-[13px] font-bold tracking-[0.6px] text-gray uppercase">
+                    <span className="h-px w-[28px] bg-gold" />
+                    {s.role}
+                  </p>
+                </Reveal>
+              </div>
+            </div>
+          </Shell>
+        );
+      }
       return (
         <Shell>
           <Head s={s} />

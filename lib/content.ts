@@ -43,7 +43,7 @@ export type Section = Head &
     | { type: "accordion"; items: { q: string; a?: string; list?: string[] }[]; faq?: boolean }
     | { type: "table"; columns: string[]; rows: string[][] }
     | { type: "docs"; docs: Doc[]; filters?: string[] }
-    | { type: "quote"; quote: string[]; name: string; role: string; meta?: string; image?: Image }
+    | { type: "quote"; quote: string[]; name: string; role: string; meta?: string; image?: Image; variant?: "crest"; reverse?: boolean }
     | { type: "stats"; items: { value: string; label: string }[] }
     | { type: "gallery"; images: (Image & { category?: string })[]; filters?: string[] }
     | { type: "people"; slugs: string[] }

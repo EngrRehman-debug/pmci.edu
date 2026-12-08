@@ -12695,7 +12695,10 @@
               "College seeks to play a distinguished educational, training, research, and health role and provide the community with physicians having Islamic and human values, competent and capable of continuous self-learning, providing high quality health care, follow-up specialized training, engaged in scientific research and interaction with the local and international community."
             ],
             "name": "Official Mission Statement",
-            "role": "Prime Institute of Health Sciences (PIHS)"
+            "role": "Prime Institute of Health Sciences (PIHS)",
+            "variant": "crest",
+            "label": "Our Commitment",
+            "reverse": false
           },
           {
             "type": "cards",
@@ -12713,7 +12716,8 @@
                 "title": "Quality Healthcare",
                 "text": "Providing high-quality health care and specialized training for continuous professional development."
               }
-            ]
+            ],
+            "variant": "stagger"
           },
           {
             "type": "cards",
@@ -12732,7 +12736,8 @@
                 "text": "Serving underserved communities with dedication, clinical equity, and altruism."
               }
             ],
-            "tone": "cream"
+            "tone": "cream",
+            "variant": "stagger"
           },
           {
             "type": "quote",
@@ -12740,7 +12745,10 @@
               "The vision of Prime Medical and Dental College is: to produce a high Quality innovative, compassionate and empathetic physicians/ Researchers and to provide high-quality, standard, and affordable healthcare delivery system through its hospital. This will be supported by its commitment to make use of advanced technology, provision of state-of-the-art facilities in the specialized areas especially."
             ],
             "name": "Official Vision Statement",
-            "role": "Prime Institute of Health Sciences (PIHS)"
+            "role": "Prime Institute of Health Sciences (PIHS)",
+            "variant": "crest",
+            "label": "Our Aspiration",
+            "reverse": true
           },
           {
             "type": "cards",
@@ -12758,7 +12766,8 @@
                 "title": "Advanced Technology",
                 "text": "Commitment to cutting-edge technology and state-of-the-art simulation facilities in specialized medical disciplines."
               }
-            ]
+            ],
+            "variant": "stagger"
           },
           {
             "type": "cards",
@@ -12777,7 +12786,8 @@
                 "text": "Ensuring premium tertiary healthcare is accessible to all segments of society."
               }
             ],
-            "tone": "cream"
+            "tone": "cream",
+            "variant": "stagger"
           }
         ]
       },
