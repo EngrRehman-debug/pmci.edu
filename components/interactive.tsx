@@ -563,8 +563,8 @@ export function ProgramGrid({ courses, linkLabel }: { courses: CourseCard[]; lin
                   </span>
                 </div>
                 <div className="flex flex-1 flex-col gap-[14px] p-[24px] max-md:p-[20px]">
-                  <h2 className="font-serif text-[20px] leading-[28px] font-bold text-brand transition-colors group-hover:text-royal">{p.title}</h2>
-                  <p className="t-body line-clamp-3 !text-[15px] !leading-[24px]">{p.track ? `${p.track} — ${p.overview}` : p.overview}</p>
+                  <h2 className="line-clamp-2 min-h-[56px] font-serif text-[20px] leading-[28px] font-bold text-brand transition-colors group-hover:text-royal max-md:min-h-0">{p.title}</h2>
+                  <p className="t-body line-clamp-2 !text-[15px] !leading-[24px]">{p.track ? `${p.track} — ${p.overview}` : p.overview}</p>
                   <div className="mt-auto flex items-center justify-between pt-[14px]">
                     <span className="text-[13px] font-bold text-royal">{linkLabel}</span>
                     <span className="flex size-[34px] items-center justify-center rounded-full bg-cream text-royal transition-all duration-500 ease-[var(--spring)] group-hover:translate-x-[3px] group-hover:bg-gold group-hover:text-brand">
