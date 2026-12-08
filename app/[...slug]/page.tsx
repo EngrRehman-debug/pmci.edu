@@ -10,9 +10,7 @@ type Props = { params: Promise<{ slug: string[] }> };
 export const dynamicParams = false;
 
 export async function generateStaticParams() {
-  // Pages with their own route under app/ are left out here
-  const own = new Set(["about/mission-vision"]);
-  return (await getContentPages()).filter((p) => !own.has(p.path)).map((p) => ({ slug: p.path.split("/") }));
+  return (await getContentPages()).map((p) => ({ slug: p.path.split("/") }));
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
