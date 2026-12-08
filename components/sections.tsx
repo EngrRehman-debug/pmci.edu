@@ -376,8 +376,11 @@ const colsCls = (n = 3) =>
 /* Renderer                                                              */
 /* ------------------------------------------------------------------ */
 export async function Sections({ sections }: { sections: Section[] }) {
+  // A last section with its own tint already has its bottom room; extra padding would leave a white strip above the footer
+  const last = sections.at(-1);
+  const tintedEnd = last != null && "tone" in last && last.tone === "cream";
   return (
-    <div className="sec-pb">
+    <div className={cx(!tintedEnd && "sec-pb")}>
       {sections.map((s, i) => (
         <SectionView key={i} s={s} />
       ))}

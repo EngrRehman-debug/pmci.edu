@@ -711,7 +711,7 @@ export function PillarSteps({ group, title, items, dark }: { group: string; titl
   return (
     <div ref={outer} className="mt-[90px] max-xl:mt-[64px] max-md:mt-[44px] lg:h-[calc(var(--steps)*55vh+min(620px,100vh-170px))]" style={{ "--steps": items.length } as CSSProperties}>
       <div ref={panel} className="lg:sticky lg:min-h-[min(620px,calc(100vh-170px))]" style={{ top: STEP_TOP }}>
-        <h3 className={cx("t-h3 pb-[24px] max-md:pb-[16px]", dark ? "text-white" : "text-brand")}>{title}</h3>
+        <h3 className={cx("pb-[18px] text-[13px] font-extrabold tracking-[1.4px] uppercase max-md:pb-[14px]", dark ? "text-gold-light" : "text-royal")}>{title}</h3>
         <div className={cx("border-b", dark ? "border-white/15" : "border-line")}>
           {items.map((c, i) => {
             const on = i === active;
@@ -739,9 +739,9 @@ export function PillarSteps({ group, title, items, dark }: { group: string; titl
                       transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
                       className="overflow-hidden"
                     >
-                      <p className={cx("t-body max-w-[560px] pb-[26px] !text-[17px] !leading-[28px] max-md:pb-[20px] max-md:!text-[16px] max-md:!leading-[26px]", dark && "!text-white/75")}>
-                        {c.text}
-                      </p>
+                      <div className="flex min-h-[170px] flex-col justify-end pb-[30px] max-md:min-h-[120px] max-md:pb-[22px]">
+                        <p className={cx("t-body max-w-[560px] !text-[17px] !leading-[28px] max-md:!text-[16px] max-md:!leading-[26px]", dark && "!text-white/75")}>{c.text}</p>
+                      </div>
                     </motion.div>
                   )}
                 </AnimatePresence>
