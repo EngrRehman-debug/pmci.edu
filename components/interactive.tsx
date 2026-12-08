@@ -40,7 +40,7 @@ export function FeatureTabs({ tabs, images, button }: { tabs: Tab[]; images: { s
   // close) in fixed steps, with a little hysteresis so a row never flickers at a boundary.
   useEffect(() => {
     if (!wide) return;
-    const STEP = 150;
+    const STEP = 200;
     const on = () => {
       const el = list.current;
       if (!el) return;
@@ -92,11 +92,11 @@ export function FeatureTabs({ tabs, images, button }: { tabs: Tab[]; images: { s
                     <div className="flex flex-col gap-[30px] pt-[20px] max-md:gap-[16px]">
                       <p className="t-body max-w-[430px]">{t.text}</p>
                       <div className="flex flex-col gap-[50px] max-md:gap-[24px]">
-                        <div className="grid grid-cols-2 gap-[20px] max-md:grid-cols-1 max-md:gap-[12px]">
+                        <div className="grid grid-cols-2 gap-x-[40px] gap-y-[24px] max-md:grid-cols-1 max-md:gap-[14px]">
                           {t.items.map((it) => (
-                            <div key={it} className="flex gap-[10px]">
-                              <Square />
-                              <p className="text-[18px] leading-[18px] font-medium text-brand max-md:text-[15px] max-md:leading-[21px]">{it}</p>
+                            <div key={it} className="flex items-start gap-[12px]">
+                              <span className="mt-[4px]"><Square /></span>
+                              <p className="text-[17px] leading-[26px] font-medium text-brand max-md:text-[15px] max-md:leading-[22px]">{it}</p>
                             </div>
                           ))}
                         </div>
