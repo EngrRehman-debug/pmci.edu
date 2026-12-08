@@ -10,16 +10,13 @@ export function TeamCard({ m }: { m: FacultyMember }) {
       <div className="relative aspect-square w-full overflow-hidden rounded-[18px]">
         <Img src={m.image} alt={m.name} sizes="(max-width: 767px) 100vw, 420px" className="card-zoom absolute inset-0 h-full w-full object-cover" />
       </div>
-      <div className="flex flex-1 flex-col justify-between gap-[20px]">
-        <div className="flex flex-col gap-[10px]">
-          <p className="text-[12px] leading-[15px] font-extrabold tracking-[0.8px] text-accent uppercase">{m.dept}</p>
+      <div className="flex flex-1 flex-col gap-[10px]">
+        <p className="text-[12px] leading-[15px] font-extrabold tracking-[0.8px] text-accent uppercase">{m.dept}</p>
+        <div className="flex flex-wrap items-baseline gap-x-[10px] gap-y-[4px]">
           <h3 className="t-h5 text-brand">{m.name}</h3>
-          <p className="t-body">{m.qualification}</p>
+          {m.designation && <span className="text-[13px] leading-[16px] font-medium text-gray">{m.designation}</span>}
         </div>
-        <div className="t-spring6 flex items-center gap-[10px] rounded-[10px] bg-cream py-[8px] pr-[10px] pl-[14px] transition-colors group-hover:bg-accent">
-          <p className="t-spring6 flex-1 text-[14px] leading-[14px] font-medium text-brand transition-colors group-hover:text-white">{m.designation}</p>
-          <span className="t-spring6 block size-[18px] shrink-0 rounded-full bg-accent transition-colors group-hover:bg-cream" />
-        </div>
+        <p className="t-body">{m.qualification}</p>
       </div>
     </Link>
   );
