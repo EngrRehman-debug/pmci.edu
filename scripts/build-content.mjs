@@ -698,11 +698,20 @@ page({
 });
 page({
   path: "admissions/process",
-  title: roadmap.title,
-  label: roadmap.label,
+  title: "Admissions Process",
+  label: admissionsHero.title,
   text: roadmap.text,
   description: `${roadmap.title}: ${stages.map((s) => `${s.title} — ${s.text}`).join("; ")}.`,
   sections: [
+    // Heading, the advisory and a campus photo, then the stage cards under it
+    {
+      type: "intro",
+      label: roadmap.label,
+      title: roadmap.title,
+      text: [roadmap.text, advisory.text],
+      image: img(G(9), "College Administrative Wing & Student Affairs"),
+      more: { label: "Required Documents", href: "/admissions/required-documents" },
+    },
     { type: "steps", steps: stages },
     { type: "cta", title: S("Register Admission Inquiry"), buttons: [{ label: S("Register Admission Inquiry"), href: "/admissions/inquiry" }] },
   ],
@@ -728,14 +737,24 @@ page({
 });
 page({
   path: "admissions/required-documents",
-  title: reqTitle,
+  title: "Required Documents",
   label: admissionsHero.title,
-  text: T("admissions", "Applicants must submit"),
+  text: admissionsHero.text,
   description: `${reqTitle}: ${requiredDocs.join("; ")}.`,
   sections: [
     {
       type: "list",
+      // when they are asked for: the roadmap's application stage
+      label: `${stages[1].tag} · ${stages[1].title}`,
+      title: reqTitle,
+      text: T("admissions", "Applicants must submit"),
       items: requiredDocs,
+      // the published list, sorted under plain headings
+      groups: [
+        { title: "Academic Records", items: requiredDocs.filter((d) => /matric|f.sc|mdcat|ibcc/i.test(d)) },
+        { title: "Identity & Domicile", items: requiredDocs.filter((d) => /cnic|domicile/i.test(d)) },
+        { title: "Photographs & Medical", items: requiredDocs.filter((d) => !/matric|f.sc|mdcat|ibcc|cnic|domicile/i.test(d)) },
+      ],
       columns: 2,
       variant: "checklist",
       files: [
@@ -2234,6 +2253,12 @@ site.nav.links.find((l) => l.label === "Admissions").children = [
   { label: "FAQs", href: "/admissions/faqs" },
   { label: "Admission Inquiry", href: "/admissions/inquiry" },
 ];
+// Admissions pages end with the rest of the Admissions menu, like the About pages
+{
+  const admMenu = site.nav.links.find((l) => l.label === "Admissions").children;
+  for (const path of ["admissions/process", "admissions/required-documents", "admissions/eligibility", "admissions/merit-calculator", "admissions/faqs"])
+    pages.find((p) => p.path === path).sections.push({ type: "links", links: admMenu.filter((t) => t.href !== "/" + path).map((t) => ({ label: t.label, href: t.href })) });
+}
 
 const out = remapAll({
   site,

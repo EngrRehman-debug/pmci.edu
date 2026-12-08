@@ -6300,11 +6300,28 @@
       },
       {
         "path": "admissions/process",
-        "title": "Standard Admissions & Enrollment Workflow",
-        "label": "Admissions Roadmap",
+        "title": "Admissions Process",
+        "label": "Admissions Information & Policy",
         "text": "Stages followed for transparent, merit-driven enrollment upon official notification",
         "description": "Standard Admissions & Enrollment Workflow: Regulatory Notification — Formal announcement & prospectus release; Application Window — Submission of documents & credentials; Merit Scrutiny — Publication of transparent merit list; Session Commencement — Orientation, verification & classes.",
         "sections": [
+          {
+            "type": "intro",
+            "label": "Admissions Roadmap",
+            "title": "Standard Admissions & Enrollment Workflow",
+            "text": [
+              "Stages followed for transparent, merit-driven enrollment upon official notification",
+              "Formal admissions to undergraduate medical programs will be announced in accordance with national statutory regulations upon completion of formal inspection procedures. Prospective applicants and parents may submit their inquiry details below to receive official announcements directly."
+            ],
+            "image": {
+              "src": "/media/pmci/gallery/pmci-09-administrative-wing-student-affairs.jpeg",
+              "alt": "College Administrative Wing & Student Affairs"
+            },
+            "more": {
+              "label": "Required Documents",
+              "href": "/admissions/required-documents"
+            }
+          },
           {
             "type": "steps",
             "steps": [
@@ -6336,6 +6353,31 @@
             "buttons": [
               {
                 "label": "Register Admission Inquiry",
+                "href": "/admissions/inquiry"
+              }
+            ]
+          },
+          {
+            "type": "links",
+            "links": [
+              {
+                "label": "Required Documents",
+                "href": "/admissions/required-documents"
+              },
+              {
+                "label": "Eligibility",
+                "href": "/admissions/eligibility"
+              },
+              {
+                "label": "Merit Calculator",
+                "href": "/admissions/merit-calculator"
+              },
+              {
+                "label": "FAQs",
+                "href": "/admissions/faqs"
+              },
+              {
+                "label": "Admission Inquiry",
                 "href": "/admissions/inquiry"
               }
             ]
@@ -6458,6 +6500,31 @@
                 "href": "/admissions/inquiry"
               }
             }
+          },
+          {
+            "type": "links",
+            "links": [
+              {
+                "label": "Process",
+                "href": "/admissions/process"
+              },
+              {
+                "label": "Required Documents",
+                "href": "/admissions/required-documents"
+              },
+              {
+                "label": "Merit Calculator",
+                "href": "/admissions/merit-calculator"
+              },
+              {
+                "label": "FAQs",
+                "href": "/admissions/faqs"
+              },
+              {
+                "label": "Admission Inquiry",
+                "href": "/admissions/inquiry"
+              }
+            ]
           }
         ]
       },
@@ -6480,18 +6547,46 @@
               }
             ],
             "faq": true
+          },
+          {
+            "type": "links",
+            "links": [
+              {
+                "label": "Process",
+                "href": "/admissions/process"
+              },
+              {
+                "label": "Required Documents",
+                "href": "/admissions/required-documents"
+              },
+              {
+                "label": "Eligibility",
+                "href": "/admissions/eligibility"
+              },
+              {
+                "label": "FAQs",
+                "href": "/admissions/faqs"
+              },
+              {
+                "label": "Admission Inquiry",
+                "href": "/admissions/inquiry"
+              }
+            ]
           }
         ]
       },
       {
         "path": "admissions/required-documents",
-        "title": "Required Documents Checklist for Admission",
+        "title": "Required Documents",
         "label": "Admissions Information & Policy",
-        "text": "Applicants must submit certified photocopies of the following credentials upon provisional selection:",
+        "text": "Information regarding academic programs, proposed eligibility criteria, and admission inquiry procedures at Prime Medical & Dental College Islamabad.",
         "description": "Required Documents Checklist for Admission: Matric / SSC Certificate & Detailed Marks Certificate (DMC); F.Sc (Pre-Medical) Certificate & Marks Sheet (Min 60%); Valid National / NUMS MDCAT Official Result Card; Candidate CNIC or NADRA B-Form; Father / Guardian CNIC Copy; Domicile Certificate (Islamabad / Punjab / KPK / Balochistan / AJK / GB); 8 Recent Passport Size Photographs (Blue Background); Equivalence Certificate from IBCC (for O/A Level Candidates); Medical Fitness Certificate from a Registered Physician.",
         "sections": [
           {
             "type": "list",
+            "label": "Stage 2 · Application Window",
+            "title": "Required Documents Checklist for Admission",
+            "text": "Applicants must submit certified photocopies of the following credentials upon provisional selection:",
             "items": [
               "Matric / SSC Certificate & Detailed Marks Certificate (DMC)",
               "F.Sc (Pre-Medical) Certificate & Marks Sheet (Min 60%)",
@@ -6502,6 +6597,32 @@
               "8 Recent Passport Size Photographs (Blue Background)",
               "Equivalence Certificate from IBCC (for O/A Level Candidates)",
               "Medical Fitness Certificate from a Registered Physician"
+            ],
+            "groups": [
+              {
+                "title": "Academic Records",
+                "items": [
+                  "Matric / SSC Certificate & Detailed Marks Certificate (DMC)",
+                  "F.Sc (Pre-Medical) Certificate & Marks Sheet (Min 60%)",
+                  "Valid National / NUMS MDCAT Official Result Card",
+                  "Equivalence Certificate from IBCC (for O/A Level Candidates)"
+                ]
+              },
+              {
+                "title": "Identity & Domicile",
+                "items": [
+                  "Candidate CNIC or NADRA B-Form",
+                  "Father / Guardian CNIC Copy",
+                  "Domicile Certificate (Islamabad / Punjab / KPK / Balochistan / AJK / GB)"
+                ]
+              },
+              {
+                "title": "Photographs & Medical",
+                "items": [
+                  "8 Recent Passport Size Photographs (Blue Background)",
+                  "Medical Fitness Certificate from a Registered Physician"
+                ]
+              }
             ],
             "columns": 2,
             "variant": "checklist",
@@ -6515,6 +6636,31 @@
                 "label": "Fee Structure (PDF)",
                 "href": "https://pmci.edu.pk/assets/pdfs/Fee%20Structure%20%281%29.pdf",
                 "size": "497 KB"
+              }
+            ]
+          },
+          {
+            "type": "links",
+            "links": [
+              {
+                "label": "Process",
+                "href": "/admissions/process"
+              },
+              {
+                "label": "Eligibility",
+                "href": "/admissions/eligibility"
+              },
+              {
+                "label": "Merit Calculator",
+                "href": "/admissions/merit-calculator"
+              },
+              {
+                "label": "FAQs",
+                "href": "/admissions/faqs"
+              },
+              {
+                "label": "Admission Inquiry",
+                "href": "/admissions/inquiry"
               }
             ]
           }
@@ -6588,6 +6734,31 @@
                 "href": "/admissions/inquiry"
               }
             }
+          },
+          {
+            "type": "links",
+            "links": [
+              {
+                "label": "Process",
+                "href": "/admissions/process"
+              },
+              {
+                "label": "Required Documents",
+                "href": "/admissions/required-documents"
+              },
+              {
+                "label": "Eligibility",
+                "href": "/admissions/eligibility"
+              },
+              {
+                "label": "Merit Calculator",
+                "href": "/admissions/merit-calculator"
+              },
+              {
+                "label": "Admission Inquiry",
+                "href": "/admissions/inquiry"
+              }
+            ]
           }
         ]
       },

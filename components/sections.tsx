@@ -641,8 +641,26 @@ async function SectionView({ s }: { s: Section }) {
     case "program":
       return <ProgramView s={s} />;
     case "list":
-      if (s.variant === "checklist")
-        // Documents to bring: heading held on the left, each document a white tile on cream
+      if (s.variant === "checklist") {
+        // Documents to bring: heading held on the left, each document a white tile on cream (sorted under headings
+        // when the section has groups)
+        const tiles = (items: string[]) => (
+          <ul className="grid gap-[12px] md:grid-cols-2">
+            {items.map((it, i) => (
+              <Reveal as="li" key={it} delay={(i % 2) * 0.08} className="h-full">
+                <div className="flex h-full items-start gap-[14px] rounded-[16px] bg-white p-[18px] shadow-[0_14px_30px_-24px_rgba(12,35,64,0.4)]">
+                  <span className="flex size-[40px] shrink-0 items-center justify-center rounded-[10px] bg-cream text-royal" aria-hidden>
+                    <svg viewBox="0 0 24 24" width={18} height={18} fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round">
+                      <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" />
+                      <path d="M14 3v5h5M9 14l2 2 4-4" />
+                    </svg>
+                  </span>
+                  <span className="flex-1 pt-[9px] text-[15px] leading-[23px] font-medium text-brand">{it}</span>
+                </div>
+              </Reveal>
+            ))}
+          </ul>
+        );
         return (
           <section className="section-x bg-cream sec-py">
             <div className="container-x grid items-start gap-[64px] lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] max-xl:gap-[44px] max-md:gap-[28px]">
@@ -658,24 +676,25 @@ async function SectionView({ s }: { s: Section }) {
                   </div>
                 )}
               </Reveal>
-              <ul className="grid gap-[12px] md:grid-cols-2">
-                {s.items.map((it, i) => (
-                  <Reveal as="li" key={i} delay={(i % 2) * 0.08} className="h-full">
-                    <div className="flex h-full items-start gap-[14px] rounded-[16px] bg-white p-[18px] shadow-[0_14px_30px_-24px_rgba(12,35,64,0.4)]">
-                      <span className="flex size-[40px] shrink-0 items-center justify-center rounded-[10px] bg-cream text-royal" aria-hidden>
-                        <svg viewBox="0 0 24 24" width={18} height={18} fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round">
-                          <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" />
-                          <path d="M14 3v5h5M9 14l2 2 4-4" />
-                        </svg>
-                      </span>
-                      <span className="flex-1 pt-[9px] text-[15px] leading-[23px] font-medium text-brand">{it}</span>
+              {s.groups && s.groups.length > 0 ? (
+                <div className="flex flex-col gap-[36px] max-md:gap-[28px]">
+                  {s.groups.map((g) => (
+                    <div key={g.title} className="flex flex-col gap-[14px]">
+                      <Reveal className="flex items-center justify-between gap-[12px]">
+                        <h3 className="font-serif text-[22px] leading-[30px] font-bold text-brand max-md:text-[19px] max-md:leading-[26px]">{g.title}</h3>
+                        <span className="rounded-[8px] bg-white px-[10px] py-[6px] text-[13px] leading-[14px] font-semibold text-royal">{g.items.length}</span>
+                      </Reveal>
+                      {tiles(g.items)}
                     </div>
-                  </Reveal>
-                ))}
-              </ul>
+                  ))}
+                </div>
+              ) : (
+                tiles(s.items)
+              )}
             </div>
           </section>
         );
+      }
       return (
         <Shell>
           <Head s={s} />
