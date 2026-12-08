@@ -579,7 +579,7 @@ export function ProgramGrid({ courses, schools, linkLabel }: { courses: CourseCa
                       </li>
                     ))}
                   </ul>
-                  <div className="mt-auto flex items-center justify-between border-t border-line pt-[14px]">
+                  <div className="mt-auto flex items-center justify-between pt-[14px]">
                     <span className="text-[13px] font-bold text-royal">{linkLabel}</span>
                     <span className="flex size-[34px] items-center justify-center rounded-full bg-cream text-royal transition-all duration-500 ease-[var(--spring)] group-hover:translate-x-[3px] group-hover:bg-gold group-hover:text-brand">
                       <ArrowRight className="size-[14px]" />
