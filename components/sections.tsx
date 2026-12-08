@@ -4,7 +4,7 @@ import { getCollection, getSite, pageTitle, type Card, type ContentPage, type Im
 import { Counter, ParallaxReveal, PhotoSwap, Reveal, ScrollText, ZoomIn } from "./motion";
 import { ArrowButton, Img, SectionLabel, Square, cx } from "./ui";
 import { FacilityCard, PhotoCard, TeamCard, TextCard } from "./cards";
-import { DocList, FaqList, Gallery, MeritCalculator, PillarSteps, SiteForm, StepsTrack } from "./interactive";
+import { DocList, FaqGroups, FaqList, Gallery, MeritCalculator, PillarSteps, SiteForm, StepsTrack } from "./interactive";
 import { ArrowRight, Chevron } from "./icons";
 
 /* ------------------------------------------------------------------ */
@@ -710,7 +710,7 @@ async function SectionView({ s }: { s: Section }) {
           <section className="section-x sec-py">
             <div className="container-x grid items-start gap-x-[64px] gap-y-[28px] lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] max-xl:gap-x-[44px]">
               <Reveal delay={0.15} className="max-lg:order-2 lg:col-start-2 lg:row-start-1">
-                <FaqList items={s.items} size="sm" initial={0} boxed />
+                {s.groups && s.groups.length > 1 ? <FaqGroups groups={s.groups} /> : <FaqList items={s.items} size="sm" initial={0} boxed />}
               </Reveal>
               {/* one sticky column on laptop+; on phones its two parts fall either side of the questions */}
               <div className="contents lg:sticky lg:top-[130px] lg:col-start-1 lg:row-start-1 lg:flex lg:flex-col lg:gap-[28px]">

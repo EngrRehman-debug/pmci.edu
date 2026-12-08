@@ -2212,6 +2212,26 @@ const courseLinks = courses.map((c) => ({ label: c.title.replace(/\s*\(.*\)$/, "
 site.nav.links.find((l) => l.label === "Programs").children = [{ label: "All Programs", href: "/programs" }, ...courseLinks];
 site.footer.menus[0].links = courseLinks;
 // Admissions FAQs get the program pages' helpline card
+// The FAQs page gathers every admissions question the site answers, sorted by type: the site's own FAQs plus the
+// questions each program page answers (eligibility, seats, duration, degree, recognition)
+{
+  const general = faqRaw.filter((x) => !/eligibility|formula/i.test(x.q));
+  const merit = [
+    ...faqRaw.filter((x) => /eligibility|formula/i.test(x.q)),
+    ...courses.filter((c) => c.slug !== "mbbs").map((c) => courseQa(c)[1]),
+  ];
+  const seats = courses.map((c) => courseQa(c)[2]);
+  const programs = courses.flatMap((c) => [courseQa(c)[0], courseQa(c)[3], courseQa(c)[4]]);
+  const groups = [
+    { title: "General", items: general },
+    { title: "Eligibility & Merit", items: merit },
+    { title: "Seats", items: seats },
+    { title: "Programs", items: programs },
+  ].filter((g) => g.items.length);
+  const acc = pages.find((p) => p.path === "admissions/faqs").sections.find((x) => x.type === "accordion");
+  acc.groups = groups;
+  acc.items = groups.flatMap((g) => g.items);
+}
 for (const path of ["admissions", "admissions/eligibility", "admissions/faqs"])
   pages.find((p) => p.path === path).sections.find((s) => s.type === "accordion").help = {
     title: site.footer.contactTitle,
