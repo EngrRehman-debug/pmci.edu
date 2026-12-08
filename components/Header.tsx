@@ -116,7 +116,7 @@ export default function Header({ site }: { site: Site }) {
               <Img src={site.logos.crest} alt={site.logos.alt} sizes="46px" eager className="size-[46px] shrink-0 rounded-full bg-white object-contain max-md:size-[40px]" />
               <span className={cx("flex min-w-0 flex-col", glass ? "text-white" : "text-brand")}>
                 <span className="font-serif text-[20px] leading-[22px] font-black tracking-[-0.3px] max-md:text-[18px]">{site.shortName}</span>
-                <span className={cx("truncate text-[10.5px] leading-[14px] font-semibold tracking-[0.4px] uppercase max-[400px]:hidden min-[1360px]:max-[1599px]:hidden", glass ? "text-white/70" : "text-gray")}>
+                <span className={cx("truncate text-[10.5px] leading-[14px] font-semibold tracking-[0.4px] uppercase max-[400px]:hidden min-[1360px]:hidden", glass ? "text-white/70" : "text-gray")}>
                   Prime Medical &amp; Dental College
                 </span>
               </span>
@@ -204,7 +204,7 @@ export default function Header({ site }: { site: Site }) {
               <button
                 type="button"
                 className={cx(
-                  "flex h-[42px] cursor-pointer items-center gap-[8px] rounded-[10px] px-[14px] text-[12.5px] font-extrabold tracking-[0.4px] uppercase transition-colors max-md:w-[42px] max-md:justify-center max-md:px-0 min-[1360px]:max-[1599px]:w-[42px] min-[1360px]:max-[1599px]:justify-center min-[1360px]:max-[1599px]:px-0",
+                  "flex h-[42px] cursor-pointer items-center gap-[8px] rounded-[10px] px-[14px] text-[12.5px] font-extrabold tracking-[0.4px] uppercase transition-colors max-md:w-[42px] max-md:justify-center max-md:px-0 min-[1360px]:w-[42px] min-[1360px]:justify-center min-[1360px]:px-0",
                   menuOpen ? "bg-gold text-brand" : glass ? "bg-white text-brand" : "bg-brand text-white hover:bg-brand-2",
                 )}
                 onClick={() => setMenuOpen((v) => !v)}
@@ -212,7 +212,7 @@ export default function Header({ site }: { site: Site }) {
                 aria-expanded={menuOpen}
                 aria-controls="site-menu"
               >
-                <span className="max-md:hidden min-[1360px]:max-[1599px]:hidden">{menuOpen ? "Close" : "Menu"}</span>
+                <span className="max-md:hidden min-[1360px]:hidden">{menuOpen ? "Close" : "Menu"}</span>
                 {menuOpen ? <Close className="size-[18px]" /> : <Menu className="size-[18px]" />}
               </button>
             </div>

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { getCollection, getPage, getSite } from "@/lib/content";
 import { ArrowButton, Img, SectionLabel, Squiggle, cx } from "@/components/ui";
+import { mediaInfo } from "@/lib/media";
 import { Counter, Marquee, Reveal, ScrollText, TextEffect, TWEEN_1S } from "@/components/motion";
 import { FacilityCard, NewsCard, TeamCard } from "@/components/cards";
 import { FaqList, FeatureTabs, QualitySection, SiteForm, SpinBadge } from "@/components/interactive";
@@ -56,13 +57,6 @@ export default async function Home() {
               </div>
             </Reveal>
           </div>
-          <Reveal once={false} transition={TWEEN_1S} className="flex flex-wrap gap-[10px] max-md:justify-center">
-            {hero.badges.map((b) => (
-              <span key={b} className="hairline rounded-[6px] bg-white/[0.06] px-[14px] py-[10px] text-[14px] leading-[14px] font-medium text-white backdrop-blur-[20px]" style={{ ["--hl" as string]: "rgba(255,255,255,0.2)" }}>
-                {b}
-              </span>
-            ))}
-          </Reveal>
         </div>
       </section>
 
@@ -230,13 +224,34 @@ export default async function Home() {
       <section className="section-x sec-pb">
         <Reveal delay={0.2} className="container-x flex flex-col items-center gap-[26px] max-md:gap-[20px]">
           <SectionLabel>{brands.label}</SectionLabel>
-          <ul className="hairline grid w-full grid-cols-5 overflow-hidden rounded-[18px] max-xl:grid-cols-3 max-md:grid-cols-2">
-            {site.accreditations.map((a) => (
-              <li key={a.name} className="flex min-h-[141px] flex-col items-center justify-center gap-[8px] px-[20px] py-[32px] text-center shadow-[inset_-1px_-1px_0_#e2e8f0] max-xl:min-h-[110px] max-md:py-[20px]">
-                <span className="text-[32px] leading-[32px] font-semibold tracking-[-0.64px] text-brand max-md:text-[24px]">{a.name}</span>
-                <span className="text-[13px] leading-[18px] text-gray">{a.detail}</span>
-              </li>
-            ))}
+          <ul className="grid w-full grid-cols-5 gap-[16px] max-xl:grid-cols-3 max-md:grid-cols-2 max-md:gap-[12px]">
+            {site.accreditations.map((a, i) => {
+              const logo = `/media/pmci/affiliations/${a.name.toLowerCase()}.png`;
+              const hasLogo = !!mediaInfo(logo);
+              return (
+                <Reveal
+                  as="li"
+                  key={a.name}
+                  delay={i * 0.08}
+                  y={30}
+                  className={cx(
+                    "group flex flex-col items-center gap-[12px] rounded-[20px] border border-line bg-white px-[16px] pt-[24px] pb-[20px] text-center transition-[transform,box-shadow,border-color] duration-500 ease-[var(--spring)] hover:-translate-y-[5px] hover:border-gold/50 hover:shadow-[0_24px_44px_-24px_rgba(12,35,64,0.35)]",
+                    i === site.accreditations.length - 1 && "max-md:col-span-2",
+                  )}
+                >
+                  <span className="flex size-[84px] items-center justify-center overflow-hidden rounded-full bg-white ring-1 ring-line transition-transform duration-700 ease-[var(--spring)] group-hover:scale-[1.07] max-md:size-[70px]">
+                    {hasLogo ? (
+                      <Img src={logo} alt={`${a.name} logo`} sizes="84px" className="size-full object-contain p-[8px]" />
+                    ) : (
+                      <span className="flex size-full items-center justify-center rounded-full bg-cream font-serif text-[18px] font-black text-brand ring-2 ring-gold/70 ring-inset">{a.name}</span>
+                    )}
+                  </span>
+                  <span className="font-serif text-[18px] leading-[24px] font-black text-brand">{a.name}</span>
+                  <span className="text-[13px] leading-[19px] text-gray">{a.detail}</span>
+                  <span className="mt-auto h-[3px] w-[28px] rounded-full bg-gold transition-[width] duration-700 ease-[var(--spring)] group-hover:w-[64px]" aria-hidden />
+                </Reveal>
+              );
+            })}
           </ul>
         </Reveal>
       </section>

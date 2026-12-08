@@ -2896,7 +2896,8 @@
             "cards": [
               {
                 "title": "SZABMU",
-                "text": "Shaheed Zulfiqar Ali Bhutto Medical University Affiliated"
+                "text": "Shaheed Zulfiqar Ali Bhutto Medical University Affiliated",
+                "logo": "/media/pmci/affiliations/szabmu.png"
               },
               {
                 "title": "PIHS",
@@ -2904,15 +2905,18 @@
               },
               {
                 "title": "HEC",
-                "text": "Higher Education Commission Recognized Degree"
+                "text": "Higher Education Commission Recognized Degree",
+                "logo": "/media/pmci/affiliations/hec.png"
               },
               {
                 "title": "PNC",
-                "text": "Nursing Council (PNC) Guidelines"
+                "text": "Nursing Council (PNC) Guidelines",
+                "logo": "/media/pmci/affiliations/pnc.png"
               },
               {
                 "title": "CPSP",
-                "text": "Accredited for Post-Graduate Training"
+                "text": "Accredited for Post-Graduate Training",
+                "logo": "/media/pmci/affiliations/cpsp.png"
               }
             ],
             "columns": 3,

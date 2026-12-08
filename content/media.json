@@ -1,4 +1,44 @@
 {
+  "/media/pmci/affiliations/cpsp.png": {
+    "source": null,
+    "alt": "Prime Medical & Dental College",
+    "width": 240,
+    "height": 240,
+    "bytes": 114988,
+    "pages": [
+      "/about/affiliations"
+    ]
+  },
+  "/media/pmci/affiliations/hec.png": {
+    "source": null,
+    "alt": "Prime Medical & Dental College",
+    "width": 279,
+    "height": 300,
+    "bytes": 74806,
+    "pages": [
+      "/about/affiliations"
+    ]
+  },
+  "/media/pmci/affiliations/pnc.png": {
+    "source": null,
+    "alt": "Prime Medical & Dental College",
+    "width": 300,
+    "height": 294,
+    "bytes": 124720,
+    "pages": [
+      "/about/affiliations"
+    ]
+  },
+  "/media/pmci/affiliations/szabmu.png": {
+    "source": null,
+    "alt": "Prime Medical & Dental College",
+    "width": 300,
+    "height": 300,
+    "bytes": 137317,
+    "pages": [
+      "/about/affiliations"
+    ]
+  },
   "/media/pmci/brand/pmci-favicon.png": {
     "source": "https://pmci.edu.pk/assets/img/favicon.png",
     "alt": "Prime Medical & Dental College",
