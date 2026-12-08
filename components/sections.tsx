@@ -59,8 +59,10 @@ export function Breadcrumbs({ items, center, light }: { items: Crumb[]; center?:
         {items.map((c, i) => {
           const last = i === items.length - 1;
           const home = i === 0 && c.href === "/";
-          // Phones: Home › … › parent › current — the middle levels collapse into an ellipsis
+          // Phones: Home › … › parent, shown in full. The current page is the heading right below,
+          // so it drops out, and the middle levels collapse into an ellipsis.
           const collapsed = !home && !last && i < items.length - 2;
+          const hideOnPhone = collapsed || (last && items.length > 2);
           return (
             <Fragment key={c.href}>
             {collapsed && i === 1 && (
@@ -68,7 +70,7 @@ export function Breadcrumbs({ items, center, light }: { items: Crumb[]; center?:
                 <Chevron className="size-[13px] shrink-0 -rotate-90 text-gold" />…
               </li>
             )}
-            <li className={cx("flex min-w-0 items-center gap-[8px]", last ? "shrink" : home ? "shrink-0" : "max-w-[42%] shrink-0 max-md:max-w-[45%] max-md:shrink", collapsed && "max-md:hidden")}>
+            <li className={cx("flex min-w-0 items-center gap-[8px]", last ? "shrink" : home ? "shrink-0" : "max-w-[42%] shrink max-md:max-w-none", hideOnPhone && "max-md:hidden")}>
               {i > 0 && <Chevron className="size-[13px] shrink-0 -rotate-90 text-gold" aria-hidden />}
               {last ? (
                 <span aria-current="page" title={c.label} className="truncate opacity-70">
