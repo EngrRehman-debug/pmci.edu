@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Fragment, type ReactNode } from "react";
 import { getCollection, getSite, pageTitle, type Card, type ContentPage, type Image, type Link as LinkT, type Section } from "@/lib/content";
-import { Counter, Reveal, ZoomIn } from "./motion";
+import { Counter, ParallaxReveal, Reveal, ScrollText, ZoomIn } from "./motion";
 import { ArrowButton, Img, SectionLabel, Square, cx } from "./ui";
 import { TeamCard } from "./cards";
 import { DocList, FaqList, Gallery, MeritCalculator, SiteForm } from "./interactive";
@@ -573,38 +573,50 @@ async function SectionView({ s }: { s: Section }) {
         </Shell>
       );
     case "quote":
-      if (s.variant === "crest") {
-        // Home "about" intro structure: crest on one side, label + statement title + statement on the other
-        const site = await getSite();
+      if (s.variant === "statement") {
+        // Mission / vision: a campus photo that wipes open with a slow parallax, beside the statement set
+        // large in the serif and read out letter by letter as it scrolls past. `reverse` = the dark half.
+        const dark = s.reverse;
         return (
-          <Shell>
-            <div className={cx("grid grid-cols-[minmax(0,0.8fr)_minmax(0,1.6fr)] items-center gap-[64px] max-xl:gap-[44px] max-lg:grid-cols-1 max-lg:gap-[32px]", s.reverse && "lg:grid-cols-[minmax(0,1.6fr)_minmax(0,0.8fr)]")}>
-              <Reveal y={0} transition={{ duration: 1.1, ease: [0.22, 1, 0.36, 1] }} className={cx("flex justify-center max-lg:justify-start", s.reverse && "lg:order-2")}>
-                <ZoomIn className="rounded-full">
-                  <Img src={site.logos.crest} alt={site.logos.alt} sizes="260px" className="size-[260px] object-contain max-xl:size-[220px] max-md:size-[140px]" />
-                </ZoomIn>
-              </Reveal>
-              <div className="flex flex-col gap-[20px]">
-                <Reveal delay={0.1}>
-                  <p className="text-[13px] font-extrabold tracking-[1.4px] text-royal uppercase">{s.label}</p>
+          <section className={cx("section-x sec-py", dark && "bg-brand")}>
+            <div
+              className={cx(
+                "container-x grid items-center gap-[80px] max-xl:gap-[48px] max-lg:grid-cols-1 max-lg:gap-[36px]",
+                dark ? "lg:grid-cols-[minmax(0,1.4fr)_minmax(0,0.85fr)]" : "lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.4fr)]",
+              )}
+            >
+              {s.image && (
+                <ParallaxReveal className={cx("aspect-[4/5] rounded-[22px] max-lg:aspect-[16/10] max-md:aspect-[4/3] max-md:rounded-[16px]", dark && "lg:order-2")}>
+                  <Img src={s.image.src} alt={s.image.alt} sizes="(max-width: 1023px) 100vw, 480px" className="h-full w-full object-cover" />
+                </ParallaxReveal>
+              )}
+              <div className="flex flex-col gap-[22px] max-md:gap-[16px]">
+                <Reveal>
+                  <p className={cx("text-[13px] font-extrabold tracking-[1.4px] uppercase", dark ? "text-gold-light" : "text-royal")}>{s.label}</p>
                 </Reveal>
-                <Reveal delay={0.2}>
-                  <h2 className="t-h2 text-brand">{s.name}</h2>
+                <Reveal delay={0.1}>
+                  <h2 className={cx("t-h2", dark ? "text-white" : "text-brand")}>{s.name}</h2>
                 </Reveal>
                 {s.quote.map((q, i) => (
-                  <Reveal key={i} delay={0.3 + i * 0.1}>
-                    <p className="t-body !text-[17px] !leading-[29px] max-md:!text-[16px] max-md:!leading-[27px]">{q}</p>
-                  </Reveal>
+                  <ScrollText
+                    key={i}
+                    as="p"
+                    text={q}
+                    startAt={85}
+                    endAt={55}
+                    startOpacity={dark ? 0.2 : 0.14}
+                    className={cx(
+                      "mt-[10px] font-serif text-[28px] leading-[44px] font-semibold tracking-[-0.3px] max-xl:text-[24px] max-xl:leading-[38px] max-md:mt-[4px] max-md:text-[19px] max-md:leading-[30px]",
+                      dark ? "text-white" : "text-brand",
+                    )}
+                  />
                 ))}
-                <Reveal delay={0.45}>
-                  <p className="flex items-center gap-[10px] text-[13px] font-bold tracking-[0.6px] text-gray uppercase">
-                    <span className="h-px w-[28px] bg-gold" />
-                    {s.role}
-                  </p>
+                <Reveal delay={0.2}>
+                  <p className={cx("text-[13px] font-bold tracking-[0.6px] uppercase", dark ? "text-white/60" : "text-gray")}>{s.role}</p>
                 </Reveal>
               </div>
             </div>
-          </Shell>
+          </section>
         );
       }
       return (

@@ -363,6 +363,32 @@ export function PopTag({
 
 export const MotionSpan = motion.span;
 
+/**
+ * Image frame that opens upward (clip-path wipe) when it enters the view, while the picture inside
+ * drifts slower than the page (parallax) for as long as the frame is on screen.
+ */
+export function ParallaxReveal({ children, className }: { children: ReactNode; className?: string }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
+  const y = useTransform(scrollYProgress, [0, 1], ["-7%", "7%"]);
+  // Observe the unclipped wrapper: a fully clipped element never counts as in view
+  const inView = useInView(ref, { once: true, amount: 0.25 });
+  return (
+    <div ref={ref} className={cx("relative", className)}>
+      <motion.div
+        className="absolute inset-0 overflow-hidden rounded-[inherit]"
+        initial={{ clipPath: "inset(100% 0% 0% 0%)" }}
+        animate={{ clipPath: inView ? "inset(0% 0% 0% 0%)" : "inset(100% 0% 0% 0%)" }}
+        transition={{ duration: 1.3, ease: [0.76, 0, 0.24, 1] }}
+      >
+        <motion.div className="absolute inset-[-8%_0]" style={{ y }}>
+          {children}
+        </motion.div>
+      </motion.div>
+    </div>
+  );
+}
+
 /** Image wrapper that starts zoomed in and eases back to rest once scrolled into view (like the hero Ken Burns). */
 export function ZoomIn({ children, className }: { children: ReactNode; className?: string }) {
   return (

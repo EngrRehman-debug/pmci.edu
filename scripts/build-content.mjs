@@ -1836,6 +1836,11 @@ const PH = (text, title) => ({ type: "callout", placeholder: true, title, text }
 
 // About: mission + vision → one page; overview from the About story
 {
+  const galleryImg = (name) => {
+    const g = gallery.find((x) => x.src.includes(name));
+    if (!g) throw new Error("gallery " + name);
+    return img(g.src, g.alt);
+  };
   const m = findPage("about/mission");
   const v = findPage("about/vision");
   page({
@@ -1844,11 +1849,18 @@ const PH = (text, title) => ({ type: "callout", placeholder: true, title, text }
     label: `${m.label} · ${v.label}`,
     text: m.text,
     description: `${m.description} ${v.description}`,
-    // Home "about" structure for each half: crest beside the statement, then cards rising in one by one
+    // Each half: a campus photo beside the statement (read out on scroll), then cards rising in one by one.
+    // The vision half is the dark one and mirrors the photo to the other side.
     sections: [m, v].flatMap((p, half) =>
       p.sections.map((s) =>
         s.type === "quote"
-          ? { ...s, variant: "crest", label: p.label, reverse: half === 1 }
+          ? {
+              ...s,
+              variant: "statement",
+              label: p.label,
+              reverse: half === 1,
+              image: galleryImg(half === 0 ? "pmci-01-campus-academic-blocks" : "pmci-06-teaching-hospital-wards"),
+            }
           : s.type === "cards"
             ? { ...s, variant: "stagger" }
             : s,

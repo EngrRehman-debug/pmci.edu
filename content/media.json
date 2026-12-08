@@ -238,6 +238,7 @@
     "pages": [
       "/",
       "/about",
+      "/about/mission-vision",
       "/admissions",
       "/campus-life",
       "/campus-life/facilities",
@@ -378,6 +379,7 @@
     "pages": [
       "/",
       "/about",
+      "/about/mission-vision",
       "/campus-life",
       "/campus-life/facilities",
       "/campus-life/facilities/academic-blocks",

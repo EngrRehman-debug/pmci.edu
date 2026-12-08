@@ -12696,9 +12696,13 @@
             ],
             "name": "Official Mission Statement",
             "role": "Prime Institute of Health Sciences (PIHS)",
-            "variant": "crest",
+            "variant": "statement",
             "label": "Our Commitment",
-            "reverse": false
+            "reverse": false,
+            "image": {
+              "src": "/media/pmci/gallery/pmci-01-campus-academic-blocks.jpeg",
+              "alt": "PMCI Campus Infrastructure & Academic Blocks"
+            }
           },
           {
             "type": "cards",
@@ -12746,9 +12750,13 @@
             ],
             "name": "Official Vision Statement",
             "role": "Prime Institute of Health Sciences (PIHS)",
-            "variant": "crest",
+            "variant": "statement",
             "label": "Our Aspiration",
-            "reverse": true
+            "reverse": true,
+            "image": {
+              "src": "/media/pmci/gallery/pmci-06-teaching-hospital-wards.jpeg",
+              "alt": "Teaching Hospital Inpatient Wards & Specialty Clinics"
+            }
           },
           {
             "type": "cards",
