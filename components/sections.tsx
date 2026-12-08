@@ -4,7 +4,7 @@ import { getCollection, getSite, pageTitle, type Card, type ContentPage, type Im
 import { Counter, ParallaxReveal, PhotoSwap, Reveal, ScrollText, ZoomIn } from "./motion";
 import { ArrowButton, Img, SectionLabel, Square, cx } from "./ui";
 import { FacilityCard, PhotoCard, TeamCard, TextCard } from "./cards";
-import { DocList, FaqList, Gallery, MeritCalculator, PillarSteps, SiteForm } from "./interactive";
+import { DocList, FaqList, Gallery, MeritCalculator, PillarSteps, SiteForm, StepsTrack } from "./interactive";
 import { ArrowRight, Chevron } from "./icons";
 
 /* ------------------------------------------------------------------ */
@@ -93,6 +93,32 @@ export function Breadcrumbs({ items, center, light }: { items: Crumb[]; center?:
 /* ------------------------------------------------------------------ */
 /* Page hero: 2 images → title + image pair, 1 → split, 0 → centered    */
 /* ------------------------------------------------------------------ */
+/** "PDF" / "DOCX" for a document on the live site, else null. */
+const docType = (href: string) => (href.startsWith("https://pmci.edu.pk/assets/pdfs/") ? (href.match(/\.(pdf|docx?)$/i)?.[1].toUpperCase() ?? null) : null);
+
+/**
+ * A document in a hero: its name with the file type, "View" (PDFs open in the browser) and "Download" (saved as a file).
+ */
+function DocButton({ label, href, type }: { label: string; href: string; type: string }) {
+  const name = label.replace(/^Download\s+/i, "").replace(/\s*\((PDF|DOCX?)\)$/i, "");
+  return (
+    <div className="flex h-[50px] items-center gap-[6px] rounded-[12px] border border-white/25 bg-white/[0.06] py-[5px] pr-[5px] pl-[14px] text-white backdrop-blur-[10px] max-sm:w-full">
+      <span className="rounded-[6px] bg-white/15 px-[7px] py-[3px] text-[11px] leading-[14px] font-extrabold tracking-[0.6px]">{type}</span>
+      <span className="flex-1 px-[6px] text-[14px] leading-[18px] font-extrabold tracking-[0.3px] whitespace-nowrap uppercase">{name}</span>
+      {type === "PDF" && (
+        <a href={href} target="_blank" rel="noopener noreferrer" className="flex h-[40px] items-center gap-[6px] rounded-[9px] px-[12px] text-[13px] font-bold transition-colors hover:bg-white/15">
+          View
+          <ArrowRight className="size-[12px] -rotate-45" />
+        </a>
+      )}
+      <a href={`/api/file?u=${encodeURIComponent(href)}`} download className="flex h-[40px] items-center gap-[6px] rounded-[9px] bg-gold px-[12px] text-[13px] font-bold text-brand transition-colors hover:bg-gold-light">
+        Download
+        <ArrowRight className="size-[12px] rotate-90" />
+      </a>
+    </div>
+  );
+}
+
 export function PageHero({
   title,
   label,
@@ -110,9 +136,10 @@ export function PageHero({
 }) {
   const btns = buttons.length > 0 && (
     <div className="flex flex-wrap gap-[12px]">
-      {buttons.map((b, i) => (
-        <ArrowButton key={b.href + b.label} href={b.href} label={b.label} variant={i ? "primary" : "accent"} />
-      ))}
+      {buttons.map((b, i) => {
+        const type = docType(b.href);
+        return type ? <DocButton key={b.href} label={b.label} href={b.href} type={type} /> : <ArrowButton key={b.href + b.label} href={b.href} label={b.label} variant={i ? "primary" : "accent"} />;
+      })}
     </div>
   );
   if (images.length === 1) {
@@ -413,9 +440,16 @@ export async function Sections({ sections }: { sections: Section[] }) {
   const tintedEnd = last != null && "tone" in last && last.tone === "cream";
   return (
     <div className={cx(!tintedEnd && "sec-pb")}>
-      {sections.map((s, i) => (
-        <SectionView key={i} s={s} />
-      ))}
+      {sections.map((s, i) =>
+        // Sections with an id are menu targets (e.g. /admissions#process); the margin clears the fixed header
+        s.id ? (
+          <div key={i} id={s.id} className="scroll-mt-[100px]">
+            <SectionView s={s} />
+          </div>
+        ) : (
+          <SectionView key={i} s={s} />
+        ),
+      )}
     </div>
   );
 }
@@ -423,6 +457,18 @@ export async function Sections({ sections }: { sections: Section[] }) {
 async function SectionView({ s }: { s: Section }) {
   switch (s.type) {
     case "intro": {
+      if (s.lead) {
+        // One statement read out on scroll, like the home page's About
+        const first = Array.isArray(s.text) ? s.text[0] : s.text;
+        return (
+          <Shell>
+            <Reveal className="flex flex-col gap-[20px]">
+              {s.label && <SectionLabel>{s.label}</SectionLabel>}
+              {first && <ScrollText text={first} as="p" className="t-h2 max-w-[1100px] text-brand" />}
+            </Reveal>
+          </Shell>
+        );
+      }
       const hasImage = !!s.image;
       return (
         <Shell>
@@ -549,32 +595,40 @@ async function SectionView({ s }: { s: Section }) {
       return (
         <Shell>
           <Head s={s} />
-          <ol className="flex flex-col">
-            {s.steps.map((st, i) => (
-              <Reveal as="li" key={i} className="relative grid grid-cols-[120px_1fr] gap-[40px] border-t border-line py-[30px] max-md:grid-cols-1 max-md:gap-[12px] max-md:py-[20px]">
-                <span className="t-h4 text-accent">{String(i + 1).padStart(2, "0")}</span>
-                <div className="flex flex-col gap-[12px]">
-                  {st.tag && <p className="text-[12px] leading-[15px] font-extrabold tracking-[0.8px] text-accent uppercase">{st.tag}</p>}
-                  <h3 className="t-h5 text-brand">{st.title}</h3>
-                  {st.text && <p className="t-body max-w-[900px]">{st.text}</p>}
-                  {st.meta && st.meta.length > 0 && (
-                    <ul className="flex flex-wrap gap-[10px] pt-[6px]">
-                      {st.meta.map((m) => (
-                        <li key={m} className="rounded-[6px] bg-cream px-[12px] py-[8px] text-[14px] leading-[14px] font-medium text-brand">
-                          {m}
-                        </li>
-                      ))}
-                    </ul>
-                  )}
-                </div>
-              </Reveal>
-            ))}
-          </ol>
+          <StepsTrack steps={s.steps} />
         </Shell>
       );
     case "program":
       return <ProgramView s={s} />;
     case "list":
+      if (s.variant === "checklist")
+        // Documents to bring: heading held on the left, each document a white tile on cream
+        return (
+          <section className="section-x bg-cream sec-py">
+            <div className="container-x grid items-start gap-[64px] lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] max-xl:gap-[44px] max-md:gap-[28px]">
+              <Reveal className="flex flex-col gap-[16px] lg:sticky lg:top-[130px]">
+                {s.label && <SectionLabel>{s.label}</SectionLabel>}
+                {s.title && <h2 className="t-h2 text-brand">{s.title}</h2>}
+                {s.text && <p className="t-body">{s.text}</p>}
+              </Reveal>
+              <ul className="grid gap-[12px] md:grid-cols-2">
+                {s.items.map((it, i) => (
+                  <Reveal as="li" key={i} delay={(i % 2) * 0.08} className="h-full">
+                    <div className="flex h-full items-start gap-[14px] rounded-[16px] bg-white p-[18px] shadow-[0_14px_30px_-24px_rgba(12,35,64,0.4)]">
+                      <span className="flex size-[40px] shrink-0 items-center justify-center rounded-[10px] bg-cream text-royal" aria-hidden>
+                        <svg viewBox="0 0 24 24" width={18} height={18} fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round">
+                          <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" />
+                          <path d="M14 3v5h5M9 14l2 2 4-4" />
+                        </svg>
+                      </span>
+                      <span className="flex-1 pt-[9px] text-[15px] leading-[23px] font-medium text-brand">{it}</span>
+                    </div>
+                  </Reveal>
+                ))}
+              </ul>
+            </div>
+          </section>
+        );
       return (
         <Shell>
           <Head s={s} />
@@ -639,6 +693,48 @@ async function SectionView({ s }: { s: Section }) {
         </Shell>
       );
     case "table":
+      if (s.variant === "rows")
+        // Program rows: name, requirement and seats on one line per program (stacked on phones), the note above
+        return (
+          <Shell>
+            {s.more ? (
+              <div className="flex items-end justify-between gap-[32px] max-md:flex-col max-md:items-start max-md:gap-[20px]">
+                <Head s={{ label: s.label, title: s.title }} />
+                <Reveal delay={0.15} className="shrink-0">
+                  <ArrowButton href={s.more.href} label={s.more.label} />
+                </Reveal>
+              </div>
+            ) : (
+              <Head s={{ label: s.label, title: s.title }} />
+            )}
+            {s.text && (
+              <Reveal className="flex items-center gap-[14px] rounded-[14px] border border-gold/40 bg-gold/10 px-[18px] py-[14px]">
+                <span className="flex size-[30px] shrink-0 items-center justify-center rounded-[8px] bg-gold font-serif text-[16px] font-black text-brand" aria-hidden>
+                  i
+                </span>
+                <p className="text-[15px] leading-[23px] font-semibold text-brand">{s.text}</p>
+              </Reveal>
+            )}
+            <div className="flex flex-col gap-[10px]">
+              <div className="hidden grid-cols-[minmax(0,1.1fr)_minmax(0,1.6fr)_180px] gap-x-[32px] px-[26px] pb-[4px] md:grid">
+                {s.columns.map((c, j) => (
+                  <span key={c} className={cx("text-[12px] leading-[15px] font-extrabold tracking-[1px] text-gray uppercase", j === s.columns.length - 1 && "text-right")}>
+                    {c}
+                  </span>
+                ))}
+              </div>
+              {s.rows.map((r, i) => (
+                <Reveal key={i} delay={i * 0.05}>
+                  <div className="grid items-center gap-x-[32px] gap-y-[10px] rounded-[16px] border border-line bg-white px-[26px] py-[20px] transition-[border-color,box-shadow] duration-300 hover:border-brand/40 hover:shadow-[0_18px_36px_-26px_rgba(12,35,64,0.45)] md:grid-cols-[minmax(0,1.1fr)_minmax(0,1.6fr)_180px] max-md:px-[18px] max-md:py-[16px]">
+                    <span className="font-serif text-[17px] leading-[24px] font-bold text-brand">{r[0]}</span>
+                    <span className="text-[15px] leading-[24px] text-gray">{r[1]}</span>
+                    {r[2] && <span className="justify-self-start rounded-[8px] bg-cream px-[12px] py-[6px] text-[14px] leading-[18px] font-semibold whitespace-nowrap text-brand md:justify-self-end">{r[2]}</span>}
+                  </div>
+                </Reveal>
+              ))}
+            </div>
+          </Shell>
+        );
       return (
         <Shell>
           <Head s={s} />
@@ -868,20 +964,21 @@ async function SectionView({ s }: { s: Section }) {
       return (
         <Shell>
           <Head s={s} />
+          {/* Link cards: same height in a row; label on top, title, up to two lines of text, arrow at the bottom; navy on hover */}
           <ul className={colsCls(3)}>
             {s.links.map((l, i) => (
               <Reveal as="li" key={l.href + i} delay={(i % 3) * 0.12} className="h-full">
                 <Link
                   href={l.href}
-                  className="group relative flex h-full items-center justify-between gap-[18px] overflow-hidden rounded-[18px] border border-line bg-white p-[22px] transition-[transform,box-shadow,border-color] duration-500 ease-[var(--spring)] before:absolute before:inset-y-0 before:left-0 before:w-[3px] before:origin-top before:scale-y-0 before:bg-gold before:transition-transform before:duration-500 hover:-translate-y-[3px] hover:border-gold/50 hover:shadow-[0_20px_40px_-22px_rgba(12,35,64,0.35)] hover:before:scale-y-100 max-md:p-[18px]"
+                  className="group flex h-full min-h-[170px] flex-col gap-[10px] rounded-[18px] border border-line bg-white p-[24px] transition-[background-color,border-color,box-shadow,transform] duration-500 ease-[var(--spring)] hover:-translate-y-[3px] hover:border-brand hover:bg-brand hover:shadow-[0_24px_44px_-26px_rgba(12,35,64,0.6)] max-md:min-h-0 max-md:p-[20px]"
                 >
-                  <span className="flex flex-col gap-[6px]">
-                    {l.tag && <span className="text-[11.5px] leading-[15px] font-extrabold tracking-[0.8px] text-accent uppercase">{l.tag}</span>}
-                    <span className="font-serif text-[17px] leading-[24px] font-bold text-brand transition-colors group-hover:text-royal">{l.label}</span>
-                    {l.text && <span className="t-body !text-[14px] !leading-[22px]">{l.text}</span>}
-                  </span>
-                  <span className="relative flex size-[38px] shrink-0 items-center justify-center rounded-full bg-cream text-royal transition-all duration-500 ease-[var(--spring)] group-hover:bg-gold group-hover:text-brand">
-                    <ArrowRight className="size-[14px] transition-transform duration-500 group-hover:-rotate-45" />
+                  {l.tag && <span className="text-[12px] leading-[15px] font-extrabold tracking-[1px] text-accent uppercase transition-colors group-hover:text-gold-light">{l.tag}</span>}
+                  <span className="line-clamp-2 font-serif text-[18px] leading-[26px] font-bold text-brand transition-colors group-hover:text-white">{l.label}</span>
+                  {l.text && <span className="line-clamp-2 text-[14px] leading-[22px] text-gray transition-colors group-hover:text-slate-300">{l.text}</span>}
+                  <span className="mt-auto flex justify-end pt-[8px]">
+                    <span className="flex size-[36px] items-center justify-center rounded-[10px] bg-cream text-royal transition-colors duration-300 group-hover:bg-gold group-hover:text-brand">
+                      <ArrowRight className="size-[14px] transition-transform duration-300 group-hover:translate-x-[2px]" />
+                    </span>
                   </span>
                 </Link>
               </Reveal>
@@ -1067,7 +1164,7 @@ function ProgramView({ s }: { s: Extract<Section, { type: "program" }> }) {
                     <ArrowRight className="size-[12px] -rotate-45" />
                   </a>
                   <a
-                    href={`/api/pdf?u=${encodeURIComponent(s.fee.url)}`}
+                    href={`/api/file?u=${encodeURIComponent(s.fee.url)}`}
                     download
                     className="flex h-[36px] items-center gap-[6px] rounded-[10px] bg-gold px-[12px] text-[13px] font-semibold text-brand transition-colors hover:bg-gold-light max-sm:flex-1 max-sm:justify-center"
                   >

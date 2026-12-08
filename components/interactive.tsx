@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useId, useMemo, useRef, useState, type CSSProperties } from "react";
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "motion/react";
 import type { Doc, FacultyMember } from "@/lib/content";
 import { ArrowRight, Chevron, Cross, Plus } from "./icons";
 import { ArrowButton, Img, Square, cx } from "./ui";
@@ -771,5 +771,66 @@ export function PillarSteps({ group, title, items, dark }: { group: string; titl
         </div>
       </div>
     </div>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* Steps: a track that fills as the section scrolls past; each stage card turns on as the fill reaches it.
+   Up to five stages sit in a row on laptop+ (track on top); otherwise, and on phones, they stack beside a rail. */
+/* ------------------------------------------------------------------ */
+type Step = { title: string; text?: string; tag?: string; meta?: string[] };
+export function StepsTrack({ steps }: { steps: Step[] }) {
+  const ref = useRef<HTMLOListElement>(null);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start 80%", "end 60%"] });
+  const [active, setActive] = useState(-1);
+  useMotionValueEvent(scrollYProgress, "change", (v) => setActive(v <= 0.02 ? -1 : Math.min(steps.length - 1, Math.floor(v * steps.length))));
+  const row = steps.length <= 5;
+  return (
+    <ol ref={ref} className={cx("relative flex flex-col gap-[16px]", row && "lg:grid lg:gap-[20px]")} style={row ? { gridTemplateColumns: `repeat(${steps.length}, minmax(0, 1fr))` } : undefined}>
+      {/* rail (stacked) */}
+      <span className={cx("absolute top-[30px] bottom-[30px] left-[7px] w-[2px] bg-line", row && "lg:hidden")} aria-hidden>
+        <motion.span className="absolute inset-0 origin-top bg-gold" style={{ scaleY: scrollYProgress }} />
+      </span>
+      {/* track (row) */}
+      {row && (
+        <span className="absolute top-[7px] right-0 left-0 hidden h-[2px] bg-line lg:block" aria-hidden>
+          <motion.span className="absolute inset-0 origin-left bg-gold" style={{ scaleX: scrollYProgress }} />
+        </span>
+      )}
+      {steps.map((st, i) => {
+        const on = i <= active;
+        return (
+          <li key={i} className={cx("relative pl-[36px]", row && "lg:pt-[40px] lg:pl-0")}>
+            <span
+              className={cx(
+                "absolute top-[24px] left-0 size-[16px] rounded-[5px] border-2 transition-colors duration-500",
+                row && "lg:top-0",
+                on ? "border-gold bg-gold" : "border-line bg-white",
+              )}
+              aria-hidden
+            />
+            <div
+              className={cx(
+                "flex h-full flex-col gap-[10px] rounded-[18px] border p-[24px] transition-[background-color,border-color,box-shadow] duration-500 max-md:p-[20px]",
+                on ? "border-brand bg-brand text-white shadow-[0_24px_48px_-28px_rgba(12,35,64,0.6)]" : "border-line bg-white text-brand",
+              )}
+            >
+              {st.tag && <p className={cx("text-[12px] leading-[15px] font-extrabold tracking-[1px] uppercase transition-colors duration-500", on ? "text-gold-light" : "text-accent")}>{st.tag}</p>}
+              <h3 className="font-serif text-[20px] leading-[28px] font-bold max-md:text-[18px] max-md:leading-[26px]">{st.title}</h3>
+              {st.text && <p className={cx("text-[15px] leading-[24px] transition-colors duration-500", on ? "text-slate-300" : "text-gray")}>{st.text}</p>}
+              {st.meta && st.meta.length > 0 && (
+                <ul className="flex flex-wrap gap-[8px] pt-[4px]">
+                  {st.meta.map((m) => (
+                    <li key={m} className={cx("rounded-[6px] px-[10px] py-[6px] text-[13px] leading-[14px] font-medium", on ? "bg-white/10 text-white" : "bg-cream text-brand")}>
+                      {m}
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
+          </li>
+        );
+      })}
+    </ol>
   );
 }

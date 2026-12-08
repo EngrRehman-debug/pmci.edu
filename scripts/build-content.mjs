@@ -1291,12 +1291,11 @@ page({
     { label: T("admissions", "Fee Structure (PDF)"), href: feeDoc.url },
   ],
   sections: [
-    { type: "intro", label: advisory.label, text: [advisory.text] },
-    { type: "steps", label: roadmap.label, title: roadmap.title, text: roadmap.text, steps: stages },
-    { type: "list", title: reqTitle, text: T("admissions", "Applicants must submit"), items: requiredDocs, columns: 2 },
-    { type: "table", title: programLabels.eligibility, text: programLabels.mdcatNote, columns: ["Program", programLabels.eligibility, programLabels.seats.replace(/:$/, "")], rows: programs.map((p) => [p.title, p.eligibility, p.seats]) },
-    qa(T("home", "Frequently Asked Questions"), faqRaw, { label: T("home", "Admissions & Policies") }),
-    { type: "links", title: admissionsHero.title, links: childLinks("admissions") },
+    { type: "intro", label: advisory.label, text: [advisory.text], lead: true },
+    { type: "steps", id: "process", label: roadmap.label, title: roadmap.title, text: roadmap.text, steps: stages },
+    { type: "list", id: "documents", title: reqTitle, text: T("admissions", "Applicants must submit"), items: requiredDocs, columns: 2, variant: "checklist" },
+    { type: "table", variant: "rows", id: "eligibility", more: { label: programLabels.calculate, href: "/admissions/merit-calculator" }, title: programLabels.eligibility, text: programLabels.mdcatNote, columns: ["Program", programLabels.eligibility, programLabels.seats.replace(/:$/, "")], rows: programs.map((p) => [p.title, p.eligibility, p.seats]) },
+    qa(T("home", "Frequently Asked Questions"), faqRaw, { id: "faqs", label: T("home", "Admissions & Policies") }),
   ],
 });
 page({
@@ -2155,6 +2154,14 @@ const REMAP = [
   ["about/mission", "about/mission-vision"],
   ["about/vision", "about/mission-vision"],
   ["programs/bs-public-health", "programs/bsph"],
+  ["admissions/advisory", "admissions"],
+  ["admissions/process", "admissions#process"],
+  ["admissions/required-documents", "admissions#documents"],
+  ["admissions/eligibility", "admissions#eligibility"],
+  ["admissions/fee-structure", "admissions"],
+  ["admissions/prospectus", "admissions"],
+  ["admissions/scholarships", "admissions#faqs"],
+  ["admissions/faqs", "admissions#faqs"],
   // Allied Health has four degrees and no page of its own: its links go to the program list
   ["programs/allied-health-sciences", "programs"],
 ];
@@ -2176,6 +2183,13 @@ const remapAll = (v, key) => {
 const courseLinks = courses.map((c) => ({ label: c.title.replace(/\s*\(.*\)$/, ""), href: c.href }));
 site.nav.links.find((l) => l.label === "Programs").children = [{ label: "All Programs", href: "/programs" }, ...courseLinks];
 site.footer.menus[0].links = courseLinks;
+// Admissions FAQs get the program pages' helpline card
+pages.find((p) => p.path === "admissions").sections.find((s) => s.type === "accordion").help = {
+  title: site.footer.contactTitle,
+  phones: site.contact.phones.filter((p) => p.label === "Inquiry" || p.label === "Admissions"),
+  email: site.contact.emails.find((e) => e.label === "Admissions"),
+  apply: APPLY,
+};
 {
   // ?program=<course> on the inquiry page picks that course's program in "1st Preference Program"
   const f = site.forms.inquiry.fields.find((x) => x.name === "program-1");
@@ -2192,6 +2206,21 @@ site.footer.menus[0].links = courseLinks;
 // "To be confirmed with PMCI" placeholders mark what the live site does not publish; they stay listed in this
 // script for the record but are not shown on the site.
 for (const p of pages) p.sections = p.sections.filter((s) => !s.placeholder);
+// /admissions now carries the advisory, process, documents, eligibility, fee & prospectus downloads and FAQs itself;
+// their own pages are dropped (REMAP points old links at the matching section). Merit calculator and inquiry stay.
+for (const gone of ["advisory", "process", "eligibility", "required-documents", "fee-structure", "scholarships", "prospectus", "faqs"]) {
+  const i = pages.findIndex((p) => p.path === `admissions/${gone}`);
+  if (i < 0) throw new Error(`admissions/${gone}`);
+  pages.splice(i, 1);
+}
+site.nav.links.find((l) => l.label === "Admissions").children = [
+  { label: "Process", href: "/admissions#process" },
+  { label: "Required Documents", href: "/admissions#documents" },
+  { label: "Eligibility", href: "/admissions#eligibility" },
+  { label: "Merit Calculator", href: "/admissions/merit-calculator" },
+  { label: "FAQs", href: "/admissions#faqs" },
+  { label: "Admission Inquiry", href: "/admissions/inquiry" },
+];
 
 const out = remapAll({
   site,
