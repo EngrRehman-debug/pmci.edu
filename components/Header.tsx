@@ -226,8 +226,9 @@ export default function Header({ site, searchIndex }: { site: Site; searchIndex:
 
             {/* Contact card */}
             <aside className="flex flex-col gap-[18px] bg-brand p-[28px] text-[14px] leading-[20px] text-slate-300 max-md:p-[20px]">
-              <p className="text-[12px] font-extrabold tracking-[1px] text-gold-light uppercase">Quick Links</p>
-              <div className="grid grid-cols-2 gap-[8px]">
+              {/* Phones keep only the Admissions button here */}
+              <p className="text-[12px] font-extrabold tracking-[1px] text-gold-light uppercase max-md:hidden">Quick Links</p>
+              <div className="grid grid-cols-2 gap-[8px] max-md:hidden">
                 {quick.map((u) => (
                   <Link
                     key={u.href}
@@ -242,8 +243,8 @@ export default function Header({ site, searchIndex }: { site: Site; searchIndex:
                   </Link>
                 ))}
               </div>
-              <div className="h-px bg-white/10" />
-              <ul className="flex flex-col gap-[10px]">
+              <div className="h-px bg-white/10 max-md:hidden" />
+              <ul className="flex flex-col gap-[10px] max-md:hidden">
                 {c.phones.slice(0, 3).map((p) => (
                   <li key={p.value}>
                     <a href={tel(p.value)} className="flex items-center gap-[10px] hover:text-gold-light">
@@ -263,13 +264,13 @@ export default function Header({ site, searchIndex }: { site: Site; searchIndex:
                   {c.address}
                 </li>
               </ul>
-              <div className="mt-auto flex flex-col gap-[10px] pt-[6px]">
+              <div className="mt-auto flex flex-col gap-[10px] pt-[6px] max-md:pt-0">
                 <ArrowButton href={site.nav.cta.href} label={site.nav.cta.label} variant="accent" full />
                 <a
                   href={c.lms}
                   target="_blank"
                   rel="noopener"
-                  className="flex h-[50px] items-center justify-center gap-[8px] rounded-[12px] border border-white/25 text-[13px] font-bold tracking-[0.3px] text-white uppercase transition-colors hover:border-gold hover:text-gold-light"
+                  className="flex h-[50px] items-center justify-center gap-[8px] rounded-[12px] border border-white/25 max-md:hidden text-[13px] font-bold tracking-[0.3px] text-white uppercase transition-colors hover:border-gold hover:text-gold-light"
                 >
                   Portal Login
                   <ArrowRight className="size-[13px] -rotate-45" />
