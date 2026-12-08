@@ -6348,16 +6348,6 @@
             ]
           },
           {
-            "type": "cta",
-            "title": "Register Admission Inquiry",
-            "buttons": [
-              {
-                "label": "Register Admission Inquiry",
-                "href": "/admissions/inquiry"
-              }
-            ]
-          },
-          {
             "type": "links",
             "links": [
               {
@@ -6380,7 +6370,11 @@
                 "label": "Admission Inquiry",
                 "href": "/admissions/inquiry"
               }
-            ]
+            ],
+            "more": {
+              "label": "Register Admission Inquiry",
+              "href": "/admissions/inquiry"
+            }
           }
         ]
       },
@@ -6527,7 +6521,11 @@
                 "label": "Admission Inquiry",
                 "href": "/admissions/inquiry"
               }
-            ]
+            ],
+            "more": {
+              "label": "Register Admission Inquiry",
+              "href": "/admissions/inquiry"
+            }
           }
         ]
       },
@@ -6568,7 +6566,11 @@
                 "label": "Admission Inquiry",
                 "href": "/admissions/inquiry"
               }
-            ]
+            ],
+            "more": {
+              "label": "Register Admission Inquiry",
+              "href": "/admissions/inquiry"
+            }
           }
         ]
       },
@@ -6659,7 +6661,11 @@
                 "label": "Admission Inquiry",
                 "href": "/admissions/inquiry"
               }
-            ]
+            ],
+            "more": {
+              "label": "Register Admission Inquiry",
+              "href": "/admissions/inquiry"
+            }
           }
         ]
       },
@@ -6755,7 +6761,11 @@
                 "label": "Admission Inquiry",
                 "href": "/admissions/inquiry"
               }
-            ]
+            ],
+            "more": {
+              "label": "Register Admission Inquiry",
+              "href": "/admissions/inquiry"
+            }
           }
         ]
       },

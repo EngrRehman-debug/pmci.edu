@@ -1004,8 +1004,9 @@ async function SectionView({ s }: { s: Section }) {
                   </div>
                 </div>
                 <p className="relative max-w-[560px] text-[16px] leading-[27px] text-slate-300">{site.about}</p>
-                <div className="relative pt-[4px]">
+                <div className="relative flex flex-wrap gap-[12px] pt-[4px]">
                   <ArrowButton href={site.nav.cta.href} label={site.nav.cta.label} variant="accent" />
+                  {s.more && <ArrowButton href={s.more.href} label={s.more.label} variant="light" />}
                 </div>
               </Reveal>
               <nav aria-label="Read more" className="w-full">

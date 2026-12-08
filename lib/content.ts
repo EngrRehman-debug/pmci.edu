@@ -47,7 +47,7 @@ export type Section = Head &
     | { type: "stats"; items: { value: string; label: string }[] }
     | { type: "gallery"; images: (Image & { category?: string })[]; filters?: string[] }
     | { type: "people"; slugs: string[] }
-    | { type: "links"; links: { label: string; href: string; tag?: string; text?: string }[] }
+    | { type: "links"; links: { label: string; href: string; tag?: string; text?: string }[]; more?: Link }
     | { type: "cta"; buttons: Link[] }
     | { type: "banner"; image: Image }
     | {

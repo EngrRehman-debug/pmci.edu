@@ -713,7 +713,6 @@ page({
       more: { label: "Required Documents", href: "/admissions/required-documents" },
     },
     { type: "steps", steps: stages },
-    { type: "cta", title: S("Register Admission Inquiry"), buttons: [{ label: S("Register Admission Inquiry"), href: "/admissions/inquiry" }] },
   ],
 });
 page({
@@ -2258,7 +2257,11 @@ site.nav.links.find((l) => l.label === "Admissions").children = [
 {
   const admMenu = site.nav.links.find((l) => l.label === "Admissions").children;
   for (const path of ["admissions/process", "admissions/required-documents", "admissions/eligibility", "admissions/merit-calculator", "admissions/faqs"])
-    pages.find((p) => p.path === path).sections.push({ type: "links", links: admMenu.filter((t) => t.href !== "/" + path).map((t) => ({ label: t.label, href: t.href })) });
+    pages.find((p) => p.path === path).sections.push({
+      type: "links",
+      links: admMenu.filter((t) => t.href !== "/" + path).map((t) => ({ label: t.label, href: t.href })),
+      more: { label: S("Register Admission Inquiry"), href: "/admissions/inquiry" },
+    });
 }
 
 const out = remapAll({
