@@ -609,10 +609,15 @@ async function SectionView({ s }: { s: Section }) {
               <Reveal
                 key={i}
                 delay={i * 0.12}
-                className="group relative flex min-h-[210px] flex-col-reverse justify-between overflow-hidden rounded-[22px] border border-line bg-white p-[30px] shadow-[0_18px_40px_-30px_rgba(12,35,64,0.45)] transition-[translate,box-shadow,border-color] duration-500 ease-[var(--spring)] hover:-translate-y-[4px] hover:border-gold/50 hover:shadow-[0_24px_48px_-28px_rgba(12,35,64,0.5)] max-md:min-h-[170px] max-md:p-[24px]"
+                className={cx(
+                  "group relative flex min-h-[210px] flex-col-reverse justify-between",
+                  // Desktop: every other card flips (label on top, number below); phones always number first
+                  "overflow-hidden rounded-[22px] border border-line bg-white p-[30px] shadow-[0_18px_40px_-30px_rgba(12,35,64,0.45)] transition-[translate,box-shadow,border-color] duration-500 ease-[var(--spring)] hover:-translate-y-[4px] hover:border-gold/50 hover:shadow-[0_24px_48px_-28px_rgba(12,35,64,0.5)] max-md:min-h-[170px] max-md:p-[24px]",
+                  i % 2 === 1 && "md:flex-col",
+                )}
               >
-                <dt className="text-[13px] leading-[18px] font-bold tracking-[0.8px] text-gray uppercase">{it.label}</dt>
-                <dd className="ffs-normal pt-[6px] font-serif text-[56px] leading-[60px] font-black text-brand max-md:text-[42px] max-md:leading-[48px]">
+                <dt className="text-[16px] leading-[22px] font-bold tracking-[0.8px] text-gray uppercase max-md:text-[14.5px] max-md:leading-[20px]">{it.label}</dt>
+                <dd className="ffs-normal font-serif text-[56px] leading-[60px] font-black text-brand max-md:text-[42px] max-md:leading-[48px]">
                   <StatValue v={it.value} delay={i * 0.12} />
                 </dd>
               </Reveal>
@@ -645,6 +650,32 @@ async function SectionView({ s }: { s: Section }) {
       );
     }
     case "links":
+      // Plain "go next" links (no heading, no descriptions): a compact stacked list on the right
+      if (!s.title && !s.label && s.links.length <= 4 && s.links.every((l) => !l.text && !l.tag))
+        return (
+          <Shell>
+            <div className="flex justify-end">
+              <nav aria-label="Read more" className="w-[460px] max-w-full">
+                <p className="mb-[12px] text-[12px] font-extrabold tracking-[1.2px] text-gray uppercase">Read more about</p>
+                <ul className="flex flex-col gap-[10px]">
+                  {s.links.map((l, i) => (
+                    <Reveal as="li" key={l.href + i} delay={i * 0.1} x={24} y={0}>
+                      <Link
+                        href={l.href}
+                        className="group flex items-center justify-between gap-[16px] rounded-[14px] border border-line bg-white py-[14px] pr-[14px] pl-[20px] transition-[border-color,box-shadow,background-color] duration-300 hover:border-brand hover:bg-brand hover:shadow-[0_16px_32px_-20px_rgba(12,35,64,0.5)]"
+                      >
+                        <span className="font-serif text-[17px] leading-[24px] font-bold text-brand transition-colors group-hover:text-white">{l.label}</span>
+                        <span className="flex size-[34px] shrink-0 items-center justify-center rounded-[10px] bg-cream text-royal transition-colors group-hover:bg-gold group-hover:text-brand">
+                          <ArrowRight className="size-[14px] transition-transform duration-300 group-hover:translate-x-[2px]" />
+                        </span>
+                      </Link>
+                    </Reveal>
+                  ))}
+                </ul>
+              </nav>
+            </div>
+          </Shell>
+        );
       return (
         <Shell>
           <Head s={s} />
