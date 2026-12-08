@@ -320,7 +320,7 @@ page({
   person: { name: principal.name, jobTitle: principal.role, image: M.principal },
   sections: [
     { type: "quote", quote: principalMessage, name: principal.name, role: principal.role, meta: principal.org, image: principal.image },
-    cards(T("principal", "Principal’s Key Focus Areas"), pillars("principal", ["Qualified Faculty", "Interactive Teaching", "Professional Excellence"]), { variant: "stagger" }),
+    cards(T("principal", "Principal’s Key Focus Areas"), pillars("principal", ["Qualified Faculty", "Interactive Teaching", "Professional Excellence"]), { variant: "text" }),
   ],
 });
 const chairman = {
@@ -1867,7 +1867,7 @@ const PH = (text, title) => ({ type: "callout", placeholder: true, title, text }
           image: galleryImg(photos[half].statement),
           pillars: { title: pillarCards.title, cards: pillarCards.cards.map((c, i) => ({ ...c, image: galleryImg(photos[half].pillars[i]) })) },
         },
-        { ...values, variant: "columns" },
+        { ...values, variant: "text" },
       ];
     }),
   });
@@ -1883,7 +1883,7 @@ const PH = (text, title) => ({ type: "callout", placeholder: true, title, text }
     images: [a.story.image, a.unique.image],
     sections: [
       { type: "intro", label: a.story.label, title: a.story.title, text: a.story.text },
-      cards(a.unique.title, a.unique.items, { label: a.unique.label, columns: 3, variant: "stagger" }),
+      cards(a.unique.title, a.unique.items, { label: a.unique.label, columns: 3, variant: "text" }),
       { type: "stats", items: a.leadership.stats.map((s) => ({ value: `${s.value}${s.suffix}`, label: s.label })) },
       { type: "links", links: pagesOut.about.tabs.slice(1).map((t) => ({ label: t.label, href: t.href })) },
     ],

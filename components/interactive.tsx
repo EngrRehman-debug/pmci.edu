@@ -739,7 +739,7 @@ export function PillarSteps({ group, title, items, dark }: { group: string; titl
                       transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
                       className="overflow-hidden"
                     >
-                      <div className="flex min-h-[170px] flex-col justify-end pb-[30px] max-md:min-h-[120px] max-md:pb-[22px]">
+                      <div className="flex min-h-[195px] flex-col justify-end pb-[30px] max-md:min-h-[135px] max-md:pb-[22px]">
                         <p className={cx("t-body max-w-[560px] !text-[17px] !leading-[28px] max-md:!text-[16px] max-md:!leading-[26px]", dark && "!text-white/75")}>{c.text}</p>
                       </div>
                     </motion.div>

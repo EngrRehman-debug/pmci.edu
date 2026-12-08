@@ -75,3 +75,17 @@ export function Meta({ author, date, className }: { author: string; date: string
     </div>
   );
 }
+
+/**
+ * Title + text card used on every content page (the home page keeps its own stepped set): white, tall,
+ * title on top and text settled at the bottom. It fills its grid cell, so a row of them lines up at the
+ * top and the bottom.
+ */
+export function TextCard({ title, text }: { title: string; text?: string }) {
+  return (
+    <div className="hairline card-shadow flex h-full min-h-[300px] flex-col justify-between gap-[48px] rounded-[18px] bg-white p-[30px] max-lg:min-h-0 max-md:gap-[32px] max-md:p-[20px]">
+      <h3 className="t-h4 max-w-[300px] text-brand max-lg:max-w-none">{title}</h3>
+      {text && <p className="t-body">{text}</p>}
+    </div>
+  );
+}

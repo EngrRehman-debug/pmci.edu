@@ -2854,7 +2854,7 @@
                 "text": "Developing efficient, professional, disciplined, dedicated, ethical, and punctual healthcare leaders."
               }
             ],
-            "variant": "stagger"
+            "variant": "text"
           }
         ]
       },
@@ -12751,7 +12751,7 @@
               }
             ],
             "tone": "cream",
-            "variant": "columns"
+            "variant": "text"
           },
           {
             "type": "quote",
@@ -12815,7 +12815,7 @@
               }
             ],
             "tone": "cream",
-            "variant": "columns"
+            "variant": "text"
           }
         ]
       },
@@ -12865,7 +12865,7 @@
             ],
             "label": "Why Choose Us",
             "columns": 3,
-            "variant": "stagger"
+            "variant": "text"
           },
           {
             "type": "stats",

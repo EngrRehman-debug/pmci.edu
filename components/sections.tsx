@@ -3,7 +3,7 @@ import { Fragment, type ReactNode } from "react";
 import { getCollection, getSite, pageTitle, type Card, type ContentPage, type Image, type Link as LinkT, type Section } from "@/lib/content";
 import { Counter, ParallaxReveal, PhotoSwap, Reveal, ScrollText, ZoomIn } from "./motion";
 import { ArrowButton, Img, SectionLabel, Square, cx } from "./ui";
-import { TeamCard } from "./cards";
+import { TeamCard, TextCard } from "./cards";
 import { DocList, FaqList, Gallery, MeritCalculator, PillarSteps, SiteForm } from "./interactive";
 import { ArrowRight, Chevron } from "./icons";
 
@@ -231,13 +231,7 @@ function InfoCard({ c, media, small, index, wide }: { c: Card; media?: boolean; 
   const chips = c.items && c.items.length > 0 && c.items.every((it) => it.length <= 42);
   // Title + text only: a tall card with the title on top and the text settled at the bottom
   const plain = !hasImg && !c.tag && !c.items?.length && !c.links?.length && !c.href && !c.footer;
-  if (plain)
-    return (
-      <div className="card-shadow flex h-full min-h-[280px] flex-col justify-between gap-[48px] rounded-[20px] border border-line bg-white p-[32px] max-xl:min-h-[240px] max-xl:p-[26px] max-md:min-h-0 max-md:gap-[32px] max-md:p-[22px]">
-        <h3 className="font-serif text-[22px] leading-[30px] font-bold text-brand max-md:text-[19px] max-md:leading-[26px]">{c.title}</h3>
-        {c.text && <p className="t-body !text-[15.5px] !leading-[26px]">{c.text}</p>}
-      </div>
-    );
+  if (plain) return <TextCard title={c.title} text={c.text} />;
   const body = (
     <>
       {hasImg && (
@@ -447,35 +441,15 @@ async function SectionView({ s }: { s: Section }) {
       );
     }
     case "cards":
-      if (s.variant === "stagger")
-        // Same as the home "about" cards: stepped down, each one rising in after the previous
-        return (
-          <Shell tone={s.tone}>
-            <Head s={s} />
-            <div className="relative grid grid-cols-3 items-start gap-[20px] max-xl:grid-cols-2 max-md:grid-cols-1 max-md:gap-[16px]">
-              {s.cards.map((c, i) => (
-                <Reveal key={i} y={70} threshold={0.35} transition={{ duration: 0.9, delay: 0.15 + i * 0.4, ease: [0.22, 1, 0.36, 1] }} style={{ paddingTop: i * 30 }} className="max-xl:!pt-0">
-                  <div className="hairline card-shadow flex h-[343px] flex-col justify-between rounded-[18px] bg-white p-[30px] max-xl:h-auto max-xl:gap-[60px] max-xl:p-[20px]">
-                    <h3 className="t-h4 w-[260px] text-brand capitalize max-xl:w-auto">{c.title}</h3>
-                    {c.text && <p className="t-body">{c.text}</p>}
-                  </div>
-                </Reveal>
-              ))}
-            </div>
-          </Shell>
-        );
-      if (s.variant === "columns")
-        // The stagger cards (title on top, text at the bottom, space between) but level in one straight row
+      if (s.variant === "text")
+        // Title + text cards in one level row (top and bottom aligned), each rising in after the previous
         return (
           <Shell tone={s.tone}>
             <Head s={s} />
             <div className="grid grid-cols-3 gap-[20px] max-lg:grid-cols-1 max-md:gap-[16px]">
               {s.cards.map((c, i) => (
-                <Reveal key={i} y={60} threshold={0.3} transition={{ duration: 0.9, delay: 0.1 + i * 0.25, ease: [0.22, 1, 0.36, 1] }}>
-                  <div className="hairline card-shadow flex h-[300px] flex-col justify-between rounded-[18px] bg-white p-[30px] max-lg:h-auto max-lg:gap-[48px] max-md:p-[20px]">
-                    <h3 className="t-h4 max-w-[260px] text-brand max-lg:max-w-none">{c.title}</h3>
-                    {c.text && <p className="t-body">{c.text}</p>}
-                  </div>
+                <Reveal key={i} y={60} threshold={0.3} transition={{ duration: 0.9, delay: 0.1 + i * 0.25, ease: [0.22, 1, 0.36, 1] }} className="h-full">
+                  <TextCard title={c.title} text={c.text} />
                 </Reveal>
               ))}
             </div>
