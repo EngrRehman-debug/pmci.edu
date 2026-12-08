@@ -50,12 +50,9 @@ export function FacilityCard({ f }: { f: { title: string; badge?: string; image:
 export function NewsCard({ p, tall }: { p: NewsItem; tall?: boolean }) {
   return (
     <Link href={`/news/${p.slug}`} className="group flex flex-col gap-[30px] max-xl:gap-[20px]">
-      <div className={cx("relative w-full overflow-hidden rounded-[18px] max-md:h-[250px]", tall ? "h-[400px] max-xl:h-[329px]" : "h-[300px] max-xl:h-[329px]")}>
+      <div className={cx("relative w-full overflow-hidden rounded-[18px] border border-line bg-cream max-md:h-[250px]", tall ? "h-[400px] max-xl:h-[329px]" : "h-[300px] max-xl:h-[329px]")}>
         <Img src={p.image} alt={p.title} sizes="(max-width: 767px) 100vw, 420px" className="card-zoom absolute inset-0 h-full w-full object-cover" />
-        <span
-          className="hairline absolute top-[16px] right-[16px] rounded-[6px] bg-brand/[0.01] px-[12px] py-[8px] text-[14px] leading-[14px] text-white capitalize backdrop-blur-[20px]"
-          style={{ ["--hl" as string]: "rgba(255,255,255,0.16)" }}
-        >
+        <span className="absolute top-[16px] left-[16px] rounded-[8px] bg-white px-[12px] py-[8px] text-[13px] leading-[13px] font-semibold text-brand capitalize shadow-[0_2px_10px_rgba(0,0,0,0.12)]">
           {p.category}
         </span>
       </div>
