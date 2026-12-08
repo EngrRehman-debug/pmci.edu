@@ -26,7 +26,8 @@ export function TeamCard({ m }: { m: FacultyMember }) {
 }
 
 /** Facility card (clone "Event" card; the corner badge carries the facility tag). */
-export function FacilityCard({ f }: { f: { title: string; badge?: string; text?: string; image: string; href: string; meta?: string } }) {
+/** Facility card (home): photo with its badge, then the title on at most two lines. */
+export function FacilityCard({ f }: { f: { title: string; badge?: string; image: string; href: string; meta?: string } }) {
   return (
     <Link href={f.href} className="group flex flex-col gap-[30px] max-xl:gap-[20px]">
       <div className="relative aspect-square w-full overflow-hidden rounded-[18px]">
@@ -39,8 +40,7 @@ export function FacilityCard({ f }: { f: { title: string; badge?: string; text?:
       </div>
       <div className="flex flex-col gap-[14px]">
         {f.meta && <p className="text-[14px] leading-[14px] text-brand uppercase opacity-70">{f.meta}</p>}
-        <h3 className="t-spring6 t-h5 text-brand transition-colors group-hover:text-accent">{f.title}</h3>
-        {f.text && <p className="t-body">{f.text}</p>}
+        <h3 className="t-spring6 t-h5 line-clamp-2 text-brand transition-colors group-hover:text-accent">{f.title}</h3>
       </div>
     </Link>
   );
