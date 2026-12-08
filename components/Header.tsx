@@ -141,7 +141,7 @@ export default function Header({ site, searchIndex }: { site: Site; searchIndex:
               </span>
             </Link>
 
-            <div className="flex shrink-0 items-center gap-[8px]">
+            <div className="flex min-w-0 flex-1 items-center justify-end gap-[8px]">
               <NavSearch index={searchIndex} glass={glass} popular={popular} />
               <Link
                 href={site.nav.cta.href}

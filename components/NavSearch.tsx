@@ -68,6 +68,7 @@ export default function NavSearch({ index, glass, popular }: { index: SearchEntr
   const [q, setQ] = useState("");
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(0);
+  const [wide, setWide] = useState(false);
   const box = useRef<HTMLDivElement>(null);
   const input = useRef<HTMLInputElement>(null);
   const results = useMemo(() => rankSearch(index, q), [index, q]);
@@ -79,6 +80,14 @@ export default function NavSearch({ index, glass, popular }: { index: SearchEntr
   }, [pathname]);
 
   useEffect(() => setActive(0), [q]);
+
+  useEffect(() => {
+    const mq = window.matchMedia("(min-width: 1024px)");
+    const on = () => setWide(mq.matches);
+    on();
+    mq.addEventListener("change", on);
+    return () => mq.removeEventListener("change", on);
+  }, []);
 
   useEffect(() => {
     const down = (e: MouseEvent) => {
@@ -132,54 +141,76 @@ export default function NavSearch({ index, glass, popular }: { index: SearchEntr
     });
   };
 
+  const field = (
+    <input
+      ref={input}
+      type="search"
+      value={q}
+      onChange={(e) => setQ(e.target.value)}
+      onKeyDown={onKey}
+      placeholder="Search programs, departments, faculty…"
+      autoComplete="off"
+      role="combobox"
+      aria-label="Search PMCI"
+      aria-expanded={open}
+      aria-controls={`${id}-list`}
+      aria-activedescendant={open && results[active] ? `${id}-${active}` : undefined}
+      className="min-w-0 flex-1 bg-transparent text-[15px] text-brand outline-none placeholder:text-gray/80 [&::-webkit-search-cancel-button]:hidden"
+    />
+  );
+  const clear = hasQuery ? (
+    <button type="button" onClick={() => (setQ(""), input.current?.focus())} className="shrink-0 cursor-pointer px-[6px] text-[12px] font-bold text-gray hover:text-brand" aria-label="Clear search">
+      ✕
+    </button>
+  ) : null;
+  const inline = wide && open;
+
   return (
-    <div ref={box}>
-      <button
-        type="button"
-        onClick={toggle}
-        aria-label={open ? "Close search" : "Search"}
-        aria-expanded={open}
+    <div ref={box} className={cx("flex min-w-0 flex-1 justify-end", wide && "relative")}>
+      {/* Laptop and up: the field opens inside the nav bar itself */}
+      <div
         className={cx(
-          "flex size-[42px] cursor-pointer items-center justify-center rounded-[10px] transition-colors",
-          open ? "bg-cream text-brand" : glass ? "text-white hover:bg-white/10" : "text-brand hover:bg-cream",
+          "flex h-[42px] min-w-0 items-center rounded-[10px] border transition-[background-color,border-color] duration-200",
+          inline ? "w-full max-w-[680px] border-line bg-white pl-[16px] shadow-[inset_0_1px_2px_rgba(12,35,64,0.06)]" : "border-transparent",
         )}
       >
-        <SearchIcon />
-      </button>
+        {inline && (
+          <>
+            {field}
+            {clear}
+          </>
+        )}
+        <button
+          type="button"
+          onClick={toggle}
+          aria-label={open ? "Close search" : "Search"}
+          aria-expanded={open}
+          className={cx(
+            "flex size-[40px] shrink-0 cursor-pointer items-center justify-center rounded-[9px] transition-colors",
+            open ? "text-brand" : glass ? "text-white hover:bg-white/10" : "text-brand hover:bg-cream",
+            open && !inline && "bg-cream",
+          )}
+        >
+          <SearchIcon />
+        </button>
+      </div>
 
       {/* Panel anchored to the nav bar (the nav is position: relative) */}
       <div
         className={cx(
-          "absolute top-full right-[10px] w-[600px] max-w-[calc(100%-20px)] pt-[10px] transition-[opacity,translate,visibility] duration-200 max-md:left-[10px] max-md:w-auto",
+          "absolute top-full pt-[10px] transition-[opacity,translate,visibility] duration-200",
+          wide ? "right-0 w-full max-w-[680px]" : "right-[10px] w-[600px] max-w-[calc(100%-20px)] max-md:left-[10px] max-md:w-auto",
           open ? "visible translate-y-0 opacity-100" : "invisible translate-y-[6px] opacity-0",
         )}
       >
         <div className="overflow-hidden rounded-[16px] border border-line bg-white text-ink shadow-[0_24px_48px_-18px_rgba(12,35,64,0.35)]">
-          <label className="flex h-[56px] items-center gap-[10px] border-b border-line px-[18px] text-brand">
-            <SearchIcon className="shrink-0 text-royal" />
-            <span className="sr-only">Search PMCI</span>
-            <input
-              ref={input}
-              type="search"
-              value={q}
-              onChange={(e) => setQ(e.target.value)}
-              onKeyDown={onKey}
-              placeholder="Search programs, departments, faculty…"
-              autoComplete="off"
-              role="combobox"
-              aria-expanded={open}
-              aria-controls={`${id}-list`}
-              aria-activedescendant={open && results[active] ? `${id}-${active}` : undefined}
-              className="min-w-0 flex-1 bg-transparent text-[15px] outline-none placeholder:text-gray/80 [&::-webkit-search-cancel-button]:hidden"
-            />
-            {hasQuery ? (
-              <button type="button" onClick={() => (setQ(""), input.current?.focus())} className="shrink-0 cursor-pointer text-[12px] font-bold text-gray hover:text-brand" aria-label="Clear search">
-                ✕
-              </button>
-            ) : (
-              <kbd className="shrink-0 rounded-[6px] border border-line px-[6px] text-[11px] leading-[18px] font-bold text-gray max-md:hidden">Esc</kbd>
-            )}
-          </label>
+          {!wide && (
+            <label className="flex h-[56px] items-center gap-[10px] border-b border-line px-[18px] text-brand">
+              <SearchIcon className="shrink-0 text-royal" />
+              {field}
+              {clear}
+            </label>
+          )}
           {!hasQuery ? (
             <div className="p-[16px]">
               <p className="mb-[10px] text-[11.5px] font-extrabold tracking-[1px] text-royal uppercase">Popular searches</p>
