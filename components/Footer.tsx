@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { Site } from "@/lib/content";
 import { Img } from "./ui";
-import { ArrowRight, Calendar, Mail, MapPin, Phone } from "./icons";
+import { ArrowRight, Mail, MapPin, Phone } from "./icons";
 
 const tel = (n: string) => `tel:+92${n.replace(/\D/g, "").replace(/^0/, "")}`;
 
@@ -30,7 +30,6 @@ export default function Footer({ site }: { site: Site }) {
   const columns = COLUMNS.map((col) => col.map(byLabel).filter((g): g is Group => !!g));
   // Any section not in the plan joins the shortest column
   for (const g of groups.filter((g) => !placed.has(g.label))) columns.sort((a, b) => a.length - b.length)[0].push(g);
-  const quick = site.nav.utility.filter((u) => !["Search", "LMS"].includes(u.label));
 
   return (
     <footer className="border-t-4 border-gold bg-deep text-[14px] leading-[22px] text-slate-300">
@@ -76,7 +75,7 @@ export default function Footer({ site }: { site: Site }) {
               <div key={i} className="flex flex-col gap-[34px]">
                 {col.map((g) => (
                   <div key={g.label} className="flex flex-col gap-[14px]">
-                    <Link href={g.href} className="w-fit border-l-2 border-gold pl-[10px] font-serif text-[15px] leading-[20px] font-bold text-white transition-colors hover:text-gold-light">
+                    <Link href={g.href} className="w-fit font-serif text-[15px] leading-[20px] font-bold text-white transition-colors hover:text-gold-light">
                       {g.label}
                     </Link>
                     <ul className="flex flex-col gap-[9px]">
@@ -97,41 +96,28 @@ export default function Footer({ site }: { site: Site }) {
         </div>
 
         {/* Helplines + hours */}
-        <div className="container-x grid grid-cols-[minmax(0,1fr)_auto] items-center gap-[28px] rounded-[18px] border border-white/10 bg-white/[0.03] p-[24px] max-lg:grid-cols-1 max-md:p-[18px]">
-          <ul className="grid grid-cols-5 gap-[12px] max-xl:grid-cols-3 max-md:grid-cols-2">
+        <div className="container-x flex items-start justify-between gap-[32px] border-t border-white/10 py-[28px] max-lg:flex-col max-lg:gap-[18px]">
+          <ul className="flex flex-wrap gap-x-[40px] gap-y-[14px] max-md:grid max-md:grid-cols-2 max-md:gap-x-[20px]">
             {c.phones.map((p) => (
               <li key={p.value}>
-                <a href={tel(p.value)} className="group flex flex-col gap-[3px] rounded-[12px] px-[12px] py-[8px] transition-colors hover:bg-white/[0.06]">
-                  <span className="flex items-center gap-[6px] text-[11.5px] font-bold tracking-[0.6px] text-slate-400 uppercase">
-                    <Phone className="size-[12px] text-gold" />
-                    {p.label}
+                <a href={tel(p.value)} className="group flex flex-col gap-[2px]">
+                  <span className="text-[11.5px] font-semibold tracking-[0.6px] text-slate-500 uppercase">{p.label}</span>
+                  <span className="flex items-center gap-[7px] text-[15px] font-semibold text-white transition-colors group-hover:text-gold-light">
+                    <Phone className="size-[13px] text-gold" />
+                    {p.value}
                   </span>
-                  <span className="text-[16px] font-bold text-white transition-colors group-hover:text-gold-light">{p.value}</span>
                 </a>
               </li>
             ))}
           </ul>
-          <div className="flex gap-[10px] border-l border-white/10 pl-[24px] max-lg:border-0 max-lg:border-t max-lg:pt-[18px] max-lg:pl-0">
-            <Calendar className="mt-[3px] size-[14px] shrink-0 text-gold" />
-            <ul className="flex flex-col gap-[2px] text-[13px] leading-[19px] text-slate-400">
-              {f.hours.map((h) => (
-                <li key={h} className="whitespace-nowrap">
-                  {h}
-                </li>
-              ))}
-            </ul>
-          </div>
+          <ul className="flex flex-col gap-[2px] text-[13px] leading-[19px] text-slate-400 lg:text-right">
+            {f.hours.map((h) => (
+              <li key={h} className="whitespace-nowrap">
+                {h}
+              </li>
+            ))}
+          </ul>
         </div>
-
-        {/* Quick links */}
-        <nav aria-label="Quick links" className="container-x flex flex-wrap items-center gap-x-[8px] gap-y-[10px] pt-[28px] pb-[22px]">
-          <span className="mr-[8px] text-[12px] font-extrabold tracking-[1px] text-gold-light uppercase">Quick Links</span>
-          {quick.map((l) => (
-            <Link key={l.href} href={l.href} className="rounded-full border border-white/12 px-[14px] py-[6px] text-[13px] font-semibold text-slate-200 transition-colors hover:border-gold hover:text-gold-light">
-              {l.label}
-            </Link>
-          ))}
-        </nav>
 
         {/* Copyright */}
         <div className="container-x flex items-center justify-between gap-[16px] border-t border-white/10 py-[20px] text-[12.5px] text-slate-400 max-md:flex-col max-md:items-start max-md:gap-[10px]">
