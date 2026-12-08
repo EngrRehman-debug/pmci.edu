@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { getCollection, getPage, getSite } from "@/lib/content";
+import Link from "next/link";
+import { ArrowRight } from "@/components/icons";
 import { ArrowButton, Img, SectionLabel, cx } from "@/components/ui";
 import { mediaInfo } from "@/lib/media";
 import { Counter, Marquee, Reveal, ScrollText, TextEffect, TWEEN_1S } from "@/components/motion";
@@ -272,34 +274,52 @@ export default async function Home() {
         </div>
       </section>
 
-      {/* ---------------- Chairman message (clone "Growth" block) ---------------- */}
+      {/* ---------------- Chairman message ---------------- */}
       <section className="relative overflow-hidden bg-white section-x sec-pt">
-        <div className="container-x relative flex justify-between max-xl:flex-col max-xl:gap-[40px] max-md:gap-[32px]">
-          <Reveal delay={0.2} x={-50} y={0} className="flex w-[450px] max-w-full flex-col gap-[60px] pt-[28px] pr-[20px] max-xl:w-full max-xl:gap-[32px] max-xl:p-0 max-md:gap-[20px]">
-            <div className="flex flex-col gap-[20px] max-md:gap-[16px]">
-              <SectionLabel>{chairman.label}</SectionLabel>
-              <h2 className="t-h2 text-brand">{chairman.title}</h2>
-            </div>
-            <div className="flex w-[400px] max-w-full flex-col gap-[40px] max-xl:w-full max-xl:gap-[24px]">
-              <blockquote className="t-body">&ldquo;{chairman.text}&rdquo;</blockquote>
-              <div>
-                <ArrowButton href={chairman.button.href} label={chairman.button.label} />
+        <div className="container-x grid grid-cols-[minmax(0,480px)_1fr] items-center gap-[72px] max-xl:gap-[48px] max-lg:grid-cols-1 max-lg:gap-[36px]">
+          {/* Portrait with name plate */}
+          <Reveal delay={0.1} className="relative max-lg:mx-auto max-lg:w-full max-lg:max-w-[520px]">
+            <span className="absolute -top-[18px] -left-[18px] h-[70%] w-[70%] rounded-[24px] border-2 border-gold/50 max-md:hidden" aria-hidden />
+            <div className="relative aspect-[4/5] overflow-hidden rounded-[22px] bg-cream shadow-[0_30px_60px_-28px_rgba(12,35,64,0.55)]">
+              <Img src={chairman.image.src} alt={chairman.image.alt} sizes="(max-width: 1024px) 100vw, 480px" className="absolute inset-0 h-full w-full object-cover object-top" />
+              <div className="absolute inset-x-0 bottom-0 h-[45%] bg-gradient-to-t from-deep/90 via-deep/40 to-transparent" aria-hidden />
+              <div className="absolute inset-x-[20px] bottom-[20px] flex flex-col gap-[4px] border-l-[3px] border-gold pl-[14px]">
+                <h3 className="font-serif text-[22px] leading-[28px] font-bold text-white max-md:text-[19px] max-md:leading-[25px]">{chairman.name}</h3>
+                <p className="text-[13.5px] leading-[19px] text-white/80">{chairman.role}</p>
               </div>
             </div>
           </Reveal>
-          <Reveal delay={0.4} className="relative h-[620px] w-[440px] shrink-0 overflow-hidden rounded-[18px] max-xl:order-last max-xl:h-[700px] max-xl:w-full max-md:h-[460px]">
-            <Img src={chairman.image.src} alt={chairman.image.alt} className="absolute inset-0 h-full w-full object-cover object-top" />
-          </Reveal>
-          <Reveal delay={0.6} x={50} y={0} className="flex w-[410px] max-w-full flex-col gap-[30px] pt-[120px] pl-[30px] max-xl:w-full max-xl:flex-row max-xl:gap-[20px] max-xl:p-0 max-md:flex-col">
-            <div className="hairline card-shadow flex flex-col gap-[10px] rounded-[18px] bg-white p-[30px] max-xl:flex-1 max-xl:p-[20px]">
-              <h3 className="t-h5 text-brand">{chairman.name}</h3>
-              <p className="text-[16px] leading-[27.2px] text-brand opacity-70">{chairman.role}</p>
-              <p className="text-[14px] leading-[20px] text-brand opacity-70">{chairman.org}</p>
+
+          {/* Message */}
+          <Reveal delay={0.25} className="flex flex-col gap-[28px] max-md:gap-[22px]">
+            <div className="flex flex-col gap-[16px]">
+              <SectionLabel>{chairman.label}</SectionLabel>
+              <h2 className="t-h2 text-brand">{chairman.title}</h2>
             </div>
-            <a href={chairman.principal.href} className="group hairline flex flex-col gap-[10px] rounded-[18px] bg-brand p-[30px] max-xl:flex-1 max-xl:p-[20px]" style={{ ["--hl" as string]: "transparent" }}>
-              <h3 className="t-h5 text-white transition-colors group-hover:text-accent">{chairman.principal.name}</h3>
-              <p className="text-[16px] leading-[27.2px] text-white opacity-70">{chairman.principal.role}</p>
-            </a>
+            <figure className="relative flex flex-col gap-[22px] rounded-[20px] bg-cream p-[36px] pt-[44px] max-md:p-[24px] max-md:pt-[36px]">
+              <span className="absolute -top-[22px] left-[30px] flex size-[48px] items-center justify-center rounded-[14px] bg-gold font-serif text-[40px] leading-none font-black text-brand max-md:left-[22px]" aria-hidden>
+                &ldquo;
+              </span>
+              <blockquote className="font-serif text-[21px] leading-[34px] text-brand max-md:text-[17px] max-md:leading-[28px]">{chairman.text}</blockquote>
+              <figcaption className="flex flex-col gap-[2px] border-t border-brand/10 pt-[18px]">
+                <span className="text-[15px] font-bold text-brand">{chairman.name}</span>
+                <span className="text-[13.5px] text-gray">{chairman.org}</span>
+              </figcaption>
+            </figure>
+            <div className="flex flex-wrap items-center gap-[14px]">
+              <ArrowButton href={chairman.button.href} label={chairman.button.label} variant="dark" />
+              <Link
+                href={chairman.principal.href}
+                className="group hairline flex min-h-[50px] max-w-full items-center gap-[12px] rounded-[12px] bg-white py-[5px] pr-[16px] pl-[5px] transition-colors hover:bg-cream"
+              >
+                <Img src="/media/pmci/leadership/principal-prof-dr-farmanullah-wazir.png" alt={chairman.principal.name} sizes="40px" className="size-[40px] shrink-0 rounded-[9px] bg-cream object-cover object-top" />
+                <span className="flex min-w-0 flex-col">
+                  <span className="truncate text-[13.5px] leading-[18px] font-bold text-brand">{chairman.principal.name}</span>
+                  <span className="truncate text-[12px] leading-[16px] text-gray">Principal&rsquo;s message</span>
+                </span>
+                <ArrowRight className="size-[13px] shrink-0 text-royal transition-transform group-hover:translate-x-[3px]" />
+              </Link>
+            </div>
           </Reveal>
         </div>
       </section>
