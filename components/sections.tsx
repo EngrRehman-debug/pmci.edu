@@ -606,12 +606,23 @@ async function SectionView({ s }: { s: Section }) {
           <Head s={s} />
           <dl className={colsCls(Math.min(s.items.length, 4))}>
             {s.items.map((it, i) => (
-              <Reveal key={i} delay={i * 0.12} className="group relative flex flex-col-reverse gap-[10px] overflow-hidden rounded-[22px] bg-[linear-gradient(135deg,#0a1e36,#0d284f)] p-[28px] transition-transform duration-500 ease-[var(--spring)] hover:-translate-y-[4px] max-md:p-[22px]">
-                <span className="absolute -top-[40px] -right-[40px] size-[120px] rounded-full border-[18px] border-white/[0.05] transition-transform duration-700 group-hover:scale-125" aria-hidden />
-                <dt className="relative text-[13px] leading-[18px] font-bold tracking-[0.6px] text-slate-300 uppercase">{it.label}</dt>
-                <dd className="ffs-normal relative font-serif text-[48px] leading-[54px] font-black text-gold-light max-md:text-[38px] max-md:leading-[44px]">
-                  <StatValue v={it.value} delay={i * 0.12} />
-                </dd>
+              <Reveal
+                key={i}
+                delay={i * 0.12}
+                className="group relative flex min-h-[240px] flex-col justify-between overflow-hidden rounded-[22px] bg-[linear-gradient(160deg,#0d284f_0%,#0a1e36_100%)] p-[30px] shadow-[0_24px_48px_-28px_rgba(10,30,54,0.7)] ring-1 ring-white/[0.06] transition-transform duration-500 ease-[var(--spring)] hover:-translate-y-[4px] max-md:min-h-[190px] max-md:p-[24px]"
+              >
+                {/* Soft glow + gold rule that grows on hover */}
+                <span className="pointer-events-none absolute -top-[80px] -right-[60px] size-[220px] rounded-full bg-[radial-gradient(circle,rgba(197,155,39,0.16),transparent_65%)]" aria-hidden />
+                <span className="absolute inset-x-0 top-0 h-[3px] origin-left scale-x-[0.18] bg-gold transition-transform duration-700 ease-[var(--spring)] group-hover:scale-x-100" aria-hidden />
+                <span className="relative text-[12px] font-bold tracking-[1.5px] text-slate-400" aria-hidden>
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <div className="relative flex flex-col-reverse gap-[14px]">
+                  <dt className="border-t border-white/10 pt-[14px] text-[13px] leading-[18px] font-bold tracking-[0.8px] text-slate-200 uppercase">{it.label}</dt>
+                  <dd className="ffs-normal font-serif text-[56px] leading-[60px] font-black text-gold-light max-md:text-[42px] max-md:leading-[48px]">
+                    <StatValue v={it.value} delay={i * 0.12} />
+                  </dd>
+                </div>
               </Reveal>
             ))}
           </dl>
