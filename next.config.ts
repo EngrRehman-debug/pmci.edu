@@ -37,12 +37,9 @@ const nextConfig: NextConfig = {
       { source: "/about/mission", destination: "/about/mission-vision", permanent: true },
       { source: "/about/vision", destination: "/about/mission-vision", permanent: true },
       { source: "/programs/bs-public-health/:path*", destination: "/programs/bsph/:path*", permanent: true },
-      // Admissions sub-pages folded into /admissions (merit calculator and inquiry stay)
+      // Admissions pages folded into /admissions and its FAQs
       { source: "/admissions/:p(advisory|fee-structure|prospectus)", destination: "/admissions", permanent: true },
-      { source: "/admissions/process", destination: "/admissions#process", permanent: true },
-      { source: "/admissions/required-documents", destination: "/admissions#documents", permanent: true },
-      { source: "/admissions/eligibility", destination: "/admissions#eligibility", permanent: true },
-      { source: "/admissions/:p(faqs|scholarships)", destination: "/admissions#faqs", permanent: true },
+      { source: "/admissions/scholarships", destination: "/admissions/faqs", permanent: true },
       // School (category) pages were dropped: courses live directly at /programs/<course>
       { source: "/programs/:school(medicine|dentistry|nursing|rehabilitation-sciences|allied-health-sciences|public-health)", destination: "/programs", permanent: true },
       { source: "/programs/:school(medicine|dentistry|nursing|rehabilitation-sciences|allied-health-sciences|public-health)/:path+", destination: "/programs/:path+", permanent: true },

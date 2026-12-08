@@ -125,8 +125,16 @@ function FileCard({ label, href, size }: { label: string; href: string; size?: s
   const name = label.replace(/^Download\s+/i, "").replace(/\s*\((PDF|DOCX?)\)$/i, "");
   return (
     <div className="flex flex-wrap items-center gap-x-[14px] gap-y-[12px] rounded-[16px] border border-brand/10 bg-white p-[14px] shadow-[0_14px_30px_-24px_rgba(12,35,64,0.4)]">
-      <span className="flex size-[48px] shrink-0 items-center justify-center rounded-[10px] bg-brand text-[11px] font-extrabold tracking-[0.6px] text-gold" aria-hidden>
-        {type}
+      {/* File icon: a page with a folded corner and its type, red for PDF and blue for Word */}
+      <span className={cx("flex size-[52px] shrink-0 items-center justify-center rounded-[12px]", type === "PDF" ? "bg-red-50 text-red-600" : "bg-blue-50 text-blue-600")} aria-hidden>
+        <svg viewBox="0 0 32 40" width={28} height={35} className="overflow-visible">
+          <path d="M4 1h17l10 10v25a3 3 0 0 1-3 3H4a3 3 0 0 1-3-3V4a3 3 0 0 1 3-3z" fill="white" stroke="currentColor" strokeWidth={1.6} />
+          <path d="M21 1v7a3 3 0 0 0 3 3h7" fill="none" stroke="currentColor" strokeWidth={1.6} strokeLinejoin="round" />
+          <rect x={-1} y={20} width={type.length > 3 ? 30 : 24} height={12} rx={2.5} fill="currentColor" />
+          <text x={type.length > 3 ? 14 : 11} y={29.2} textAnchor="middle" fontSize={8} fontWeight={800} fill="white" fontFamily="inherit">
+            {type}
+          </text>
+        </svg>
       </span>
       <div className="flex min-w-0 flex-1 flex-col gap-[2px]">
         <span className="font-serif text-[18px] leading-[24px] font-bold text-brand">{name}</span>

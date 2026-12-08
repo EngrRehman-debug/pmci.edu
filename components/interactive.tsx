@@ -517,43 +517,81 @@ export function MeritCalculator({
   result: string;
 }) {
   const [vals, setVals] = useState(parts.map((p) => ({ got: "", total: String(p.total) })));
-  const [agg, setAgg] = useState<number | null>(null);
-  const calc = () =>
-    setAgg(
-      parts.reduce((sum, p, i) => {
-        const got = Number(vals[i].got) || 0;
-        const total = Number(vals[i].total) || p.total;
-        return sum + (Math.min(got, total) / total) * p.weight;
-      }, 0),
-    );
+  const [shown, setShown] = useState(false);
+  // Each part's share of the aggregate (obtained ÷ total × weight), worked out as the marks are typed
+  const shares = parts.map((p, i) => {
+    const total = Number(vals[i].total) || p.total;
+    return (Math.min(Number(vals[i].got) || 0, total) / total) * p.weight;
+  });
+  const agg = shares.reduce((x, y) => x + y, 0);
+  const over = (i: number) => Number(vals[i].got) > (Number(vals[i].total) || parts[i].total);
+  const name = (l: string) => l.replace(/^\d+\.\s*/, "").replace(/\s*\([^)]*\)$/, "");
+  const weightTag = (l: string, w: number) => l.match(/\(([^)]*)\)$/)?.[1] ?? `${w}%`;
+  const field = "flex h-[54px] items-center gap-[8px] rounded-[12px] border bg-white px-[16px] transition-colors focus-within:border-brand";
   return (
-    <div className="hairline card-shadow flex flex-col gap-[40px] rounded-[18px] bg-white p-[40px] max-xl:p-[28px] max-md:gap-[24px] max-md:p-[20px]">
-      {parts.map((p, i) => (
-        <div key={p.label} className="flex flex-col gap-[20px]">
-          <p className="text-[20px] leading-[24px] font-semibold text-brand">{p.label}</p>
-          <div className="grid grid-cols-2 gap-[20px] max-md:grid-cols-1">
-            {(["got", "total"] as const).map((k) => (
-              <label key={k} className="flex flex-col gap-[12px]">
-                <span className="text-[16px] leading-[16px] font-medium text-brand">{k === "got" ? obtained : totalLabel}</span>
-                <span className={cx("flex pb-[14px]", underline)}>
-                  <input
-                    inputMode="numeric"
-                    value={vals[i][k]}
-                    onChange={(e) => setVals((v) => v.map((x, j) => (j === i ? { ...x, [k]: e.target.value.replace(/[^\d.]/g, "") } : x)))}
-                    className="h-[27px] w-full bg-transparent text-[16px] text-brand"
-                  />
-                </span>
-              </label>
-            ))}
+    <div className="grid items-start gap-[28px] lg:grid-cols-[minmax(0,1.35fr)_minmax(0,0.85fr)]">
+      <div className="flex flex-col gap-[16px]">
+        {parts.map((p, i) => (
+          <div key={p.label} className="flex flex-col gap-[18px] rounded-[20px] bg-cream p-[26px] max-md:p-[20px]">
+            <div className="flex flex-wrap items-center justify-between gap-[10px]">
+              <p className="font-serif text-[22px] leading-[30px] font-bold text-brand max-md:text-[19px] max-md:leading-[26px]">{name(p.label)}</p>
+              <span className="rounded-[8px] bg-brand px-[10px] py-[6px] text-[12px] leading-[14px] font-bold tracking-[0.4px] text-gold-light">{weightTag(p.label, p.weight)}</span>
+            </div>
+            <div className="grid grid-cols-2 gap-[14px] max-sm:gap-[10px]">
+              {(["got", "total"] as const).map((k) => (
+                <label key={k} className="flex flex-col gap-[8px]">
+                  <span className="text-[13px] leading-[16px] font-bold tracking-[0.6px] text-gray uppercase">{k === "got" ? obtained : totalLabel}</span>
+                  <span className={cx(field, k === "got" && over(i) ? "border-accent" : "border-brand/10")}>
+                    <input
+                      inputMode="numeric"
+                      value={vals[i][k]}
+                      placeholder={k === "got" ? "0" : String(p.total)}
+                      onChange={(e) => setVals((v) => v.map((x, j) => (j === i ? { ...x, [k]: e.target.value.replace(/[^\d.]/g, "") } : x)))}
+                      className="h-full w-full min-w-0 bg-transparent text-[18px] font-semibold text-brand outline-none placeholder:text-brand/25"
+                    />
+                    {k === "got" && <span className="shrink-0 text-[14px] text-gray">/ {vals[i].total || p.total}</span>}
+                  </span>
+                </label>
+              ))}
+            </div>
+            <div className="flex items-center gap-[12px]">
+              <span className="relative h-[6px] flex-1 overflow-hidden rounded-full bg-white">
+                <span className="absolute inset-y-0 left-0 rounded-full bg-gold transition-[width] duration-500" style={{ width: `${(shares[i] / p.weight) * 100}%` }} />
+              </span>
+              <span className="shrink-0 text-[14px] font-semibold text-brand tabular-nums">
+                {shares[i].toFixed(2)} / {p.weight}
+              </span>
+            </div>
           </div>
-        </div>
-      ))}
-      <div className="flex items-center justify-between gap-[20px] max-md:flex-col max-md:items-start">
-        <ArrowButton label={button} variant="dark" onClick={calc} />
-        <p className="flex items-baseline gap-[12px] text-brand" aria-live="polite">
-          <span className="text-[14px] leading-[14px] uppercase">{result}</span>
-          <span className="ffs-normal text-[48px] leading-[48px] font-semibold">{agg == null ? "—" : `${agg.toFixed(2)}%`}</span>
+        ))}
+      </div>
+      <div className="flex flex-col gap-[22px] rounded-[22px] bg-brand p-[30px] text-white lg:sticky lg:top-[130px] max-md:p-[22px]">
+        <p className="text-[13px] leading-[16px] font-extrabold tracking-[1.2px] text-gold-light uppercase">{result}</p>
+        <p className="font-serif text-[64px] leading-[68px] font-bold tabular-nums max-md:text-[52px] max-md:leading-[56px]" aria-live="polite">
+          {shown ? agg.toFixed(2) : "—"}
+          {shown && <span className="text-[32px] text-gold-light">%</span>}
         </p>
+        <span className="relative h-[8px] overflow-hidden rounded-full bg-white/10">
+          <span className="absolute inset-y-0 left-0 rounded-full bg-gold transition-[width] duration-700" style={{ width: `${shown ? agg : 0}%` }} />
+        </span>
+        <ul className="flex flex-col gap-[8px]">
+          {parts.map((p, i) => (
+            <li key={p.label} className="flex items-center justify-between gap-[12px] rounded-[12px] bg-white/[0.06] px-[16px] py-[12px] text-[14px]">
+              <span className="text-slate-300">{name(p.label)}</span>
+              <span className="font-semibold tabular-nums">{shown ? shares[i].toFixed(2) : "—"}</span>
+            </li>
+          ))}
+        </ul>
+        <button
+          type="button"
+          onClick={() => setShown(true)}
+          className="flex h-[54px] items-center justify-between rounded-[12px] bg-gold pr-[6px] pl-[20px] text-[14px] font-extrabold tracking-[0.4px] text-brand uppercase transition-colors hover:bg-gold-light"
+        >
+          {button}
+          <span className="flex size-[42px] items-center justify-center rounded-[9px] bg-brand text-white">
+            <ArrowRight className="size-[16px]" />
+          </span>
+        </button>
       </div>
     </div>
   );
@@ -775,8 +813,8 @@ export function PillarSteps({ group, title, items, dark }: { group: string; titl
 }
 
 /* ------------------------------------------------------------------ */
-/* Steps: a track that fills as the section scrolls past; each stage card turns on as the fill reaches it.
-   Up to five stages sit in a row on laptop+ (track on top); otherwise, and on phones, they stack beside a rail. */
+/* Steps: each stage card turns navy in turn as the section scrolls past.
+   Up to five stages sit in a row on laptop+; otherwise, and on phones, they stack. */
 /* ------------------------------------------------------------------ */
 type Step = { title: string; text?: string; tag?: string; meta?: string[] };
 export function StepsTrack({ steps }: { steps: Step[] }) {
@@ -787,30 +825,10 @@ export function StepsTrack({ steps }: { steps: Step[] }) {
   const row = steps.length <= 5;
   return (
     <ol ref={ref} className={cx("relative flex flex-col gap-[16px]", row && "lg:grid lg:gap-[24px]")} style={row ? { gridTemplateColumns: `repeat(${steps.length}, minmax(0, 1fr))` } : undefined}>
-      {/* rail (stacked) */}
-      <span className={cx("absolute top-[34px] bottom-[34px] left-[10px] w-[3px] rounded-full bg-line", row && "lg:hidden")} aria-hidden>
-        <motion.span className="absolute inset-0 origin-top bg-gold" style={{ scaleY: scrollYProgress }} />
-      </span>
-      {/* track (row) */}
-      {row && (
-        <span className="absolute top-[10px] right-0 left-0 hidden h-[3px] rounded-full bg-line lg:block" aria-hidden>
-          <motion.span className="absolute inset-0 origin-left bg-gold" style={{ scaleX: scrollYProgress }} />
-        </span>
-      )}
       {steps.map((st, i) => {
         const on = i <= active;
         return (
-          <li key={i} className={cx("relative pl-[42px]", row && "lg:pt-[52px] lg:pl-0")}>
-            <span
-              className={cx(
-                "absolute top-[24px] left-0 flex size-[23px] items-center justify-center rounded-[7px] border-2 transition-[background-color,border-color,box-shadow] duration-500",
-                row && "lg:top-0",
-                on ? "border-gold bg-gold shadow-[0_0_0_6px_rgba(197,155,39,0.18)]" : "border-line bg-white",
-              )}
-              aria-hidden
-            >
-              <span className={cx("size-[7px] rounded-[2px] transition-colors duration-500", on ? "bg-white" : "bg-line")} />
-            </span>
+          <li key={i}>
             <div
               className={cx(
                 "flex h-full flex-col gap-[14px] rounded-[20px] border p-[32px] transition-[background-color,border-color,box-shadow] duration-500 max-md:gap-[10px] max-md:p-[22px]",

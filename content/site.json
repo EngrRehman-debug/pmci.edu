@@ -215,15 +215,15 @@
           "children": [
             {
               "label": "Process",
-              "href": "/admissions#process"
+              "href": "/admissions/process"
             },
             {
               "label": "Required Documents",
-              "href": "/admissions#documents"
+              "href": "/admissions/required-documents"
             },
             {
               "label": "Eligibility",
-              "href": "/admissions#eligibility"
+              "href": "/admissions/eligibility"
             },
             {
               "label": "Merit Calculator",
@@ -231,7 +231,7 @@
             },
             {
               "label": "FAQs",
-              "href": "/admissions#faqs"
+              "href": "/admissions/faqs"
             },
             {
               "label": "Admission Inquiry",
@@ -452,7 +452,7 @@
             },
             {
               "label": "Admission Criteria & Guidelines",
-              "href": "/admissions#eligibility"
+              "href": "/admissions/eligibility"
             },
             {
               "label": "Download Prospectus",
@@ -6299,6 +6299,169 @@
         ]
       },
       {
+        "path": "admissions/process",
+        "title": "Standard Admissions & Enrollment Workflow",
+        "label": "Admissions Roadmap",
+        "text": "Stages followed for transparent, merit-driven enrollment upon official notification",
+        "description": "Standard Admissions & Enrollment Workflow: Regulatory Notification — Formal announcement & prospectus release; Application Window — Submission of documents & credentials; Merit Scrutiny — Publication of transparent merit list; Session Commencement — Orientation, verification & classes.",
+        "sections": [
+          {
+            "type": "steps",
+            "steps": [
+              {
+                "tag": "Stage 1",
+                "title": "Regulatory Notification",
+                "text": "Formal announcement & prospectus release"
+              },
+              {
+                "tag": "Stage 2",
+                "title": "Application Window",
+                "text": "Submission of documents & credentials"
+              },
+              {
+                "tag": "Stage 3",
+                "title": "Merit Scrutiny",
+                "text": "Publication of transparent merit list"
+              },
+              {
+                "tag": "Stage 4",
+                "title": "Session Commencement",
+                "text": "Orientation, verification & classes"
+              }
+            ]
+          },
+          {
+            "type": "cta",
+            "title": "Register Admission Inquiry",
+            "buttons": [
+              {
+                "label": "Register Admission Inquiry",
+                "href": "/admissions/inquiry"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "path": "admissions/eligibility",
+        "title": "Eligibility Requirements",
+        "label": "Admissions Information & Policy",
+        "text": "Valid MDCAT / NUMS score is mandatory for MBBS and BDS.",
+        "description": "Eligibility Requirements: MBBS — Minimum 60% in F.Sc (Pre-Medical) / A-Level equivalent + Minimum 55% in MDCAT; BDS — Minimum 60% in F.Sc (Pre-Medical) + Minimum 50% in MDCAT; BS Nursing — F.Sc (Pre-Medical) with minimum 50% marks (Physics, Chemistry, Biology); Doctor of Physical Therapy — F.Sc (Pre-Medical) with minimum 60% marks; Allied Health Sciences — F.Sc (Pre-Medical) with minimum 50% marks; BS Public Health — F.Sc (Pre-Medical / Pre-Engineering) or FA with 50% marks.",
+        "sections": [
+          {
+            "type": "table",
+            "variant": "rows",
+            "more": {
+              "label": "Calculate Merit",
+              "href": "/admissions/merit-calculator"
+            },
+            "columns": [
+              "Program",
+              "Eligibility Requirements",
+              "Total Allocated Seats"
+            ],
+            "rows": [
+              [
+                "MBBS (Bachelor of Medicine & Bachelor of Surgery)",
+                "Minimum 60% in F.Sc (Pre-Medical) / A-Level equivalent + Minimum 55% in MDCAT",
+                "100 Seats per Batch"
+              ],
+              [
+                "BDS (Bachelor of Dental Surgery)",
+                "Minimum 60% in F.Sc (Pre-Medical) + Minimum 50% in MDCAT",
+                "50 Seats per Batch"
+              ],
+              [
+                "BS Nursing (Generic BSN)",
+                "F.Sc (Pre-Medical) with minimum 50% marks (Physics, Chemistry, Biology)",
+                "75 Seats per Batch"
+              ],
+              [
+                "Doctor of Physical Therapy (DPT)",
+                "F.Sc (Pre-Medical) with minimum 60% marks",
+                "60 Seats per Batch"
+              ],
+              [
+                "Allied Health Sciences (BS Programs)",
+                "F.Sc (Pre-Medical) with minimum 50% marks",
+                "120 Seats per Batch"
+              ],
+              [
+                "BS Public Health (BSPH)",
+                "F.Sc (Pre-Medical / Pre-Engineering) or FA with 50% marks",
+                "40 Seats per Batch"
+              ]
+            ]
+          },
+          {
+            "type": "accordion",
+            "title": "Frequently Asked Questions",
+            "items": [
+              {
+                "q": "MBBS: Eligibility Requirements",
+                "a": "Minimum 60% in F.Sc (Pre-Medical) / A-Level equivalent + Minimum 55% in MDCAT"
+              },
+              {
+                "q": "BDS: Eligibility Requirements",
+                "a": "Minimum 60% in F.Sc (Pre-Medical) + Minimum 50% in MDCAT"
+              },
+              {
+                "q": "BS Nursing: Eligibility Requirements",
+                "a": "F.Sc (Pre-Medical) with minimum 50% marks (Physics, Chemistry, Biology)"
+              },
+              {
+                "q": "Doctor of Physical Therapy: Eligibility Requirements",
+                "a": "F.Sc (Pre-Medical) with minimum 60% marks"
+              },
+              {
+                "q": "Allied Health Sciences: Eligibility Requirements",
+                "a": "F.Sc (Pre-Medical) with minimum 50% marks"
+              },
+              {
+                "q": "BS Public Health: Eligibility Requirements",
+                "a": "F.Sc (Pre-Medical / Pre-Engineering) or FA with 50% marks"
+              },
+              {
+                "q": "What is the minimum eligibility criteria for MBBS admission?",
+                "a": "Candidates must have obtained a minimum of 60% marks in F.Sc (Pre-Medical) or equivalent qualification, and must have passed the National MDCAT with at least 55% score."
+              },
+              {
+                "q": "What is the standard formula for calculating aggregate merit?",
+                "a": "According to standard national guidelines: 10% Matriculation / SSC + 40% Intermediate / F.Sc (Pre-Medical) + 50% MDCAT Score. Official admissions criteria will be announced upon formal regulatory notification."
+              },
+              {
+                "q": "Are scholarships or academic merit awards available?",
+                "a": "Yes, PMCI offers merit-based academic awards for top curricular achievers and support through the College Student Affairs Committee."
+              }
+            ],
+            "faq": true,
+            "label": "Eligibility Requirements",
+            "help": {
+              "title": "Direct Helplines",
+              "phones": [
+                {
+                  "label": "Inquiry",
+                  "value": "051-5139107"
+                },
+                {
+                  "label": "Admissions",
+                  "value": "051-5139108"
+                }
+              ],
+              "email": {
+                "label": "Admissions",
+                "value": "admissions@pmci.edu.pk"
+              },
+              "apply": {
+                "label": "Register Admission Inquiry",
+                "href": "/admissions/inquiry"
+              }
+            }
+          }
+        ]
+      },
+      {
         "path": "admissions/merit-calculator",
         "title": "Medical Aggregate Merit Calculator",
         "label": "Merit & Eligibility",
@@ -6321,6 +6484,43 @@
         ]
       },
       {
+        "path": "admissions/required-documents",
+        "title": "Required Documents Checklist for Admission",
+        "label": "Admissions Information & Policy",
+        "text": "Applicants must submit certified photocopies of the following credentials upon provisional selection:",
+        "description": "Required Documents Checklist for Admission: Matric / SSC Certificate & Detailed Marks Certificate (DMC); F.Sc (Pre-Medical) Certificate & Marks Sheet (Min 60%); Valid National / NUMS MDCAT Official Result Card; Candidate CNIC or NADRA B-Form; Father / Guardian CNIC Copy; Domicile Certificate (Islamabad / Punjab / KPK / Balochistan / AJK / GB); 8 Recent Passport Size Photographs (Blue Background); Equivalence Certificate from IBCC (for O/A Level Candidates); Medical Fitness Certificate from a Registered Physician.",
+        "sections": [
+          {
+            "type": "list",
+            "items": [
+              "Matric / SSC Certificate & Detailed Marks Certificate (DMC)",
+              "F.Sc (Pre-Medical) Certificate & Marks Sheet (Min 60%)",
+              "Valid National / NUMS MDCAT Official Result Card",
+              "Candidate CNIC or NADRA B-Form",
+              "Father / Guardian CNIC Copy",
+              "Domicile Certificate (Islamabad / Punjab / KPK / Balochistan / AJK / GB)",
+              "8 Recent Passport Size Photographs (Blue Background)",
+              "Equivalence Certificate from IBCC (for O/A Level Candidates)",
+              "Medical Fitness Certificate from a Registered Physician"
+            ],
+            "columns": 2,
+            "variant": "checklist",
+            "files": [
+              {
+                "label": "Download Prospectus",
+                "href": "https://pmci.edu.pk/assets/pdfs/Prospectus_PMCI.docx",
+                "size": "2.2 MB"
+              },
+              {
+                "label": "Fee Structure (PDF)",
+                "href": "https://pmci.edu.pk/assets/pdfs/Fee%20Structure%20%281%29.pdf",
+                "size": "497 KB"
+              }
+            ]
+          }
+        ]
+      },
+      {
         "path": "admissions/inquiry",
         "title": "Admissions Inquiry & Information Desk",
         "label": "Register Admission Inquiry",
@@ -6330,6 +6530,64 @@
           {
             "type": "form",
             "form": "inquiry"
+          }
+        ]
+      },
+      {
+        "path": "admissions/faqs",
+        "title": "Frequently Asked Questions",
+        "label": "Admissions & Policies",
+        "text": "Information regarding academic programs, proposed eligibility criteria, and admission inquiry procedures at Prime Medical & Dental College Islamabad.",
+        "description": "What is the status of Prime Medical & Dental College? What is the minimum eligibility criteria for MBBS admission? What is the standard formula for calculating aggregate merit? Does PMCI provide on-campus hostel facilities? Are scholarships or academic merit awards available?",
+        "sections": [
+          {
+            "type": "accordion",
+            "title": "Frequently Asked Questions",
+            "items": [
+              {
+                "q": "What is the status of Prime Medical & Dental College?",
+                "a": "Prime Medical & Dental College (PMCI) is a premier medical education project established under the Prime Institute of Health Sciences (PIHS) on Main Srinagar Highway, Sector H-15, Islamabad, featuring purpose-built academic facilities and a 500+ bed teaching hospital."
+              },
+              {
+                "q": "What is the minimum eligibility criteria for MBBS admission?",
+                "a": "Candidates must have obtained a minimum of 60% marks in F.Sc (Pre-Medical) or equivalent qualification, and must have passed the National MDCAT with at least 55% score."
+              },
+              {
+                "q": "What is the standard formula for calculating aggregate merit?",
+                "a": "According to standard national guidelines: 10% Matriculation / SSC + 40% Intermediate / F.Sc (Pre-Medical) + 50% MDCAT Score. Official admissions criteria will be announced upon formal regulatory notification."
+              },
+              {
+                "q": "Does PMCI provide on-campus hostel facilities?",
+                "a": "Yes, PMCI offers secure, separated executive hostels for both male and female students with 24/7 security, backup generator, Wi-Fi, study lounges, and dining mess."
+              },
+              {
+                "q": "Are scholarships or academic merit awards available?",
+                "a": "Yes, PMCI offers merit-based academic awards for top curricular achievers and support through the College Student Affairs Committee."
+              }
+            ],
+            "faq": true,
+            "label": "Admissions & Policies",
+            "help": {
+              "title": "Direct Helplines",
+              "phones": [
+                {
+                  "label": "Inquiry",
+                  "value": "051-5139107"
+                },
+                {
+                  "label": "Admissions",
+                  "value": "051-5139108"
+                }
+              ],
+              "email": {
+                "label": "Admissions",
+                "value": "admissions@pmci.edu.pk"
+              },
+              "apply": {
+                "label": "Register Admission Inquiry",
+                "href": "/admissions/inquiry"
+              }
+            }
           }
         ]
       },
