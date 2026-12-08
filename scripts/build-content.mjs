@@ -2171,6 +2171,10 @@ site.nav.links.find((l) => l.label === "Programs").children = [{ label: "All Pro
   const mv = pagesOut.about.tabs.find((t) => t.href === "/about/mission-vision");
   if (mv) mv.label = "Mission & Vision";
 }
+// "To be confirmed with PMCI" placeholders mark what the live site does not publish; they stay listed in this
+// script for the record but are not shown on the site.
+for (const p of pages) p.sections = p.sections.filter((s) => !s.placeholder);
+
 const out = remapAll({
   site,
   pages: pagesOut,

@@ -13104,14 +13104,6 @@
             ]
           },
           {
-            "type": "callout",
-            "placeholder": true,
-            "title": "Fee — to be confirmed with PMCI",
-            "text": [
-              "Course-wise fee figures for MBBS are not published on the live site; the official Fee Structure PDF above applies until PMCI confirms them."
-            ]
-          },
-          {
             "type": "cards",
             "title": "Campus Infrastructure",
             "cards": [
@@ -13316,14 +13308,6 @@
             ]
           },
           {
-            "type": "callout",
-            "placeholder": true,
-            "title": "Fee — to be confirmed with PMCI",
-            "text": [
-              "Course-wise fee figures for MBBS are not published on the live site; the official Fee Structure PDF above applies until PMCI confirms them."
-            ]
-          },
-          {
             "type": "steps",
             "label": "Admissions Roadmap",
             "title": "Standard Admissions & Enrollment Workflow",
@@ -13467,14 +13451,6 @@
             ]
           },
           {
-            "type": "callout",
-            "placeholder": true,
-            "title": "Fee — to be confirmed with PMCI",
-            "text": [
-              "Course-wise fee figures for BDS are not published on the live site; the official Fee Structure PDF above applies until PMCI confirms them."
-            ]
-          },
-          {
             "type": "cards",
             "title": "Campus Infrastructure",
             "cards": [
@@ -13528,14 +13504,6 @@
                 "label": "Faculty Directory",
                 "href": "/academics/faculty"
               }
-            ]
-          },
-          {
-            "type": "callout",
-            "placeholder": true,
-            "title": "Career pathways — to be confirmed with PMCI",
-            "text": [
-              "Career pathways for BDS graduates are not published on the live site yet."
             ]
           },
           {
@@ -13628,14 +13596,6 @@
             "columns": 2
           },
           {
-            "type": "callout",
-            "placeholder": true,
-            "title": "Curriculum — to be confirmed with PMCI",
-            "text": [
-              "The detailed BDS curriculum (study guides, outcomes, assessment) has not been published on the live site; today its \"View Curriculum\" button opens the MBBS portal. This page will carry the BDS curriculum documents once PMCI supplies them."
-            ]
-          },
-          {
             "type": "cta",
             "title": "BDS (Bachelor of Dental Surgery)",
             "buttons": [
@@ -13715,14 +13675,6 @@
                 "note": "Current Session",
                 "url": "https://pmci.edu.pk/assets/pdfs/Fee%20Structure%20%281%29.pdf"
               }
-            ]
-          },
-          {
-            "type": "callout",
-            "placeholder": true,
-            "title": "Fee — to be confirmed with PMCI",
-            "text": [
-              "Course-wise fee figures for BDS are not published on the live site; the official Fee Structure PDF above applies until PMCI confirms them."
             ]
           },
           {
@@ -13868,14 +13820,6 @@
             ]
           },
           {
-            "type": "callout",
-            "placeholder": true,
-            "title": "Fee — to be confirmed with PMCI",
-            "text": [
-              "Course-wise fee figures for BS Nursing are not published on the live site; the official Fee Structure PDF above applies until PMCI confirms them."
-            ]
-          },
-          {
             "type": "cards",
             "title": "Campus Infrastructure",
             "cards": [
@@ -13916,14 +13860,6 @@
               "label": "Clinical Mastery & Patient Healing",
               "href": "/hospital"
             }
-          },
-          {
-            "type": "callout",
-            "placeholder": true,
-            "title": "Departments & faculty — to be confirmed with PMCI",
-            "text": [
-              "The departments and faculty that teach BS Nursing are not listed on the live site yet."
-            ]
           },
           {
             "type": "list",
@@ -14022,14 +13958,6 @@
             "columns": 2
           },
           {
-            "type": "callout",
-            "placeholder": true,
-            "title": "Curriculum — to be confirmed with PMCI",
-            "text": [
-              "The detailed BS Nursing curriculum (study guides, outcomes, assessment) has not been published on the live site; today its \"View Curriculum\" button opens the MBBS portal. This page will carry the BS Nursing curriculum documents once PMCI supplies them."
-            ]
-          },
-          {
             "type": "cta",
             "title": "BS Nursing (Generic BSN)",
             "buttons": [
@@ -14094,14 +14022,6 @@
             ]
           },
           {
-            "type": "callout",
-            "placeholder": true,
-            "title": "Merit criteria — to be confirmed with PMCI",
-            "text": [
-              "Merit criteria specific to BS Nursing are not published on the live site yet."
-            ]
-          },
-          {
             "type": "docs",
             "title": "Fee Structure (PDF)",
             "docs": [
@@ -14113,14 +14033,6 @@
                 "note": "Current Session",
                 "url": "https://pmci.edu.pk/assets/pdfs/Fee%20Structure%20%281%29.pdf"
               }
-            ]
-          },
-          {
-            "type": "callout",
-            "placeholder": true,
-            "title": "Fee — to be confirmed with PMCI",
-            "text": [
-              "Course-wise fee figures for BS Nursing are not published on the live site; the official Fee Structure PDF above applies until PMCI confirms them."
             ]
           },
           {
@@ -14266,14 +14178,6 @@
             ]
           },
           {
-            "type": "callout",
-            "placeholder": true,
-            "title": "Fee — to be confirmed with PMCI",
-            "text": [
-              "Course-wise fee figures for Doctor of Physical Therapy are not published on the live site; the official Fee Structure PDF above applies until PMCI confirms them."
-            ]
-          },
-          {
             "type": "cards",
             "title": "Campus Infrastructure",
             "cards": [
@@ -14314,22 +14218,6 @@
               "label": "Clinical Mastery & Patient Healing",
               "href": "/hospital"
             }
-          },
-          {
-            "type": "callout",
-            "placeholder": true,
-            "title": "Departments & faculty — to be confirmed with PMCI",
-            "text": [
-              "The departments and faculty that teach Doctor of Physical Therapy are not listed on the live site yet."
-            ]
-          },
-          {
-            "type": "callout",
-            "placeholder": true,
-            "title": "Career pathways — to be confirmed with PMCI",
-            "text": [
-              "Career pathways for Doctor of Physical Therapy graduates are not published on the live site yet."
-            ]
           },
           {
             "type": "accordion",
@@ -14421,14 +14309,6 @@
             "columns": 2
           },
           {
-            "type": "callout",
-            "placeholder": true,
-            "title": "Curriculum — to be confirmed with PMCI",
-            "text": [
-              "The detailed Doctor of Physical Therapy curriculum (study guides, outcomes, assessment) has not been published on the live site; today its \"View Curriculum\" button opens the MBBS portal. This page will carry the Doctor of Physical Therapy curriculum documents once PMCI supplies them."
-            ]
-          },
-          {
             "type": "cta",
             "title": "Doctor of Physical Therapy (DPT)",
             "buttons": [
@@ -14493,14 +14373,6 @@
             ]
           },
           {
-            "type": "callout",
-            "placeholder": true,
-            "title": "Merit criteria — to be confirmed with PMCI",
-            "text": [
-              "Merit criteria specific to Doctor of Physical Therapy are not published on the live site yet."
-            ]
-          },
-          {
             "type": "docs",
             "title": "Fee Structure (PDF)",
             "docs": [
@@ -14512,14 +14384,6 @@
                 "note": "Current Session",
                 "url": "https://pmci.edu.pk/assets/pdfs/Fee%20Structure%20%281%29.pdf"
               }
-            ]
-          },
-          {
-            "type": "callout",
-            "placeholder": true,
-            "title": "Fee — to be confirmed with PMCI",
-            "text": [
-              "Course-wise fee figures for Doctor of Physical Therapy are not published on the live site; the official Fee Structure PDF above applies until PMCI confirms them."
             ]
           },
           {
@@ -14664,14 +14528,6 @@
             ]
           },
           {
-            "type": "callout",
-            "placeholder": true,
-            "title": "Fee — to be confirmed with PMCI",
-            "text": [
-              "Course-wise fee figures for BS MLT are not published on the live site; the official Fee Structure PDF above applies until PMCI confirms them."
-            ]
-          },
-          {
             "type": "cards",
             "title": "Campus Infrastructure",
             "cards": [
@@ -14712,22 +14568,6 @@
               "label": "Clinical Mastery & Patient Healing",
               "href": "/hospital"
             }
-          },
-          {
-            "type": "callout",
-            "placeholder": true,
-            "title": "Departments & faculty — to be confirmed with PMCI",
-            "text": [
-              "The departments and faculty that teach BS MLT are not listed on the live site yet."
-            ]
-          },
-          {
-            "type": "callout",
-            "placeholder": true,
-            "title": "Career pathways — to be confirmed with PMCI",
-            "text": [
-              "Career pathways for BS MLT graduates are not published on the live site yet."
-            ]
           },
           {
             "type": "accordion",
@@ -14816,14 +14656,6 @@
             "columns": 2
           },
           {
-            "type": "callout",
-            "placeholder": true,
-            "title": "Curriculum — to be confirmed with PMCI",
-            "text": [
-              "The detailed BS MLT curriculum (study guides, outcomes, assessment) has not been published on the live site; today its \"View Curriculum\" button opens the MBBS portal. This page will carry the BS MLT curriculum documents once PMCI supplies them."
-            ]
-          },
-          {
             "type": "cta",
             "title": "BS Medical Laboratory Technology",
             "buttons": [
@@ -14889,14 +14721,6 @@
             ]
           },
           {
-            "type": "callout",
-            "placeholder": true,
-            "title": "Merit criteria — to be confirmed with PMCI",
-            "text": [
-              "Merit criteria specific to BS MLT are not published on the live site yet."
-            ]
-          },
-          {
             "type": "docs",
             "title": "Fee Structure (PDF)",
             "docs": [
@@ -14908,14 +14732,6 @@
                 "note": "Current Session",
                 "url": "https://pmci.edu.pk/assets/pdfs/Fee%20Structure%20%281%29.pdf"
               }
-            ]
-          },
-          {
-            "type": "callout",
-            "placeholder": true,
-            "title": "Fee — to be confirmed with PMCI",
-            "text": [
-              "Course-wise fee figures for BS MLT are not published on the live site; the official Fee Structure PDF above applies until PMCI confirms them."
             ]
           },
           {
@@ -15060,14 +14876,6 @@
             ]
           },
           {
-            "type": "callout",
-            "placeholder": true,
-            "title": "Fee — to be confirmed with PMCI",
-            "text": [
-              "Course-wise fee figures for BS MIT are not published on the live site; the official Fee Structure PDF above applies until PMCI confirms them."
-            ]
-          },
-          {
             "type": "cards",
             "title": "Campus Infrastructure",
             "cards": [
@@ -15108,22 +14916,6 @@
               "label": "Clinical Mastery & Patient Healing",
               "href": "/hospital"
             }
-          },
-          {
-            "type": "callout",
-            "placeholder": true,
-            "title": "Departments & faculty — to be confirmed with PMCI",
-            "text": [
-              "The departments and faculty that teach BS MIT are not listed on the live site yet."
-            ]
-          },
-          {
-            "type": "callout",
-            "placeholder": true,
-            "title": "Career pathways — to be confirmed with PMCI",
-            "text": [
-              "Career pathways for BS MIT graduates are not published on the live site yet."
-            ]
           },
           {
             "type": "accordion",
@@ -15212,14 +15004,6 @@
             "columns": 2
           },
           {
-            "type": "callout",
-            "placeholder": true,
-            "title": "Curriculum — to be confirmed with PMCI",
-            "text": [
-              "The detailed BS MIT curriculum (study guides, outcomes, assessment) has not been published on the live site; today its \"View Curriculum\" button opens the MBBS portal. This page will carry the BS MIT curriculum documents once PMCI supplies them."
-            ]
-          },
-          {
             "type": "cta",
             "title": "BS Medical Imaging Technology (Radiology)",
             "buttons": [
@@ -15285,14 +15069,6 @@
             ]
           },
           {
-            "type": "callout",
-            "placeholder": true,
-            "title": "Merit criteria — to be confirmed with PMCI",
-            "text": [
-              "Merit criteria specific to BS MIT are not published on the live site yet."
-            ]
-          },
-          {
             "type": "docs",
             "title": "Fee Structure (PDF)",
             "docs": [
@@ -15304,14 +15080,6 @@
                 "note": "Current Session",
                 "url": "https://pmci.edu.pk/assets/pdfs/Fee%20Structure%20%281%29.pdf"
               }
-            ]
-          },
-          {
-            "type": "callout",
-            "placeholder": true,
-            "title": "Fee — to be confirmed with PMCI",
-            "text": [
-              "Course-wise fee figures for BS MIT are not published on the live site; the official Fee Structure PDF above applies until PMCI confirms them."
             ]
           },
           {
@@ -15456,14 +15224,6 @@
             ]
           },
           {
-            "type": "callout",
-            "placeholder": true,
-            "title": "Fee — to be confirmed with PMCI",
-            "text": [
-              "Course-wise fee figures for BS OTT are not published on the live site; the official Fee Structure PDF above applies until PMCI confirms them."
-            ]
-          },
-          {
             "type": "cards",
             "title": "Campus Infrastructure",
             "cards": [
@@ -15504,22 +15264,6 @@
               "label": "Clinical Mastery & Patient Healing",
               "href": "/hospital"
             }
-          },
-          {
-            "type": "callout",
-            "placeholder": true,
-            "title": "Departments & faculty — to be confirmed with PMCI",
-            "text": [
-              "The departments and faculty that teach BS OTT are not listed on the live site yet."
-            ]
-          },
-          {
-            "type": "callout",
-            "placeholder": true,
-            "title": "Career pathways — to be confirmed with PMCI",
-            "text": [
-              "Career pathways for BS OTT graduates are not published on the live site yet."
-            ]
           },
           {
             "type": "accordion",
@@ -15608,14 +15352,6 @@
             "columns": 2
           },
           {
-            "type": "callout",
-            "placeholder": true,
-            "title": "Curriculum — to be confirmed with PMCI",
-            "text": [
-              "The detailed BS OTT curriculum (study guides, outcomes, assessment) has not been published on the live site; today its \"View Curriculum\" button opens the MBBS portal. This page will carry the BS OTT curriculum documents once PMCI supplies them."
-            ]
-          },
-          {
             "type": "cta",
             "title": "BS Operation Theater Technology",
             "buttons": [
@@ -15681,14 +15417,6 @@
             ]
           },
           {
-            "type": "callout",
-            "placeholder": true,
-            "title": "Merit criteria — to be confirmed with PMCI",
-            "text": [
-              "Merit criteria specific to BS OTT are not published on the live site yet."
-            ]
-          },
-          {
             "type": "docs",
             "title": "Fee Structure (PDF)",
             "docs": [
@@ -15700,14 +15428,6 @@
                 "note": "Current Session",
                 "url": "https://pmci.edu.pk/assets/pdfs/Fee%20Structure%20%281%29.pdf"
               }
-            ]
-          },
-          {
-            "type": "callout",
-            "placeholder": true,
-            "title": "Fee — to be confirmed with PMCI",
-            "text": [
-              "Course-wise fee figures for BS OTT are not published on the live site; the official Fee Structure PDF above applies until PMCI confirms them."
             ]
           },
           {
@@ -15852,14 +15572,6 @@
             ]
           },
           {
-            "type": "callout",
-            "placeholder": true,
-            "title": "Fee — to be confirmed with PMCI",
-            "text": [
-              "Course-wise fee figures for BS HND are not published on the live site; the official Fee Structure PDF above applies until PMCI confirms them."
-            ]
-          },
-          {
             "type": "cards",
             "title": "Campus Infrastructure",
             "cards": [
@@ -15900,22 +15612,6 @@
               "label": "Clinical Mastery & Patient Healing",
               "href": "/hospital"
             }
-          },
-          {
-            "type": "callout",
-            "placeholder": true,
-            "title": "Departments & faculty — to be confirmed with PMCI",
-            "text": [
-              "The departments and faculty that teach BS HND are not listed on the live site yet."
-            ]
-          },
-          {
-            "type": "callout",
-            "placeholder": true,
-            "title": "Career pathways — to be confirmed with PMCI",
-            "text": [
-              "Career pathways for BS HND graduates are not published on the live site yet."
-            ]
           },
           {
             "type": "accordion",
@@ -16004,14 +15700,6 @@
             "columns": 2
           },
           {
-            "type": "callout",
-            "placeholder": true,
-            "title": "Curriculum — to be confirmed with PMCI",
-            "text": [
-              "The detailed BS HND curriculum (study guides, outcomes, assessment) has not been published on the live site; today its \"View Curriculum\" button opens the MBBS portal. This page will carry the BS HND curriculum documents once PMCI supplies them."
-            ]
-          },
-          {
             "type": "cta",
             "title": "BS Human Nutrition & Dietetics",
             "buttons": [
@@ -16077,14 +15765,6 @@
             ]
           },
           {
-            "type": "callout",
-            "placeholder": true,
-            "title": "Merit criteria — to be confirmed with PMCI",
-            "text": [
-              "Merit criteria specific to BS HND are not published on the live site yet."
-            ]
-          },
-          {
             "type": "docs",
             "title": "Fee Structure (PDF)",
             "docs": [
@@ -16096,14 +15776,6 @@
                 "note": "Current Session",
                 "url": "https://pmci.edu.pk/assets/pdfs/Fee%20Structure%20%281%29.pdf"
               }
-            ]
-          },
-          {
-            "type": "callout",
-            "placeholder": true,
-            "title": "Fee — to be confirmed with PMCI",
-            "text": [
-              "Course-wise fee figures for BS HND are not published on the live site; the official Fee Structure PDF above applies until PMCI confirms them."
             ]
           },
           {
@@ -16249,14 +15921,6 @@
             ]
           },
           {
-            "type": "callout",
-            "placeholder": true,
-            "title": "Fee — to be confirmed with PMCI",
-            "text": [
-              "Course-wise fee figures for BS Public Health are not published on the live site; the official Fee Structure PDF above applies until PMCI confirms them."
-            ]
-          },
-          {
             "type": "cards",
             "title": "Campus Infrastructure",
             "cards": [
@@ -16297,14 +15961,6 @@
               "label": "Clinical Mastery & Patient Healing",
               "href": "/hospital"
             }
-          },
-          {
-            "type": "callout",
-            "placeholder": true,
-            "title": "Departments & faculty — to be confirmed with PMCI",
-            "text": [
-              "The departments and faculty that teach BS Public Health are not listed on the live site yet."
-            ]
           },
           {
             "type": "list",
@@ -16403,14 +16059,6 @@
             "columns": 2
           },
           {
-            "type": "callout",
-            "placeholder": true,
-            "title": "Curriculum — to be confirmed with PMCI",
-            "text": [
-              "The detailed BS Public Health curriculum (study guides, outcomes, assessment) has not been published on the live site; today its \"View Curriculum\" button opens the MBBS portal. This page will carry the BS Public Health curriculum documents once PMCI supplies them."
-            ]
-          },
-          {
             "type": "cta",
             "title": "BS Public Health (BSPH)",
             "buttons": [
@@ -16475,14 +16123,6 @@
             ]
           },
           {
-            "type": "callout",
-            "placeholder": true,
-            "title": "Merit criteria — to be confirmed with PMCI",
-            "text": [
-              "Merit criteria specific to BS Public Health are not published on the live site yet."
-            ]
-          },
-          {
             "type": "docs",
             "title": "Fee Structure (PDF)",
             "docs": [
@@ -16494,14 +16134,6 @@
                 "note": "Current Session",
                 "url": "https://pmci.edu.pk/assets/pdfs/Fee%20Structure%20%281%29.pdf"
               }
-            ]
-          },
-          {
-            "type": "callout",
-            "placeholder": true,
-            "title": "Fee — to be confirmed with PMCI",
-            "text": [
-              "Course-wise fee figures for BS Public Health are not published on the live site; the official Fee Structure PDF above applies until PMCI confirms them."
             ]
           },
           {
@@ -16582,14 +16214,6 @@
             ],
             "columns": 1,
             "media": true
-          },
-          {
-            "type": "callout",
-            "placeholder": true,
-            "title": "School name — to be confirmed with PMCI",
-            "text": [
-              "School names are provisional: the live site calls this group \"MEDICINE DISCIPLINE\"."
-            ]
           }
         ]
       },
@@ -16627,14 +16251,6 @@
             ],
             "columns": 1,
             "media": true
-          },
-          {
-            "type": "callout",
-            "placeholder": true,
-            "title": "School name — to be confirmed with PMCI",
-            "text": [
-              "School names are provisional: the live site calls this group \"DENTISTRY DISCIPLINE\"."
-            ]
           }
         ]
       },
@@ -16672,14 +16288,6 @@
             ],
             "columns": 1,
             "media": true
-          },
-          {
-            "type": "callout",
-            "placeholder": true,
-            "title": "School name — to be confirmed with PMCI",
-            "text": [
-              "School names are provisional: the live site calls this group \"NURSING DISCIPLINE\"."
-            ]
           }
         ]
       },
@@ -16717,14 +16325,6 @@
             ],
             "columns": 1,
             "media": true
-          },
-          {
-            "type": "callout",
-            "placeholder": true,
-            "title": "School name — to be confirmed with PMCI",
-            "text": [
-              "School names are provisional: the live site calls this group \"REHABILITATION DISCIPLINE\"."
-            ]
           }
         ]
       },
@@ -16799,14 +16399,6 @@
             ],
             "columns": 2,
             "media": true
-          },
-          {
-            "type": "callout",
-            "placeholder": true,
-            "title": "School name — to be confirmed with PMCI",
-            "text": [
-              "School names are provisional: the live site calls this group \"ALLIED HEALTH DISCIPLINE\"."
-            ]
           }
         ]
       },
@@ -16844,14 +16436,6 @@
             ],
             "columns": 1,
             "media": true
-          },
-          {
-            "type": "callout",
-            "placeholder": true,
-            "title": "School name — to be confirmed with PMCI",
-            "text": [
-              "School names are provisional: the live site calls this group \"PUBLIC HEALTH DISCIPLINE\"."
-            ]
           }
         ]
       },
@@ -16883,14 +16467,6 @@
               }
             ],
             "columns": 2
-          },
-          {
-            "type": "callout",
-            "placeholder": true,
-            "title": "Dental departments — to be confirmed with PMCI",
-            "text": [
-              "The live site names these dental specialties on the BDS tab only; their heads of department, labs and faculty are not published yet."
-            ]
           }
         ]
       },
