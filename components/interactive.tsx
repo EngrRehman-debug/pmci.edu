@@ -533,7 +533,7 @@ export function SpinBadge({ icon, ring }: { icon: string; ring: string }) {
 /* ------------------------------------------------------------------ */
 /* Programs hub: all courses in one grid                               */
 /* ------------------------------------------------------------------ */
-type CourseCard = { slug: string; school: string; schoolTitle: string; title: string; discipline: string; duration: string; overview: string; track?: string; image: string; href: string };
+type CourseCard = { slug: string; title: string; discipline: string; duration: string; overview: string; track?: string; image: string; href: string };
 export function ProgramGrid({ courses, linkLabel }: { courses: CourseCard[]; linkLabel: string }) {
   const list = courses;
   return (
@@ -556,7 +556,6 @@ export function ProgramGrid({ courses, linkLabel }: { courses: CourseCard[]; lin
                 <div className="relative m-[14px] mb-0 aspect-[16/10] overflow-hidden rounded-[14px] max-md:m-[12px] max-md:mb-0">
                   <Img src={p.image} alt={p.title} sizes="(max-width: 767px) 100vw, (max-width: 1199px) 50vw, 420px" className="card-zoom absolute inset-0 h-full w-full object-cover" />
                   <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(8,23,44,0.05)_30%,rgba(8,23,44,0.75))]" />
-                  <span className="absolute top-[14px] left-[14px] rounded-[8px] bg-white/95 px-[12px] py-[5px] text-[11px] leading-[14px] font-extrabold tracking-[0.6px] text-brand uppercase shadow-sm">{p.schoolTitle}</span>
                   <span className="absolute right-[16px] bottom-[14px] left-[16px] flex items-center gap-[8px] text-[13px] leading-[18px] font-semibold text-white">
                     <span className="block size-[6px] rounded-full bg-gold" />
                     {p.duration}
