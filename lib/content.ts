@@ -49,6 +49,7 @@ export type Section = Head &
     | { type: "people"; slugs: string[] }
     | { type: "links"; links: { label: string; href: string; tag?: string; text?: string }[] }
     | { type: "cta"; buttons: Link[] }
+    | { type: "banner"; image: Image }
     | { type: "callout"; text: string | string[]; placeholder?: boolean }
     | { type: "committee"; members: string[]; clauses: string[] }
     | { type: "form"; form: "inquiry" | "contact" | "visit" }

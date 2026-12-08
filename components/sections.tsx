@@ -780,6 +780,30 @@ async function SectionView({ s }: { s: Section }) {
           </ul>
         </Shell>
       );
+    case "banner":
+      // Full-width campus photo (wipes open, slow parallax) under a navy veil, with one line set large on it
+      return (
+        <section className="relative">
+          <ParallaxReveal className="h-[560px] max-xl:h-[480px] max-md:h-[400px]">
+            <Img src={s.image.src} alt={s.image.alt} sizes="100vw" className="h-full w-full object-cover" />
+          </ParallaxReveal>
+          <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(8,23,44,0.55),rgba(8,23,44,0.8))]" aria-hidden />
+          <div className="section-x absolute inset-0 flex items-center justify-center">
+            <div className="flex max-w-[920px] flex-col items-center gap-[20px] text-center">
+              {s.label && (
+                <Reveal delay={0.4}>
+                  <p className="text-[13px] font-extrabold tracking-[1.4px] text-gold-light uppercase">{s.label}</p>
+                </Reveal>
+              )}
+              {s.title && (
+                <Reveal delay={0.55}>
+                  <h2 className="font-serif text-[52px] leading-[64px] font-bold tracking-[-0.6px] text-white max-xl:text-[42px] max-xl:leading-[54px] max-md:text-[30px] max-md:leading-[40px]">{s.title}</h2>
+                </Reveal>
+              )}
+            </div>
+          </div>
+        </section>
+      );
     case "cta":
       return (
         <Shell>
