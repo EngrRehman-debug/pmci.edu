@@ -124,9 +124,14 @@ export default function Header({ site, searchIndex }: { site: Site; searchIndex:
             <Link href="/" className="flex min-w-0 shrink-0 items-center gap-[10px] pl-[4px]" aria-label={`${site.name} home`}>
               <Img src={site.logos.crest} alt={site.logos.alt} sizes="46px" eager className="size-[46px] shrink-0 rounded-full bg-white object-contain max-md:size-[40px]" />
               <span className={cx("flex min-w-0 flex-col", glass ? "text-white" : "text-brand")}>
-                <span className="font-serif text-[20px] leading-[22px] font-black tracking-[-0.3px] max-md:text-[18px]">{site.shortName}</span>
-                <span className={cx("truncate text-[10.5px] leading-[14px] font-semibold tracking-[0.4px] uppercase max-[400px]:hidden", glass ? "text-white/70" : "text-gray")}>
-                  Prime Medical &amp; Dental College
+                {/* Phones/tablets: PMCI over the full name. Laptop and up: the full name leads. */}
+                <span className="font-serif text-[20px] leading-[22px] font-black tracking-[-0.3px] max-md:text-[18px] lg:hidden">{site.shortName}</span>
+                <span className={cx("truncate text-[10.5px] leading-[14px] font-semibold tracking-[0.4px] uppercase max-[400px]:hidden lg:hidden", glass ? "text-white/70" : "text-gray")}>
+                  {site.name}
+                </span>
+                <span className="font-serif text-[22px] leading-[25px] font-black tracking-[-0.3px] whitespace-nowrap max-lg:hidden">{site.name}</span>
+                <span className={cx("text-[10.5px] leading-[14px] font-semibold tracking-[1.2px] uppercase max-lg:hidden", glass ? "text-gold-light" : "text-gold")}>
+                  {site.shortName} · Islamabad
                 </span>
               </span>
             </Link>
