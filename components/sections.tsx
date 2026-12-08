@@ -487,21 +487,17 @@ async function SectionView({ s }: { s: Section }) {
           </Shell>
         );
       if (s.variant === "columns")
-        // Open columns split by hairlines (no boxes): centred heading, then each value rising in after the last
+        // The stagger cards (title on top, text at the bottom, space between) but level in one straight row
         return (
           <Shell tone={s.tone}>
-            <Head s={s} center />
-            <div className="grid grid-cols-3 max-lg:grid-cols-1">
+            <Head s={s} />
+            <div className="grid grid-cols-3 gap-[20px] max-lg:grid-cols-1 max-md:gap-[16px]">
               {s.cards.map((c, i) => (
-                <Reveal
-                  key={i}
-                  y={50}
-                  threshold={0.3}
-                  transition={{ duration: 0.9, delay: 0.1 + i * 0.25, ease: [0.22, 1, 0.36, 1] }}
-                  className="flex flex-col items-center gap-[16px] px-[44px] py-[12px] text-center not-first:border-l not-first:border-line max-xl:px-[28px] max-lg:px-0 max-lg:py-[28px] max-lg:not-first:border-t max-lg:not-first:border-l-0"
-                >
-                  <h3 className="t-h3 text-brand">{c.title}</h3>
-                  {c.text && <p className="t-body max-w-[340px]">{c.text}</p>}
+                <Reveal key={i} y={60} threshold={0.3} transition={{ duration: 0.9, delay: 0.1 + i * 0.25, ease: [0.22, 1, 0.36, 1] }}>
+                  <div className="hairline card-shadow flex h-[300px] flex-col justify-between rounded-[18px] bg-white p-[30px] max-lg:h-auto max-lg:gap-[48px] max-md:p-[20px]">
+                    <h3 className="t-h4 max-w-[260px] text-brand max-lg:max-w-none">{c.title}</h3>
+                    {c.text && <p className="t-body">{c.text}</p>}
+                  </div>
                 </Reveal>
               ))}
             </div>
