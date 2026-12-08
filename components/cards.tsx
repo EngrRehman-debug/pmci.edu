@@ -12,11 +12,14 @@ export function TeamCard({ m }: { m: FacultyMember }) {
       </div>
       <div className="flex flex-1 flex-col gap-[10px]">
         <p className="text-[12px] leading-[15px] font-extrabold tracking-[0.8px] text-accent uppercase">{m.dept}</p>
-        <div className="flex flex-wrap items-baseline gap-x-[10px] gap-y-[4px]">
+        <div className="flex flex-col gap-[6px]">
           <h3 className="t-h5 text-brand">{m.name}</h3>
-          {m.designation && <span className="text-[13px] leading-[16px] font-medium text-gray">{m.designation}</span>}
+          {m.designation && <p className="text-[13px] leading-[16px] font-medium text-gray">{m.designation}</p>}
         </div>
-        <p className="t-body">{m.qualification}</p>
+        <div className="flex items-center justify-between gap-[12px]">
+          <p className="t-body">{m.qualification}</p>
+          <ArrowRight className="t-spring6 size-[20px] shrink-0 text-accent transition-transform group-hover:translate-x-[4px]" />
+        </div>
       </div>
     </Link>
   );
