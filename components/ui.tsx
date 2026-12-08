@@ -52,6 +52,7 @@ export function ArrowButton({
   className,
   type,
   onClick,
+  span,
 }: {
   href?: string;
   label: string;
@@ -60,6 +61,8 @@ export function ArrowButton({
   className?: string;
   type?: "submit" | "button";
   onClick?: () => void;
+  /** Just the look, for a button drawn inside a card that is itself the link (hover follows a .btn-host parent). */
+  span?: boolean;
 }) {
   const v = variants[variant];
   const inner = (
@@ -88,6 +91,13 @@ export function ArrowButton({
     "--hl-h": v.hl[1],
     ...(v.tween ? { "--bd": "0.6s", "--be": "var(--ease-framer)" } : null),
   } as CSSProperties;
+  if (span) {
+    return (
+      <span className={cls} style={style}>
+        {inner}
+      </span>
+    );
+  }
   if (href) {
     return (
       <Link href={href} className={cls} style={style}>

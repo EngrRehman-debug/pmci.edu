@@ -232,6 +232,44 @@ function InfoCard({ c, media, small, index, wide }: { c: Card; media?: boolean; 
   // Title + text only: a tall card with the title on top and the text settled at the bottom
   const plain = !hasImg && !c.tag && !c.items?.length && !c.links?.length && !c.href && !c.footer;
   if (plain) return <TextCard title={c.title} text={c.text} />;
+  if (hasImg && wide) {
+    // Wide photo card (programs on a school page): photo inset in the card, then label, title, text, highlights and a button
+    const inner = (
+      <>
+        <div className="relative aspect-[4/3] overflow-hidden rounded-[16px] max-md:aspect-[16/10] max-md:rounded-[12px]">
+          <Img src={c.image!.src} alt={c.image!.alt} sizes="(max-width: 767px) 100vw, 620px" className="card-zoom absolute inset-0 h-full w-full object-cover" />
+        </div>
+        <div className="flex flex-col gap-[18px] py-[24px] pr-[28px] max-xl:py-[12px] max-xl:pr-[12px] max-md:gap-[14px] max-md:p-[10px_8px_14px]">
+          {c.tag && <p className="text-[13px] font-extrabold tracking-[1.4px] text-royal uppercase">{c.tag}</p>}
+          <h3 className="t-h3 text-brand">{c.title}</h3>
+          {c.text && <p className="t-body">{c.text}</p>}
+          {c.items && c.items.length > 0 && (
+            <ul className="flex flex-col gap-[10px]">
+              {c.items.map((it, i) => (
+                <li key={i} className="flex gap-[10px]">
+                  <CheckIcon />
+                  <span className="t-body flex-1 !text-[15px] !leading-[25px]">{it}</span>
+                </li>
+              ))}
+            </ul>
+          )}
+          {c.href && (
+            <div className="pt-[8px]">
+              <ArrowButton span label="Learn more" variant="accent" />
+            </div>
+          )}
+        </div>
+      </>
+    );
+    const wcls = "btn-host group hairline card-shadow grid items-center gap-[44px] rounded-[22px] bg-white p-[16px] md:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] max-xl:gap-[28px] max-md:gap-[8px] max-md:p-[12px]";
+    return c.href ? (
+      <Link href={c.href} className={wcls}>
+        {inner}
+      </Link>
+    ) : (
+      <div className={wcls}>{inner}</div>
+    );
+  }
   const body = (
     <>
       {hasImg && (
@@ -296,7 +334,7 @@ function InfoCard({ c, media, small, index, wide }: { c: Card; media?: boolean; 
           </ul>
         )}
         {(c.footer || c.href) && (
-          <div className="mt-auto flex items-center justify-between gap-[12px] border-t border-line pt-[14px]">
+          <div className="mt-auto flex items-center justify-between gap-[12px] pt-[14px]">
             {c.footer ? <p className="text-[13px] leading-[18px] font-bold tracking-[0.3px] text-brand uppercase">{c.footer}</p> : <span className="text-[13px] font-bold text-royal">Learn more</span>}
             {c.href && (
               <span className="flex size-[34px] shrink-0 items-center justify-center rounded-full bg-cream text-royal transition-all duration-500 ease-[var(--spring)] group-hover:translate-x-[3px] group-hover:bg-gold group-hover:text-brand">
