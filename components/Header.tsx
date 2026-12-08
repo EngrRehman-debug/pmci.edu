@@ -57,7 +57,7 @@ export default function Header({ site, searchIndex }: { site: Site; searchIndex:
   const popular = ["School of Medicine", "School of Dentistry", "Fee Structure", "Merit Calculator", "Hostels", "Faculty"]
     .map((label) => links.flatMap((l) => l.children ?? []).find((ch) => ch.label === label))
     .filter((l): l is { label: string; href: string } => !!l);
-  const quick = site.nav.utility.filter((u) => !["Search", "LMS"].includes(u.label));
+  const quick = [...site.nav.utility.filter((u) => !["Search", "LMS"].includes(u.label)), { label: "Contact", href: "/contact" }].slice(0, 6);
 
   return (
     <header className={cx("pointer-events-none fixed inset-x-0 top-0 z-50 [&>*]:pointer-events-auto", (scrolled || menuOpen) && "scrolled")}>
