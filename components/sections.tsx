@@ -523,7 +523,7 @@ async function SectionView({ s }: { s: Section }) {
             {s.cards.map((c, i) => (
               // One after another: each card rises in once the previous one is on its way
               <Reveal key={i} y={60} threshold={0.3} transition={{ duration: 0.85, delay: 0.1 + (i % 3) * 0.3, ease: [0.22, 1, 0.36, 1] }} className="h-full">
-                {s.variant === "logos" ? <LogoCard c={c} /> : s.variant === "photo" && c.image && c.href ? <PhotoCard href={c.href} image={c.image} title={c.title} meta={c.tag} linkLabel={c.footer ?? "Learn more"} /> : <InfoCard c={c} media={s.media} small={s.small} wide={s.media && (s.columns ?? 3) === 1} />}
+                {s.variant === "logos" ? <LogoCard c={c} /> : s.variant === "photo" && c.image && c.href ? <PhotoCard href={c.href} image={c.image} title={c.title} meta={c.tag} text={c.text} linkLabel={c.footer ?? "Learn more"} /> : <InfoCard c={c} media={s.media} small={s.small} wide={s.media && (s.columns ?? 3) === 1} />}
               </Reveal>
             ))}
           </div>

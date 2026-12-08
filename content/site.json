@@ -13222,6 +13222,7 @@
               {
                 "tag": "4 Years + 1 Year House Job",
                 "title": "BDS (Bachelor of Dental Surgery)",
+                "text": "State-of-the-art dental clinical training covering oral & maxillofacial surgery, orthodontics, periodontology, and prosthodontics.",
                 "image": {
                   "src": "/media/pmci/gallery/pmci-03-clinical-skills-simulation-suite.jpeg",
                   "alt": "BDS (Bachelor of Dental Surgery)"
@@ -13232,6 +13233,7 @@
               {
                 "tag": "4 Years + 1 Year Internship",
                 "title": "BS Nursing (Generic BSN)",
+                "text": "Four-year degree program emphasizing evidence-based nursing care, emergency triage, ICU nursing, and clinical healthcare ethics.",
                 "image": {
                   "src": "/media/pmci/gallery/pmci-06-teaching-hospital-wards.jpeg",
                   "alt": "BS Nursing (Generic BSN)"
@@ -13242,6 +13244,7 @@
               {
                 "tag": "5 Years",
                 "title": "Doctor of Physical Therapy (DPT)",
+                "text": "Professional doctorate program specializing in musculoskeletal rehabilitation, sports medicine, neuro-rehabilitation, and cardiopulmonary therapy.",
                 "image": {
                   "src": "/media/pmci/gallery/pmci-07-faculty-mentorship-discussion-room.jpeg",
                   "alt": "Doctor of Physical Therapy (DPT)"
@@ -13544,6 +13547,7 @@
               {
                 "tag": "5 Years + 1 Year House Job",
                 "title": "MBBS (Bachelor of Medicine & Bachelor of Surgery)",
+                "text": "A comprehensive 5-year integrated modular medical curriculum preparing graduates to excel in global licensing exams and deliver patient-centric care.",
                 "image": {
                   "src": "/media/pmci/gallery/pmci-02-anatomy-dissection-hall.jpeg",
                   "alt": "MBBS (Bachelor of Medicine & Bachelor of Surgery)"
@@ -13554,6 +13558,7 @@
               {
                 "tag": "4 Years + 1 Year Internship",
                 "title": "BS Nursing (Generic BSN)",
+                "text": "Four-year degree program emphasizing evidence-based nursing care, emergency triage, ICU nursing, and clinical healthcare ethics.",
                 "image": {
                   "src": "/media/pmci/gallery/pmci-06-teaching-hospital-wards.jpeg",
                   "alt": "BS Nursing (Generic BSN)"
@@ -13564,6 +13569,7 @@
               {
                 "tag": "5 Years",
                 "title": "Doctor of Physical Therapy (DPT)",
+                "text": "Professional doctorate program specializing in musculoskeletal rehabilitation, sports medicine, neuro-rehabilitation, and cardiopulmonary therapy.",
                 "image": {
                   "src": "/media/pmci/gallery/pmci-07-faculty-mentorship-discussion-room.jpeg",
                   "alt": "Doctor of Physical Therapy (DPT)"
@@ -13897,6 +13903,7 @@
               {
                 "tag": "5 Years + 1 Year House Job",
                 "title": "MBBS (Bachelor of Medicine & Bachelor of Surgery)",
+                "text": "A comprehensive 5-year integrated modular medical curriculum preparing graduates to excel in global licensing exams and deliver patient-centric care.",
                 "image": {
                   "src": "/media/pmci/gallery/pmci-02-anatomy-dissection-hall.jpeg",
                   "alt": "MBBS (Bachelor of Medicine & Bachelor of Surgery)"
@@ -13907,6 +13914,7 @@
               {
                 "tag": "4 Years + 1 Year House Job",
                 "title": "BDS (Bachelor of Dental Surgery)",
+                "text": "State-of-the-art dental clinical training covering oral & maxillofacial surgery, orthodontics, periodontology, and prosthodontics.",
                 "image": {
                   "src": "/media/pmci/gallery/pmci-03-clinical-skills-simulation-suite.jpeg",
                   "alt": "BDS (Bachelor of Dental Surgery)"
@@ -13917,6 +13925,7 @@
               {
                 "tag": "5 Years",
                 "title": "Doctor of Physical Therapy (DPT)",
+                "text": "Professional doctorate program specializing in musculoskeletal rehabilitation, sports medicine, neuro-rehabilitation, and cardiopulmonary therapy.",
                 "image": {
                   "src": "/media/pmci/gallery/pmci-07-faculty-mentorship-discussion-room.jpeg",
                   "alt": "Doctor of Physical Therapy (DPT)"
@@ -14240,6 +14249,7 @@
               {
                 "tag": "5 Years + 1 Year House Job",
                 "title": "MBBS (Bachelor of Medicine & Bachelor of Surgery)",
+                "text": "A comprehensive 5-year integrated modular medical curriculum preparing graduates to excel in global licensing exams and deliver patient-centric care.",
                 "image": {
                   "src": "/media/pmci/gallery/pmci-02-anatomy-dissection-hall.jpeg",
                   "alt": "MBBS (Bachelor of Medicine & Bachelor of Surgery)"
@@ -14250,6 +14260,7 @@
               {
                 "tag": "4 Years + 1 Year House Job",
                 "title": "BDS (Bachelor of Dental Surgery)",
+                "text": "State-of-the-art dental clinical training covering oral & maxillofacial surgery, orthodontics, periodontology, and prosthodontics.",
                 "image": {
                   "src": "/media/pmci/gallery/pmci-03-clinical-skills-simulation-suite.jpeg",
                   "alt": "BDS (Bachelor of Dental Surgery)"
@@ -14260,6 +14271,7 @@
               {
                 "tag": "4 Years + 1 Year Internship",
                 "title": "BS Nursing (Generic BSN)",
+                "text": "Four-year degree program emphasizing evidence-based nursing care, emergency triage, ICU nursing, and clinical healthcare ethics.",
                 "image": {
                   "src": "/media/pmci/gallery/pmci-06-teaching-hospital-wards.jpeg",
                   "alt": "BS Nursing (Generic BSN)"
@@ -14582,6 +14594,7 @@
               {
                 "tag": "4 Years (8 Semesters)",
                 "title": "BS Medical Imaging Technology (Radiology)",
+                "text": "Radiology & Imaging (MIT) — Specialized undergraduate tracks: Medical Laboratory Technology (MLT), Radiology & Imaging (MIT), Operation Theater Technology (OTT), and Human Nutrition & Dietetics (HND).",
                 "image": {
                   "src": "/media/pmci/facilities/teaching-hospital.jpg",
                   "alt": "BS Medical Imaging Technology (Radiology)"
@@ -14592,6 +14605,7 @@
               {
                 "tag": "4 Years (8 Semesters)",
                 "title": "BS Operation Theater Technology",
+                "text": "Operation Theater Technology (OTT) — Specialized undergraduate tracks: Medical Laboratory Technology (MLT), Radiology & Imaging (MIT), Operation Theater Technology (OTT), and Human Nutrition & Dietetics (HND).",
                 "image": {
                   "src": "/media/pmci/facilities/teaching-hospital.jpg",
                   "alt": "BS Operation Theater Technology"
@@ -14602,6 +14616,7 @@
               {
                 "tag": "4 Years (8 Semesters)",
                 "title": "BS Human Nutrition & Dietetics",
+                "text": "Human Nutrition & Dietetics (HND) — Specialized undergraduate tracks: Medical Laboratory Technology (MLT), Radiology & Imaging (MIT), Operation Theater Technology (OTT), and Human Nutrition & Dietetics (HND).",
                 "image": {
                   "src": "/media/pmci/gallery/pmci-05-central-digital-library.jpeg",
                   "alt": "BS Human Nutrition & Dietetics"
@@ -14922,6 +14937,7 @@
               {
                 "tag": "4 Years (8 Semesters)",
                 "title": "BS Medical Laboratory Technology",
+                "text": "Medical Laboratory Technology (MLT) — Specialized undergraduate tracks: Medical Laboratory Technology (MLT), Radiology & Imaging (MIT), Operation Theater Technology (OTT), and Human Nutrition & Dietetics (HND).",
                 "image": {
                   "src": "/media/pmci/gallery/pmci-08-pathology-histology-lab.jpeg",
                   "alt": "BS Medical Laboratory Technology"
@@ -14932,6 +14948,7 @@
               {
                 "tag": "4 Years (8 Semesters)",
                 "title": "BS Operation Theater Technology",
+                "text": "Operation Theater Technology (OTT) — Specialized undergraduate tracks: Medical Laboratory Technology (MLT), Radiology & Imaging (MIT), Operation Theater Technology (OTT), and Human Nutrition & Dietetics (HND).",
                 "image": {
                   "src": "/media/pmci/facilities/teaching-hospital.jpg",
                   "alt": "BS Operation Theater Technology"
@@ -14942,6 +14959,7 @@
               {
                 "tag": "4 Years (8 Semesters)",
                 "title": "BS Human Nutrition & Dietetics",
+                "text": "Human Nutrition & Dietetics (HND) — Specialized undergraduate tracks: Medical Laboratory Technology (MLT), Radiology & Imaging (MIT), Operation Theater Technology (OTT), and Human Nutrition & Dietetics (HND).",
                 "image": {
                   "src": "/media/pmci/gallery/pmci-05-central-digital-library.jpeg",
                   "alt": "BS Human Nutrition & Dietetics"
@@ -15262,6 +15280,7 @@
               {
                 "tag": "4 Years (8 Semesters)",
                 "title": "BS Medical Laboratory Technology",
+                "text": "Medical Laboratory Technology (MLT) — Specialized undergraduate tracks: Medical Laboratory Technology (MLT), Radiology & Imaging (MIT), Operation Theater Technology (OTT), and Human Nutrition & Dietetics (HND).",
                 "image": {
                   "src": "/media/pmci/gallery/pmci-08-pathology-histology-lab.jpeg",
                   "alt": "BS Medical Laboratory Technology"
@@ -15272,6 +15291,7 @@
               {
                 "tag": "4 Years (8 Semesters)",
                 "title": "BS Medical Imaging Technology (Radiology)",
+                "text": "Radiology & Imaging (MIT) — Specialized undergraduate tracks: Medical Laboratory Technology (MLT), Radiology & Imaging (MIT), Operation Theater Technology (OTT), and Human Nutrition & Dietetics (HND).",
                 "image": {
                   "src": "/media/pmci/facilities/teaching-hospital.jpg",
                   "alt": "BS Medical Imaging Technology (Radiology)"
@@ -15282,6 +15302,7 @@
               {
                 "tag": "4 Years (8 Semesters)",
                 "title": "BS Human Nutrition & Dietetics",
+                "text": "Human Nutrition & Dietetics (HND) — Specialized undergraduate tracks: Medical Laboratory Technology (MLT), Radiology & Imaging (MIT), Operation Theater Technology (OTT), and Human Nutrition & Dietetics (HND).",
                 "image": {
                   "src": "/media/pmci/gallery/pmci-05-central-digital-library.jpeg",
                   "alt": "BS Human Nutrition & Dietetics"
@@ -15602,6 +15623,7 @@
               {
                 "tag": "4 Years (8 Semesters)",
                 "title": "BS Medical Laboratory Technology",
+                "text": "Medical Laboratory Technology (MLT) — Specialized undergraduate tracks: Medical Laboratory Technology (MLT), Radiology & Imaging (MIT), Operation Theater Technology (OTT), and Human Nutrition & Dietetics (HND).",
                 "image": {
                   "src": "/media/pmci/gallery/pmci-08-pathology-histology-lab.jpeg",
                   "alt": "BS Medical Laboratory Technology"
@@ -15612,6 +15634,7 @@
               {
                 "tag": "4 Years (8 Semesters)",
                 "title": "BS Medical Imaging Technology (Radiology)",
+                "text": "Radiology & Imaging (MIT) — Specialized undergraduate tracks: Medical Laboratory Technology (MLT), Radiology & Imaging (MIT), Operation Theater Technology (OTT), and Human Nutrition & Dietetics (HND).",
                 "image": {
                   "src": "/media/pmci/facilities/teaching-hospital.jpg",
                   "alt": "BS Medical Imaging Technology (Radiology)"
@@ -15622,6 +15645,7 @@
               {
                 "tag": "4 Years (8 Semesters)",
                 "title": "BS Operation Theater Technology",
+                "text": "Operation Theater Technology (OTT) — Specialized undergraduate tracks: Medical Laboratory Technology (MLT), Radiology & Imaging (MIT), Operation Theater Technology (OTT), and Human Nutrition & Dietetics (HND).",
                 "image": {
                   "src": "/media/pmci/facilities/teaching-hospital.jpg",
                   "alt": "BS Operation Theater Technology"
@@ -15949,6 +15973,7 @@
               {
                 "tag": "5 Years + 1 Year House Job",
                 "title": "MBBS (Bachelor of Medicine & Bachelor of Surgery)",
+                "text": "A comprehensive 5-year integrated modular medical curriculum preparing graduates to excel in global licensing exams and deliver patient-centric care.",
                 "image": {
                   "src": "/media/pmci/gallery/pmci-02-anatomy-dissection-hall.jpeg",
                   "alt": "MBBS (Bachelor of Medicine & Bachelor of Surgery)"
@@ -15959,6 +15984,7 @@
               {
                 "tag": "4 Years + 1 Year House Job",
                 "title": "BDS (Bachelor of Dental Surgery)",
+                "text": "State-of-the-art dental clinical training covering oral & maxillofacial surgery, orthodontics, periodontology, and prosthodontics.",
                 "image": {
                   "src": "/media/pmci/gallery/pmci-03-clinical-skills-simulation-suite.jpeg",
                   "alt": "BDS (Bachelor of Dental Surgery)"
@@ -15969,6 +15995,7 @@
               {
                 "tag": "4 Years + 1 Year Internship",
                 "title": "BS Nursing (Generic BSN)",
+                "text": "Four-year degree program emphasizing evidence-based nursing care, emergency triage, ICU nursing, and clinical healthcare ethics.",
                 "image": {
                   "src": "/media/pmci/gallery/pmci-06-teaching-hospital-wards.jpeg",
                   "alt": "BS Nursing (Generic BSN)"
