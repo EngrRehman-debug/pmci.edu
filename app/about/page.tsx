@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getPage, getSite } from "@/lib/content";
-import { Counter, Marquee, Reveal, RotatingWord } from "@/components/motion";
+import { Counter, Marquee, Reveal, RotatingWord, ZoomIn } from "@/components/motion";
 import { ArrowButton, Img, SectionLabel, cx } from "@/components/ui";
-import { Mail, Phone } from "@/components/icons";
+import { Mail, MapPin, Phone } from "@/components/icons";
 import { Breadcrumbs, crumbsFor } from "@/components/sections";
 import { JsonLd } from "@/components/JsonLd";
 import { breadcrumbJsonLd, meta } from "@/lib/seo";
@@ -50,37 +50,49 @@ export default async function AboutPage() {
         </div>
       </section>
 
-      {/* Story */}
+      {/* Story: photo left, story right, two key facts and the campus address */}
       <section id="story" className="relative overflow-hidden bg-cream section-x">
-        <div className="container-x relative flex flex-col gap-[60px] sec-py max-lg:gap-[40px] max-md:gap-[32px]">
-          <Reveal delay={0.2} className="relative ml-auto flex w-[900px] max-w-full flex-col gap-[20px] max-md:gap-[16px]">
+        <div className="container-x grid grid-cols-[minmax(0,460px)_1fr] items-center gap-[72px] sec-py max-xl:gap-[48px] max-lg:grid-cols-1 max-lg:gap-[36px]">
+          <Reveal delay={0.1} className="flex flex-col gap-[14px] max-lg:mx-auto max-lg:w-full max-lg:max-w-[520px]">
+            <figure className="relative aspect-[4/5] overflow-hidden rounded-[22px] bg-white shadow-[0_30px_60px_-28px_rgba(12,35,64,0.55)]">
+              <ZoomIn className="absolute inset-0">
+                <Img src={story.image.src} alt={story.image.alt} sizes="(max-width: 1024px) 100vw, 460px" className="absolute inset-0 h-full w-full object-cover object-top" />
+              </ZoomIn>
+              <div className="absolute inset-x-0 bottom-0 h-[42%] bg-gradient-to-t from-deep/90 via-deep/40 to-transparent" aria-hidden />
+              <figcaption className="absolute inset-x-[20px] bottom-[20px] border-l-[3px] border-gold pl-[14px] text-[14px] leading-[20px] font-medium text-white">{story.caption}</figcaption>
+            </figure>
+          </Reveal>
+
+          <Reveal delay={0.25} className="flex flex-col gap-[22px] max-md:gap-[18px]">
             <SectionLabel>{story.label}</SectionLabel>
             <h2 className="t-h2 text-brand">{story.title}</h2>
-            {story.text.map((p, i) => (
-              <p key={i} className="t-body max-w-[750px]">
-                {p}
-              </p>
-            ))}
-          </Reveal>
-          <Reveal delay={0.4} className="relative flex items-center max-md:flex-col max-md:items-stretch max-md:gap-[24px]">
-            <p className="t-h3 w-[220px] shrink-0 text-brand max-md:w-full">{story.leftStat}</p>
-            <div className="ml-auto flex w-[900px] max-w-full items-center max-lg:w-auto max-lg:flex-1 max-md:ml-0 max-md:w-full max-md:flex-col max-md:items-stretch max-md:gap-[24px]">
-              <figure className="flex w-[500px] shrink-0 flex-col items-center gap-[30px] max-lg:w-[440px] max-md:w-full max-md:items-start max-md:gap-[20px]">
-                <div className="relative h-[600px] w-full overflow-hidden rounded-[18px] max-lg:h-[528px] max-md:h-[420px]">
-                  <Img src={story.image.src} alt={story.image.alt} className="absolute inset-0 h-full w-full object-cover object-top" />
-                </div>
-                <figcaption className="t-body text-center max-md:text-left">{story.caption}</figcaption>
-                <ArrowButton href={story.button.href} label={story.button.label} />
-              </figure>
-              <p className="t-h3 ml-auto w-[280px] text-right text-brand max-md:w-[250px]">{story.rightStat}</p>
+            <div className="flex flex-col gap-[14px]">
+              {story.text.map((p, i) => (
+                <p key={i} className="t-body">
+                  {p}
+                </p>
+              ))}
             </div>
-          </Reveal>
-          <Reveal delay={0.2} className="relative flex flex-col gap-[6px] text-brand">
-            {story.campus.map((c, i) => (
-              <span key={c} className={i ? "t-body" : "t-h5"}>
-                {c}
-              </span>
-            ))}
+            <div className="grid grid-cols-2 gap-[14px] max-md:grid-cols-1">
+              {[story.leftStat, story.rightStat].map((t) => (
+                <div key={t} className="flex items-center gap-[12px] rounded-[14px] border border-line bg-white px-[18px] py-[16px]">
+                  <span className="block h-[34px] w-[3px] shrink-0 rounded-full bg-gold" aria-hidden />
+                  <span className="font-serif text-[17px] leading-[23px] font-bold text-brand">{t}</span>
+                </div>
+              ))}
+            </div>
+            <div className="flex flex-wrap items-center gap-[18px] pt-[4px]">
+              <ArrowButton href={story.button.href} label={story.button.label} variant="dark" />
+              <p className="flex items-start gap-[8px] text-[14px] leading-[20px] text-gray">
+                <MapPin className="mt-[2px] size-[15px] shrink-0 text-accent" />
+                <span>
+                  <span className="font-bold text-brand">{story.campus[0]}</span>
+                  {story.campus.slice(1).map((c) => (
+                    <span key={c}> · {c}</span>
+                  ))}
+                </span>
+              </p>
+            </div>
           </Reveal>
         </div>
       </section>
