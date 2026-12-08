@@ -20,6 +20,7 @@ export default function Header({ site, searchIndex }: { site: Site; searchIndex:
   const [menuOpen, setMenuOpen] = useState(false);
   const [sub, setSub] = useState<string | null>(null);
   const [scrolled, setScrolled] = useState(false);
+  const [hidden, setHidden] = useState(false);
   const c = site.contact;
   const admissions = c.phones.find((p) => p.label === "Admissions")?.value;
   const glass = onHome && !scrolled && !menuOpen; // transparent over the home hero only
@@ -29,7 +30,16 @@ export default function Header({ site, searchIndex }: { site: Site; searchIndex:
   }, [pathname]);
 
   useEffect(() => {
-    const on = () => setScrolled(window.scrollY > 24);
+    // Hide the bar while scrolling down, bring it back on any scroll up
+    let last = window.scrollY;
+    const on = () => {
+      const y = window.scrollY;
+      setScrolled(y > 24);
+      if (y < 120) setHidden(false);
+      else if (y > last + 6) setHidden(true);
+      else if (y < last - 6) setHidden(false);
+      if (Math.abs(y - last) > 6) last = y;
+    };
     on();
     window.addEventListener("scroll", on, { passive: true });
     const esc = (e: KeyboardEvent) => {
@@ -96,7 +106,12 @@ export default function Header({ site, searchIndex }: { site: Site; searchIndex:
       </div>
 
       {/* Floating bar (Framer nav shape) */}
-      <div className="!pointer-events-none section-x pt-[12px] max-md:pt-[10px] [&>nav]:pointer-events-auto">
+      <div
+        className={cx(
+          "!pointer-events-none section-x pt-[12px] transition-transform duration-[450ms] ease-[var(--ease-framer)] max-md:pt-[10px] [&>nav]:pointer-events-auto",
+          hidden && !menuOpen && "-translate-y-[130%]",
+        )}
+      >
         <nav
           aria-label="Main"
           className={cx(
