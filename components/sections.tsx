@@ -988,13 +988,13 @@ async function SectionView({ s }: { s: Section }) {
     }
     case "links":
       // Plain "go next" links (no heading, no descriptions): a compact stacked list on the right
-      if (!s.title && !s.label && s.links.length <= 4 && s.links.every((l) => !l.text && !l.tag)) {
+      if (!s.title && !s.label && s.links.length <= 6 && s.links.every((l) => !l.text && !l.tag)) {
         const site = await getSite();
         return (
           <Shell>
-            <div className="grid grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] items-center gap-[48px] max-lg:grid-cols-1 max-lg:gap-[32px]">
-              {/* College summary fills the left side */}
-              <Reveal className="relative flex flex-col gap-[18px] overflow-hidden rounded-[22px] bg-[linear-gradient(150deg,#0d284f,#0a1e36)] p-[40px] text-white max-md:p-[26px]">
+            <div className="grid grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] items-stretch gap-[48px] max-lg:grid-cols-1 max-lg:gap-[32px]">
+              {/* College summary fills the left side, as tall as the list */}
+              <Reveal className="relative flex h-full flex-col justify-center gap-[18px] overflow-hidden rounded-[22px] bg-[linear-gradient(150deg,#0d284f,#0a1e36)] p-[40px] text-white max-md:p-[26px]">
                 <span className="pointer-events-none absolute -right-[70px] -bottom-[90px] size-[260px] rounded-full bg-[radial-gradient(circle,rgba(197,155,39,0.18),transparent_65%)]" aria-hidden />
                 <div className="relative flex items-center gap-[14px]">
                   <Img src={site.logos.crest} alt={site.logos.alt} sizes="56px" className="size-[56px] shrink-0 rounded-full bg-white object-contain" />
