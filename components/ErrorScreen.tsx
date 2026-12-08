@@ -31,7 +31,7 @@ export default function ErrorScreen({
       </span>
 
       <div className="relative mx-auto flex w-[720px] max-w-full flex-col items-center gap-[26px] text-center">
-        <span className="rounded-full border border-gold/40 bg-gold/10 px-[14px] py-[6px] text-[12px] font-extrabold tracking-[1.4px] text-gold-light uppercase">{label}</span>
+        <span className="rounded-[8px] border border-gold/40 bg-gold/10 px-[14px] py-[6px] text-[12px] font-extrabold tracking-[1.4px] text-gold-light uppercase">{label}</span>
         <h1 className="font-serif text-[64px] leading-[70px] font-black text-balance max-md:text-[40px] max-md:leading-[46px]">{title}</h1>
         <p className="max-w-[540px] text-[18px] leading-[29px] text-slate-300 max-md:text-[16px] max-md:leading-[26px]">{text}</p>
         <div className="flex flex-wrap justify-center gap-[12px] pt-[6px]">{actions}</div>

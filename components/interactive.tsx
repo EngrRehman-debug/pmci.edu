@@ -82,7 +82,7 @@ export function FeatureTabs({ tabs, images, button }: { tabs: Tab[]; images: { s
                 <button type="button" onClick={() => setOpen(i)} aria-expanded={isOpen} className="flex w-full cursor-pointer items-start gap-[30px] text-left max-md:gap-[12px]">
                   <span className="flex min-w-0 flex-1 items-center gap-[12px] max-md:flex-col max-md:items-start max-md:gap-[6px]">
                     <span className="t-h4 flex-1 text-brand max-md:text-[20px] max-md:leading-[27px]">{t.title}</span>
-                    <span className="text-[18px] leading-[30.6px] whitespace-nowrap text-gray max-md:rounded-full max-md:border max-md:border-line max-md:bg-soft max-md:px-[10px] max-md:py-[3px] max-md:text-[13px] max-md:leading-[18px] max-md:font-semibold">{t.count}</span>
+                    <span className="text-[18px] leading-[30.6px] whitespace-nowrap text-gray max-md:rounded-[6px] max-md:border max-md:border-line max-md:bg-soft max-md:px-[10px] max-md:py-[3px] max-md:text-[13px] max-md:leading-[18px] max-md:font-semibold">{t.count}</span>
                   </span>
                   {/* Framer "Icon Area": a plus on closed rows, empty while open */}
                   <span className="flex h-[28px] w-[16px] shrink-0 items-end justify-center text-brand">{isOpen ? null : <Plus className="size-[16px]" />}</span>
@@ -278,7 +278,7 @@ export function FilterPills({ options, value, onChange, counts }: { options: str
             <span className="relative flex items-center gap-[8px]">
               {o}
               {counts && (
-                <span className={cx("rounded-full px-[7px] py-[1px] text-[11px] font-bold", value === i ? "bg-gold text-brand" : "bg-white text-gray")}>{counts[i]}</span>
+                <span className={cx("rounded-[5px] px-[7px] py-[1px] text-[11px] font-bold", value === i ? "bg-gold text-brand" : "bg-white text-gray")}>{counts[i]}</span>
               )}
             </span>
           </button>
@@ -560,7 +560,7 @@ export function ProgramGrid({ courses, schools, linkLabel }: { courses: CourseCa
                 <div className="relative aspect-[16/10] overflow-hidden">
                   <Img src={p.image} alt={p.title} sizes="(max-width: 767px) 100vw, (max-width: 1199px) 50vw, 420px" className="card-zoom absolute inset-0 h-full w-full object-cover" />
                   <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(8,23,44,0.05)_30%,rgba(8,23,44,0.75))]" />
-                  <span className="absolute top-[14px] left-[14px] rounded-full bg-white/95 px-[12px] py-[5px] text-[11px] leading-[14px] font-extrabold tracking-[0.6px] text-brand uppercase shadow-sm">{p.schoolTitle}</span>
+                  <span className="absolute top-[14px] left-[14px] rounded-[8px] bg-white/95 px-[12px] py-[5px] text-[11px] leading-[14px] font-extrabold tracking-[0.6px] text-brand uppercase shadow-sm">{p.schoolTitle}</span>
                   <span className="absolute right-[16px] bottom-[14px] left-[16px] flex items-center gap-[8px] text-[13px] leading-[18px] font-semibold text-white">
                     <span className="block size-[6px] rounded-full bg-gold" />
                     {p.duration}

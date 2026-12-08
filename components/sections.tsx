@@ -239,7 +239,7 @@ function InfoCard({ c, media, small, index, wide }: { c: Card; media?: boolean; 
           <Img src={c.image!.src} alt={c.image!.alt} sizes={wide ? "(max-width: 767px) 100vw, 600px" : "(max-width: 767px) 100vw, 440px"} className="card-zoom absolute inset-0 h-full w-full object-cover" />
           <div className="absolute inset-0 bg-[linear-gradient(180deg,transparent_55%,rgba(8,23,44,0.45))]" />
           {c.tag && (
-            <span className="absolute bottom-[14px] left-[16px] rounded-full bg-white/95 px-[12px] py-[5px] text-[11px] leading-[14px] font-extrabold tracking-[0.8px] text-brand uppercase shadow-sm">
+            <span className="absolute bottom-[14px] left-[16px] rounded-[8px] bg-white/95 px-[12px] py-[5px] text-[11px] leading-[14px] font-extrabold tracking-[0.8px] text-brand uppercase shadow-sm">
               {c.tag}
             </span>
           )}
@@ -264,7 +264,7 @@ function InfoCard({ c, media, small, index, wide }: { c: Card; media?: boolean; 
           (chips ? (
             <ul className="flex flex-wrap gap-[8px] pt-[2px]">
               {c.items.map((it, i) => (
-                <li key={i} className="rounded-full border border-line bg-soft px-[12px] py-[6px] text-[13px] leading-[16px] font-medium text-brand transition-colors duration-300 group-hover:border-gold/40">
+                <li key={i} className="rounded-[8px] border border-line bg-soft px-[12px] py-[6px] text-[13px] leading-[16px] font-medium text-brand transition-colors duration-300 group-hover:border-gold/40">
                   {it}
                 </li>
               ))}
@@ -339,7 +339,7 @@ function LogoCard({ c, featured }: { c: Card; featured?: boolean }) {
           {logo(128)}
         </span>
         <div className="relative flex flex-col gap-[10px]">
-          <span className="w-fit rounded-full bg-gold px-[12px] py-[4px] text-[12px] font-extrabold tracking-[1px] text-brand uppercase">{c.title}</span>
+          <span className="w-fit rounded-[6px] bg-gold px-[12px] py-[4px] text-[12px] font-extrabold tracking-[1px] text-brand uppercase">{c.title}</span>
           {c.text && <h3 className="font-serif text-[28px] leading-[36px] font-bold max-md:text-[21px] max-md:leading-[29px]">{c.text}</h3>}
         </div>
       </div>

@@ -90,9 +90,9 @@ export default function Header({ site, searchIndex }: { site: Site; searchIndex:
               href={c.lms}
               target="_blank"
               rel="noopener"
-              className="group/lms flex h-[24px] items-center gap-[6px] rounded-full bg-gold pr-[10px] pl-[4px] text-[11px] font-extrabold tracking-[0.5px] whitespace-nowrap text-brand uppercase transition-colors hover:bg-gold-light"
+              className="group/lms flex h-[24px] items-center gap-[6px] rounded-[6px] bg-gold pr-[10px] pl-[4px] text-[11px] font-extrabold tracking-[0.5px] whitespace-nowrap text-brand uppercase transition-colors hover:bg-gold-light"
             >
-              <span className="flex size-[17px] items-center justify-center rounded-full bg-brand text-gold-light">
+              <span className="flex size-[17px] items-center justify-center rounded-[4px] bg-brand text-gold-light">
                 <svg viewBox="0 0 24 24" width={10} height={10} fill="none" stroke="currentColor" strokeWidth={2.6} strokeLinecap="round" strokeLinejoin="round" aria-hidden>
                   <rect x="5" y="11" width="14" height="10" rx="2" />
                   <path d="M8 11V7a4 4 0 0 1 8 0v4" />

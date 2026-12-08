@@ -224,7 +224,7 @@ export default function NavSearch({ index, glass, popular }: { index: SearchEntr
               <p className="mb-[10px] text-[11.5px] font-extrabold tracking-[1px] text-royal uppercase">Popular searches</p>
               <div className="flex flex-wrap gap-[8px]">
                 {popular.map((p) => (
-                  <Link key={p.href} href={p.href} className="rounded-full border border-line px-[12px] py-[6px] text-[13px] font-semibold text-brand transition-colors hover:border-gold hover:bg-cream">
+                  <Link key={p.href} href={p.href} className="rounded-[10px] border border-line px-[12px] py-[6px] text-[13px] font-semibold text-brand transition-colors hover:border-gold hover:bg-cream">
                     {p.label}
                   </Link>
                 ))}

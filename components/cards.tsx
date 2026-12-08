@@ -15,7 +15,7 @@ export function TeamCard({ m }: { m: FacultyMember }) {
           <h3 className="t-h5 text-brand">{m.name}</h3>
           <p className="t-body">{m.qualification}</p>
         </div>
-        <div className="t-spring6 flex items-center gap-[10px] rounded-[40px] bg-cream py-[8px] pr-[10px] pl-[14px] transition-colors group-hover:bg-accent">
+        <div className="t-spring6 flex items-center gap-[10px] rounded-[10px] bg-cream py-[8px] pr-[10px] pl-[14px] transition-colors group-hover:bg-accent">
           <p className="t-spring6 flex-1 text-[14px] leading-[14px] font-medium text-brand transition-colors group-hover:text-white">{m.designation}</p>
           <span className="t-spring6 block size-[18px] shrink-0 rounded-full bg-accent transition-colors group-hover:bg-cream" />
         </div>
