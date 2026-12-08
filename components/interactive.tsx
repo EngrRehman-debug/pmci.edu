@@ -211,8 +211,50 @@ export function QualitySection({ label, title, image }: { label: string; title: 
 /* ------------------------------------------------------------------ */
 /* FAQ accordion                                                       */
 /* ------------------------------------------------------------------ */
-export function FaqList({ items, initial = 0, size = "lg" }: { items: { q: string; a?: string; list?: string[] }[]; initial?: number | null; size?: "lg" | "sm" }) {
+export function FaqList({ items, initial = 0, size = "lg", boxed }: { items: { q: string; a?: string; list?: string[] }[]; initial?: number | null; size?: "lg" | "sm"; boxed?: boolean }) {
   const [open, setOpen] = useState<number | null>(initial);
+  if (boxed)
+    // Each question its own soft box; the open one turns white with a shadow and its toggle turns gold
+    return (
+      <div className="flex w-full flex-col gap-[12px]">
+        {items.map((it, i) => {
+          const isOpen = open === i;
+          return (
+            <div
+              key={it.q + i}
+              className={cx(
+                "rounded-[18px] border transition-[background-color,border-color,box-shadow] duration-300",
+                isOpen ? "border-line bg-white shadow-[0_24px_48px_-28px_rgba(12,35,64,0.35)]" : "border-transparent bg-cream hover:border-line",
+              )}
+            >
+              <h3>
+                <button type="button" aria-expanded={isOpen} onClick={() => setOpen(isOpen ? null : i)} className="flex w-full cursor-pointer items-center gap-[16px] p-[22px] text-left max-md:p-[18px]">
+                  <span className="flex-1 font-serif text-[18px] leading-[26px] font-bold text-brand max-md:text-[16px] max-md:leading-[24px]">{it.q}</span>
+                  <span className={cx("flex size-[34px] shrink-0 items-center justify-center rounded-[10px] transition-colors duration-300", isOpen ? "bg-gold text-brand" : "bg-white text-brand")}>
+                    <Plus className={cx("size-[14px] transition-transform duration-300", isOpen && "rotate-45")} />
+                  </span>
+                </button>
+              </h3>
+              <div className={cx("grid transition-[grid-template-rows] duration-[400ms] ease-[var(--ease-framer)]", isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]")}>
+                <div className="overflow-hidden">
+                  {it.a && <p className="t-body px-[22px] pb-[22px] max-md:px-[18px] max-md:pb-[18px]">{it.a}</p>}
+                  {it.list && (
+                    <ul className="flex flex-col gap-[10px] px-[22px] pb-[22px] max-md:px-[18px]">
+                      {it.list.map((l) => (
+                        <li key={l} className="flex gap-[10px]">
+                          <Square />
+                          <span className="t-body flex-1">{l}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </div>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    );
   return (
     <div className="flex w-full flex-col gap-[30px] pt-[30px] max-md:gap-[20px]">
       {items.map((it, i) => {

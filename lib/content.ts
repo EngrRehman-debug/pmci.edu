@@ -40,7 +40,7 @@ export type Section = Head &
     | { type: "cards"; cards: Card[]; columns?: number; tone?: "cream"; media?: boolean; small?: boolean; more?: Link; variant?: "logos" | "text" | "photo" | "facility" }
     | { type: "steps"; steps: { title: string; text?: string; tag?: string; meta?: string[] }[] }
     | { type: "list"; items: string[]; columns?: number; numbered?: boolean }
-    | { type: "accordion"; items: { q: string; a?: string; list?: string[] }[]; faq?: boolean }
+    | { type: "accordion"; items: { q: string; a?: string; list?: string[] }[]; faq?: boolean; help?: { title: string; phones: { label: string; value: string }[]; email?: { label: string; value: string }; apply: Link } }
     | { type: "table"; columns: string[]; rows: string[][] }
     | { type: "docs"; docs: Doc[]; filters?: string[] }
     | { type: "quote"; quote: string[]; name: string; role: string; meta?: string; image?: Image; variant?: "statement"; reverse?: boolean; pillars?: { title: string; cards: Card[] } }

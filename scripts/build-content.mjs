@@ -2023,7 +2023,16 @@ for (const c of courses) {
       deptSection(c).placeholder ? deptSection(c) : null,
       c.careers?.length ? null : PH([`Career pathways for ${c.shortTitle} graduates are not published on the live site yet.`], "Career pathways — to be confirmed with PMCI"),
       cards(FACILITY_HEADING.label, facs.map((f) => ({ tag: f.badge, title: f.title, image: img(f.image, f.title), href: `/campus-life/facilities/${f.slug}` })), { columns: 3, media: true, variant: "facility", more: { label: hosp.title, href: "/hospital" } }),
-      qa(`${c.shortTitle} — Frequently Asked Questions`, courseQa(c)),
+      // FAQs beside a helpline card: admissions phone lines, admissions email and the apply link
+      qa("Frequently Asked Questions", courseQa(c), {
+        label: c.shortTitle,
+        help: {
+          title: site.footer.contactTitle,
+          phones: site.contact.phones.filter((p) => p.label === "Inquiry" || p.label === "Admissions"),
+          email: site.contact.emails.find((e) => e.label === "Admissions"),
+          apply: applyFor(c),
+        },
+      }),
       cards("Related Programs", related.slice(0, 3).map((o) => ({ tag: o.duration, title: o.title, text: o.track ? `${o.track} — ${o.overview}` : o.overview, image: img(o.image, o.title), href: o.href, footer: "View Program" })), { columns: 3, media: true, variant: "photo", tone: "cream" }),
     ].filter(Boolean),
   });

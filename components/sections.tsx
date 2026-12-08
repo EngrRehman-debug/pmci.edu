@@ -584,6 +584,54 @@ async function SectionView({ s }: { s: Section }) {
         </Shell>
       );
     case "accordion":
+      if (s.help)
+        // Program FAQs: heading with a helpline card under it on the left, the questions as boxed rows on the right
+        // (phones: heading, questions, then the helpline card)
+        return (
+          <section className="section-x sec-py">
+            <div className="container-x grid items-start gap-x-[64px] gap-y-[28px] lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:grid-rows-[auto_1fr] max-xl:gap-x-[44px]">
+              <Reveal className="flex flex-col gap-[16px] lg:col-start-1 lg:row-start-1">
+                {s.label && <SectionLabel>{s.label}</SectionLabel>}
+                {s.title && <h2 className="t-h2 text-brand">{s.title}</h2>}
+              </Reveal>
+              <Reveal delay={0.15} className="lg:col-start-2 lg:row-span-2 lg:row-start-1">
+                <FaqList items={s.items} size="sm" initial={0} boxed />
+              </Reveal>
+              <Reveal className="lg:sticky lg:top-[130px] lg:col-start-1 lg:row-start-2">
+                <div className="flex flex-col gap-[18px] rounded-[22px] bg-brand p-[28px] text-white max-md:p-[22px]">
+                  <p className="text-[13px] leading-[16px] font-extrabold tracking-[1.2px] text-gold-light uppercase">{s.help.title}</p>
+                  <ul className="flex flex-col gap-[10px]">
+                    {s.help.phones.map((p) => (
+                      <li key={p.label}>
+                        <a href={`tel:${p.value.replace(/[^\d+]/g, "")}`} className="flex items-center justify-between gap-[12px] rounded-[12px] bg-white/[0.06] px-[16px] py-[12px] transition-colors hover:bg-white/[0.12]">
+                          <span className="text-[14px] text-slate-300">{p.label}</span>
+                          <span className="font-serif text-[17px] font-bold">{p.value}</span>
+                        </a>
+                      </li>
+                    ))}
+                    {s.help.email && (
+                      <li>
+                        <a href={`mailto:${s.help.email.value}`} className="flex items-center justify-between gap-[12px] rounded-[12px] bg-white/[0.06] px-[16px] py-[12px] transition-colors hover:bg-white/[0.12]">
+                          <span className="text-[14px] text-slate-300">{s.help.email.label}</span>
+                          <span className="truncate text-[15px] font-semibold">{s.help.email.value}</span>
+                        </a>
+                      </li>
+                    )}
+                  </ul>
+                  <Link
+                    href={s.help.apply.href}
+                    className="group flex items-center justify-between gap-[12px] rounded-[14px] bg-gold py-[10px] pr-[10px] pl-[20px] text-[14px] leading-[18px] font-extrabold tracking-[0.4px] text-brand uppercase transition-colors hover:bg-gold-light"
+                  >
+                    {s.help.apply.label}
+                    <span className="flex size-[40px] shrink-0 items-center justify-center rounded-[10px] bg-brand text-gold-light">
+                      <ArrowRight className="size-[16px] transition-transform duration-300 group-hover:translate-x-[3px]" />
+                    </span>
+                  </Link>
+                </div>
+              </Reveal>
+            </div>
+          </section>
+        );
       return (
         <Shell>
           <Head s={s} />

@@ -13190,7 +13190,7 @@
           },
           {
             "type": "accordion",
-            "title": "MBBS — Frequently Asked Questions",
+            "title": "Frequently Asked Questions",
             "items": [
               {
                 "q": "How long is the MBBS program at PMCI?",
@@ -13213,7 +13213,29 @@
                 "a": "Affiliated with SZABMU"
               }
             ],
-            "faq": true
+            "faq": true,
+            "label": "MBBS",
+            "help": {
+              "title": "Direct Helplines",
+              "phones": [
+                {
+                  "label": "Inquiry",
+                  "value": "051-5139107"
+                },
+                {
+                  "label": "Admissions",
+                  "value": "051-5139108"
+                }
+              ],
+              "email": {
+                "label": "Admissions",
+                "value": "admissions@pmci.edu.pk"
+              },
+              "apply": {
+                "label": "Register Admission Inquiry",
+                "href": "/admissions/inquiry?program=mbbs"
+              }
+            }
           },
           {
             "type": "cards",
@@ -13515,7 +13537,7 @@
           },
           {
             "type": "accordion",
-            "title": "BDS — Frequently Asked Questions",
+            "title": "Frequently Asked Questions",
             "items": [
               {
                 "q": "How long is the BDS program at PMCI?",
@@ -13538,7 +13560,29 @@
                 "a": "Affiliated with SZABMU"
               }
             ],
-            "faq": true
+            "faq": true,
+            "label": "BDS",
+            "help": {
+              "title": "Direct Helplines",
+              "phones": [
+                {
+                  "label": "Inquiry",
+                  "value": "051-5139107"
+                },
+                {
+                  "label": "Admissions",
+                  "value": "051-5139108"
+                }
+              ],
+              "email": {
+                "label": "Admissions",
+                "value": "admissions@pmci.edu.pk"
+              },
+              "apply": {
+                "label": "Register Admission Inquiry",
+                "href": "/admissions/inquiry?program=bds"
+              }
+            }
           },
           {
             "type": "cards",
@@ -13871,7 +13915,7 @@
           },
           {
             "type": "accordion",
-            "title": "BS Nursing — Frequently Asked Questions",
+            "title": "Frequently Asked Questions",
             "items": [
               {
                 "q": "How long is the BS Nursing program at PMCI?",
@@ -13894,7 +13938,29 @@
                 "a": "Nursing Council (PNC) Guidelines"
               }
             ],
-            "faq": true
+            "faq": true,
+            "label": "BS Nursing",
+            "help": {
+              "title": "Direct Helplines",
+              "phones": [
+                {
+                  "label": "Inquiry",
+                  "value": "051-5139107"
+                },
+                {
+                  "label": "Admissions",
+                  "value": "051-5139108"
+                }
+              ],
+              "email": {
+                "label": "Admissions",
+                "value": "admissions@pmci.edu.pk"
+              },
+              "apply": {
+                "label": "Register Admission Inquiry",
+                "href": "/admissions/inquiry?program=bs-nursing"
+              }
+            }
           },
           {
             "type": "cards",
@@ -14217,7 +14283,7 @@
           },
           {
             "type": "accordion",
-            "title": "Doctor of Physical Therapy — Frequently Asked Questions",
+            "title": "Frequently Asked Questions",
             "items": [
               {
                 "q": "How long is the Doctor of Physical Therapy program at PMCI?",
@@ -14240,7 +14306,29 @@
                 "a": "HEC & National Health Bodies"
               }
             ],
-            "faq": true
+            "faq": true,
+            "label": "Doctor of Physical Therapy",
+            "help": {
+              "title": "Direct Helplines",
+              "phones": [
+                {
+                  "label": "Inquiry",
+                  "value": "051-5139107"
+                },
+                {
+                  "label": "Admissions",
+                  "value": "051-5139108"
+                }
+              ],
+              "email": {
+                "label": "Admissions",
+                "value": "admissions@pmci.edu.pk"
+              },
+              "apply": {
+                "label": "Register Admission Inquiry",
+                "href": "/admissions/inquiry?program=dpt"
+              }
+            }
           },
           {
             "type": "cards",
@@ -14562,7 +14650,7 @@
           },
           {
             "type": "accordion",
-            "title": "BS MLT — Frequently Asked Questions",
+            "title": "Frequently Asked Questions",
             "items": [
               {
                 "q": "How long is the BS MLT program at PMCI?",
@@ -14585,7 +14673,29 @@
                 "a": "HEC Approved"
               }
             ],
-            "faq": true
+            "faq": true,
+            "label": "BS MLT",
+            "help": {
+              "title": "Direct Helplines",
+              "phones": [
+                {
+                  "label": "Inquiry",
+                  "value": "051-5139107"
+                },
+                {
+                  "label": "Admissions",
+                  "value": "051-5139108"
+                }
+              ],
+              "email": {
+                "label": "Admissions",
+                "value": "admissions@pmci.edu.pk"
+              },
+              "apply": {
+                "label": "Register Admission Inquiry",
+                "href": "/admissions/inquiry?program=bs-mlt"
+              }
+            }
           },
           {
             "type": "cards",
@@ -14905,7 +15015,7 @@
           },
           {
             "type": "accordion",
-            "title": "BS MIT — Frequently Asked Questions",
+            "title": "Frequently Asked Questions",
             "items": [
               {
                 "q": "How long is the BS MIT program at PMCI?",
@@ -14928,7 +15038,29 @@
                 "a": "HEC Approved"
               }
             ],
-            "faq": true
+            "faq": true,
+            "label": "BS MIT",
+            "help": {
+              "title": "Direct Helplines",
+              "phones": [
+                {
+                  "label": "Inquiry",
+                  "value": "051-5139107"
+                },
+                {
+                  "label": "Admissions",
+                  "value": "051-5139108"
+                }
+              ],
+              "email": {
+                "label": "Admissions",
+                "value": "admissions@pmci.edu.pk"
+              },
+              "apply": {
+                "label": "Register Admission Inquiry",
+                "href": "/admissions/inquiry?program=bs-mit"
+              }
+            }
           },
           {
             "type": "cards",
@@ -15248,7 +15380,7 @@
           },
           {
             "type": "accordion",
-            "title": "BS OTT — Frequently Asked Questions",
+            "title": "Frequently Asked Questions",
             "items": [
               {
                 "q": "How long is the BS OTT program at PMCI?",
@@ -15271,7 +15403,29 @@
                 "a": "HEC Approved"
               }
             ],
-            "faq": true
+            "faq": true,
+            "label": "BS OTT",
+            "help": {
+              "title": "Direct Helplines",
+              "phones": [
+                {
+                  "label": "Inquiry",
+                  "value": "051-5139107"
+                },
+                {
+                  "label": "Admissions",
+                  "value": "051-5139108"
+                }
+              ],
+              "email": {
+                "label": "Admissions",
+                "value": "admissions@pmci.edu.pk"
+              },
+              "apply": {
+                "label": "Register Admission Inquiry",
+                "href": "/admissions/inquiry?program=bs-ott"
+              }
+            }
           },
           {
             "type": "cards",
@@ -15591,7 +15745,7 @@
           },
           {
             "type": "accordion",
-            "title": "BS HND — Frequently Asked Questions",
+            "title": "Frequently Asked Questions",
             "items": [
               {
                 "q": "How long is the BS HND program at PMCI?",
@@ -15614,7 +15768,29 @@
                 "a": "HEC Approved"
               }
             ],
-            "faq": true
+            "faq": true,
+            "label": "BS HND",
+            "help": {
+              "title": "Direct Helplines",
+              "phones": [
+                {
+                  "label": "Inquiry",
+                  "value": "051-5139107"
+                },
+                {
+                  "label": "Admissions",
+                  "value": "051-5139108"
+                }
+              ],
+              "email": {
+                "label": "Admissions",
+                "value": "admissions@pmci.edu.pk"
+              },
+              "apply": {
+                "label": "Register Admission Inquiry",
+                "href": "/admissions/inquiry?program=bs-hnd"
+              }
+            }
           },
           {
             "type": "cards",
@@ -15941,7 +16117,7 @@
           },
           {
             "type": "accordion",
-            "title": "BS Public Health — Frequently Asked Questions",
+            "title": "Frequently Asked Questions",
             "items": [
               {
                 "q": "How long is the BS Public Health program at PMCI?",
@@ -15964,7 +16140,29 @@
                 "a": "HEC Approved"
               }
             ],
-            "faq": true
+            "faq": true,
+            "label": "BS Public Health",
+            "help": {
+              "title": "Direct Helplines",
+              "phones": [
+                {
+                  "label": "Inquiry",
+                  "value": "051-5139107"
+                },
+                {
+                  "label": "Admissions",
+                  "value": "051-5139108"
+                }
+              ],
+              "email": {
+                "label": "Admissions",
+                "value": "admissions@pmci.edu.pk"
+              },
+              "apply": {
+                "label": "Register Admission Inquiry",
+                "href": "/admissions/inquiry?program=bsph"
+              }
+            }
           },
           {
             "type": "cards",
