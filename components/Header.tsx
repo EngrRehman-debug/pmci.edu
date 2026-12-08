@@ -132,7 +132,7 @@ export default function Header({ site, searchIndex }: { site: Site; searchIndex:
                 <span className="flex w-fit flex-col gap-[3px] pl-[4px] max-lg:hidden">
                   <span className="font-serif text-[22px] leading-[24px] font-black tracking-[0.2px] whitespace-nowrap uppercase">{site.name}</span>
                   {/* Spread across the name's width */}
-                  <span className={cx("flex w-full items-center justify-between gap-[8px] text-[12.5px] leading-[16px] whitespace-nowrap", glass ? "text-white/75" : "text-gray")}>
+                  <span className={cx("flex w-fit items-center gap-[8px] text-[15px] leading-[18px] whitespace-nowrap", glass ? "text-white/75" : "text-gray")}>
                     Srinagar Highway, Sector H-15, Islamabad
                     <span className={cx("size-[4px] rounded-full", glass ? "bg-white/50" : "bg-gray/60")} />
                     <span className={cx("font-semibold", glass ? "text-white" : "text-brand")}>Project of PIHS</span>
