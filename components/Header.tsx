@@ -10,15 +10,6 @@ import { ArrowRight, Calendar, Chevron, Close, Mail, MapPin, Menu, Phone } from 
 
 const tel = (n: string) => `tel:+92${n.replace(/\D/g, "").replace(/^0/, "")}`;
 
-function SearchIcon({ className }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 24 24" width={18} height={18} fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" className={className} aria-hidden>
-      <circle cx="11" cy="11" r="7" />
-      <path d="m20 20-3.5-3.5" />
-    </svg>
-  );
-}
-
 /**
  * Framer-style floating nav (rounded, blurred bar) in PMCI colours.
  * A navy info bar sits above it and slides away on scroll; a Menu button on the right opens the full menu.
@@ -63,7 +54,7 @@ export default function Header({ site, searchIndex }: { site: Site; searchIndex:
     <header className={cx("pointer-events-none fixed inset-x-0 top-0 z-50 [&>*]:pointer-events-auto", (scrolled || menuOpen) && "scrolled")}>
       {/* Info bar: hides on scroll */}
       <div className="topbar h-[36px] bg-[#0b2b57] text-[12px] leading-[16px] text-slate-200 section-x">
-        <div className="container-x flex h-full items-center justify-between gap-[16px]">
+        <div className="container-nav flex h-full items-center justify-between gap-[16px]">
           <div className="flex min-w-0 items-center gap-[18px]">
             <a href={tel(c.phone)} className="flex items-center gap-[6px] font-semibold whitespace-nowrap hover:text-gold-light">
               <Phone className="size-[13px] text-gold-light" />
@@ -85,8 +76,20 @@ export default function Header({ site, searchIndex }: { site: Site; searchIndex:
                 {u.label}
               </Link>
             ))}
-            <a href={c.lms} target="_blank" rel="noopener" className="rounded-[6px] bg-white/10 px-[10px] py-[3px] font-bold whitespace-nowrap text-gold-light hover:bg-white/20">
+            <a
+              href={c.lms}
+              target="_blank"
+              rel="noopener"
+              className="group/lms flex h-[24px] items-center gap-[6px] rounded-full bg-gold pr-[10px] pl-[4px] text-[11px] font-extrabold tracking-[0.5px] whitespace-nowrap text-brand uppercase transition-colors hover:bg-gold-light"
+            >
+              <span className="flex size-[17px] items-center justify-center rounded-full bg-brand text-gold-light">
+                <svg viewBox="0 0 24 24" width={10} height={10} fill="none" stroke="currentColor" strokeWidth={2.6} strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                  <rect x="5" y="11" width="14" height="10" rx="2" />
+                  <path d="M8 11V7a4 4 0 0 1 8 0v4" />
+                </svg>
+              </span>
               LMS Portal
+              <ArrowRight className="size-[11px] -rotate-45 transition-transform group-hover/lms:-translate-y-[1px] group-hover/lms:translate-x-[1px]" />
             </a>
           </div>
         </div>
@@ -97,7 +100,7 @@ export default function Header({ site, searchIndex }: { site: Site; searchIndex:
         <nav
           aria-label="Main"
           className={cx(
-            "hairline container-x relative rounded-[16px] p-[10px] backdrop-blur-[30px] transition-[background-color,box-shadow] duration-300",
+            "hairline container-nav relative rounded-[16px] p-[10px] backdrop-blur-[30px] transition-[background-color,box-shadow] duration-300",
             glass ? "bg-brand/[0.08]" : "bg-white/95 shadow-[0_12px_32px_-16px_rgba(12,35,64,0.35)]",
           )}
           style={{ ["--hl" as string]: glass ? "rgba(255,255,255,0.16)" : "#e2e8f0" }}
@@ -107,25 +110,14 @@ export default function Header({ site, searchIndex }: { site: Site; searchIndex:
               <Img src={site.logos.crest} alt={site.logos.alt} sizes="46px" eager className="size-[46px] shrink-0 rounded-full bg-white object-contain max-md:size-[40px]" />
               <span className={cx("flex min-w-0 flex-col", glass ? "text-white" : "text-brand")}>
                 <span className="font-serif text-[20px] leading-[22px] font-black tracking-[-0.3px] max-md:text-[18px]">{site.shortName}</span>
-                <span className={cx("truncate text-[10.5px] leading-[14px] font-semibold tracking-[0.4px] uppercase max-[400px]:hidden min-[1360px]:hidden", glass ? "text-white/70" : "text-gray")}>
+                <span className={cx("truncate text-[10.5px] leading-[14px] font-semibold tracking-[0.4px] uppercase max-[400px]:hidden", glass ? "text-white/70" : "text-gray")}>
                   Prime Medical &amp; Dental College
                 </span>
               </span>
             </Link>
 
-            {/* Search with live suggestions (the full menu lives behind the Menu button) */}
-            <div className="hidden min-w-0 flex-1 justify-center px-[8px] md:flex">
-              <NavSearch index={searchIndex} glass={glass} popular={popular} />
-            </div>
-
             <div className="flex shrink-0 items-center gap-[8px]">
-              <Link
-                href="/search"
-                aria-label="Search"
-                className={cx("flex size-[42px] items-center justify-center rounded-[10px] transition-colors md:hidden", glass ? "text-white hover:bg-white/10" : "text-brand hover:bg-cream")}
-              >
-                <SearchIcon />
-              </Link>
+              <NavSearch index={searchIndex} glass={glass} popular={popular} />
               <Link
                 href={site.nav.cta.href}
                 className="rounded-[10px] bg-gold px-[16px] py-[13px] text-[12.5px] leading-[16px] font-extrabold tracking-[0.3px] whitespace-nowrap text-brand uppercase transition-colors hover:bg-[#d6ad3a] max-sm:hidden"
@@ -162,7 +154,7 @@ export default function Header({ site, searchIndex }: { site: Site; searchIndex:
           id="site-menu"
           inert={!menuOpen}
           className={cx(
-            "container-x overflow-hidden rounded-[20px] bg-white shadow-[0_30px_60px_-20px_rgba(8,23,44,0.5)] transition-[opacity,translate,visibility] duration-[450ms] ease-[var(--spring)]",
+            "container-nav overflow-hidden rounded-[20px] bg-white shadow-[0_30px_60px_-20px_rgba(8,23,44,0.5)] transition-[opacity,translate,visibility] duration-[450ms] ease-[var(--spring)]",
             menuOpen ? "visible translate-y-0 opacity-100" : "invisible -translate-y-[12px] opacity-0",
           )}
         >

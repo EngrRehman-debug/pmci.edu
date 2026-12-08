@@ -88,7 +88,8 @@ export default function NavSearch({ index, glass, popular }: { index: SearchEntr
       const el = document.activeElement;
       if (e.key === "/" && !(el instanceof HTMLInputElement || el instanceof HTMLTextAreaElement)) {
         e.preventDefault();
-        input.current?.focus();
+        setOpen(true);
+        setTimeout(() => input.current?.focus(), 60);
       }
     };
     document.addEventListener("mousedown", down);
@@ -124,50 +125,61 @@ export default function NavSearch({ index, glass, popular }: { index: SearchEntr
     }
   };
 
+  const toggle = () => {
+    setOpen((v) => {
+      if (!v) setTimeout(() => input.current?.focus(), 60);
+      return !v;
+    });
+  };
+
   return (
-    <div ref={box} className="relative w-full max-w-[560px]">
-      <label
+    <div ref={box}>
+      <button
+        type="button"
+        onClick={toggle}
+        aria-label={open ? "Close search" : "Search"}
+        aria-expanded={open}
         className={cx(
-          "flex h-[44px] items-center gap-[10px] rounded-[12px] border px-[14px] transition-colors",
-          glass ? "border-white/25 bg-white/10 text-white focus-within:bg-white/15" : "border-line bg-soft text-brand focus-within:border-royal/40 focus-within:bg-white",
+          "flex size-[42px] cursor-pointer items-center justify-center rounded-[10px] transition-colors",
+          open ? "bg-cream text-brand" : glass ? "text-white hover:bg-white/10" : "text-brand hover:bg-cream",
         )}
       >
-        <SearchIcon className={cx("shrink-0", glass ? "text-white/80" : "text-gray")} />
-        <span className="sr-only">Search PMCI</span>
-        <input
-          ref={input}
-          type="search"
-          value={q}
-          onChange={(e) => {
-            setQ(e.target.value);
-            setOpen(true);
-          }}
-          onFocus={() => setOpen(true)}
-          onKeyDown={onKey}
-          placeholder="Search programs, departments, faculty, admissions…"
-          autoComplete="off"
-          role="combobox"
-          aria-expanded={open}
-          aria-controls={`${id}-list`}
-          aria-activedescendant={open && results[active] ? `${id}-${active}` : undefined}
-          className={cx("min-w-0 flex-1 bg-transparent text-[14px] outline-none [&::-webkit-search-cancel-button]:hidden", glass ? "placeholder:text-white/65" : "placeholder:text-gray/80")}
-        />
-        {hasQuery ? (
-          <button type="button" onClick={() => (setQ(""), input.current?.focus())} className="shrink-0 cursor-pointer text-[12px] font-bold opacity-70 hover:opacity-100" aria-label="Clear search">
-            ✕
-          </button>
-        ) : (
-          <kbd className={cx("shrink-0 rounded-[6px] border px-[6px] text-[11px] leading-[18px] font-bold max-lg:hidden", glass ? "border-white/25 text-white/70" : "border-line text-gray")}>/</kbd>
-        )}
-      </label>
+        <SearchIcon />
+      </button>
 
+      {/* Panel anchored to the nav bar (the nav is position: relative) */}
       <div
         className={cx(
-          "absolute top-full right-0 left-0 pt-[10px] transition-[opacity,translate,visibility] duration-200",
+          "absolute top-full right-[10px] w-[600px] max-w-[calc(100%-20px)] pt-[10px] transition-[opacity,translate,visibility] duration-200 max-md:left-[10px] max-md:w-auto",
           open ? "visible translate-y-0 opacity-100" : "invisible translate-y-[6px] opacity-0",
         )}
       >
         <div className="overflow-hidden rounded-[16px] border border-line bg-white text-ink shadow-[0_24px_48px_-18px_rgba(12,35,64,0.35)]">
+          <label className="flex h-[56px] items-center gap-[10px] border-b border-line px-[18px] text-brand">
+            <SearchIcon className="shrink-0 text-royal" />
+            <span className="sr-only">Search PMCI</span>
+            <input
+              ref={input}
+              type="search"
+              value={q}
+              onChange={(e) => setQ(e.target.value)}
+              onKeyDown={onKey}
+              placeholder="Search programs, departments, faculty…"
+              autoComplete="off"
+              role="combobox"
+              aria-expanded={open}
+              aria-controls={`${id}-list`}
+              aria-activedescendant={open && results[active] ? `${id}-${active}` : undefined}
+              className="min-w-0 flex-1 bg-transparent text-[15px] outline-none placeholder:text-gray/80 [&::-webkit-search-cancel-button]:hidden"
+            />
+            {hasQuery ? (
+              <button type="button" onClick={() => (setQ(""), input.current?.focus())} className="shrink-0 cursor-pointer text-[12px] font-bold text-gray hover:text-brand" aria-label="Clear search">
+                ✕
+              </button>
+            ) : (
+              <kbd className="shrink-0 rounded-[6px] border border-line px-[6px] text-[11px] leading-[18px] font-bold text-gray max-md:hidden">Esc</kbd>
+            )}
+          </label>
           {!hasQuery ? (
             <div className="p-[16px]">
               <p className="mb-[10px] text-[11.5px] font-extrabold tracking-[1px] text-royal uppercase">Popular searches</p>
