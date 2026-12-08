@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { getCollection, getSite, pageTitle, type Card, type ContentPage, type Image, type Link as LinkT, type Section } from "@/lib/content";
-import { Reveal } from "./motion";
+import { Reveal, ZoomIn } from "./motion";
 import { ArrowButton, Img, SectionLabel, Square, cx } from "./ui";
 import { TeamCard } from "./cards";
 import { DocList, FaqList, Gallery, MeritCalculator, SiteForm } from "./interactive";
@@ -527,19 +527,23 @@ async function SectionView({ s }: { s: Section }) {
       return (
         <Shell>
           <Head s={s} />
-          <Reveal className={cx("grid items-start gap-[56px] overflow-hidden rounded-[28px] bg-cream p-[48px] max-xl:gap-[36px] max-xl:p-[36px] max-lg:grid-cols-1 max-md:p-[20px]", s.image && "lg:grid-cols-[500px_minmax(0,1fr)]")}>
+          <Reveal className={cx("grid items-start gap-[56px] rounded-[28px] bg-cream p-[48px] max-xl:gap-[36px] max-xl:p-[36px] max-lg:grid-cols-1 max-md:p-[20px]", s.image && "lg:grid-cols-[420px_minmax(0,1fr)]")}>
             {s.image && (
-              <div className="relative lg:sticky lg:top-[120px]">
-                <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[22px] shadow-[0_30px_60px_-28px_rgba(12,35,64,0.55)] max-lg:mx-auto max-lg:max-w-[520px]">
-                  <Img src={s.image.src} alt={s.image.alt} sizes="(max-width: 1199px) 520px, 500px" className="card-zoom absolute inset-0 h-full w-full object-cover object-top" />
+              <div className="relative max-lg:mx-auto max-lg:w-full max-lg:max-w-[460px]">
+                <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[22px] bg-white shadow-[0_30px_60px_-28px_rgba(12,35,64,0.55)]">
+                  <ZoomIn className="absolute inset-0">
+                    <Img src={s.image.src} alt={s.image.alt} sizes="(max-width: 1023px) 460px, 420px" className="absolute inset-0 h-full w-full object-cover object-top" />
+                  </ZoomIn>
+                  <div className="absolute inset-x-0 bottom-0 h-[42%] bg-gradient-to-t from-deep/90 via-deep/40 to-transparent" aria-hidden />
+                  <div className="absolute inset-x-[20px] bottom-[20px] flex flex-col gap-[3px] border-l-[3px] border-gold pl-[14px]">
+                    <span className="font-serif text-[20px] leading-[26px] font-bold text-white">{s.name}</span>
+                    <span className="text-[13px] leading-[18px] text-white/80">{s.role}</span>
+                  </div>
                 </div>
-                <span className="absolute -bottom-[14px] left-[24px] rounded-[12px] bg-brand px-[16px] py-[10px] font-serif text-[15px] leading-[20px] font-bold text-white shadow-lg max-lg:left-1/2 max-lg:-translate-x-1/2">
-                  {s.name}
-                </span>
               </div>
             )}
-            <figure className="flex flex-col gap-[26px] max-lg:pt-[10px]">
-              <span className="font-serif text-[88px] leading-[50px] font-black text-gold" aria-hidden>
+            <figure className="flex flex-col gap-[24px]">
+              <span className="flex size-[52px] items-center justify-center rounded-[14px] bg-gold pt-[14px] font-serif text-[44px] leading-none font-black text-brand" aria-hidden>
                 &ldquo;
               </span>
               <blockquote className="flex flex-col gap-[16px]">
