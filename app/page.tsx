@@ -46,7 +46,7 @@ export default async function Home() {
               <TextEffect text={hero.title} className="t-h1 text-white" />
             </div>
             <Reveal once={false} transition={TWEEN_1S} className="flex w-[450px] max-w-full flex-col items-start gap-[30px] max-xl:w-[340px] max-xl:gap-[24px] max-md:w-full max-md:items-center max-md:gap-[20px]">
-              <p className="t-body !text-white opacity-80">{hero.text}</p>
+              <p className="t-body !text-white">{hero.text}</p>
               <div className="flex flex-wrap gap-[12px] max-md:justify-center">
                 <ArrowButton href={hero.button.href} label={hero.button.label} variant="accent" />
                 <ArrowButton href={hero.secondary.href} label={hero.secondary.label} variant="primary" />
