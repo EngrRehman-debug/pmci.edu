@@ -6307,10 +6307,7 @@
         "sections": [
           {
             "type": "intro",
-            "label": "Admissions Roadmap",
-            "title": "Standard Admissions & Enrollment Workflow",
             "text": [
-              "Stages followed for transparent, merit-driven enrollment upon official notification",
               "Formal admissions to undergraduate medical programs will be announced in accordance with national statutory regulations upon completion of formal inspection procedures. Prospective applicants and parents may submit their inquiry details below to receive official announcements directly."
             ],
             "image": {
@@ -6324,6 +6321,9 @@
           },
           {
             "type": "steps",
+            "label": "Admissions Roadmap",
+            "title": "Standard Admissions & Enrollment Workflow",
+            "text": "Stages followed for transparent, merit-driven enrollment upon official notification",
             "steps": [
               {
                 "tag": "Stage 1",
@@ -6736,35 +6736,6 @@
                 "label": "Register Admission Inquiry",
                 "href": "/admissions/inquiry"
               }
-            }
-          },
-          {
-            "type": "links",
-            "links": [
-              {
-                "label": "Process",
-                "href": "/admissions/process"
-              },
-              {
-                "label": "Required Documents",
-                "href": "/admissions/required-documents"
-              },
-              {
-                "label": "Eligibility",
-                "href": "/admissions/eligibility"
-              },
-              {
-                "label": "Merit Calculator",
-                "href": "/admissions/merit-calculator"
-              },
-              {
-                "label": "Admission Inquiry",
-                "href": "/admissions/inquiry"
-              }
-            ],
-            "more": {
-              "label": "Register Admission Inquiry",
-              "href": "/admissions/inquiry"
             }
           }
         ]

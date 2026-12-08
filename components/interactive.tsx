@@ -1,8 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useId, useMemo, useRef, useState, type CSSProperties } from "react";
-import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "motion/react";
+import { useEffect, useId, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { AnimatePresence, motion, useMotionValue, useMotionValueEvent, useReducedMotion, useScroll, useTransform, type MotionValue } from "motion/react";
 import type { Doc, FacultyMember } from "@/lib/content";
 import { ArrowRight, Chevron, Cross, Plus } from "./icons";
 import { ArrowButton, Img, Square, cx } from "./ui";
@@ -813,45 +813,101 @@ export function PillarSteps({ group, title, items, dark }: { group: string; titl
 }
 
 /* ------------------------------------------------------------------ */
-/* Steps: each stage card turns navy in turn as the section scrolls past.
-   Up to five stages sit in a row on laptop+; otherwise, and on phones, they stack. */
+/* Steps: stage cards light up one at a time as the section scrolls past.
+   Up to five stages sit in a row on laptop+, where the row is held on screen while the page scrolls: the cards
+   start as a staircase (each lower than the one before) and rise into line one by one, each lighting up as it
+   lands; the page moves on once the last one is in. Otherwise, and on phones, they stack and light up in turn. */
 /* ------------------------------------------------------------------ */
 type Step = { title: string; text?: string; tag?: string; meta?: string[] };
-export function StepsTrack({ steps }: { steps: Step[] }) {
+const STAIR = 70; // px each later card starts below the one before (laptop+ row)
+const PER_CARD = 260; // px of scrolling each card takes while the row is held
+const HOLD_TOP = 120; // px from the top of the window where the held section sits (clear of the header)
+export function StepsTrack({ steps, head }: { steps: Step[]; head?: ReactNode }) {
   const ref = useRef<HTMLOListElement>(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start 80%", "end 60%"] });
+  const track = useRef<HTMLDivElement>(null);
+  const n = steps.length;
+  const row = n <= 5;
+  // Loose (phones, long lists): progress as the list passes through the viewport
+  const loose = useScroll({ target: ref, offset: ["start 90%", "end 35%"] }).scrollYProgress;
+  // Held (laptop+ row): progress over the scrolling done while the row is pinned
+  const { scrollY } = useScroll();
+  const held = useMotionValue(0);
+  useMotionValueEvent(scrollY, "change", () => {
+    const t = track.current;
+    if (!t) return;
+    const into = HOLD_TOP - t.getBoundingClientRect().top;
+    held.set(Math.min(1, Math.max(0, into / (n * PER_CARD))));
+  });
   const [active, setActive] = useState(-1);
-  useMotionValueEvent(scrollYProgress, "change", (v) => setActive(v <= 0.02 ? -1 : Math.min(steps.length - 1, Math.floor(v * steps.length))));
-  const row = steps.length <= 5;
-  return (
-    <ol ref={ref} className={cx("relative flex flex-col gap-[16px]", row && "lg:grid lg:gap-[24px]")} style={row ? { gridTemplateColumns: `repeat(${steps.length}, minmax(0, 1fr))` } : undefined}>
-      {steps.map((st, i) => {
-        const on = i <= active;
-        return (
-          <li key={i}>
-            <div
-              className={cx(
-                "flex h-full flex-col gap-[14px] rounded-[20px] border p-[32px] transition-[background-color,border-color,box-shadow] duration-500 max-md:gap-[10px] max-md:p-[22px]",
-                row && "lg:min-h-[280px]",
-                on ? "border-brand bg-brand text-white shadow-[0_30px_60px_-30px_rgba(12,35,64,0.65)]" : "border-transparent bg-cream text-brand",
-              )}
-            >
-              {st.tag && <p className={cx("text-[13px] leading-[16px] font-extrabold tracking-[1.2px] uppercase transition-colors duration-500", on ? "text-gold-light" : "text-accent")}>{st.tag}</p>}
-              <h3 className="font-serif text-[26px] leading-[34px] font-bold max-xl:text-[23px] max-xl:leading-[31px] max-md:text-[20px] max-md:leading-[28px]">{st.title}</h3>
-              {st.text && <p className={cx("text-[16px] leading-[26px] transition-colors duration-500 max-md:text-[15px] max-md:leading-[24px]", row && "lg:mt-auto", on ? "text-slate-300" : "text-gray")}>{st.text}</p>}
-              {st.meta && st.meta.length > 0 && (
-                <ul className="flex flex-wrap gap-[8px] pt-[4px]">
-                  {st.meta.map((m) => (
-                    <li key={m} className={cx("rounded-[6px] px-[10px] py-[6px] text-[13px] leading-[14px] font-medium", on ? "bg-white/10 text-white" : "bg-cream text-brand")}>
-                      {m}
-                    </li>
-                  ))}
-                </ul>
-              )}
-            </div>
-          </li>
-        );
-      })}
+  const light = (v: number) => setActive(v < 0.04 ? -1 : Math.min(n - 1, Math.floor(v * n)));
+  // The staircase only on a laptop+ row, and not for people who ask for less motion
+  const calm = useReducedMotion();
+  const [wide, setWide] = useState(false);
+  useEffect(() => {
+    const mq = window.matchMedia("(min-width: 1024px)");
+    const on = () => setWide(mq.matches);
+    on();
+    mq.addEventListener("change", on);
+    return () => mq.removeEventListener("change", on);
+  }, []);
+  const stair = row && wide && !calm;
+  const progress = stair ? held : loose;
+  useMotionValueEvent(progress, "change", light);
+  const list = (
+    <ol ref={ref} className={cx("relative flex flex-col gap-[16px]", row && "lg:grid lg:gap-[24px]")} style={row ? { gridTemplateColumns: `repeat(${n}, minmax(0, 1fr))` } : undefined}>
+      {steps.map((st, i) => (
+        <StepCard key={i} st={st} i={i} n={n} on={i <= active} row={row} stair={stair} progress={progress} />
+      ))}
     </ol>
+  );
+  if (!stair)
+    return (
+      <>
+        {head}
+        {list}
+      </>
+    );
+  // The track is the heading and row plus the scrolling they are held for; they stick at HOLD_TOP until it runs out
+  return (
+    <div ref={track} className="relative">
+      <div className="sticky flex flex-col gap-[50px] max-xl:gap-[40px]" style={{ top: HOLD_TOP }}>
+        {head}
+        {list}
+      </div>
+      {/* the scroll the row is held for (a spacer, not padding: a sticky box cannot move into its parent's padding) */}
+      <div style={{ height: n * PER_CARD + 120 }} aria-hidden />
+    </div>
+  );
+}
+
+function StepCard({ st, i, n, on, row, stair, progress }: { st: Step; i: number; n: number; on: boolean; row: boolean; stair: boolean; progress: MotionValue<number> }) {
+  // card i waits in its stair step, then rises into line over its own stretch of the scroll ((i-1)/n → i/n)
+  const from = Math.max(0, (i - 1) / n);
+  const to = i / n;
+  const y = useTransform(progress, [from, to], [i * STAIR, 0]);
+  const opacity = useTransform(progress, [from, to], [i ? 0.45 : 1, 1]);
+  return (
+    <motion.li style={stair && i > 0 ? { y, opacity } : undefined}>
+      <div
+        className={cx(
+          "flex h-full flex-col gap-[14px] rounded-[20px] border p-[32px] transition-[background-color,border-color,box-shadow] duration-500 max-md:gap-[10px] max-md:p-[22px]",
+          row && "lg:min-h-[280px]",
+          on ? "border-brand bg-brand text-white shadow-[0_30px_60px_-30px_rgba(12,35,64,0.65)]" : "border-transparent bg-cream text-brand",
+        )}
+      >
+        {st.tag && <p className={cx("text-[13px] leading-[16px] font-extrabold tracking-[1.2px] uppercase transition-colors duration-500", on ? "text-gold-light" : "text-accent")}>{st.tag}</p>}
+        <h3 className="font-serif text-[26px] leading-[34px] font-bold max-xl:text-[23px] max-xl:leading-[31px] max-md:text-[20px] max-md:leading-[28px]">{st.title}</h3>
+        {st.text && <p className={cx("text-[16px] leading-[26px] transition-colors duration-500 max-md:text-[15px] max-md:leading-[24px]", row && "lg:mt-auto", on ? "text-slate-300" : "text-gray")}>{st.text}</p>}
+        {st.meta && st.meta.length > 0 && (
+          <ul className="flex flex-wrap gap-[8px] pt-[4px]">
+            {st.meta.map((m) => (
+              <li key={m} className={cx("rounded-[6px] px-[10px] py-[6px] text-[13px] leading-[14px] font-medium", on ? "bg-white/10 text-white" : "bg-cream text-brand")}>
+                {m}
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
+    </motion.li>
   );
 }

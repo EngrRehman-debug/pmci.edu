@@ -703,16 +703,14 @@ page({
   text: roadmap.text,
   description: `${roadmap.title}: ${stages.map((s) => `${s.title} — ${s.text}`).join("; ")}.`,
   sections: [
-    // Heading, the advisory and a campus photo, then the stage cards under it
+    // The advisory beside a campus photo, then the roadmap: its heading and stage cards held together on laptop+
     {
       type: "intro",
-      label: roadmap.label,
-      title: roadmap.title,
-      text: [roadmap.text, advisory.text],
+      text: [advisory.text],
       image: img(G(9), "College Administrative Wing & Student Affairs"),
       more: { label: "Required Documents", href: "/admissions/required-documents" },
     },
-    { type: "steps", steps: stages },
+    { type: "steps", label: roadmap.label, title: roadmap.title, text: roadmap.text, steps: stages },
   ],
 });
 page({
@@ -2256,7 +2254,7 @@ site.nav.links.find((l) => l.label === "Admissions").children = [
 // Admissions pages end with the rest of the Admissions menu, like the About pages
 {
   const admMenu = site.nav.links.find((l) => l.label === "Admissions").children;
-  for (const path of ["admissions/process", "admissions/required-documents", "admissions/eligibility", "admissions/merit-calculator", "admissions/faqs"])
+  for (const path of ["admissions/process", "admissions/required-documents", "admissions/eligibility", "admissions/merit-calculator"])
     pages.find((p) => p.path === path).sections.push({
       type: "links",
       links: admMenu.filter((t) => t.href !== "/" + path).map((t) => ({ label: t.label, href: t.href })),

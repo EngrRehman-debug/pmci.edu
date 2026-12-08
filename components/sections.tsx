@@ -634,8 +634,7 @@ async function SectionView({ s }: { s: Section }) {
     case "steps":
       return (
         <Shell>
-          <Head s={s} />
-          <StepsTrack steps={s.steps} />
+          <StepsTrack steps={s.steps} head={<Head s={s} />} />
         </Shell>
       );
     case "program":
@@ -1005,8 +1004,8 @@ async function SectionView({ s }: { s: Section }) {
                 </div>
                 <p className="relative max-w-[560px] text-[16px] leading-[27px] text-slate-300">{site.about}</p>
                 <div className="relative flex flex-wrap gap-[12px] pt-[4px]">
-                  <ArrowButton href={site.nav.cta.href} label={site.nav.cta.label} variant="accent" />
-                  {s.more && <ArrowButton href={s.more.href} label={s.more.label} variant="light" />}
+                  {/* the section's own call (admissions pages: the inquiry) takes the place of "Admissions Info" */}
+                  {s.more ? <ArrowButton href={s.more.href} label={s.more.label} variant="accent" /> : <ArrowButton href={site.nav.cta.href} label={site.nav.cta.label} variant="accent" />}
                 </div>
               </Reveal>
               <nav aria-label="Read more" className="w-full">
@@ -1153,33 +1152,27 @@ async function SectionView({ s }: { s: Section }) {
           <Head s={{ title: s.title ?? m.title, label: s.label, text: s.text }} />
           <MeritCalculator parts={m.parts} obtained={m.obtained} totalLabel={m.totalLabel} button={m.button} result={m.result} />
           {s.formula && (
-            // How the aggregate is worked out: the published answer beside the weights as a sum
-            <Reveal className="grid items-center gap-[32px] rounded-[22px] bg-cream p-[36px] lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] max-md:gap-[24px] max-md:p-[22px]">
-              <div className="flex flex-col gap-[12px]">
-                <h3 className="font-serif text-[26px] leading-[34px] font-bold text-brand max-md:text-[21px] max-md:leading-[29px]">{s.formula.q}</h3>
+            // How the aggregate is worked out: the published answer, then the weights as one bar split by share
+            <Reveal className="flex flex-col gap-[28px] rounded-[22px] border border-line bg-white p-[36px] max-md:gap-[22px] max-md:p-[22px]">
+              <div className="flex max-w-[860px] flex-col gap-[10px]">
+                <h3 className="font-serif text-[24px] leading-[32px] font-bold text-brand max-md:text-[20px] max-md:leading-[28px]">{s.formula.q}</h3>
                 {s.formula.a && <p className="t-body">{s.formula.a}</p>}
               </div>
-              <div className="flex flex-wrap items-stretch gap-[10px]">
-                {m.parts.map((p, i) => (
-                  <Fragment key={p.label}>
-                    {i > 0 && (
-                      <span className="self-center font-serif text-[24px] font-bold text-gold" aria-hidden>
-                        +
-                      </span>
-                    )}
-                    <span className="flex min-w-[100px] flex-1 flex-col gap-[4px] rounded-[14px] bg-white px-[16px] py-[14px] shadow-[0_14px_30px_-24px_rgba(12,35,64,0.4)]">
-                      <span className="font-serif text-[28px] leading-[32px] font-bold text-brand">{p.weight}%</span>
-                      <span className="text-[13px] leading-[17px] text-gray">{p.label.replace(/^\d+\.\s*/, "").replace(/\s*\([^)]*\)$/, "")}</span>
-                    </span>
-                  </Fragment>
-                ))}
-                <span className="self-center font-serif text-[24px] font-bold text-gold" aria-hidden>
-                  =
-                </span>
-                <span className="flex min-w-[100px] flex-1 flex-col gap-[4px] rounded-[14px] bg-brand px-[16px] py-[14px] text-white">
-                  <span className="font-serif text-[28px] leading-[32px] font-bold text-gold-light">{m.parts.reduce((t, p) => t + p.weight, 0)}%</span>
-                  <span className="text-[13px] leading-[17px] text-slate-300">Aggregate</span>
-                </span>
+              <div className="flex flex-col gap-[16px]">
+                <div className="flex h-[14px] gap-[4px] overflow-hidden rounded-full" aria-hidden>
+                  {m.parts.map((p, i) => (
+                    <span key={p.label} className={cx("h-full", ["bg-royal", "bg-brand", "bg-gold"][i % 3])} style={{ flexGrow: p.weight }} />
+                  ))}
+                </div>
+                <ul className="grid gap-x-[24px] gap-y-[10px] md:grid-cols-3">
+                  {m.parts.map((p, i) => (
+                    <li key={p.label} className="flex items-center gap-[10px]">
+                      <span className={cx("size-[10px] shrink-0 rounded-[3px]", ["bg-royal", "bg-brand", "bg-gold"][i % 3])} aria-hidden />
+                      <span className="flex-1 text-[15px] leading-[22px] text-brand">{p.label.replace(/^\d+\.\s*/, "").replace(/\s*\([^)]*\)$/, "")}</span>
+                      <span className="font-serif text-[18px] font-bold text-brand">{p.weight}%</span>
+                    </li>
+                  ))}
+                </ul>
               </div>
             </Reveal>
           )}
