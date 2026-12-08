@@ -3,7 +3,7 @@ import { Fragment, type ReactNode } from "react";
 import { getCollection, getSite, pageTitle, type Card, type ContentPage, type Image, type Link as LinkT, type Section } from "@/lib/content";
 import { Counter, ParallaxReveal, PhotoSwap, Reveal, ScrollText, ZoomIn } from "./motion";
 import { ArrowButton, Img, SectionLabel, Square, cx } from "./ui";
-import { PhotoCard, TeamCard, TextCard } from "./cards";
+import { FacilityCard, PhotoCard, TeamCard, TextCard } from "./cards";
 import { DocList, FaqList, Gallery, MeritCalculator, PillarSteps, SiteForm } from "./interactive";
 import { ArrowRight, Chevron } from "./icons";
 
@@ -519,6 +519,16 @@ async function SectionView({ s }: { s: Section }) {
           ) : (
             <Head s={s} />
           )}
+          {s.variant === "facility" ? (
+            // Facilities: the home page's facility card (square photo with its badge, title below), same spacing
+            <div className="grid w-full grid-cols-3 gap-x-[50px] gap-y-[60px] max-xl:grid-cols-2 max-xl:gap-[40px] max-md:grid-cols-1 max-md:gap-[32px]">
+              {s.cards.map((c, i) => (
+                <Reveal key={i} delay={(i % 3) * 0.3}>
+                  <FacilityCard f={{ title: c.title, badge: c.tag, image: c.image?.src ?? "", href: c.href ?? "#" }} />
+                </Reveal>
+              ))}
+            </div>
+          ) : (
           <div className={colsCls(s.columns ?? Math.min(s.cards.length, 3))}>
             {s.cards.map((c, i) => (
               // One after another: each card rises in once the previous one is on its way
@@ -527,6 +537,7 @@ async function SectionView({ s }: { s: Section }) {
               </Reveal>
             ))}
           </div>
+          )}
           {s.more && !s.title && !s.label && (
             <div>
               <ArrowButton href={s.more.href} label={s.more.label} />

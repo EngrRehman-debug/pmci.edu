@@ -7189,7 +7189,7 @@
             ],
             "columns": 3,
             "media": true,
-            "variant": "photo"
+            "variant": "facility"
           }
         ]
       },
@@ -7283,7 +7283,7 @@
             "columns": 3,
             "media": true,
             "tone": "cream",
-            "variant": "photo"
+            "variant": "facility"
           }
         ]
       },
@@ -7376,7 +7376,7 @@
             "columns": 3,
             "media": true,
             "tone": "cream",
-            "variant": "photo"
+            "variant": "facility"
           }
         ]
       },
@@ -7469,7 +7469,7 @@
             "columns": 3,
             "media": true,
             "tone": "cream",
-            "variant": "photo"
+            "variant": "facility"
           }
         ]
       },
@@ -7539,7 +7539,7 @@
             "columns": 3,
             "media": true,
             "tone": "cream",
-            "variant": "photo"
+            "variant": "facility"
           }
         ]
       },
@@ -7632,7 +7632,7 @@
             "columns": 3,
             "media": true,
             "tone": "cream",
-            "variant": "photo"
+            "variant": "facility"
           }
         ]
       },
@@ -7702,7 +7702,7 @@
             "columns": 3,
             "media": true,
             "tone": "cream",
-            "variant": "photo"
+            "variant": "facility"
           }
         ]
       },
@@ -13182,7 +13182,7 @@
             ],
             "columns": 3,
             "media": true,
-            "variant": "photo",
+            "variant": "facility",
             "more": {
               "label": "Clinical Mastery & Patient Healing",
               "href": "/hospital"
@@ -13507,7 +13507,7 @@
             ],
             "columns": 3,
             "media": true,
-            "variant": "photo",
+            "variant": "facility",
             "more": {
               "label": "Clinical Mastery & Patient Healing",
               "href": "/hospital"
@@ -13863,7 +13863,7 @@
             ],
             "columns": 3,
             "media": true,
-            "variant": "photo",
+            "variant": "facility",
             "more": {
               "label": "Clinical Mastery & Patient Healing",
               "href": "/hospital"
@@ -14209,7 +14209,7 @@
             ],
             "columns": 3,
             "media": true,
-            "variant": "photo",
+            "variant": "facility",
             "more": {
               "label": "Clinical Mastery & Patient Healing",
               "href": "/hospital"
@@ -14554,7 +14554,7 @@
             ],
             "columns": 3,
             "media": true,
-            "variant": "photo",
+            "variant": "facility",
             "more": {
               "label": "Clinical Mastery & Patient Healing",
               "href": "/hospital"
@@ -14897,7 +14897,7 @@
             ],
             "columns": 3,
             "media": true,
-            "variant": "photo",
+            "variant": "facility",
             "more": {
               "label": "Clinical Mastery & Patient Healing",
               "href": "/hospital"
@@ -15240,7 +15240,7 @@
             ],
             "columns": 3,
             "media": true,
-            "variant": "photo",
+            "variant": "facility",
             "more": {
               "label": "Clinical Mastery & Patient Healing",
               "href": "/hospital"
@@ -15583,7 +15583,7 @@
             ],
             "columns": 3,
             "media": true,
-            "variant": "photo",
+            "variant": "facility",
             "more": {
               "label": "Clinical Mastery & Patient Healing",
               "href": "/hospital"
@@ -15933,7 +15933,7 @@
             ],
             "columns": 3,
             "media": true,
-            "variant": "photo",
+            "variant": "facility",
             "more": {
               "label": "Clinical Mastery & Patient Healing",
               "href": "/hospital"

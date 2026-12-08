@@ -871,7 +871,7 @@ page({
   label: FACILITY_HEADING.label,
   text: FACILITY_HEADING.text,
   description: FACILITY_HEADING.text,
-  sections: [cards(undefined, facilities.map((f) => ({ tag: f.badge, title: f.title, image: img(f.image, f.title), href: `/campus-life/facilities/${f.slug}` })), { columns: 3, media: true, variant: "photo" })],
+  sections: [cards(undefined, facilities.map((f) => ({ tag: f.badge, title: f.title, image: img(f.image, f.title), href: `/campus-life/facilities/${f.slug}` })), { columns: 3, media: true, variant: "facility" })],
 });
 const tourFor = { "anatomy-dissection-hall": 0, "teaching-hospital": 2, library: 3, "lecture-halls": 4 };
 for (const f of facilities) {
@@ -886,7 +886,7 @@ for (const f of facilities) {
     images: [img(f.image, f.title)],
     sections: [
       stop ? cards(tour.featuresLabel, [{ tag: stop.tag, title: stop.title, text: stop.text, items: stop.items, image: stop.image }], { columns: 1, media: true }) : null,
-      cards(FACILITY_HEADING.title, facilities.filter((x) => x !== f).map((x) => ({ tag: x.badge, title: x.title, href: `/campus-life/facilities/${x.slug}`, image: img(x.image, x.title) })), { columns: 3, media: true, tone: "cream", variant: "photo" }),
+      cards(FACILITY_HEADING.title, facilities.filter((x) => x !== f).map((x) => ({ tag: x.badge, title: x.title, href: `/campus-life/facilities/${x.slug}`, image: img(x.image, x.title) })), { columns: 3, media: true, tone: "cream", variant: "facility" }),
     ].filter(Boolean),
   });
 }
@@ -2022,7 +2022,7 @@ for (const c of courses) {
       ...feeSections(c).filter((x) => x.placeholder),
       deptSection(c).placeholder ? deptSection(c) : null,
       c.careers?.length ? null : PH([`Career pathways for ${c.shortTitle} graduates are not published on the live site yet.`], "Career pathways — to be confirmed with PMCI"),
-      cards(FACILITY_HEADING.label, facs.map((f) => ({ tag: f.badge, title: f.title, image: img(f.image, f.title), href: `/campus-life/facilities/${f.slug}` })), { columns: 3, media: true, variant: "photo", more: { label: hosp.title, href: "/hospital" } }),
+      cards(FACILITY_HEADING.label, facs.map((f) => ({ tag: f.badge, title: f.title, image: img(f.image, f.title), href: `/campus-life/facilities/${f.slug}` })), { columns: 3, media: true, variant: "facility", more: { label: hosp.title, href: "/hospital" } }),
       qa(`${c.shortTitle} — Frequently Asked Questions`, courseQa(c)),
       cards("Related Programs", related.slice(0, 3).map((o) => ({ tag: o.duration, title: o.title, text: o.track ? `${o.track} — ${o.overview}` : o.overview, image: img(o.image, o.title), href: o.href, footer: "View Program" })), { columns: 3, media: true, variant: "photo", tone: "cream" }),
     ].filter(Boolean),
