@@ -720,10 +720,10 @@ page({
   path: "admissions/eligibility",
   title: programLabels.eligibility,
   label: admissionsHero.title,
-  text: programLabels.mdcatNote,
+  text: admissionsHero.text,
   description: `${programLabels.eligibility}: ${programs.map((p) => `${p.shortTitle} — ${p.eligibility}`).join("; ")}.`,
   sections: [
-    { type: "table", variant: "rows", more: { label: programLabels.calculate, href: "/admissions/merit-calculator" }, columns: ["Program", programLabels.eligibility, programLabels.seats.replace(/:$/, "")], rows: programs.map((p) => [p.title, p.eligibility, p.seats]) },
+    { type: "table", variant: "rows", label: programLabels.seats.replace(/:$/, ""), title: "Requirements by Program", text: programLabels.mdcatNote, more: { label: programLabels.calculate, href: "/admissions/merit-calculator" }, columns: ["Program", programLabels.eligibility, programLabels.seats.replace(/:$/, "")], rows: programs.map((p) => [p.title, p.eligibility, p.seats]) },
     qa(T("home", "Frequently Asked Questions"), [...eligibilityQA, ...faqRaw.filter((f) => /eligibility|merit/i.test(f.q))], { label: programLabels.eligibility }),
   ],
 });

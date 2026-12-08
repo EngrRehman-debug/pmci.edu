@@ -6388,12 +6388,15 @@
         "path": "admissions/eligibility",
         "title": "Eligibility Requirements",
         "label": "Admissions Information & Policy",
-        "text": "Valid MDCAT / NUMS score is mandatory for MBBS and BDS.",
+        "text": "Information regarding academic programs, proposed eligibility criteria, and admission inquiry procedures at Prime Medical & Dental College Islamabad.",
         "description": "Eligibility Requirements: MBBS — Minimum 60% in F.Sc (Pre-Medical) / A-Level equivalent + Minimum 55% in MDCAT; BDS — Minimum 60% in F.Sc (Pre-Medical) + Minimum 50% in MDCAT; BS Nursing — F.Sc (Pre-Medical) with minimum 50% marks (Physics, Chemistry, Biology); Doctor of Physical Therapy — F.Sc (Pre-Medical) with minimum 60% marks; Allied Health Sciences — F.Sc (Pre-Medical) with minimum 50% marks; BS Public Health — F.Sc (Pre-Medical / Pre-Engineering) or FA with 50% marks.",
         "sections": [
           {
             "type": "table",
             "variant": "rows",
+            "label": "Total Allocated Seats",
+            "title": "Requirements by Program",
+            "text": "Valid MDCAT / NUMS score is mandatory for MBBS and BDS.",
             "more": {
               "label": "Calculate Merit",
               "href": "/admissions/merit-calculator"
