@@ -164,6 +164,8 @@ export default function NavSearch({ index, glass, popular }: { index: SearchEntr
     </button>
   ) : null;
   const inline = wide && open;
+  // Laptop+: suggestions only drop once typing starts, joined to the field's bottom edge
+  const showPanel = wide ? open && hasQuery : open;
 
   return (
     <div ref={box} className={cx("flex min-w-0 flex-1 justify-end", wide && "relative")}>
@@ -171,7 +173,8 @@ export default function NavSearch({ index, glass, popular }: { index: SearchEntr
       <div
         className={cx(
           "flex h-[42px] min-w-0 items-center rounded-[10px] border transition-[background-color,border-color] duration-200",
-          inline ? "w-full max-w-[680px] border-line bg-white pl-[16px] shadow-[inset_0_1px_2px_rgba(12,35,64,0.06)]" : "border-transparent",
+          inline ? "w-full max-w-[680px] border-line bg-white pl-[16px]" : "border-transparent",
+          inline && showPanel && "rounded-b-none border-b-line/60 shadow-[0_-8px_24px_-14px_rgba(12,35,64,0.3)]",
         )}
       >
         {inline && (
@@ -198,12 +201,17 @@ export default function NavSearch({ index, glass, popular }: { index: SearchEntr
       {/* Panel anchored to the nav bar (the nav is position: relative) */}
       <div
         className={cx(
-          "absolute top-full pt-[10px] transition-[opacity,translate,visibility] duration-200",
-          wide ? "right-0 w-full max-w-[680px]" : "right-[10px] w-[600px] max-w-[calc(100%-20px)] max-md:left-[10px] max-md:w-auto",
-          open ? "visible translate-y-0 opacity-100" : "invisible translate-y-[6px] opacity-0",
+          "absolute top-full transition-[opacity,translate,visibility] duration-200",
+          wide ? "right-0 w-full max-w-[680px]" : "right-[10px] w-[600px] max-w-[calc(100%-20px)] pt-[10px] max-md:left-[10px] max-md:w-auto",
+          showPanel ? "visible translate-y-0 opacity-100" : cx("invisible opacity-0", !wide && "translate-y-[6px]"),
         )}
       >
-        <div className="overflow-hidden rounded-[16px] border border-line bg-white text-ink shadow-[0_24px_48px_-18px_rgba(12,35,64,0.35)]">
+        <div
+          className={cx(
+            "overflow-hidden border border-line bg-white text-ink shadow-[0_24px_48px_-18px_rgba(12,35,64,0.35)]",
+            wide ? "rounded-b-[12px] border-t-0" : "rounded-[16px]",
+          )}
+        >
           {!wide && (
             <label className="flex h-[56px] items-center gap-[10px] border-b border-line px-[18px] text-brand">
               <SearchIcon className="shrink-0 text-royal" />
