@@ -1873,6 +1873,9 @@ const PH = (text, title) => ({ type: "callout", placeholder: true, title, text }
   });
   dropPage("about/mission");
   dropPage("about/vision");
+  // the About menu's pages (as the nav lists them), minus the one the list sits on
+  const aboutMenu = site.nav.links.find((l) => l.href === "/about").children;
+  const aboutLinks = (self) => ({ type: "links", links: aboutMenu.filter((t) => t.href !== "/" + self).map((t) => ({ label: t.label, href: t.href })) });
   const a = pagesOut.about;
   page({
     path: "about/overview",
@@ -1885,12 +1888,10 @@ const PH = (text, title) => ({ type: "callout", placeholder: true, title, text }
       { type: "intro", label: a.story.label, title: a.story.title, text: a.story.text },
       cards(a.unique.title, a.unique.items, { label: a.unique.label, columns: 3, variant: "text" }),
       { type: "stats", items: a.leadership.stats.map((s) => ({ value: `${s.value}${s.suffix}`, label: s.label })) },
-      { type: "links", links: pagesOut.about.tabs.slice(1).map((t) => ({ label: t.label, href: t.href })) },
+      aboutLinks("about/overview"),
     ],
   });
   // Chairman: after the message, a campus photo band carrying the college line, then the same "read more" links
-  // the About pages, minus the one the list sits on
-  const aboutLinks = (self) => ({ type: "links", links: pagesOut.about.tabs.filter((t) => t.href !== "/" + self).map((t) => ({ label: t.label, href: t.href })) });
   findPage("about/chairman-message").sections.push(
     { type: "banner", label: aboutHero.label, title: homeHero.title, image: galleryImg("pmci-10-campus-courtyard-green-zone") },
     aboutLinks("about/chairman-message"),
@@ -1898,6 +1899,7 @@ const PH = (text, title) => ({ type: "callout", placeholder: true, title, text }
   // Affiliations and the principal's message: the same internal links at the end
   findPage("about/affiliations").sections.push(aboutLinks("about/affiliations"));
   findPage("about/principal-message").sections.push(aboutLinks("about/principal-message"));
+  findPage("about/mission-vision").sections.push(aboutLinks("about/mission-vision"));
 }
 
 // Schools and courses

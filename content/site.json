@@ -2861,15 +2861,19 @@
             "links": [
               {
                 "label": "About PMCI",
-                "href": "/about"
+                "href": "/about/overview"
               },
               {
-                "label": "Our Mission",
+                "label": "Mission & Vision",
                 "href": "/about/mission-vision"
               },
               {
-                "label": "Our Vision",
-                "href": "/about/mission-vision"
+                "label": "Chairman",
+                "href": "/about/chairman-message"
+              },
+              {
+                "label": "Affiliations",
+                "href": "/about/affiliations"
               }
             ]
           }
@@ -2914,19 +2918,19 @@
             "links": [
               {
                 "label": "About PMCI",
-                "href": "/about"
+                "href": "/about/overview"
               },
               {
-                "label": "Our Mission",
-                "href": "/about/mission-vision"
-              },
-              {
-                "label": "Our Vision",
+                "label": "Mission & Vision",
                 "href": "/about/mission-vision"
               },
               {
                 "label": "Principal Message",
                 "href": "/about/principal-message"
+              },
+              {
+                "label": "Affiliations",
+                "href": "/about/affiliations"
               }
             ]
           }
@@ -2975,15 +2979,15 @@
             "links": [
               {
                 "label": "About PMCI",
-                "href": "/about"
+                "href": "/about/overview"
               },
               {
-                "label": "Our Mission",
+                "label": "Mission & Vision",
                 "href": "/about/mission-vision"
               },
               {
-                "label": "Our Vision",
-                "href": "/about/mission-vision"
+                "label": "Chairman",
+                "href": "/about/chairman-message"
               },
               {
                 "label": "Principal Message",
@@ -12884,6 +12888,27 @@
             ],
             "tone": "cream",
             "variant": "text"
+          },
+          {
+            "type": "links",
+            "links": [
+              {
+                "label": "About PMCI",
+                "href": "/about/overview"
+              },
+              {
+                "label": "Chairman",
+                "href": "/about/chairman-message"
+              },
+              {
+                "label": "Principal Message",
+                "href": "/about/principal-message"
+              },
+              {
+                "label": "Affiliations",
+                "href": "/about/affiliations"
+              }
+            ]
           }
         ]
       },
@@ -12960,16 +12985,20 @@
             "type": "links",
             "links": [
               {
-                "label": "Our Mission",
+                "label": "Mission & Vision",
                 "href": "/about/mission-vision"
               },
               {
-                "label": "Our Vision",
-                "href": "/about/mission-vision"
+                "label": "Chairman",
+                "href": "/about/chairman-message"
               },
               {
                 "label": "Principal Message",
                 "href": "/about/principal-message"
+              },
+              {
+                "label": "Affiliations",
+                "href": "/about/affiliations"
               }
             ]
           }
