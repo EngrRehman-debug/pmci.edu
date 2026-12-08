@@ -179,15 +179,6 @@ body {
 .marquee { display: flex; width: max-content; animation: marquee var(--dur, 40s) linear infinite; will-change: transform; }
 
 /* Framer SVG stroke effect: dash = gap = path length, loop "continuous", tween 2.2s ease [.44,0,.56,1] per step */
-@keyframes draw {
-  0% { stroke-dashoffset: 0; }
-  50% { stroke-dashoffset: calc(var(--len, 1748) * -1px); }
-  100% { stroke-dashoffset: calc(var(--len, 1748) * -2px); }
-}
-.squiggle path {
-  stroke-dasharray: calc(var(--len, 1748) * 1px) calc(var(--len, 1748) * 1px);
-  animation: draw 4.4s var(--ease-framer) infinite;
-}
 
 /* ---------- Arrow button (Framer "Button" component: spring bounce 0, 0.5s) ---------- */
 .arrow-btn { background-color: var(--bg); transition: background-color var(--bd, 0.5s) var(--be, var(--spring)); }
@@ -242,7 +233,7 @@ html.lenis, html.lenis body { height: auto; }
 .scrolled .topbar { margin-top: calc(var(--topbar-h, 36px) * -1); opacity: 0; pointer-events: none; }
 
 @media (prefers-reduced-motion: reduce) {
-  .marquee, .squiggle path { animation: none; }
+  .marquee { animation: none; }
 }
 
 @layer base {

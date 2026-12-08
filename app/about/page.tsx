@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { getPage, getSite } from "@/lib/content";
 import { Counter, Marquee, Reveal, RotatingWord } from "@/components/motion";
-import { ABOUT_SQUIGGLE, ArrowButton, GuideLines, Img, SectionLabel, Squiggle, cx } from "@/components/ui";
+import { ArrowButton, GuideLines, Img, SectionLabel, cx } from "@/components/ui";
 import { Mail, Phone } from "@/components/icons";
 import { Breadcrumbs, crumbsFor } from "@/components/sections";
 import { JsonLd } from "@/components/JsonLd";
@@ -54,7 +54,6 @@ export default async function AboutPage() {
       <section id="story" className="relative overflow-hidden bg-cream section-x">
         <div className="container-x relative flex flex-col gap-[60px] sec-py max-lg:gap-[40px] max-md:gap-[32px]">
           <GuideLines />
-          <Squiggle {...ABOUT_SQUIGGLE} className="top-[98px] left-[56px] h-[796px] w-[875px] rotate-[-8deg] max-lg:hidden" />
           <Reveal delay={0.2} className="relative ml-auto flex w-[900px] max-w-full flex-col gap-[20px] max-md:gap-[16px]">
             <SectionLabel>{story.label}</SectionLabel>
             <h2 className="t-h2 text-brand">{story.title}</h2>

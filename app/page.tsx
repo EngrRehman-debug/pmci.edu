@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { getCollection, getPage, getSite } from "@/lib/content";
-import { ArrowButton, Img, SectionLabel, Squiggle, cx } from "@/components/ui";
+import { ArrowButton, Img, SectionLabel, cx } from "@/components/ui";
 import { mediaInfo } from "@/lib/media";
 import { Counter, Marquee, Reveal, ScrollText, TextEffect, TWEEN_1S } from "@/components/motion";
 import { FacilityCard, NewsCard, TeamCard } from "@/components/cards";
@@ -78,7 +78,6 @@ export default async function Home() {
               </div>
             </Reveal>
           </div>
-          <Squiggle className="top-[415px] left-[625px] z-0 h-[641px] w-[735px] max-xl:top-[214px] max-xl:left-[290px] max-xl:h-[567px] max-xl:w-[650px] max-md:hidden" />
           <div className="relative grid grid-cols-3 items-start gap-[20px] max-xl:grid-cols-2 max-md:grid-cols-1 max-md:gap-[16px]">
             {about.cards.map((c, i) => (
               <Reveal key={c.title} delay={0.2 + i * 0.2} style={{ paddingTop: i * 30 }} className="max-xl:!pt-0">
@@ -110,7 +109,6 @@ export default async function Home() {
 
       {/* ---------------- Featured programs ---------------- */}
       <section className="relative overflow-hidden section-x sec-py">
-        <Squiggle className="top-[280px] left-[-100px] h-[621px] w-[713px] max-xl:hidden" />
         <div className="container-x relative flex flex-col gap-[80px] max-xl:gap-[50px] max-md:gap-[32px]">
           <Reveal delay={0.2} className="flex w-[700px] max-w-full flex-col gap-[20px] max-xl:w-full max-md:gap-[16px]">
             <SectionLabel>{featured.label}</SectionLabel>
@@ -209,7 +207,6 @@ export default async function Home() {
             </div>
             <ArrowButton href={home.team.button.href} label={home.team.button.label} />
           </Reveal>
-          <Squiggle className="top-[219px] left-[-70px] h-[593px] w-[680px] max-xl:hidden" />
           <div className="relative grid grid-cols-3 gap-[20px] max-xl:grid-cols-2 max-md:grid-cols-1">
             {faculty.slice(0, home.team.count).map((m) => (
               <Reveal key={m.slug} delay={0.4}>
@@ -258,7 +255,6 @@ export default async function Home() {
 
       {/* ---------------- Admission inquiry ---------------- */}
       <section className="relative overflow-hidden bg-soft section-x sec-py">
-        <Squiggle color="#ffffff" className="top-[-76px] left-[-220px] h-[641px] w-[735px] max-xl:hidden" />
         <div className="container-x relative flex flex-col items-center sec-gap">
           <Reveal delay={0.2} className="flex w-[760px] max-w-full flex-col items-center gap-[20px] text-center">
             <SectionLabel>{admission.label}</SectionLabel>
@@ -291,7 +287,6 @@ export default async function Home() {
               </div>
             </div>
           </Reveal>
-          <Squiggle className="top-[-29px] left-[273px] h-[610px] w-[700px] max-xl:hidden" />
           <Reveal delay={0.4} className="relative h-[620px] w-[440px] shrink-0 overflow-hidden rounded-[18px] max-xl:order-last max-xl:h-[700px] max-xl:w-full max-md:h-[460px]">
             <Img src={chairman.image.src} alt={chairman.image.alt} className="absolute inset-0 h-full w-full object-cover object-top" />
           </Reveal>
