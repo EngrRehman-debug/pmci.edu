@@ -1858,7 +1858,7 @@ const PH = (text, title) => ({ type: "callout", placeholder: true, title, text }
     images: [a.story.image, a.unique.image],
     sections: [
       { type: "intro", label: a.story.label, title: a.story.title, text: a.story.text },
-      cards(a.unique.title, a.unique.items, { label: a.unique.label, columns: 3, tone: "cream" }),
+      cards(a.unique.title, a.unique.items, { label: a.unique.label, columns: 3, variant: "stagger" }),
       { type: "stats", items: a.leadership.stats.map((s) => ({ value: `${s.value}${s.suffix}`, label: s.label })) },
       { type: "links", links: pagesOut.about.tabs.slice(1).map((t) => ({ label: t.label, href: t.href })) },
     ],

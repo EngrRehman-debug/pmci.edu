@@ -12826,7 +12826,7 @@
             ],
             "label": "Why Choose Us",
             "columns": 3,
-            "tone": "cream"
+            "variant": "stagger"
           },
           {
             "type": "stats",

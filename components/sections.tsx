@@ -383,6 +383,23 @@ async function SectionView({ s }: { s: Section }) {
       );
     }
     case "cards":
+      if (s.variant === "stagger")
+        // Same as the home "about" cards: stepped down, each one rising in after the previous
+        return (
+          <Shell tone={s.tone}>
+            <Head s={s} />
+            <div className="relative grid grid-cols-3 items-start gap-[20px] max-xl:grid-cols-2 max-md:grid-cols-1 max-md:gap-[16px]">
+              {s.cards.map((c, i) => (
+                <Reveal key={i} y={70} threshold={0.35} transition={{ duration: 0.9, delay: 0.15 + i * 0.4, ease: [0.22, 1, 0.36, 1] }} style={{ paddingTop: i * 30 }} className="max-xl:!pt-0">
+                  <div className="hairline card-shadow flex h-[343px] flex-col justify-between rounded-[18px] bg-white p-[30px] max-xl:h-auto max-xl:gap-[60px] max-xl:p-[20px]">
+                    <h3 className="t-h4 w-[260px] text-brand capitalize max-xl:w-auto">{c.title}</h3>
+                    {c.text && <p className="t-body">{c.text}</p>}
+                  </div>
+                </Reveal>
+              ))}
+            </div>
+          </Shell>
+        );
       return (
         <Shell tone={s.tone}>
           <Head s={s} />
