@@ -129,9 +129,13 @@ export default function Header({ site, searchIndex }: { site: Site; searchIndex:
                 <span className={cx("truncate text-[10.5px] leading-[14px] font-semibold tracking-[0.4px] uppercase max-[400px]:hidden lg:hidden", glass ? "text-white/70" : "text-gray")}>
                   {site.name}
                 </span>
-                <span className="font-serif text-[22px] leading-[25px] font-black tracking-[-0.3px] whitespace-nowrap max-lg:hidden">{site.name}</span>
-                <span className={cx("text-[10.5px] leading-[14px] font-semibold tracking-[1.2px] uppercase max-lg:hidden", glass ? "text-gold-light" : "text-gold")}>
-                  {site.shortName} · Islamabad
+                <span className={cx("flex flex-col gap-[3px] border-l pl-[14px] max-lg:hidden", glass ? "border-white/25" : "border-line")}>
+                  <span className="font-serif text-[22px] leading-[24px] font-black tracking-[0.2px] whitespace-nowrap uppercase">{site.name}</span>
+                  <span className={cx("flex items-center gap-[8px] text-[12.5px] leading-[16px] whitespace-nowrap", glass ? "text-white/75" : "text-gray")}>
+                    Srinagar Highway, Sector H-15, Islamabad
+                    <span className={cx("size-[4px] rounded-full", glass ? "bg-white/50" : "bg-gray/60")} />
+                    <span className={cx("font-semibold", glass ? "text-white" : "text-brand")}>Project of PIHS</span>
+                  </span>
                 </span>
               </span>
             </Link>
