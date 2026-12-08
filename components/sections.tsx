@@ -935,7 +935,7 @@ function ProgramView({ s }: { s: Extract<Section, { type: "program" }> }) {
           <div className="flex flex-col gap-[44px] max-md:gap-[32px]">
             <Reveal className="flex flex-col gap-[20px]">
               {s.label && <SectionLabel>{s.label}</SectionLabel>}
-              <p className="font-serif text-[26px] leading-[40px] font-bold text-brand max-xl:text-[22px] max-xl:leading-[34px] max-md:text-[19px] max-md:leading-[30px]">{s.overview[0]}</p>
+              <ScrollText text={s.overview[0]} as="p" className="t-h2 text-brand" />
               {s.overview.slice(1).map((t, i) => (
                 <p key={i} className="t-body">
                   {t}
@@ -981,39 +981,59 @@ function ProgramView({ s }: { s: Extract<Section, { type: "program" }> }) {
                   </div>
                 ))}
               </dl>
-              <a
-                href={s.fee.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group flex items-center justify-between gap-[12px] rounded-[14px] bg-white/[0.06] px-[16px] py-[14px] transition-colors hover:bg-white/[0.12]"
-              >
+              {/* Fee PDF: open it in the browser, or save it */}
+              <div className="flex items-center justify-between gap-[12px] rounded-[14px] bg-white/[0.06] py-[12px] pr-[12px] pl-[16px] max-sm:flex-col max-sm:items-stretch">
                 <span className="flex flex-col gap-[2px]">
                   <span className="text-[15px] leading-[20px] font-semibold">{s.fee.label}</span>
                   {s.fee.size && <span className="text-[12px] leading-[16px] text-slate-300">PDF · {s.fee.size}</span>}
                 </span>
-                <span className="flex size-[34px] shrink-0 items-center justify-center rounded-[10px] bg-gold text-brand">
-                  <ArrowRight className="size-[14px] -rotate-45 transition-transform duration-300 group-hover:rotate-0" />
+                <span className="flex shrink-0 gap-[8px]">
+                  <a
+                    href={s.fee.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex h-[36px] items-center gap-[6px] rounded-[10px] bg-white/[0.1] px-[12px] text-[13px] font-semibold transition-colors hover:bg-white/[0.2] max-sm:flex-1 max-sm:justify-center"
+                  >
+                    View
+                    <ArrowRight className="size-[12px] -rotate-45" />
+                  </a>
+                  <a
+                    href={`/api/pdf?u=${encodeURIComponent(s.fee.url)}`}
+                    download
+                    className="flex h-[36px] items-center gap-[6px] rounded-[10px] bg-gold px-[12px] text-[13px] font-semibold text-brand transition-colors hover:bg-gold-light max-sm:flex-1 max-sm:justify-center"
+                  >
+                    Download
+                    <ArrowRight className="size-[12px] rotate-90" />
+                  </a>
                 </span>
-              </a>
-              <ArrowButton href={s.apply.href} label={s.apply.label} variant="accent" />
+              </div>
+              <Link
+                href={s.apply.href}
+                className="group flex items-center justify-between gap-[12px] rounded-[14px] bg-gold py-[10px] pr-[10px] pl-[20px] text-[14px] leading-[18px] font-extrabold tracking-[0.4px] text-brand uppercase transition-colors hover:bg-gold-light"
+              >
+                {s.apply.label}
+                <span className="flex size-[40px] shrink-0 items-center justify-center rounded-[10px] bg-brand text-gold-light">
+                  <ArrowRight className="size-[16px] transition-transform duration-300 group-hover:translate-x-[3px]" />
+                </span>
+              </Link>
             </aside>
           </Reveal>
         </div>
       </section>
       <section className="section-x bg-cream sec-py">
         <div className="container-x grid gap-[20px] lg:grid-cols-2">
-          <Reveal className="hairline flex flex-col gap-[22px] rounded-[22px] bg-white p-[36px] max-md:p-[22px]">
-            <h2 className="t-h3 text-brand">{s.eligibility.title}</h2>
+          <Reveal className="flex flex-col gap-[22px] rounded-[22px] bg-brand p-[36px] text-white max-md:p-[22px]">
+            <h2 className="t-h3 text-white">{s.eligibility.title}</h2>
             <ul className="flex flex-col gap-[14px]">
               {s.eligibility.items.map((it, i) => (
                 <li key={i} className="flex gap-[12px]">
                   <CheckIcon />
-                  <span className="t-body flex-1">{it}</span>
+                  <span className="flex-1 text-[16px] leading-[27px] text-slate-200">{it}</span>
                 </li>
               ))}
             </ul>
             <div className="mt-auto pt-[6px]">
-              <ArrowButton href={s.eligibility.more.href} label={s.eligibility.more.label} />
+              <ArrowButton href={s.eligibility.more.href} label={s.eligibility.more.label} variant="accent" />
             </div>
           </Reveal>
           <Reveal delay={0.15} className="hairline flex flex-col gap-[22px] rounded-[22px] bg-white p-[36px] max-md:p-[22px]">

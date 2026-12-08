@@ -1980,6 +1980,8 @@ const deptSection = (c) =>
       ? { type: "links", title: "Departments & Faculty", links: [{ label: "Dental Sciences", href: "/academics/departments/dental-sciences" }, { label: "Faculty Directory", href: "/academics/faculty" }] }
       : PH([`The departments and faculty that teach ${c.shortTitle} are not listed on the live site yet.`], "Departments & faculty — to be confirmed with PMCI");
 
+// Apply links carry the course, so the inquiry form opens with its program already chosen
+const applyFor = (c) => ({ ...APPLY, href: `${APPLY.href}?program=${c.slug}` });
 for (const c of courses) {
   const school = SCHOOLS.find((s) => s.slug === c.school);
   const related = [...courses.filter((o) => o.school === c.school && o !== c), ...courses.filter((o) => o.school !== c.school)].slice(0, 4);
@@ -1991,7 +1993,7 @@ for (const c of courses) {
     text: `${school.title} · ${c.duration} · ${c.recognizedBy}`,
     description: `${c.title} at Prime Medical & Dental College Islamabad. ${c.track ? `${c.track} track. ` : ""}${c.overview} ${c.duration}. ${c.eligibility}.`,
     images: [img(c.image, c.title)],
-    buttons: [APPLY, MERIT],
+    buttons: [applyFor(c), MERIT],
     course: { name: c.title, description: c.overview, duration: c.duration, credential: c.degree },
     // One program block (overview, highlights, careers beside a snapshot card with the fee PDF and apply button),
     // then eligibility and where to go next, facilities, FAQs and other programs as photo cards.
@@ -2006,7 +2008,7 @@ for (const c of courses) {
         snapshotTitle: L.snapshot,
         facts: snapshotCards(c).map((x) => ({ label: x.tag, value: x.title, note: x.footer })),
         fee: { label: FEE_TITLE, url: feeDoc.url, size: feeDoc.size },
-        apply: APPLY,
+        apply: applyFor(c),
         eligibility: { title: L.eligibility, items: eligibilityText(c), more: MERIT },
         explore: {
           title: "Curriculum & Admission",
@@ -2045,7 +2047,7 @@ for (const c of courses) {
     label: c.discipline,
     text: c.title,
     description: `${c.title} admission at PMCI Islamabad: ${eligibilityText(c).join(" ")} ${c.seats}.`,
-    buttons: [APPLY, MERIT],
+    buttons: [applyFor(c), MERIT],
     sections: [
       cards(L.snapshot, snapshotCards(c), { columns: 4, small: true }),
       { type: "callout", title: L.eligibility, text: eligibilityText(c) },
@@ -2165,6 +2167,12 @@ const remapAll = (v, key) => {
 const courseLinks = courses.map((c) => ({ label: c.title.replace(/\s*\(.*\)$/, ""), href: c.href }));
 site.nav.links.find((l) => l.label === "Programs").children = [{ label: "All Programs", href: "/programs" }, ...courseLinks];
 site.footer.menus[0].links = courseLinks;
+{
+  // ?program=<course> on the inquiry page picks that course's program in "1st Preference Program"
+  const f = site.forms.inquiry.fields.find((x) => x.name === "program-1");
+  f.param = "program";
+  f.values = Object.fromEntries(courses.map((c) => [c.slug, progById[SCHOOLS.find((s) => s.slug === c.school).program].title]));
+}
 // v2 merged Mission + Vision: keep one tab per page
 {
   const seen = new Set();

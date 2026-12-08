@@ -628,7 +628,19 @@
               "Allied Health Sciences (BS Programs)",
               "BS Public Health (BSPH)"
             ],
-            "step": 2
+            "step": 2,
+            "param": "program",
+            "values": {
+              "mbbs": "MBBS (Bachelor of Medicine & Bachelor of Surgery)",
+              "bds": "BDS (Bachelor of Dental Surgery)",
+              "bs-nursing": "BS Nursing (Generic BSN)",
+              "dpt": "Doctor of Physical Therapy (DPT)",
+              "bs-mlt": "Allied Health Sciences (BS Programs)",
+              "bs-mit": "Allied Health Sciences (BS Programs)",
+              "bs-ott": "Allied Health Sciences (BS Programs)",
+              "bs-hnd": "Allied Health Sciences (BS Programs)",
+              "bsph": "BS Public Health (BSPH)"
+            }
           },
           {
             "label": "2nd Preference Program",
@@ -13038,7 +13050,7 @@
         "buttons": [
           {
             "label": "Register Admission Inquiry",
-            "href": "/admissions/inquiry"
+            "href": "/admissions/inquiry?program=mbbs"
           },
           {
             "label": "Calculate Merit",
@@ -13097,7 +13109,7 @@
             },
             "apply": {
               "label": "Register Admission Inquiry",
-              "href": "/admissions/inquiry"
+              "href": "/admissions/inquiry?program=mbbs"
             },
             "eligibility": {
               "title": "Eligibility Requirements",
@@ -13254,7 +13266,7 @@
         "buttons": [
           {
             "label": "Register Admission Inquiry",
-            "href": "/admissions/inquiry"
+            "href": "/admissions/inquiry?program=mbbs"
           },
           {
             "label": "Calculate Merit",
@@ -13370,7 +13382,7 @@
         "buttons": [
           {
             "label": "Register Admission Inquiry",
-            "href": "/admissions/inquiry"
+            "href": "/admissions/inquiry?program=bds"
           },
           {
             "label": "Calculate Merit",
@@ -13423,7 +13435,7 @@
             },
             "apply": {
               "label": "Register Admission Inquiry",
-              "href": "/admissions/inquiry"
+              "href": "/admissions/inquiry?program=bds"
             },
             "eligibility": {
               "title": "Eligibility Requirements",
@@ -13610,7 +13622,7 @@
         "buttons": [
           {
             "label": "Register Admission Inquiry",
-            "href": "/admissions/inquiry"
+            "href": "/admissions/inquiry?program=bds"
           },
           {
             "label": "Calculate Merit",
@@ -13726,7 +13738,7 @@
         "buttons": [
           {
             "label": "Register Admission Inquiry",
-            "href": "/admissions/inquiry"
+            "href": "/admissions/inquiry?program=bs-nursing"
           },
           {
             "label": "Calculate Merit",
@@ -13785,7 +13797,7 @@
             },
             "apply": {
               "label": "Register Admission Inquiry",
-              "href": "/admissions/inquiry"
+              "href": "/admissions/inquiry?program=bs-nursing"
             },
             "eligibility": {
               "title": "Eligibility Requirements",
@@ -13963,7 +13975,7 @@
         "buttons": [
           {
             "label": "Register Admission Inquiry",
-            "href": "/admissions/inquiry"
+            "href": "/admissions/inquiry?program=bs-nursing"
           },
           {
             "label": "Calculate Merit",
@@ -14075,7 +14087,7 @@
         "buttons": [
           {
             "label": "Register Admission Inquiry",
-            "href": "/admissions/inquiry"
+            "href": "/admissions/inquiry?program=dpt"
           },
           {
             "label": "Calculate Merit",
@@ -14128,7 +14140,7 @@
             },
             "apply": {
               "label": "Register Admission Inquiry",
-              "href": "/admissions/inquiry"
+              "href": "/admissions/inquiry?program=dpt"
             },
             "eligibility": {
               "title": "Eligibility Requirements",
@@ -14306,7 +14318,7 @@
         "buttons": [
           {
             "label": "Register Admission Inquiry",
-            "href": "/admissions/inquiry"
+            "href": "/admissions/inquiry?program=dpt"
           },
           {
             "label": "Calculate Merit",
@@ -14418,7 +14430,7 @@
         "buttons": [
           {
             "label": "Register Admission Inquiry",
-            "href": "/admissions/inquiry"
+            "href": "/admissions/inquiry?program=bs-mlt"
           },
           {
             "label": "Calculate Merit",
@@ -14470,7 +14482,7 @@
             },
             "apply": {
               "label": "Register Admission Inquiry",
-              "href": "/admissions/inquiry"
+              "href": "/admissions/inquiry?program=bs-mlt"
             },
             "eligibility": {
               "title": "Eligibility Requirements",
@@ -14645,7 +14657,7 @@
         "buttons": [
           {
             "label": "Register Admission Inquiry",
-            "href": "/admissions/inquiry"
+            "href": "/admissions/inquiry?program=bs-mlt"
           },
           {
             "label": "Calculate Merit",
@@ -14758,7 +14770,7 @@
         "buttons": [
           {
             "label": "Register Admission Inquiry",
-            "href": "/admissions/inquiry"
+            "href": "/admissions/inquiry?program=bs-mit"
           },
           {
             "label": "Calculate Merit",
@@ -14810,7 +14822,7 @@
             },
             "apply": {
               "label": "Register Admission Inquiry",
-              "href": "/admissions/inquiry"
+              "href": "/admissions/inquiry?program=bs-mit"
             },
             "eligibility": {
               "title": "Eligibility Requirements",
@@ -14985,7 +14997,7 @@
         "buttons": [
           {
             "label": "Register Admission Inquiry",
-            "href": "/admissions/inquiry"
+            "href": "/admissions/inquiry?program=bs-mit"
           },
           {
             "label": "Calculate Merit",
@@ -15098,7 +15110,7 @@
         "buttons": [
           {
             "label": "Register Admission Inquiry",
-            "href": "/admissions/inquiry"
+            "href": "/admissions/inquiry?program=bs-ott"
           },
           {
             "label": "Calculate Merit",
@@ -15150,7 +15162,7 @@
             },
             "apply": {
               "label": "Register Admission Inquiry",
-              "href": "/admissions/inquiry"
+              "href": "/admissions/inquiry?program=bs-ott"
             },
             "eligibility": {
               "title": "Eligibility Requirements",
@@ -15325,7 +15337,7 @@
         "buttons": [
           {
             "label": "Register Admission Inquiry",
-            "href": "/admissions/inquiry"
+            "href": "/admissions/inquiry?program=bs-ott"
           },
           {
             "label": "Calculate Merit",
@@ -15438,7 +15450,7 @@
         "buttons": [
           {
             "label": "Register Admission Inquiry",
-            "href": "/admissions/inquiry"
+            "href": "/admissions/inquiry?program=bs-hnd"
           },
           {
             "label": "Calculate Merit",
@@ -15490,7 +15502,7 @@
             },
             "apply": {
               "label": "Register Admission Inquiry",
-              "href": "/admissions/inquiry"
+              "href": "/admissions/inquiry?program=bs-hnd"
             },
             "eligibility": {
               "title": "Eligibility Requirements",
@@ -15665,7 +15677,7 @@
         "buttons": [
           {
             "label": "Register Admission Inquiry",
-            "href": "/admissions/inquiry"
+            "href": "/admissions/inquiry?program=bs-hnd"
           },
           {
             "label": "Calculate Merit",
@@ -15778,7 +15790,7 @@
         "buttons": [
           {
             "label": "Register Admission Inquiry",
-            "href": "/admissions/inquiry"
+            "href": "/admissions/inquiry?program=bsph"
           },
           {
             "label": "Calculate Merit",
@@ -15837,7 +15849,7 @@
             },
             "apply": {
               "label": "Register Admission Inquiry",
-              "href": "/admissions/inquiry"
+              "href": "/admissions/inquiry?program=bsph"
             },
             "eligibility": {
               "title": "Eligibility Requirements",
@@ -16015,7 +16027,7 @@
         "buttons": [
           {
             "label": "Register Admission Inquiry",
-            "href": "/admissions/inquiry"
+            "href": "/admissions/inquiry?program=bsph"
           },
           {
             "label": "Calculate Merit",

@@ -394,16 +394,23 @@ export function Gallery({ images, filters }: { images: { src: string; alt: strin
 /* ------------------------------------------------------------------ */
 /* Data-driven forms (admission inquiry, contact inquiry, campus visit)  */
 /* ------------------------------------------------------------------ */
-type Field = { label: string; name: string; placeholder?: string; type?: string; options?: string[]; textarea?: boolean; wide?: boolean; step?: number };
+type Field = { label: string; name: string; placeholder?: string; type?: string; options?: string[]; textarea?: boolean; wide?: boolean; step?: number; param?: string; values?: Record<string, string> };
 const underline = "relative after:absolute after:inset-x-0 after:bottom-0 after:h-px after:bg-line";
 
 function FormField({ f }: { f: Field }) {
+  // A select with `param` takes its starting choice from the address (e.g. ?program=mbbs from a program page)
+  const sel = useRef<HTMLSelectElement>(null);
+  useEffect(() => {
+    if (!f.param || !sel.current) return;
+    const v = f.values?.[new URLSearchParams(window.location.search).get(f.param) ?? ""];
+    if (v) sel.current.value = v;
+  }, [f.param, f.values]);
   return (
     <label className={cx("flex min-w-0 flex-col gap-[20px] max-md:gap-[16px]", f.wide && "col-span-2 max-md:col-span-1")}>
       <span className="text-[18px] leading-[22px] font-medium text-brand">{f.label}</span>
       {f.options ? (
         <div className={cx("relative", underline)}>
-          <select name={f.name} className="h-[31px] w-full cursor-pointer pb-[14px] text-[14px] text-brand">
+          <select ref={sel} name={f.name} className="h-[31px] w-full cursor-pointer pb-[14px] text-[14px] text-brand">
             {f.options.map((o) => (
               <option key={o}>{o}</option>
             ))}
