@@ -6535,21 +6535,15 @@
         "path": "admissions/merit-calculator",
         "title": "Medical Aggregate Merit Calculator",
         "label": "Merit & Eligibility",
-        "text": "According to standard national guidelines: 10% Matriculation / SSC + 40% Intermediate / F.Sc (Pre-Medical) + 50% MDCAT Score. Official admissions criteria will be announced upon formal regulatory notification.",
+        "text": "Valid MDCAT / NUMS score is mandatory for MBBS and BDS.",
         "description": "According to standard national guidelines: 10% Matriculation / SSC + 40% Intermediate / F.Sc (Pre-Medical) + 50% MDCAT Score. Official admissions criteria will be announced upon formal regulatory notification.",
         "sections": [
           {
-            "type": "merit"
-          },
-          {
-            "type": "accordion",
-            "items": [
-              {
-                "q": "What is the standard formula for calculating aggregate merit?",
-                "a": "According to standard national guidelines: 10% Matriculation / SSC + 40% Intermediate / F.Sc (Pre-Medical) + 50% MDCAT Score. Official admissions criteria will be announced upon formal regulatory notification."
-              }
-            ],
-            "faq": true
+            "type": "merit",
+            "formula": {
+              "q": "What is the standard formula for calculating aggregate merit?",
+              "a": "According to standard national guidelines: 10% Matriculation / SSC + 40% Intermediate / F.Sc (Pre-Medical) + 50% MDCAT Score. Official admissions criteria will be announced upon formal regulatory notification."
+            }
           },
           {
             "type": "links",

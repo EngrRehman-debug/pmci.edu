@@ -66,7 +66,7 @@ export type Section = Head &
     | { type: "callout"; text: string | string[]; placeholder?: boolean }
     | { type: "committee"; members: string[]; clauses: string[] }
     | { type: "form"; form: "inquiry" | "contact" | "visit" }
-    | { type: "merit" }
+    | { type: "merit"; formula?: { q: string; a?: string } }
   );
 export type ContentPage = {
   path: string;

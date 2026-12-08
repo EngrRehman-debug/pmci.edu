@@ -731,9 +731,10 @@ page({
   path: "admissions/merit-calculator",
   title: S("Medical Aggregate Merit Calculator"),
   label: S("Merit & Eligibility"),
-  text: faqRaw.find((f) => /formula/.test(f.q)).a,
+  text: programLabels.mdcatNote,
   description: faqRaw.find((f) => /formula/.test(f.q)).a,
-  sections: [{ type: "merit" }, qa(undefined, faqRaw.filter((f) => /formula/.test(f.q)))],
+  // the calculator, then the published formula question set out as a panel
+  sections: [{ type: "merit", formula: faqRaw.find((f) => /formula/.test(f.q)) }],
 });
 page({
   path: "admissions/required-documents",
