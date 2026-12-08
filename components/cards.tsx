@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { FacultyMember, NewsItem } from "@/lib/content";
+import { ArrowRight } from "./icons";
 import { Dot, Img, cx } from "./ui";
 
 /** Faculty card (clone "Team" card). */
@@ -87,5 +88,40 @@ export function TextCard({ title, text }: { title: string; text?: string }) {
       <h3 className="t-h4 max-w-[300px] text-brand max-lg:max-w-none">{title}</h3>
       {text && <p className="t-body">{text}</p>}
     </div>
+  );
+}
+
+/**
+ * Photo card (programs list, campus facilities): photo inset in the card with a short line on it,
+ * a two-line title, optional two-line text, and a link row at the bottom.
+ */
+export function PhotoCard({ href, image, title, meta, text, linkLabel, sizes, heading = "h3" }: { href: string; image: { src: string; alt: string }; title: string; meta?: string; text?: string; linkLabel: string; sizes?: string; heading?: "h2" | "h3" }) {
+  const H = heading;
+  return (
+    <Link
+      href={href}
+      className="group relative flex h-full flex-col overflow-hidden rounded-[22px] border border-line bg-white transition-[transform,box-shadow,border-color] duration-500 ease-[var(--spring)] hover:-translate-y-[6px] hover:border-gold/50 hover:shadow-[0_28px_50px_-24px_rgba(12,35,64,0.4)]"
+    >
+      <div className="relative m-[14px] mb-0 aspect-[16/10] overflow-hidden rounded-[14px] max-md:m-[12px] max-md:mb-0">
+        <Img src={image.src} alt={image.alt} sizes={sizes ?? "(max-width: 767px) 100vw, (max-width: 1199px) 50vw, 420px"} className="card-zoom absolute inset-0 h-full w-full object-cover" />
+        <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(8,23,44,0.05)_30%,rgba(8,23,44,0.75))]" />
+        {meta && (
+          <span className="absolute right-[16px] bottom-[14px] left-[16px] flex items-center gap-[8px] text-[13px] leading-[18px] font-semibold text-white">
+            <span className="block size-[6px] rounded-full bg-gold" />
+            {meta}
+          </span>
+        )}
+      </div>
+      <div className="flex flex-1 flex-col gap-[14px] px-[24px] pt-[20px] pb-[24px] max-md:p-[20px]">
+        <H className="line-clamp-2 min-h-[56px] font-serif text-[20px] leading-[28px] font-bold text-brand transition-colors group-hover:text-royal max-md:min-h-0">{title}</H>
+        {text && <p className="t-body line-clamp-2 !text-[15px] !leading-[24px]">{text}</p>}
+        <div className="mt-auto flex items-center justify-between pt-[14px]">
+          <span className="text-[13px] font-bold text-royal">{linkLabel}</span>
+          <span className="flex size-[34px] items-center justify-center rounded-full bg-cream text-royal transition-all duration-500 ease-[var(--spring)] group-hover:translate-x-[3px] group-hover:bg-gold group-hover:text-brand">
+            <ArrowRight className="size-[14px]" />
+          </span>
+        </div>
+      </div>
+    </Link>
   );
 }

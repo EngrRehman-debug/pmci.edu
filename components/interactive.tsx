@@ -7,7 +7,7 @@ import type { Doc, FacultyMember } from "@/lib/content";
 import { ArrowRight, Chevron, Cross, Plus } from "./icons";
 import { ArrowButton, Img, Square, cx } from "./ui";
 import { showPhoto } from "./motion";
-import { TeamCard } from "./cards";
+import { PhotoCard, TeamCard } from "./cards";
 import { rankSearch } from "./NavSearch";
 
 /* ------------------------------------------------------------------ */
@@ -549,29 +549,15 @@ export function ProgramGrid({ courses, linkLabel }: { courses: CourseCard[]; lin
               exit={{ opacity: 0, scale: 0.95 }}
               transition={{ type: "spring", bounce: 0.15, duration: 0.6, delay: (i % 3) * 0.06 }}
             >
-              <Link
+              <PhotoCard
                 href={p.href}
-                className="group relative flex h-full flex-col overflow-hidden rounded-[22px] border border-line bg-white transition-[transform,box-shadow,border-color] duration-500 ease-[var(--spring)] hover:-translate-y-[6px] hover:border-gold/50 hover:shadow-[0_28px_50px_-24px_rgba(12,35,64,0.4)]"
-              >
-                <div className="relative m-[14px] mb-0 aspect-[16/10] overflow-hidden rounded-[14px] max-md:m-[12px] max-md:mb-0">
-                  <Img src={p.image} alt={p.title} sizes="(max-width: 767px) 100vw, (max-width: 1199px) 50vw, 420px" className="card-zoom absolute inset-0 h-full w-full object-cover" />
-                  <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(8,23,44,0.05)_30%,rgba(8,23,44,0.75))]" />
-                  <span className="absolute right-[16px] bottom-[14px] left-[16px] flex items-center gap-[8px] text-[13px] leading-[18px] font-semibold text-white">
-                    <span className="block size-[6px] rounded-full bg-gold" />
-                    {p.duration}
-                  </span>
-                </div>
-                <div className="flex flex-1 flex-col gap-[14px] px-[24px] pt-[20px] pb-[24px] max-md:p-[20px]">
-                  <h2 className="line-clamp-2 min-h-[56px] font-serif text-[20px] leading-[28px] font-bold text-brand transition-colors group-hover:text-royal max-md:min-h-0">{p.title}</h2>
-                  <p className="t-body line-clamp-2 !text-[15px] !leading-[24px]">{p.track ? `${p.track} — ${p.overview}` : p.overview}</p>
-                  <div className="mt-auto flex items-center justify-between pt-[14px]">
-                    <span className="text-[13px] font-bold text-royal">{linkLabel}</span>
-                    <span className="flex size-[34px] items-center justify-center rounded-full bg-cream text-royal transition-all duration-500 ease-[var(--spring)] group-hover:translate-x-[3px] group-hover:bg-gold group-hover:text-brand">
-                      <ArrowRight className="size-[14px]" />
-                    </span>
-                  </div>
-                </div>
-              </Link>
+                image={{ src: p.image, alt: p.title }}
+                title={p.title}
+                meta={p.duration}
+                text={p.track ? `${p.track} — ${p.overview}` : p.overview}
+                linkLabel={linkLabel}
+                heading="h2"
+              />
             </motion.div>
           ))}
         </AnimatePresence>

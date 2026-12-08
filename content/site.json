@@ -7123,7 +7123,6 @@
               {
                 "tag": "500+ Bed",
                 "title": "500+ Bed Affiliated Teaching Hospital",
-                "text": "Multi-disciplinary tertiary care teaching hospital equipped with 24/7 emergency trauma center, 8 modular operation theaters, and specialized ICUs.",
                 "image": {
                   "src": "/media/pmci/gallery/pmci-06-teaching-hospital-wards.jpeg",
                   "alt": "500+ Bed Affiliated Teaching Hospital"
@@ -7133,7 +7132,6 @@
               {
                 "tag": "Anatomy Dissection",
                 "title": "Anatomy Dissection Hall & Practical Stations",
-                "text": "Modern anatomy department featuring well-preserved human cadaveric resources, high-definition histology stations, and comprehensive specimen libraries.",
                 "image": {
                   "src": "/media/pmci/gallery/pmci-02-anatomy-dissection-hall.jpeg",
                   "alt": "Anatomy Dissection Hall & Practical Stations"
@@ -7143,7 +7141,6 @@
               {
                 "tag": "Central Digital",
                 "title": "Central Digital Library & Research Center",
-                "text": "Access to over 15,000 medical books, high-speed PERN connectivity, HINARI database access, research workstations, and silent study cubicles.",
                 "image": {
                   "src": "/media/pmci/gallery/pmci-05-central-digital-library.jpeg",
                   "alt": "Central Digital Library & Research Center"
@@ -7153,7 +7150,6 @@
               {
                 "tag": "Clinical Skills",
                 "title": "Clinical Skills & Simulation Center",
-                "text": "Hands-on training suite with clinical manikins, pediatric simulators, suturing stations, and catheterization models for comprehensive bedside preparation.",
                 "image": {
                   "src": "/media/pmci/gallery/pmci-03-clinical-skills-simulation-suite.jpeg",
                   "alt": "Clinical Skills & Simulation Center"
@@ -7163,7 +7159,6 @@
               {
                 "tag": "Smart Multimedia",
                 "title": "Smart Multimedia Amphitheater & Lecture Halls",
-                "text": "Acoustically designed tiered lecture halls with smart interactive podiums, audiovisual lecture capture, and climate-controlled seating.",
                 "image": {
                   "src": "/media/pmci/gallery/pmci-04-smart-amphitheater-lecture-hall.jpeg",
                   "alt": "Smart Multimedia Amphitheater & Lecture Halls"
@@ -7173,7 +7168,6 @@
               {
                 "tag": "Campus Infrastructure",
                 "title": "Campus Infrastructure & Academic Blocks",
-                "text": "Purpose-built multi-storey academic complex situated prominently on Srinagar Highway Sector H-15 Islamabad with comprehensive student facilities.",
                 "image": {
                   "src": "/media/pmci/gallery/pmci-01-campus-academic-blocks.jpeg",
                   "alt": "Campus Infrastructure & Academic Blocks"
@@ -7182,7 +7176,8 @@
               }
             ],
             "columns": 3,
-            "media": true
+            "media": true,
+            "variant": "photo"
           }
         ]
       },
@@ -7275,7 +7270,8 @@
             ],
             "columns": 3,
             "media": true,
-            "tone": "cream"
+            "tone": "cream",
+            "variant": "photo"
           }
         ]
       },
@@ -7367,7 +7363,8 @@
             ],
             "columns": 3,
             "media": true,
-            "tone": "cream"
+            "tone": "cream",
+            "variant": "photo"
           }
         ]
       },
@@ -7459,7 +7456,8 @@
             ],
             "columns": 3,
             "media": true,
-            "tone": "cream"
+            "tone": "cream",
+            "variant": "photo"
           }
         ]
       },
@@ -7528,7 +7526,8 @@
             ],
             "columns": 3,
             "media": true,
-            "tone": "cream"
+            "tone": "cream",
+            "variant": "photo"
           }
         ]
       },
@@ -7620,7 +7619,8 @@
             ],
             "columns": 3,
             "media": true,
-            "tone": "cream"
+            "tone": "cream",
+            "variant": "photo"
           }
         ]
       },
@@ -7689,7 +7689,8 @@
             ],
             "columns": 3,
             "media": true,
-            "tone": "cream"
+            "tone": "cream",
+            "variant": "photo"
           }
         ]
       },
@@ -13128,7 +13129,6 @@
               {
                 "tag": "Anatomy Dissection",
                 "title": "Anatomy Dissection Hall & Practical Stations",
-                "text": "Modern anatomy department featuring well-preserved human cadaveric resources, high-definition histology stations, and comprehensive specimen libraries.",
                 "image": {
                   "src": "/media/pmci/gallery/pmci-02-anatomy-dissection-hall.jpeg",
                   "alt": "Anatomy Dissection Hall & Practical Stations"
@@ -13138,7 +13138,6 @@
               {
                 "tag": "Clinical Skills",
                 "title": "Clinical Skills & Simulation Center",
-                "text": "Hands-on training suite with clinical manikins, pediatric simulators, suturing stations, and catheterization models for comprehensive bedside preparation.",
                 "image": {
                   "src": "/media/pmci/gallery/pmci-03-clinical-skills-simulation-suite.jpeg",
                   "alt": "Clinical Skills & Simulation Center"
@@ -13148,7 +13147,6 @@
               {
                 "tag": "500+ Bed",
                 "title": "500+ Bed Affiliated Teaching Hospital",
-                "text": "Multi-disciplinary tertiary care teaching hospital equipped with 24/7 emergency trauma center, 8 modular operation theaters, and specialized ICUs.",
                 "image": {
                   "src": "/media/pmci/gallery/pmci-06-teaching-hospital-wards.jpeg",
                   "alt": "500+ Bed Affiliated Teaching Hospital"
@@ -13158,6 +13156,7 @@
             ],
             "columns": 3,
             "media": true,
+            "variant": "photo",
             "more": {
               "label": "Clinical Mastery & Patient Healing",
               "href": "/hospital"
@@ -13475,7 +13474,6 @@
               {
                 "tag": "Clinical Skills",
                 "title": "Clinical Skills & Simulation Center",
-                "text": "Hands-on training suite with clinical manikins, pediatric simulators, suturing stations, and catheterization models for comprehensive bedside preparation.",
                 "image": {
                   "src": "/media/pmci/gallery/pmci-03-clinical-skills-simulation-suite.jpeg",
                   "alt": "Clinical Skills & Simulation Center"
@@ -13485,7 +13483,6 @@
               {
                 "tag": "500+ Bed",
                 "title": "500+ Bed Affiliated Teaching Hospital",
-                "text": "Multi-disciplinary tertiary care teaching hospital equipped with 24/7 emergency trauma center, 8 modular operation theaters, and specialized ICUs.",
                 "image": {
                   "src": "/media/pmci/gallery/pmci-06-teaching-hospital-wards.jpeg",
                   "alt": "500+ Bed Affiliated Teaching Hospital"
@@ -13495,7 +13492,6 @@
               {
                 "tag": "Central Digital",
                 "title": "Central Digital Library & Research Center",
-                "text": "Access to over 15,000 medical books, high-speed PERN connectivity, HINARI database access, research workstations, and silent study cubicles.",
                 "image": {
                   "src": "/media/pmci/gallery/pmci-05-central-digital-library.jpeg",
                   "alt": "Central Digital Library & Research Center"
@@ -13505,6 +13501,7 @@
             ],
             "columns": 3,
             "media": true,
+            "variant": "photo",
             "more": {
               "label": "Clinical Mastery & Patient Healing",
               "href": "/hospital"
@@ -13844,7 +13841,6 @@
               {
                 "tag": "Clinical Skills",
                 "title": "Clinical Skills & Simulation Center",
-                "text": "Hands-on training suite with clinical manikins, pediatric simulators, suturing stations, and catheterization models for comprehensive bedside preparation.",
                 "image": {
                   "src": "/media/pmci/gallery/pmci-03-clinical-skills-simulation-suite.jpeg",
                   "alt": "Clinical Skills & Simulation Center"
@@ -13854,7 +13850,6 @@
               {
                 "tag": "500+ Bed",
                 "title": "500+ Bed Affiliated Teaching Hospital",
-                "text": "Multi-disciplinary tertiary care teaching hospital equipped with 24/7 emergency trauma center, 8 modular operation theaters, and specialized ICUs.",
                 "image": {
                   "src": "/media/pmci/gallery/pmci-06-teaching-hospital-wards.jpeg",
                   "alt": "500+ Bed Affiliated Teaching Hospital"
@@ -13864,7 +13859,6 @@
               {
                 "tag": "Central Digital",
                 "title": "Central Digital Library & Research Center",
-                "text": "Access to over 15,000 medical books, high-speed PERN connectivity, HINARI database access, research workstations, and silent study cubicles.",
                 "image": {
                   "src": "/media/pmci/gallery/pmci-05-central-digital-library.jpeg",
                   "alt": "Central Digital Library & Research Center"
@@ -13874,6 +13868,7 @@
             ],
             "columns": 3,
             "media": true,
+            "variant": "photo",
             "more": {
               "label": "Clinical Mastery & Patient Healing",
               "href": "/hospital"
@@ -14202,7 +14197,6 @@
               {
                 "tag": "Clinical Skills",
                 "title": "Clinical Skills & Simulation Center",
-                "text": "Hands-on training suite with clinical manikins, pediatric simulators, suturing stations, and catheterization models for comprehensive bedside preparation.",
                 "image": {
                   "src": "/media/pmci/gallery/pmci-03-clinical-skills-simulation-suite.jpeg",
                   "alt": "Clinical Skills & Simulation Center"
@@ -14212,7 +14206,6 @@
               {
                 "tag": "500+ Bed",
                 "title": "500+ Bed Affiliated Teaching Hospital",
-                "text": "Multi-disciplinary tertiary care teaching hospital equipped with 24/7 emergency trauma center, 8 modular operation theaters, and specialized ICUs.",
                 "image": {
                   "src": "/media/pmci/gallery/pmci-06-teaching-hospital-wards.jpeg",
                   "alt": "500+ Bed Affiliated Teaching Hospital"
@@ -14222,7 +14215,6 @@
               {
                 "tag": "Central Digital",
                 "title": "Central Digital Library & Research Center",
-                "text": "Access to over 15,000 medical books, high-speed PERN connectivity, HINARI database access, research workstations, and silent study cubicles.",
                 "image": {
                   "src": "/media/pmci/gallery/pmci-05-central-digital-library.jpeg",
                   "alt": "Central Digital Library & Research Center"
@@ -14232,6 +14224,7 @@
             ],
             "columns": 3,
             "media": true,
+            "variant": "photo",
             "more": {
               "label": "Clinical Mastery & Patient Healing",
               "href": "/hospital"
@@ -14552,7 +14545,6 @@
               {
                 "tag": "Clinical Skills",
                 "title": "Clinical Skills & Simulation Center",
-                "text": "Hands-on training suite with clinical manikins, pediatric simulators, suturing stations, and catheterization models for comprehensive bedside preparation.",
                 "image": {
                   "src": "/media/pmci/gallery/pmci-03-clinical-skills-simulation-suite.jpeg",
                   "alt": "Clinical Skills & Simulation Center"
@@ -14562,7 +14554,6 @@
               {
                 "tag": "500+ Bed",
                 "title": "500+ Bed Affiliated Teaching Hospital",
-                "text": "Multi-disciplinary tertiary care teaching hospital equipped with 24/7 emergency trauma center, 8 modular operation theaters, and specialized ICUs.",
                 "image": {
                   "src": "/media/pmci/gallery/pmci-06-teaching-hospital-wards.jpeg",
                   "alt": "500+ Bed Affiliated Teaching Hospital"
@@ -14572,7 +14563,6 @@
               {
                 "tag": "Central Digital",
                 "title": "Central Digital Library & Research Center",
-                "text": "Access to over 15,000 medical books, high-speed PERN connectivity, HINARI database access, research workstations, and silent study cubicles.",
                 "image": {
                   "src": "/media/pmci/gallery/pmci-05-central-digital-library.jpeg",
                   "alt": "Central Digital Library & Research Center"
@@ -14582,6 +14572,7 @@
             ],
             "columns": 3,
             "media": true,
+            "variant": "photo",
             "more": {
               "label": "Clinical Mastery & Patient Healing",
               "href": "/hospital"
@@ -14900,7 +14891,6 @@
               {
                 "tag": "Clinical Skills",
                 "title": "Clinical Skills & Simulation Center",
-                "text": "Hands-on training suite with clinical manikins, pediatric simulators, suturing stations, and catheterization models for comprehensive bedside preparation.",
                 "image": {
                   "src": "/media/pmci/gallery/pmci-03-clinical-skills-simulation-suite.jpeg",
                   "alt": "Clinical Skills & Simulation Center"
@@ -14910,7 +14900,6 @@
               {
                 "tag": "500+ Bed",
                 "title": "500+ Bed Affiliated Teaching Hospital",
-                "text": "Multi-disciplinary tertiary care teaching hospital equipped with 24/7 emergency trauma center, 8 modular operation theaters, and specialized ICUs.",
                 "image": {
                   "src": "/media/pmci/gallery/pmci-06-teaching-hospital-wards.jpeg",
                   "alt": "500+ Bed Affiliated Teaching Hospital"
@@ -14920,7 +14909,6 @@
               {
                 "tag": "Central Digital",
                 "title": "Central Digital Library & Research Center",
-                "text": "Access to over 15,000 medical books, high-speed PERN connectivity, HINARI database access, research workstations, and silent study cubicles.",
                 "image": {
                   "src": "/media/pmci/gallery/pmci-05-central-digital-library.jpeg",
                   "alt": "Central Digital Library & Research Center"
@@ -14930,6 +14918,7 @@
             ],
             "columns": 3,
             "media": true,
+            "variant": "photo",
             "more": {
               "label": "Clinical Mastery & Patient Healing",
               "href": "/hospital"
@@ -15248,7 +15237,6 @@
               {
                 "tag": "Clinical Skills",
                 "title": "Clinical Skills & Simulation Center",
-                "text": "Hands-on training suite with clinical manikins, pediatric simulators, suturing stations, and catheterization models for comprehensive bedside preparation.",
                 "image": {
                   "src": "/media/pmci/gallery/pmci-03-clinical-skills-simulation-suite.jpeg",
                   "alt": "Clinical Skills & Simulation Center"
@@ -15258,7 +15246,6 @@
               {
                 "tag": "500+ Bed",
                 "title": "500+ Bed Affiliated Teaching Hospital",
-                "text": "Multi-disciplinary tertiary care teaching hospital equipped with 24/7 emergency trauma center, 8 modular operation theaters, and specialized ICUs.",
                 "image": {
                   "src": "/media/pmci/gallery/pmci-06-teaching-hospital-wards.jpeg",
                   "alt": "500+ Bed Affiliated Teaching Hospital"
@@ -15268,7 +15255,6 @@
               {
                 "tag": "Central Digital",
                 "title": "Central Digital Library & Research Center",
-                "text": "Access to over 15,000 medical books, high-speed PERN connectivity, HINARI database access, research workstations, and silent study cubicles.",
                 "image": {
                   "src": "/media/pmci/gallery/pmci-05-central-digital-library.jpeg",
                   "alt": "Central Digital Library & Research Center"
@@ -15278,6 +15264,7 @@
             ],
             "columns": 3,
             "media": true,
+            "variant": "photo",
             "more": {
               "label": "Clinical Mastery & Patient Healing",
               "href": "/hospital"
@@ -15596,7 +15583,6 @@
               {
                 "tag": "Clinical Skills",
                 "title": "Clinical Skills & Simulation Center",
-                "text": "Hands-on training suite with clinical manikins, pediatric simulators, suturing stations, and catheterization models for comprehensive bedside preparation.",
                 "image": {
                   "src": "/media/pmci/gallery/pmci-03-clinical-skills-simulation-suite.jpeg",
                   "alt": "Clinical Skills & Simulation Center"
@@ -15606,7 +15592,6 @@
               {
                 "tag": "500+ Bed",
                 "title": "500+ Bed Affiliated Teaching Hospital",
-                "text": "Multi-disciplinary tertiary care teaching hospital equipped with 24/7 emergency trauma center, 8 modular operation theaters, and specialized ICUs.",
                 "image": {
                   "src": "/media/pmci/gallery/pmci-06-teaching-hospital-wards.jpeg",
                   "alt": "500+ Bed Affiliated Teaching Hospital"
@@ -15616,7 +15601,6 @@
               {
                 "tag": "Central Digital",
                 "title": "Central Digital Library & Research Center",
-                "text": "Access to over 15,000 medical books, high-speed PERN connectivity, HINARI database access, research workstations, and silent study cubicles.",
                 "image": {
                   "src": "/media/pmci/gallery/pmci-05-central-digital-library.jpeg",
                   "alt": "Central Digital Library & Research Center"
@@ -15626,6 +15610,7 @@
             ],
             "columns": 3,
             "media": true,
+            "variant": "photo",
             "more": {
               "label": "Clinical Mastery & Patient Healing",
               "href": "/hospital"
@@ -15945,7 +15930,6 @@
               {
                 "tag": "Clinical Skills",
                 "title": "Clinical Skills & Simulation Center",
-                "text": "Hands-on training suite with clinical manikins, pediatric simulators, suturing stations, and catheterization models for comprehensive bedside preparation.",
                 "image": {
                   "src": "/media/pmci/gallery/pmci-03-clinical-skills-simulation-suite.jpeg",
                   "alt": "Clinical Skills & Simulation Center"
@@ -15955,7 +15939,6 @@
               {
                 "tag": "500+ Bed",
                 "title": "500+ Bed Affiliated Teaching Hospital",
-                "text": "Multi-disciplinary tertiary care teaching hospital equipped with 24/7 emergency trauma center, 8 modular operation theaters, and specialized ICUs.",
                 "image": {
                   "src": "/media/pmci/gallery/pmci-06-teaching-hospital-wards.jpeg",
                   "alt": "500+ Bed Affiliated Teaching Hospital"
@@ -15965,7 +15948,6 @@
               {
                 "tag": "Central Digital",
                 "title": "Central Digital Library & Research Center",
-                "text": "Access to over 15,000 medical books, high-speed PERN connectivity, HINARI database access, research workstations, and silent study cubicles.",
                 "image": {
                   "src": "/media/pmci/gallery/pmci-05-central-digital-library.jpeg",
                   "alt": "Central Digital Library & Research Center"
@@ -15975,6 +15957,7 @@
             ],
             "columns": 3,
             "media": true,
+            "variant": "photo",
             "more": {
               "label": "Clinical Mastery & Patient Healing",
               "href": "/hospital"
