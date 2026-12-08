@@ -138,7 +138,7 @@ export function PageHero({
   }
   return (
     <>
-      <section className={cx("hero-band relative overflow-hidden section-x hero-pt", images.length > 1 ? "pb-[150px] max-lg:pb-[110px] max-md:pb-[80px]" : "pb-[64px] max-md:pb-[44px]")}>
+      <section className={cx("hero-band relative overflow-hidden section-x", images.length > 1 ? "hero-pt pb-[150px] max-lg:pb-[110px] max-md:pb-[80px]" : "pt-[230px] pb-[120px] max-lg:pt-[180px] max-lg:pb-[90px] max-md:pt-[160px] max-md:pb-[64px]")}>
         <Reveal delay={0.2} y={20} className="container-x relative mx-auto flex max-w-[1000px] flex-col items-center gap-[18px] text-center">
           {crumbs && <Breadcrumbs items={crumbs} center light />}
           {label && <SectionLabel light>{label}</SectionLabel>}
