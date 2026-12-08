@@ -1889,13 +1889,15 @@ const PH = (text, title) => ({ type: "callout", placeholder: true, title, text }
     ],
   });
   // Chairman: after the message, a campus photo band carrying the college line, then the same "read more" links
-  const aboutLinks = { type: "links", links: pagesOut.about.tabs.map((t) => ({ label: t.label, href: t.href })) };
+  // the About pages, minus the one the list sits on
+  const aboutLinks = (self) => ({ type: "links", links: pagesOut.about.tabs.filter((t) => t.href !== "/" + self).map((t) => ({ label: t.label, href: t.href })) });
   findPage("about/chairman-message").sections.push(
     { type: "banner", label: aboutHero.label, title: homeHero.title, image: galleryImg("pmci-10-campus-courtyard-green-zone") },
-    aboutLinks,
+    aboutLinks("about/chairman-message"),
   );
-  // Affiliations: the same internal links after the logos
-  findPage("about/affiliations").sections.push(aboutLinks);
+  // Affiliations and the principal's message: the same internal links at the end
+  findPage("about/affiliations").sections.push(aboutLinks("about/affiliations"));
+  findPage("about/principal-message").sections.push(aboutLinks("about/principal-message"));
 }
 
 // Schools and courses

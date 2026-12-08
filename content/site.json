@@ -2855,6 +2855,23 @@
               }
             ],
             "variant": "text"
+          },
+          {
+            "type": "links",
+            "links": [
+              {
+                "label": "About PMCI",
+                "href": "/about"
+              },
+              {
+                "label": "Our Mission",
+                "href": "/about/mission-vision"
+              },
+              {
+                "label": "Our Vision",
+                "href": "/about/mission-vision"
+              }
+            ]
           }
         ]
       },
