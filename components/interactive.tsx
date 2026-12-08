@@ -531,9 +531,9 @@ export function SpinBadge({ icon, ring }: { icon: string; ring: string }) {
 }
 
 /* ------------------------------------------------------------------ */
-/* Programs hub: all courses with a school filter                       */
+/* Programs hub: all courses in one grid                               */
 /* ------------------------------------------------------------------ */
-type CourseCard = { slug: string; school: string; schoolTitle: string; title: string; discipline: string; duration: string; overview: string; track?: string; homeHighlights: string[]; image: string; href: string };
+type CourseCard = { slug: string; school: string; schoolTitle: string; title: string; discipline: string; duration: string; overview: string; track?: string; image: string; href: string };
 export function ProgramGrid({ courses, linkLabel }: { courses: CourseCard[]; linkLabel: string }) {
   const list = courses;
   return (
@@ -565,16 +565,6 @@ export function ProgramGrid({ courses, linkLabel }: { courses: CourseCard[]; lin
                 <div className="flex flex-1 flex-col gap-[14px] p-[24px] max-md:p-[20px]">
                   <h2 className="font-serif text-[20px] leading-[28px] font-bold text-brand transition-colors group-hover:text-royal">{p.title}</h2>
                   <p className="t-body line-clamp-3 !text-[15px] !leading-[24px]">{p.track ? `${p.track} — ${p.overview}` : p.overview}</p>
-                  <ul className="flex flex-col gap-[8px]">
-                    {p.homeHighlights.slice(0, 3).map((it) => (
-                      <li key={it} className="flex gap-[10px] text-[14px] leading-[21px] text-brand">
-                        <svg viewBox="0 0 20 20" width={15} height={15} className="mt-[3px] shrink-0 text-gold" fill="none" stroke="currentColor" strokeWidth={2.4} strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-                          <path d="M4.5 10.5l3.5 3.5 7.5-8" />
-                        </svg>
-                        {it}
-                      </li>
-                    ))}
-                  </ul>
                   <div className="mt-auto flex items-center justify-between pt-[14px]">
                     <span className="text-[13px] font-bold text-royal">{linkLabel}</span>
                     <span className="flex size-[34px] items-center justify-center rounded-full bg-cream text-royal transition-all duration-500 ease-[var(--spring)] group-hover:translate-x-[3px] group-hover:bg-gold group-hover:text-brand">
