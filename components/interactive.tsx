@@ -216,7 +216,7 @@ export function FaqList({ items, initial = 0, size = "lg" }: { items: { q: strin
 export function FilterPills({ options, value, onChange, counts }: { options: string[]; value: number; onChange: (i: number) => void; counts?: number[] }) {
   const id = useId();
   return (
-    <div className="-mx-[20px] overflow-x-auto px-[20px] [scrollbar-width:none] md:mx-0 md:px-0" data-lenis-prevent-horizontal>
+    <div className="-mx-[20px] w-[calc(100%+40px)] overflow-x-auto px-[20px] [scrollbar-width:none] md:mx-0 md:w-auto md:max-w-full md:px-0" data-lenis-prevent-horizontal>
       <div className="flex w-max gap-[6px] rounded-[16px] border border-line bg-soft p-[6px] md:w-auto md:flex-wrap" role="tablist">
         {options.map((o, i) => (
           <button

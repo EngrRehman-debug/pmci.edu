@@ -64,15 +64,15 @@ export function ArrowButton({
   const v = variants[variant];
   const inner = (
     <>
-      <span className="ab-label text-[13px] leading-[14px] font-bold tracking-[0.3px] uppercase whitespace-nowrap">{label}</span>
-      <span className="ab-icon relative flex size-10 items-center justify-center overflow-hidden rounded-[9px] text-white">
+      <span className="ab-label min-w-0 text-[13px] leading-[17px] font-bold tracking-[0.3px] uppercase md:whitespace-nowrap">{label}</span>
+      <span className="ab-icon relative flex size-10 shrink-0 items-center justify-center overflow-hidden rounded-[9px] text-white">
         <ArrowRight className="arrow-a" />
         <ArrowRight className="arrow-b" />
       </span>
     </>
   );
   const cls = cx(
-    "arrow-btn hairline inline-flex h-[50px] items-center rounded-[12px] py-[5px] pr-[5px] pl-[20px] shadow-sm",
+    "arrow-btn hairline inline-flex min-h-[50px] max-w-full items-center rounded-[12px] py-[5px] pr-[5px] pl-[20px] shadow-sm",
     full ? "w-full justify-between" : "gap-[24px]",
     v.blur && "backdrop-blur-[20px]",
     className,
