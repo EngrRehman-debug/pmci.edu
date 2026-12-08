@@ -10,9 +10,9 @@ export async function generateMetadata(): Promise<Metadata> {
   return meta({ title: `Academic Programs: ${page.title}`, description: page.text, path: "/programs", image: page.images[0].src });
 }
 
-/** All 9 courses across the 6 schools (sitemap v2), filterable by school. */
+/** All 9 courses in one grid; each card links to its own page at /programs/<course>. */
 export default async function ProgramsPage() {
-  const [page, programs, schools] = await Promise.all([getPage("programs"), getCollection("programs"), getCollection("schools")]);
+  const [page, programs] = await Promise.all([getPage("programs"), getCollection("programs")]);
   const crumbs = crumbsFor("programs", "Programs");
   return (
     <>
@@ -33,7 +33,7 @@ export default async function ProgramsPage() {
       <PageHero title={page.title} label={page.label} text={page.text} images={page.images} crumbs={crumbs} />
       <section className="section-x half-pt sec-pb">
         <div className="container-x">
-          <ProgramGrid courses={programs} schools={schools} linkLabel={page.labels.viewCurriculum.replace("Curriculum", "Program")} />
+          <ProgramGrid courses={programs} linkLabel={page.labels.viewCurriculum.replace("Curriculum", "Program")} />
         </div>
       </section>
     </>

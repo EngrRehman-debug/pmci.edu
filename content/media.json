@@ -148,9 +148,8 @@
       "/hospital/units/opd",
       "/hospital/units/operation-theaters",
       "/hospital/units/radiology",
-      "/programs/allied-health-sciences",
-      "/programs/allied-health-sciences/bs-mit",
-      "/programs/allied-health-sciences/bs-ott"
+      "/programs/bs-mit",
+      "/programs/bs-ott"
     ]
   },
   "/media/pmci/faculty/faculty-portrait-1537368910025-700350fe46c7.jpg": {
@@ -252,8 +251,7 @@
       "/campus-life/gallery/campus",
       "/contact",
       "/programs/bs-public-health",
-      "/programs/public-health",
-      "/programs/public-health/bsph"
+      "/programs/bsph"
     ]
   },
   "/media/pmci/gallery/pmci-02-anatomy-dissection-hall.jpeg": {
@@ -276,9 +274,7 @@
       "/departments",
       "/news/purpose-built-campus-complex",
       "/programs",
-      "/programs/mbbs",
-      "/programs/medicine",
-      "/programs/medicine/mbbs"
+      "/programs/mbbs"
     ]
   },
   "/media/pmci/gallery/pmci-03-clinical-skills-simulation-suite.jpeg": {
@@ -303,17 +299,15 @@
       "/hospital",
       "/hospital/clinical-training",
       "/programs",
-      "/programs/allied-health-sciences/bs-hnd",
-      "/programs/allied-health-sciences/bs-mit",
-      "/programs/allied-health-sciences/bs-mlt",
-      "/programs/allied-health-sciences/bs-ott",
       "/programs/bds",
-      "/programs/dentistry",
-      "/programs/dentistry/bds",
-      "/programs/medicine/mbbs",
-      "/programs/nursing/bs-nursing",
-      "/programs/public-health/bsph",
-      "/programs/rehabilitation-sciences/dpt"
+      "/programs/bs-hnd",
+      "/programs/bs-mit",
+      "/programs/bs-mlt",
+      "/programs/bs-nursing",
+      "/programs/bs-ott",
+      "/programs/bsph",
+      "/programs/dpt",
+      "/programs/mbbs"
     ]
   },
   "/media/pmci/gallery/pmci-04-smart-amphitheater-lecture-hall.jpeg": {
@@ -361,15 +355,14 @@
       "/faqs",
       "/library",
       "/news/community-outreach-and-free-healthcare-screening-camp",
-      "/programs/allied-health-sciences",
-      "/programs/allied-health-sciences/bs-hnd",
-      "/programs/allied-health-sciences/bs-mit",
-      "/programs/allied-health-sciences/bs-mlt",
-      "/programs/allied-health-sciences/bs-ott",
-      "/programs/dentistry/bds",
-      "/programs/nursing/bs-nursing",
-      "/programs/public-health/bsph",
-      "/programs/rehabilitation-sciences/dpt"
+      "/programs/bds",
+      "/programs/bs-hnd",
+      "/programs/bs-mit",
+      "/programs/bs-mlt",
+      "/programs/bs-nursing",
+      "/programs/bs-ott",
+      "/programs/bsph",
+      "/programs/dpt"
     ]
   },
   "/media/pmci/gallery/pmci-06-teaching-hospital-wards.jpeg": {
@@ -394,17 +387,15 @@
       "/campus-life/gallery/hospital",
       "/departments",
       "/hospital",
-      "/programs/allied-health-sciences/bs-hnd",
-      "/programs/allied-health-sciences/bs-mit",
-      "/programs/allied-health-sciences/bs-mlt",
-      "/programs/allied-health-sciences/bs-ott",
+      "/programs/bds",
+      "/programs/bs-hnd",
+      "/programs/bs-mit",
+      "/programs/bs-mlt",
       "/programs/bs-nursing",
-      "/programs/dentistry/bds",
-      "/programs/medicine/mbbs",
-      "/programs/nursing",
-      "/programs/nursing/bs-nursing",
-      "/programs/public-health/bsph",
-      "/programs/rehabilitation-sciences/dpt"
+      "/programs/bs-ott",
+      "/programs/bsph",
+      "/programs/dpt",
+      "/programs/mbbs"
     ]
   },
   "/media/pmci/gallery/pmci-07-faculty-mentorship-discussion-room.jpeg": {
@@ -422,8 +413,6 @@
       "/careers",
       "/faculty",
       "/programs/dpt",
-      "/programs/rehabilitation-sciences",
-      "/programs/rehabilitation-sciences/dpt",
       "/research",
       "/research-quality"
     ]
@@ -440,7 +429,7 @@
       "/campus-life/gallery",
       "/campus-life/gallery/laboratories",
       "/programs/allied-health-sciences",
-      "/programs/allied-health-sciences/bs-mlt",
+      "/programs/bs-mlt",
       "/research",
       "/research-quality"
     ]

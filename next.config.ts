@@ -22,7 +22,7 @@ const nextConfig: NextConfig = {
       { source: "/mission", destination: "/about/mission-vision", permanent: true },
       { source: "/vision", destination: "/about/mission-vision", permanent: true },
       { source: "/principal", destination: "/about/principal-message", permanent: true },
-      { source: "/mbbs-curriculum", destination: "/programs/medicine/mbbs/curriculum", permanent: true },
+      { source: "/mbbs-curriculum", destination: "/programs/mbbs/curriculum", permanent: true },
       { source: "/gallery", destination: "/campus-life/gallery", permanent: true },
       { source: "/policy", destination: "/policies", permanent: true },
       // v1 URLs of this site → sitemap v2
@@ -30,17 +30,16 @@ const nextConfig: NextConfig = {
       { source: "/faculty/:slug", destination: "/academics/faculty/:slug", permanent: true },
       { source: "/academics/mbbs-curriculum/academic-calendar", destination: "/academics/academic-calendar", permanent: true },
       { source: "/academics/mbbs-curriculum/assessment-cell", destination: "/academics/medical-education", permanent: true },
-      { source: "/academics/mbbs-curriculum/:path*", destination: "/programs/medicine/mbbs/curriculum/:path*", permanent: true },
+      { source: "/academics/mbbs-curriculum/:path*", destination: "/programs/mbbs/curriculum/:path*", permanent: true },
       { source: "/departments/basic-sciences/:path*", destination: "/academics/departments/basic-medical-sciences/:path*", permanent: true },
       { source: "/departments/:path*", destination: "/academics/departments/:path*", permanent: true },
       { source: "/library/:path*", destination: "/academics/library/:path*", permanent: true },
       { source: "/about/mission", destination: "/about/mission-vision", permanent: true },
       { source: "/about/vision", destination: "/about/mission-vision", permanent: true },
-      { source: "/programs/mbbs/:path*", destination: "/programs/medicine/mbbs/:path*", permanent: true },
-      { source: "/programs/bds/:path*", destination: "/programs/dentistry/bds/:path*", permanent: true },
-      { source: "/programs/bs-nursing/:path*", destination: "/programs/nursing/bs-nursing/:path*", permanent: true },
-      { source: "/programs/dpt/:path*", destination: "/programs/rehabilitation-sciences/dpt/:path*", permanent: true },
-      { source: "/programs/bs-public-health/:path*", destination: "/programs/public-health/bsph/:path*", permanent: true },
+      { source: "/programs/bs-public-health/:path*", destination: "/programs/bsph/:path*", permanent: true },
+      // School (category) pages were dropped: courses live directly at /programs/<course>
+      { source: "/programs/:school(medicine|dentistry|nursing|rehabilitation-sciences|allied-health-sciences|public-health)", destination: "/programs", permanent: true },
+      { source: "/programs/:school(medicine|dentistry|nursing|rehabilitation-sciences|allied-health-sciences|public-health)/:path+", destination: "/programs/:path+", permanent: true },
     ];
   },
 };

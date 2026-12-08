@@ -172,28 +172,40 @@
               "href": "/programs"
             },
             {
-              "label": "School of Medicine",
-              "href": "/programs/medicine"
+              "label": "MBBS",
+              "href": "/programs/mbbs"
             },
             {
-              "label": "School of Dentistry",
-              "href": "/programs/dentistry"
+              "label": "BDS",
+              "href": "/programs/bds"
             },
             {
-              "label": "School of Nursing",
-              "href": "/programs/nursing"
+              "label": "BS Nursing",
+              "href": "/programs/bs-nursing"
             },
             {
-              "label": "School of Rehabilitation Sciences",
-              "href": "/programs/rehabilitation-sciences"
+              "label": "Doctor of Physical Therapy",
+              "href": "/programs/dpt"
             },
             {
-              "label": "School of Allied Health Sciences",
-              "href": "/programs/allied-health-sciences"
+              "label": "BS Medical Laboratory Technology",
+              "href": "/programs/bs-mlt"
             },
             {
-              "label": "School of Public Health",
-              "href": "/programs/public-health"
+              "label": "BS Medical Imaging Technology",
+              "href": "/programs/bs-mit"
+            },
+            {
+              "label": "BS Operation Theater Technology",
+              "href": "/programs/bs-ott"
+            },
+            {
+              "label": "BS Human Nutrition & Dietetics",
+              "href": "/programs/bs-hnd"
+            },
+            {
+              "label": "BS Public Health",
+              "href": "/programs/bsph"
             }
           ]
         },
@@ -261,7 +273,7 @@
             },
             {
               "label": "MBBS Curriculum",
-              "href": "/programs/medicine/mbbs/curriculum"
+              "href": "/programs/mbbs/curriculum"
             }
           ]
         },
@@ -394,28 +406,40 @@
           "title": "Academic Programs",
           "links": [
             {
-              "label": "MBBS (Medicine & Surgery)",
-              "href": "/programs/medicine/mbbs"
+              "label": "MBBS",
+              "href": "/programs/mbbs"
             },
             {
-              "label": "BDS (Dental Surgery)",
-              "href": "/programs/dentistry/bds"
+              "label": "BDS",
+              "href": "/programs/bds"
             },
             {
-              "label": "BS Nursing (Generic 4-Yr)",
-              "href": "/programs/nursing/bs-nursing"
+              "label": "BS Nursing",
+              "href": "/programs/bs-nursing"
             },
             {
-              "label": "Doctor of Physical Therapy (DPT)",
-              "href": "/programs/rehabilitation-sciences/dpt"
+              "label": "Doctor of Physical Therapy",
+              "href": "/programs/dpt"
             },
             {
-              "label": "Allied Health Sciences",
-              "href": "/programs/allied-health-sciences"
+              "label": "BS Medical Laboratory Technology",
+              "href": "/programs/bs-mlt"
             },
             {
-              "label": "BS Public Health (BSPH)",
-              "href": "/programs/public-health/bsph"
+              "label": "BS Medical Imaging Technology",
+              "href": "/programs/bs-mit"
+            },
+            {
+              "label": "BS Operation Theater Technology",
+              "href": "/programs/bs-ott"
+            },
+            {
+              "label": "BS Human Nutrition & Dietetics",
+              "href": "/programs/bs-hnd"
+            },
+            {
+              "label": "BS Public Health",
+              "href": "/programs/bsph"
             }
           ]
         },
@@ -432,7 +456,7 @@
             },
             {
               "label": "MBBS Curriculum Portal",
-              "href": "/programs/medicine/mbbs/curriculum"
+              "href": "/programs/mbbs/curriculum"
             },
             {
               "label": "Admission Criteria & Guidelines",
@@ -838,7 +862,7 @@
             ],
             "link": {
               "label": "View Curriculum",
-              "href": "/programs/medicine/mbbs"
+              "href": "/programs/mbbs"
             }
           },
           {
@@ -852,7 +876,7 @@
             ],
             "link": {
               "label": "View Curriculum",
-              "href": "/programs/dentistry/bds"
+              "href": "/programs/bds"
             }
           },
           {
@@ -866,7 +890,7 @@
             ],
             "link": {
               "label": "View Curriculum",
-              "href": "/programs/nursing/bs-nursing"
+              "href": "/programs/bs-nursing"
             }
           },
           {
@@ -880,7 +904,7 @@
             ],
             "link": {
               "label": "View Curriculum",
-              "href": "/programs/rehabilitation-sciences/dpt"
+              "href": "/programs/dpt"
             }
           },
           {
@@ -894,7 +918,7 @@
             ],
             "link": {
               "label": "View Curriculum",
-              "href": "/programs/allied-health-sciences"
+              "href": "/programs"
             }
           },
           {
@@ -908,7 +932,7 @@
             ],
             "link": {
               "label": "View Curriculum",
-              "href": "/programs/public-health/bsph"
+              "href": "/programs/bsph"
             }
           }
         ],
@@ -1487,38 +1511,32 @@
       {
         "slug": "medicine",
         "title": "School of Medicine",
-        "program": "mbbs",
-        "href": "/programs/medicine"
+        "program": "mbbs"
       },
       {
         "slug": "dentistry",
         "title": "School of Dentistry",
-        "program": "bds",
-        "href": "/programs/dentistry"
+        "program": "bds"
       },
       {
         "slug": "nursing",
         "title": "School of Nursing",
-        "program": "nursing",
-        "href": "/programs/nursing"
+        "program": "nursing"
       },
       {
         "slug": "rehabilitation-sciences",
         "title": "School of Rehabilitation Sciences",
-        "program": "dpt",
-        "href": "/programs/rehabilitation-sciences"
+        "program": "dpt"
       },
       {
         "slug": "allied-health-sciences",
         "title": "School of Allied Health Sciences",
-        "program": "allied-health",
-        "href": "/programs/allied-health-sciences"
+        "program": "allied-health"
       },
       {
         "slug": "public-health",
         "title": "School of Public Health",
-        "program": "public-health",
-        "href": "/programs/public-health"
+        "program": "public-health"
       }
     ],
     "programs": [
@@ -1543,7 +1561,7 @@
           "Guaranteed Paid 1-Year House Job for top graduates"
         ],
         "image": "/media/pmci/gallery/pmci-02-anatomy-dissection-hall.jpeg",
-        "href": "/programs/medicine/mbbs",
+        "href": "/programs/mbbs",
         "homeHighlights": [
           "Modular system integrated with clinical rotations from Year 2",
           "500+ Bed Multi-Specialty Attached Teaching Hospital",
@@ -1574,7 +1592,7 @@
           "Specialized CAD/CAM Dental Prosthetics Lab"
         ],
         "image": "/media/pmci/gallery/pmci-03-clinical-skills-simulation-suite.jpeg",
-        "href": "/programs/dentistry/bds",
+        "href": "/programs/bds",
         "homeHighlights": [
           "40+ Modern Dental Operatory Units with Intraoral Scanners",
           "Phantom Head Simulation Laboratory for pre-clinical skills",
@@ -1602,7 +1620,7 @@
           "High stipend opportunities during clinical rotations"
         ],
         "image": "/media/pmci/gallery/pmci-06-teaching-hospital-wards.jpeg",
-        "href": "/programs/nursing/bs-nursing",
+        "href": "/programs/bs-nursing",
         "homeHighlights": [
           "Clinical placement in Intensive Care, Coronary Care & Emergency",
           "Advanced Nursing Skills Simulation Center",
@@ -1633,7 +1651,7 @@
           "Electrotherapy and Hydrotherapy units"
         ],
         "image": "/media/pmci/gallery/pmci-07-faculty-mentorship-discussion-room.jpeg",
-        "href": "/programs/rehabilitation-sciences/dpt",
+        "href": "/programs/dpt",
         "homeHighlights": [
           "Hands-on practice at PMCI Physical Therapy & Rehab Clinics",
           "Gait Analysis & Biomechanics Laboratory",
@@ -1660,7 +1678,7 @@
           "Hands-on training in automated diagnostic biochemistry & hematology labs"
         ],
         "image": "/media/pmci/gallery/pmci-08-pathology-histology-lab.jpeg",
-        "href": "/programs/allied-health-sciences/bs-mlt",
+        "href": "/programs/bs-mlt",
         "homeHighlights": [
           "Hands-on training in automated diagnostic biochemistry & hematology labs"
         ]
@@ -1685,7 +1703,7 @@
           "Clinical imaging training on 1.5T MRI, 128-Slice CT, and Doppler Ultrasound"
         ],
         "image": "/media/pmci/facilities/teaching-hospital.jpg",
-        "href": "/programs/allied-health-sciences/bs-mit",
+        "href": "/programs/bs-mit",
         "homeHighlights": [
           "Clinical imaging training on 1.5T MRI, 128-Slice CT, and Doppler Ultrasound"
         ]
@@ -1710,7 +1728,7 @@
           "Modular Operation Theatres with laminar airflow systems"
         ],
         "image": "/media/pmci/facilities/teaching-hospital.jpg",
-        "href": "/programs/allied-health-sciences/bs-ott",
+        "href": "/programs/bs-ott",
         "homeHighlights": [
           "Modular Operation Theatres with laminar airflow systems"
         ]
@@ -1735,7 +1753,7 @@
           "Clinical Dietetics internships in inpatient hospital nutrition"
         ],
         "image": "/media/pmci/gallery/pmci-05-central-digital-library.jpeg",
-        "href": "/programs/allied-health-sciences/bs-hnd",
+        "href": "/programs/bs-hnd",
         "homeHighlights": [
           "Clinical Dietetics internships in inpatient hospital nutrition"
         ]
@@ -1761,7 +1779,7 @@
           "Focus on maternal, neonatal and planetary healthcare"
         ],
         "image": "/media/pmci/gallery/pmci-01-campus-academic-blocks.jpeg",
-        "href": "/programs/public-health/bsph",
+        "href": "/programs/bsph",
         "homeHighlights": [
           "Field epidemiology community health projects",
           "Biostatistics and data science modules using SPSS & R",
@@ -2998,7 +3016,7 @@
         ]
       },
       {
-        "path": "programs/medicine/mbbs/curriculum",
+        "path": "programs/mbbs/curriculum",
         "title": "MBBS Curriculum & Academic Portal",
         "label": "Department of Medical Education (DME)",
         "text": "Prime Medical & Dental College (PMCI) Integrated Modular Medical Curriculum aligned with Shaheed Zulfiqar Ali Bhutto Medical University (SZABMU) and national medical education curriculum guidelines.",
@@ -3020,12 +3038,12 @@
             "links": [
               {
                 "label": "Programme Outcomes",
-                "href": "/programs/medicine/mbbs/curriculum/programme-outcomes",
+                "href": "/programs/mbbs/curriculum/programme-outcomes",
                 "tag": "PROGRAMME OUTCOMES"
               },
               {
                 "label": "Curriculum Outcomes",
-                "href": "/programs/medicine/mbbs/curriculum/curriculum-outcomes",
+                "href": "/programs/mbbs/curriculum/curriculum-outcomes",
                 "tag": "CURRICULUM OUTCOMES"
               },
               {
@@ -3035,7 +3053,7 @@
               },
               {
                 "label": "Official Study Guides",
-                "href": "/programs/medicine/mbbs/curriculum/study-guides",
+                "href": "/programs/mbbs/curriculum/study-guides",
                 "tag": "STUDY GUIDE"
               },
               {
@@ -3045,37 +3063,37 @@
               },
               {
                 "label": "Curriculum Map",
-                "href": "/programs/medicine/mbbs/curriculum/curriculum-map",
+                "href": "/programs/mbbs/curriculum/curriculum-map",
                 "tag": "CURRICULUM MAP"
               },
               {
                 "label": "Lesson Plan",
-                "href": "/programs/medicine/mbbs/curriculum/lesson-plans",
+                "href": "/programs/mbbs/curriculum/lesson-plans",
                 "tag": "LESSON PLAN"
               },
               {
                 "label": "Student Selected Component (SSC)",
-                "href": "/programs/medicine/mbbs/curriculum/student-selected-components",
+                "href": "/programs/mbbs/curriculum/student-selected-components",
                 "tag": "STUDENT SELECTED COMPONENT"
               },
               {
                 "label": "WBA Work Based Assessment",
-                "href": "/programs/medicine/mbbs/curriculum/work-based-assessment",
+                "href": "/programs/mbbs/curriculum/work-based-assessment",
                 "tag": "WBA WORK BASED ASSESSMENT"
               },
               {
                 "label": "Clinical Log Books",
-                "href": "/programs/medicine/mbbs/curriculum/clinical-log-books",
+                "href": "/programs/mbbs/curriculum/clinical-log-books",
                 "tag": "CLINICAL LOG BOOKS"
               },
               {
                 "label": "Academic Committees & Terms of Reference (TORs)",
-                "href": "/programs/medicine/mbbs/curriculum/academic-committees",
+                "href": "/programs/mbbs/curriculum/academic-committees",
                 "tag": "ACADEMIC COMMITTEES"
               },
               {
                 "label": "Clinical Rotational Planner",
-                "href": "/programs/medicine/mbbs/curriculum/clinical-rotations",
+                "href": "/programs/mbbs/curriculum/clinical-rotations",
                 "tag": "Clinical Rotation"
               }
             ]
@@ -3137,7 +3155,7 @@
         ]
       },
       {
-        "path": "programs/medicine/mbbs/curriculum/programme-outcomes",
+        "path": "programs/mbbs/curriculum/programme-outcomes",
         "title": "Programme Outcomes",
         "label": "Graduate Profile & Attributes",
         "text": "8 Graduate Outcomes (National & CanMEDS Framework)",
@@ -3269,7 +3287,7 @@
         ]
       },
       {
-        "path": "programs/medicine/mbbs/curriculum/curriculum-outcomes",
+        "path": "programs/mbbs/curriculum/curriculum-outcomes",
         "title": "Curriculum Outcomes",
         "label": "Curriculum Framework",
         "text": "Student-Centred Integrated Modular Curriculum (SZABMU Guidelines)",
@@ -3305,7 +3323,7 @@
         ]
       },
       {
-        "path": "programs/medicine/mbbs/curriculum/study-guides",
+        "path": "programs/mbbs/curriculum/study-guides",
         "title": "Official Study Guides",
         "label": "Year 1 to Year 5 MBBS Blocks",
         "text": "5-Year Integrated MBBS Modular Specifications, Syllabi & Block Guides",
@@ -3322,31 +3340,31 @@
             "links": [
               {
                 "label": "1st Year MBBS",
-                "href": "/programs/medicine/mbbs/curriculum/study-guides/1st-year",
+                "href": "/programs/mbbs/curriculum/study-guides/1st-year",
                 "tag": "Year 1",
                 "text": "Focus on foundational basic medical sciences, normal human structure, cellular biology, and introductory systems."
               },
               {
                 "label": "2nd Year MBBS",
-                "href": "/programs/medicine/mbbs/curriculum/study-guides/2nd-year",
+                "href": "/programs/mbbs/curriculum/study-guides/2nd-year",
                 "tag": "Year 2",
                 "text": "Detailed systemic physiology, anatomy, biochemistry of gastrointestinal, endocrine, renal, and neurosciences."
               },
               {
                 "label": "3rd Year MBBS",
-                "href": "/programs/medicine/mbbs/curriculum/study-guides/3rd-year",
+                "href": "/programs/mbbs/curriculum/study-guides/3rd-year",
                 "tag": "Year 3",
                 "text": "Introduction to clinical medicine, general & special pathology, pharmacology, microbiology, and forensic medicine."
               },
               {
                 "label": "4th Year MBBS",
-                "href": "/programs/medicine/mbbs/curriculum/study-guides/4th-year",
+                "href": "/programs/mbbs/curriculum/study-guides/4th-year",
                 "tag": "Year 4",
                 "text": "Specialized clinical disciplines, Community Medicine, Ophthalmology, ENT, and intermediate bedside medicine & surgery."
               },
               {
                 "label": "5th Year MBBS (Final Year)",
-                "href": "/programs/medicine/mbbs/curriculum/study-guides/final-year",
+                "href": "/programs/mbbs/curriculum/study-guides/final-year",
                 "tag": "Year 5",
                 "text": "Comprehensive clinical clerkships, emergency medicine, Obstetrics & Gynaecology, Paediatrics, Internal Medicine, and Surgery."
               }
@@ -3355,7 +3373,7 @@
         ]
       },
       {
-        "path": "programs/medicine/mbbs/curriculum/study-guides/1st-year",
+        "path": "programs/mbbs/curriculum/study-guides/1st-year",
         "title": "1st Year MBBS — Official Study Guides",
         "label": "Year 1",
         "text": "Focus on foundational basic medical sciences, normal human structure, cellular biology, and introductory systems.",
@@ -3429,7 +3447,7 @@
         ]
       },
       {
-        "path": "programs/medicine/mbbs/curriculum/study-guides/2nd-year",
+        "path": "programs/mbbs/curriculum/study-guides/2nd-year",
         "title": "2nd Year MBBS — Official Study Guides",
         "label": "Year 2",
         "text": "Detailed systemic physiology, anatomy, biochemistry of gastrointestinal, endocrine, renal, and neurosciences.",
@@ -3508,7 +3526,7 @@
         ]
       },
       {
-        "path": "programs/medicine/mbbs/curriculum/study-guides/3rd-year",
+        "path": "programs/mbbs/curriculum/study-guides/3rd-year",
         "title": "3rd Year MBBS — Official Study Guides",
         "label": "Year 3",
         "text": "Introduction to clinical medicine, general & special pathology, pharmacology, microbiology, and forensic medicine.",
@@ -3593,7 +3611,7 @@
         ]
       },
       {
-        "path": "programs/medicine/mbbs/curriculum/study-guides/4th-year",
+        "path": "programs/mbbs/curriculum/study-guides/4th-year",
         "title": "4th Year MBBS — Official Study Guides",
         "label": "Year 4",
         "text": "Specialized clinical disciplines, Community Medicine, Ophthalmology, ENT, and intermediate bedside medicine & surgery.",
@@ -3661,7 +3679,7 @@
         ]
       },
       {
-        "path": "programs/medicine/mbbs/curriculum/study-guides/final-year",
+        "path": "programs/mbbs/curriculum/study-guides/final-year",
         "title": "5th Year MBBS (Final Year) — Official Study Guides",
         "label": "Year 5",
         "text": "Comprehensive clinical clerkships, emergency medicine, Obstetrics & Gynaecology, Paediatrics, Internal Medicine, and Surgery.",
@@ -3912,7 +3930,7 @@
         ]
       },
       {
-        "path": "programs/medicine/mbbs/curriculum/curriculum-map",
+        "path": "programs/mbbs/curriculum/curriculum-map",
         "title": "Curriculum Map",
         "label": "5-Year Integrated Spiral Architecture",
         "text": "5-Year Integrated Modular Architecture & Clinical Rotations",
@@ -4122,7 +4140,7 @@
         ]
       },
       {
-        "path": "programs/medicine/mbbs/curriculum/lesson-plans",
+        "path": "programs/mbbs/curriculum/lesson-plans",
         "title": "Lesson Plan",
         "label": "Bedside Teaching Flow",
         "text": "Gagné’s Nine Events of Instruction (Bedside Teaching Flow)",
@@ -4194,7 +4212,7 @@
         ]
       },
       {
-        "path": "programs/medicine/mbbs/curriculum/student-selected-components",
+        "path": "programs/mbbs/curriculum/student-selected-components",
         "title": "Student Selected Component (SSC)",
         "label": "Self-Directed Learning & Research",
         "text": "Self-Directed Learning & Research Modules (IMPACT & REAL Themes)",
@@ -4248,7 +4266,7 @@
         ]
       },
       {
-        "path": "programs/medicine/mbbs/curriculum/work-based-assessment",
+        "path": "programs/mbbs/curriculum/work-based-assessment",
         "title": "WBA Work Based Assessment",
         "label": "Workplace-Based Clinical Assessment",
         "text": "Practical Workplace Assessments in Real Patient Care Settings",
@@ -4319,7 +4337,7 @@
         ]
       },
       {
-        "path": "programs/medicine/mbbs/curriculum/clinical-log-books",
+        "path": "programs/mbbs/curriculum/clinical-log-books",
         "title": "Clinical Log Books",
         "label": "Clinical Portfolios & Logs",
         "text": "Systematic Tracking & Documentation of Clinical Encounters",
@@ -4375,7 +4393,7 @@
         ]
       },
       {
-        "path": "programs/medicine/mbbs/curriculum/academic-committees",
+        "path": "programs/mbbs/curriculum/academic-committees",
         "title": "Academic Committees & Terms of Reference (TORs)",
         "label": "Institutional Statutory Governance",
         "text": "Governance, Curricular Oversight, Quality Assurance & Modular Committee Structures",
@@ -4650,7 +4668,7 @@
         ]
       },
       {
-        "path": "programs/medicine/mbbs/curriculum/clinical-rotations",
+        "path": "programs/mbbs/curriculum/clinical-rotations",
         "title": "Clinical Rotational Planner",
         "label": "Prime Teaching Hospitals",
         "text": "3rd, 4th and 5th Year MBBS Clinical Rotations Matrix — PMCI Teaching Hospitals",
@@ -13005,7 +13023,7 @@
         ]
       },
       {
-        "path": "programs/medicine/mbbs",
+        "path": "programs/mbbs",
         "title": "MBBS (Bachelor of Medicine & Bachelor of Surgery)",
         "label": "MEDICINE DISCIPLINE",
         "text": "School of Medicine · 5 Years + 1 Year House Job · Affiliated with SZABMU",
@@ -13203,12 +13221,12 @@
             "links": [
               {
                 "label": "MBBS Curriculum",
-                "href": "/programs/medicine/mbbs/curriculum",
+                "href": "/programs/mbbs/curriculum",
                 "tag": "Curriculum"
               },
               {
                 "label": "MBBS Admission",
-                "href": "/programs/medicine/mbbs/admission",
+                "href": "/programs/mbbs/admission",
                 "tag": "Admission"
               }
             ]
@@ -13219,22 +13237,22 @@
             "links": [
               {
                 "label": "BDS (Bachelor of Dental Surgery)",
-                "href": "/programs/dentistry/bds",
+                "href": "/programs/bds",
                 "tag": "School of Dentistry"
               },
               {
                 "label": "BS Nursing (Generic BSN)",
-                "href": "/programs/nursing/bs-nursing",
+                "href": "/programs/bs-nursing",
                 "tag": "School of Nursing"
               },
               {
                 "label": "Doctor of Physical Therapy (DPT)",
-                "href": "/programs/rehabilitation-sciences/dpt",
+                "href": "/programs/dpt",
                 "tag": "School of Rehabilitation Sciences"
               },
               {
                 "label": "BS Medical Laboratory Technology",
-                "href": "/programs/allied-health-sciences/bs-mlt",
+                "href": "/programs/bs-mlt",
                 "tag": "School of Allied Health Sciences"
               }
             ]
@@ -13242,7 +13260,7 @@
         ]
       },
       {
-        "path": "programs/medicine/mbbs/admission",
+        "path": "programs/mbbs/admission",
         "title": "MBBS Admission",
         "label": "MEDICINE DISCIPLINE",
         "text": "MBBS (Bachelor of Medicine & Bachelor of Surgery)",
@@ -13352,7 +13370,7 @@
         ]
       },
       {
-        "path": "programs/dentistry/bds",
+        "path": "programs/bds",
         "title": "BDS (Bachelor of Dental Surgery)",
         "label": "DENTISTRY DISCIPLINE",
         "text": "School of Dentistry · 4 Years + 1 Year House Job · Affiliated with SZABMU",
@@ -13539,12 +13557,12 @@
             "links": [
               {
                 "label": "BDS Curriculum",
-                "href": "/programs/dentistry/bds/curriculum",
+                "href": "/programs/bds/curriculum",
                 "tag": "Curriculum"
               },
               {
                 "label": "BDS Admission",
-                "href": "/programs/dentistry/bds/admission",
+                "href": "/programs/bds/admission",
                 "tag": "Admission"
               }
             ]
@@ -13555,22 +13573,22 @@
             "links": [
               {
                 "label": "MBBS (Bachelor of Medicine & Bachelor of Surgery)",
-                "href": "/programs/medicine/mbbs",
+                "href": "/programs/mbbs",
                 "tag": "School of Medicine"
               },
               {
                 "label": "BS Nursing (Generic BSN)",
-                "href": "/programs/nursing/bs-nursing",
+                "href": "/programs/bs-nursing",
                 "tag": "School of Nursing"
               },
               {
                 "label": "Doctor of Physical Therapy (DPT)",
-                "href": "/programs/rehabilitation-sciences/dpt",
+                "href": "/programs/dpt",
                 "tag": "School of Rehabilitation Sciences"
               },
               {
                 "label": "BS Medical Laboratory Technology",
-                "href": "/programs/allied-health-sciences/bs-mlt",
+                "href": "/programs/bs-mlt",
                 "tag": "School of Allied Health Sciences"
               }
             ]
@@ -13578,7 +13596,7 @@
         ]
       },
       {
-        "path": "programs/dentistry/bds/curriculum",
+        "path": "programs/bds/curriculum",
         "title": "BDS Curriculum",
         "label": "DENTISTRY DISCIPLINE",
         "text": "BDS (Bachelor of Dental Surgery)",
@@ -13601,7 +13619,7 @@
             "buttons": [
               {
                 "label": "BDS (Bachelor of Dental Surgery)",
-                "href": "/programs/dentistry/bds"
+                "href": "/programs/bds"
               },
               {
                 "label": "Register Admission Inquiry",
@@ -13612,7 +13630,7 @@
         ]
       },
       {
-        "path": "programs/dentistry/bds/admission",
+        "path": "programs/bds/admission",
         "title": "BDS Admission",
         "label": "DENTISTRY DISCIPLINE",
         "text": "BDS (Bachelor of Dental Surgery)",
@@ -13722,7 +13740,7 @@
         ]
       },
       {
-        "path": "programs/nursing/bs-nursing",
+        "path": "programs/bs-nursing",
         "title": "BS Nursing (Generic BSN)",
         "label": "NURSING DISCIPLINE",
         "text": "School of Nursing · 4 Years + 1 Year Internship · Nursing Council (PNC) Guidelines",
@@ -13901,12 +13919,12 @@
             "links": [
               {
                 "label": "BS Nursing Curriculum",
-                "href": "/programs/nursing/bs-nursing/curriculum",
+                "href": "/programs/bs-nursing/curriculum",
                 "tag": "Curriculum"
               },
               {
                 "label": "BS Nursing Admission",
-                "href": "/programs/nursing/bs-nursing/admission",
+                "href": "/programs/bs-nursing/admission",
                 "tag": "Admission"
               }
             ]
@@ -13917,22 +13935,22 @@
             "links": [
               {
                 "label": "MBBS (Bachelor of Medicine & Bachelor of Surgery)",
-                "href": "/programs/medicine/mbbs",
+                "href": "/programs/mbbs",
                 "tag": "School of Medicine"
               },
               {
                 "label": "BDS (Bachelor of Dental Surgery)",
-                "href": "/programs/dentistry/bds",
+                "href": "/programs/bds",
                 "tag": "School of Dentistry"
               },
               {
                 "label": "Doctor of Physical Therapy (DPT)",
-                "href": "/programs/rehabilitation-sciences/dpt",
+                "href": "/programs/dpt",
                 "tag": "School of Rehabilitation Sciences"
               },
               {
                 "label": "BS Medical Laboratory Technology",
-                "href": "/programs/allied-health-sciences/bs-mlt",
+                "href": "/programs/bs-mlt",
                 "tag": "School of Allied Health Sciences"
               }
             ]
@@ -13940,7 +13958,7 @@
         ]
       },
       {
-        "path": "programs/nursing/bs-nursing/curriculum",
+        "path": "programs/bs-nursing/curriculum",
         "title": "BS Nursing Curriculum",
         "label": "NURSING DISCIPLINE",
         "text": "BS Nursing (Generic BSN)",
@@ -13963,7 +13981,7 @@
             "buttons": [
               {
                 "label": "BS Nursing (Generic BSN)",
-                "href": "/programs/nursing/bs-nursing"
+                "href": "/programs/bs-nursing"
               },
               {
                 "label": "Register Admission Inquiry",
@@ -13974,7 +13992,7 @@
         ]
       },
       {
-        "path": "programs/nursing/bs-nursing/admission",
+        "path": "programs/bs-nursing/admission",
         "title": "BS Nursing Admission",
         "label": "NURSING DISCIPLINE",
         "text": "BS Nursing (Generic BSN)",
@@ -14080,7 +14098,7 @@
         ]
       },
       {
-        "path": "programs/rehabilitation-sciences/dpt",
+        "path": "programs/dpt",
         "title": "Doctor of Physical Therapy (DPT)",
         "label": "REHABILITATION DISCIPLINE",
         "text": "School of Rehabilitation Sciences · 5 Years · HEC & National Health Bodies",
@@ -14252,12 +14270,12 @@
             "links": [
               {
                 "label": "Doctor of Physical Therapy Curriculum",
-                "href": "/programs/rehabilitation-sciences/dpt/curriculum",
+                "href": "/programs/dpt/curriculum",
                 "tag": "Curriculum"
               },
               {
                 "label": "Doctor of Physical Therapy Admission",
-                "href": "/programs/rehabilitation-sciences/dpt/admission",
+                "href": "/programs/dpt/admission",
                 "tag": "Admission"
               }
             ]
@@ -14268,22 +14286,22 @@
             "links": [
               {
                 "label": "MBBS (Bachelor of Medicine & Bachelor of Surgery)",
-                "href": "/programs/medicine/mbbs",
+                "href": "/programs/mbbs",
                 "tag": "School of Medicine"
               },
               {
                 "label": "BDS (Bachelor of Dental Surgery)",
-                "href": "/programs/dentistry/bds",
+                "href": "/programs/bds",
                 "tag": "School of Dentistry"
               },
               {
                 "label": "BS Nursing (Generic BSN)",
-                "href": "/programs/nursing/bs-nursing",
+                "href": "/programs/bs-nursing",
                 "tag": "School of Nursing"
               },
               {
                 "label": "BS Medical Laboratory Technology",
-                "href": "/programs/allied-health-sciences/bs-mlt",
+                "href": "/programs/bs-mlt",
                 "tag": "School of Allied Health Sciences"
               }
             ]
@@ -14291,7 +14309,7 @@
         ]
       },
       {
-        "path": "programs/rehabilitation-sciences/dpt/curriculum",
+        "path": "programs/dpt/curriculum",
         "title": "Doctor of Physical Therapy Curriculum",
         "label": "REHABILITATION DISCIPLINE",
         "text": "Doctor of Physical Therapy (DPT)",
@@ -14314,7 +14332,7 @@
             "buttons": [
               {
                 "label": "Doctor of Physical Therapy (DPT)",
-                "href": "/programs/rehabilitation-sciences/dpt"
+                "href": "/programs/dpt"
               },
               {
                 "label": "Register Admission Inquiry",
@@ -14325,7 +14343,7 @@
         ]
       },
       {
-        "path": "programs/rehabilitation-sciences/dpt/admission",
+        "path": "programs/dpt/admission",
         "title": "Doctor of Physical Therapy Admission",
         "label": "REHABILITATION DISCIPLINE",
         "text": "Doctor of Physical Therapy (DPT)",
@@ -14431,7 +14449,7 @@
         ]
       },
       {
-        "path": "programs/allied-health-sciences/bs-mlt",
+        "path": "programs/bs-mlt",
         "title": "BS Medical Laboratory Technology",
         "label": "ALLIED HEALTH DISCIPLINE",
         "text": "School of Allied Health Sciences · 4 Years (8 Semesters) · HEC Approved",
@@ -14602,12 +14620,12 @@
             "links": [
               {
                 "label": "BS MLT Curriculum",
-                "href": "/programs/allied-health-sciences/bs-mlt/curriculum",
+                "href": "/programs/bs-mlt/curriculum",
                 "tag": "Curriculum"
               },
               {
                 "label": "BS MLT Admission",
-                "href": "/programs/allied-health-sciences/bs-mlt/admission",
+                "href": "/programs/bs-mlt/admission",
                 "tag": "Admission"
               }
             ]
@@ -14618,22 +14636,22 @@
             "links": [
               {
                 "label": "BS Medical Imaging Technology (Radiology)",
-                "href": "/programs/allied-health-sciences/bs-mit",
+                "href": "/programs/bs-mit",
                 "tag": "School of Allied Health Sciences"
               },
               {
                 "label": "BS Operation Theater Technology",
-                "href": "/programs/allied-health-sciences/bs-ott",
+                "href": "/programs/bs-ott",
                 "tag": "School of Allied Health Sciences"
               },
               {
                 "label": "BS Human Nutrition & Dietetics",
-                "href": "/programs/allied-health-sciences/bs-hnd",
+                "href": "/programs/bs-hnd",
                 "tag": "School of Allied Health Sciences"
               },
               {
                 "label": "MBBS (Bachelor of Medicine & Bachelor of Surgery)",
-                "href": "/programs/medicine/mbbs",
+                "href": "/programs/mbbs",
                 "tag": "School of Medicine"
               }
             ]
@@ -14641,7 +14659,7 @@
         ]
       },
       {
-        "path": "programs/allied-health-sciences/bs-mlt/curriculum",
+        "path": "programs/bs-mlt/curriculum",
         "title": "BS MLT Curriculum",
         "label": "ALLIED HEALTH DISCIPLINE",
         "text": "BS Medical Laboratory Technology",
@@ -14661,7 +14679,7 @@
             "buttons": [
               {
                 "label": "BS Medical Laboratory Technology",
-                "href": "/programs/allied-health-sciences/bs-mlt"
+                "href": "/programs/bs-mlt"
               },
               {
                 "label": "Register Admission Inquiry",
@@ -14672,7 +14690,7 @@
         ]
       },
       {
-        "path": "programs/allied-health-sciences/bs-mlt/admission",
+        "path": "programs/bs-mlt/admission",
         "title": "BS MLT Admission",
         "label": "ALLIED HEALTH DISCIPLINE",
         "text": "BS Medical Laboratory Technology",
@@ -14779,7 +14797,7 @@
         ]
       },
       {
-        "path": "programs/allied-health-sciences/bs-mit",
+        "path": "programs/bs-mit",
         "title": "BS Medical Imaging Technology (Radiology)",
         "label": "ALLIED HEALTH DISCIPLINE",
         "text": "School of Allied Health Sciences · 4 Years (8 Semesters) · HEC Approved",
@@ -14950,12 +14968,12 @@
             "links": [
               {
                 "label": "BS MIT Curriculum",
-                "href": "/programs/allied-health-sciences/bs-mit/curriculum",
+                "href": "/programs/bs-mit/curriculum",
                 "tag": "Curriculum"
               },
               {
                 "label": "BS MIT Admission",
-                "href": "/programs/allied-health-sciences/bs-mit/admission",
+                "href": "/programs/bs-mit/admission",
                 "tag": "Admission"
               }
             ]
@@ -14966,22 +14984,22 @@
             "links": [
               {
                 "label": "BS Medical Laboratory Technology",
-                "href": "/programs/allied-health-sciences/bs-mlt",
+                "href": "/programs/bs-mlt",
                 "tag": "School of Allied Health Sciences"
               },
               {
                 "label": "BS Operation Theater Technology",
-                "href": "/programs/allied-health-sciences/bs-ott",
+                "href": "/programs/bs-ott",
                 "tag": "School of Allied Health Sciences"
               },
               {
                 "label": "BS Human Nutrition & Dietetics",
-                "href": "/programs/allied-health-sciences/bs-hnd",
+                "href": "/programs/bs-hnd",
                 "tag": "School of Allied Health Sciences"
               },
               {
                 "label": "MBBS (Bachelor of Medicine & Bachelor of Surgery)",
-                "href": "/programs/medicine/mbbs",
+                "href": "/programs/mbbs",
                 "tag": "School of Medicine"
               }
             ]
@@ -14989,7 +15007,7 @@
         ]
       },
       {
-        "path": "programs/allied-health-sciences/bs-mit/curriculum",
+        "path": "programs/bs-mit/curriculum",
         "title": "BS MIT Curriculum",
         "label": "ALLIED HEALTH DISCIPLINE",
         "text": "BS Medical Imaging Technology (Radiology)",
@@ -15009,7 +15027,7 @@
             "buttons": [
               {
                 "label": "BS Medical Imaging Technology (Radiology)",
-                "href": "/programs/allied-health-sciences/bs-mit"
+                "href": "/programs/bs-mit"
               },
               {
                 "label": "Register Admission Inquiry",
@@ -15020,7 +15038,7 @@
         ]
       },
       {
-        "path": "programs/allied-health-sciences/bs-mit/admission",
+        "path": "programs/bs-mit/admission",
         "title": "BS MIT Admission",
         "label": "ALLIED HEALTH DISCIPLINE",
         "text": "BS Medical Imaging Technology (Radiology)",
@@ -15127,7 +15145,7 @@
         ]
       },
       {
-        "path": "programs/allied-health-sciences/bs-ott",
+        "path": "programs/bs-ott",
         "title": "BS Operation Theater Technology",
         "label": "ALLIED HEALTH DISCIPLINE",
         "text": "School of Allied Health Sciences · 4 Years (8 Semesters) · HEC Approved",
@@ -15298,12 +15316,12 @@
             "links": [
               {
                 "label": "BS OTT Curriculum",
-                "href": "/programs/allied-health-sciences/bs-ott/curriculum",
+                "href": "/programs/bs-ott/curriculum",
                 "tag": "Curriculum"
               },
               {
                 "label": "BS OTT Admission",
-                "href": "/programs/allied-health-sciences/bs-ott/admission",
+                "href": "/programs/bs-ott/admission",
                 "tag": "Admission"
               }
             ]
@@ -15314,22 +15332,22 @@
             "links": [
               {
                 "label": "BS Medical Laboratory Technology",
-                "href": "/programs/allied-health-sciences/bs-mlt",
+                "href": "/programs/bs-mlt",
                 "tag": "School of Allied Health Sciences"
               },
               {
                 "label": "BS Medical Imaging Technology (Radiology)",
-                "href": "/programs/allied-health-sciences/bs-mit",
+                "href": "/programs/bs-mit",
                 "tag": "School of Allied Health Sciences"
               },
               {
                 "label": "BS Human Nutrition & Dietetics",
-                "href": "/programs/allied-health-sciences/bs-hnd",
+                "href": "/programs/bs-hnd",
                 "tag": "School of Allied Health Sciences"
               },
               {
                 "label": "MBBS (Bachelor of Medicine & Bachelor of Surgery)",
-                "href": "/programs/medicine/mbbs",
+                "href": "/programs/mbbs",
                 "tag": "School of Medicine"
               }
             ]
@@ -15337,7 +15355,7 @@
         ]
       },
       {
-        "path": "programs/allied-health-sciences/bs-ott/curriculum",
+        "path": "programs/bs-ott/curriculum",
         "title": "BS OTT Curriculum",
         "label": "ALLIED HEALTH DISCIPLINE",
         "text": "BS Operation Theater Technology",
@@ -15357,7 +15375,7 @@
             "buttons": [
               {
                 "label": "BS Operation Theater Technology",
-                "href": "/programs/allied-health-sciences/bs-ott"
+                "href": "/programs/bs-ott"
               },
               {
                 "label": "Register Admission Inquiry",
@@ -15368,7 +15386,7 @@
         ]
       },
       {
-        "path": "programs/allied-health-sciences/bs-ott/admission",
+        "path": "programs/bs-ott/admission",
         "title": "BS OTT Admission",
         "label": "ALLIED HEALTH DISCIPLINE",
         "text": "BS Operation Theater Technology",
@@ -15475,7 +15493,7 @@
         ]
       },
       {
-        "path": "programs/allied-health-sciences/bs-hnd",
+        "path": "programs/bs-hnd",
         "title": "BS Human Nutrition & Dietetics",
         "label": "ALLIED HEALTH DISCIPLINE",
         "text": "School of Allied Health Sciences · 4 Years (8 Semesters) · HEC Approved",
@@ -15646,12 +15664,12 @@
             "links": [
               {
                 "label": "BS HND Curriculum",
-                "href": "/programs/allied-health-sciences/bs-hnd/curriculum",
+                "href": "/programs/bs-hnd/curriculum",
                 "tag": "Curriculum"
               },
               {
                 "label": "BS HND Admission",
-                "href": "/programs/allied-health-sciences/bs-hnd/admission",
+                "href": "/programs/bs-hnd/admission",
                 "tag": "Admission"
               }
             ]
@@ -15662,22 +15680,22 @@
             "links": [
               {
                 "label": "BS Medical Laboratory Technology",
-                "href": "/programs/allied-health-sciences/bs-mlt",
+                "href": "/programs/bs-mlt",
                 "tag": "School of Allied Health Sciences"
               },
               {
                 "label": "BS Medical Imaging Technology (Radiology)",
-                "href": "/programs/allied-health-sciences/bs-mit",
+                "href": "/programs/bs-mit",
                 "tag": "School of Allied Health Sciences"
               },
               {
                 "label": "BS Operation Theater Technology",
-                "href": "/programs/allied-health-sciences/bs-ott",
+                "href": "/programs/bs-ott",
                 "tag": "School of Allied Health Sciences"
               },
               {
                 "label": "MBBS (Bachelor of Medicine & Bachelor of Surgery)",
-                "href": "/programs/medicine/mbbs",
+                "href": "/programs/mbbs",
                 "tag": "School of Medicine"
               }
             ]
@@ -15685,7 +15703,7 @@
         ]
       },
       {
-        "path": "programs/allied-health-sciences/bs-hnd/curriculum",
+        "path": "programs/bs-hnd/curriculum",
         "title": "BS HND Curriculum",
         "label": "ALLIED HEALTH DISCIPLINE",
         "text": "BS Human Nutrition & Dietetics",
@@ -15705,7 +15723,7 @@
             "buttons": [
               {
                 "label": "BS Human Nutrition & Dietetics",
-                "href": "/programs/allied-health-sciences/bs-hnd"
+                "href": "/programs/bs-hnd"
               },
               {
                 "label": "Register Admission Inquiry",
@@ -15716,7 +15734,7 @@
         ]
       },
       {
-        "path": "programs/allied-health-sciences/bs-hnd/admission",
+        "path": "programs/bs-hnd/admission",
         "title": "BS HND Admission",
         "label": "ALLIED HEALTH DISCIPLINE",
         "text": "BS Human Nutrition & Dietetics",
@@ -15823,7 +15841,7 @@
         ]
       },
       {
-        "path": "programs/public-health/bsph",
+        "path": "programs/bsph",
         "title": "BS Public Health (BSPH)",
         "label": "PUBLIC HEALTH DISCIPLINE",
         "text": "School of Public Health · 4 Years · HEC Approved",
@@ -16002,12 +16020,12 @@
             "links": [
               {
                 "label": "BS Public Health Curriculum",
-                "href": "/programs/public-health/bsph/curriculum",
+                "href": "/programs/bsph/curriculum",
                 "tag": "Curriculum"
               },
               {
                 "label": "BS Public Health Admission",
-                "href": "/programs/public-health/bsph/admission",
+                "href": "/programs/bsph/admission",
                 "tag": "Admission"
               }
             ]
@@ -16018,22 +16036,22 @@
             "links": [
               {
                 "label": "MBBS (Bachelor of Medicine & Bachelor of Surgery)",
-                "href": "/programs/medicine/mbbs",
+                "href": "/programs/mbbs",
                 "tag": "School of Medicine"
               },
               {
                 "label": "BDS (Bachelor of Dental Surgery)",
-                "href": "/programs/dentistry/bds",
+                "href": "/programs/bds",
                 "tag": "School of Dentistry"
               },
               {
                 "label": "BS Nursing (Generic BSN)",
-                "href": "/programs/nursing/bs-nursing",
+                "href": "/programs/bs-nursing",
                 "tag": "School of Nursing"
               },
               {
                 "label": "Doctor of Physical Therapy (DPT)",
-                "href": "/programs/rehabilitation-sciences/dpt",
+                "href": "/programs/dpt",
                 "tag": "School of Rehabilitation Sciences"
               }
             ]
@@ -16041,7 +16059,7 @@
         ]
       },
       {
-        "path": "programs/public-health/bsph/curriculum",
+        "path": "programs/bsph/curriculum",
         "title": "BS Public Health Curriculum",
         "label": "PUBLIC HEALTH DISCIPLINE",
         "text": "BS Public Health (BSPH)",
@@ -16064,7 +16082,7 @@
             "buttons": [
               {
                 "label": "BS Public Health (BSPH)",
-                "href": "/programs/public-health/bsph"
+                "href": "/programs/bsph"
               },
               {
                 "label": "Register Admission Inquiry",
@@ -16075,7 +16093,7 @@
         ]
       },
       {
-        "path": "programs/public-health/bsph/admission",
+        "path": "programs/bsph/admission",
         "title": "BS Public Health Admission",
         "label": "PUBLIC HEALTH DISCIPLINE",
         "text": "BS Public Health (BSPH)",
@@ -16177,265 +16195,6 @@
                 "href": "https://pmci.edu.pk/assets/pdfs/Prospectus_PMCI.docx"
               }
             ]
-          }
-        ]
-      },
-      {
-        "path": "programs/medicine",
-        "title": "School of Medicine",
-        "label": "MEDICINE DISCIPLINE",
-        "text": "A comprehensive 5-year integrated modular medical curriculum preparing graduates to excel in global licensing exams and deliver patient-centric care.",
-        "description": "School of Medicine at Prime Medical & Dental College Islamabad: MBBS (Bachelor of Medicine & Bachelor of Surgery). A comprehensive 5-year integrated modular medical curriculum preparing graduates to excel in global licensing exams and deliver patient-centric care.",
-        "images": [
-          {
-            "src": "/media/pmci/gallery/pmci-02-anatomy-dissection-hall.jpeg",
-            "alt": "School of Medicine"
-          }
-        ],
-        "sections": [
-          {
-            "type": "cards",
-            "cards": [
-              {
-                "tag": "5 Years + 1 Year House Job",
-                "title": "MBBS (Bachelor of Medicine & Bachelor of Surgery)",
-                "text": "A comprehensive 5-year integrated modular medical curriculum preparing graduates to excel in global licensing exams and deliver patient-centric care.",
-                "items": [
-                  "Modular system integrated with clinical rotations from Year 2",
-                  "500+ Bed Multi-Specialty Attached Teaching Hospital",
-                  "High-fidelity Anatomy Dissection Hall & Digital Anatomage Table"
-                ],
-                "image": {
-                  "src": "/media/pmci/gallery/pmci-02-anatomy-dissection-hall.jpeg",
-                  "alt": "MBBS (Bachelor of Medicine & Bachelor of Surgery)"
-                },
-                "href": "/programs/medicine/mbbs"
-              }
-            ],
-            "columns": 1,
-            "media": true
-          }
-        ]
-      },
-      {
-        "path": "programs/dentistry",
-        "title": "School of Dentistry",
-        "label": "DENTISTRY DISCIPLINE",
-        "text": "State-of-the-art dental clinical training covering oral & maxillofacial surgery, orthodontics, periodontology, and prosthodontics.",
-        "description": "School of Dentistry at Prime Medical & Dental College Islamabad: BDS (Bachelor of Dental Surgery). State-of-the-art dental clinical training covering oral & maxillofacial surgery, orthodontics, periodontology, and prosthodontics.",
-        "images": [
-          {
-            "src": "/media/pmci/gallery/pmci-03-clinical-skills-simulation-suite.jpeg",
-            "alt": "School of Dentistry"
-          }
-        ],
-        "sections": [
-          {
-            "type": "cards",
-            "cards": [
-              {
-                "tag": "4 Years + 1 Year House Job",
-                "title": "BDS (Bachelor of Dental Surgery)",
-                "text": "State-of-the-art dental clinical training covering oral & maxillofacial surgery, orthodontics, periodontology, and prosthodontics.",
-                "items": [
-                  "40+ Modern Dental Operatory Units with Intraoral Scanners",
-                  "Phantom Head Simulation Laboratory for pre-clinical skills",
-                  "Active OPD serving 150+ dental patients daily"
-                ],
-                "image": {
-                  "src": "/media/pmci/gallery/pmci-03-clinical-skills-simulation-suite.jpeg",
-                  "alt": "BDS (Bachelor of Dental Surgery)"
-                },
-                "href": "/programs/dentistry/bds"
-              }
-            ],
-            "columns": 1,
-            "media": true
-          }
-        ]
-      },
-      {
-        "path": "programs/nursing",
-        "title": "School of Nursing",
-        "label": "NURSING DISCIPLINE",
-        "text": "Four-year degree program emphasizing evidence-based nursing care, emergency triage, ICU nursing, and clinical healthcare ethics.",
-        "description": "School of Nursing at Prime Medical & Dental College Islamabad: BS Nursing (Generic BSN). Four-year degree program emphasizing evidence-based nursing care, emergency triage, ICU nursing, and clinical healthcare ethics.",
-        "images": [
-          {
-            "src": "/media/pmci/gallery/pmci-06-teaching-hospital-wards.jpeg",
-            "alt": "School of Nursing"
-          }
-        ],
-        "sections": [
-          {
-            "type": "cards",
-            "cards": [
-              {
-                "tag": "4 Years + 1 Year Internship",
-                "title": "BS Nursing (Generic BSN)",
-                "text": "Four-year degree program emphasizing evidence-based nursing care, emergency triage, ICU nursing, and clinical healthcare ethics.",
-                "items": [
-                  "Clinical placement in Intensive Care, Coronary Care & Emergency",
-                  "Advanced Nursing Skills Simulation Center",
-                  "Global placement assistance (UK, Gulf, US licensing)"
-                ],
-                "image": {
-                  "src": "/media/pmci/gallery/pmci-06-teaching-hospital-wards.jpeg",
-                  "alt": "BS Nursing (Generic BSN)"
-                },
-                "href": "/programs/nursing/bs-nursing"
-              }
-            ],
-            "columns": 1,
-            "media": true
-          }
-        ]
-      },
-      {
-        "path": "programs/rehabilitation-sciences",
-        "title": "School of Rehabilitation Sciences",
-        "label": "REHABILITATION DISCIPLINE",
-        "text": "Professional doctorate program specializing in musculoskeletal rehabilitation, sports medicine, neuro-rehabilitation, and cardiopulmonary therapy.",
-        "description": "School of Rehabilitation Sciences at Prime Medical & Dental College Islamabad: Doctor of Physical Therapy (DPT). Professional doctorate program specializing in musculoskeletal rehabilitation, sports medicine, neuro-rehabilitation, and cardiopulmonary therapy.",
-        "images": [
-          {
-            "src": "/media/pmci/gallery/pmci-07-faculty-mentorship-discussion-room.jpeg",
-            "alt": "School of Rehabilitation Sciences"
-          }
-        ],
-        "sections": [
-          {
-            "type": "cards",
-            "cards": [
-              {
-                "tag": "5 Years",
-                "title": "Doctor of Physical Therapy (DPT)",
-                "text": "Professional doctorate program specializing in musculoskeletal rehabilitation, sports medicine, neuro-rehabilitation, and cardiopulmonary therapy.",
-                "items": [
-                  "Hands-on practice at PMCI Physical Therapy & Rehab Clinics",
-                  "Gait Analysis & Biomechanics Laboratory",
-                  "Sports injury management partnership with regional sports clubs"
-                ],
-                "image": {
-                  "src": "/media/pmci/gallery/pmci-07-faculty-mentorship-discussion-room.jpeg",
-                  "alt": "Doctor of Physical Therapy (DPT)"
-                },
-                "href": "/programs/rehabilitation-sciences/dpt"
-              }
-            ],
-            "columns": 1,
-            "media": true
-          }
-        ]
-      },
-      {
-        "path": "programs/allied-health-sciences",
-        "title": "School of Allied Health Sciences",
-        "label": "ALLIED HEALTH DISCIPLINE",
-        "text": "Specialized undergraduate tracks: Medical Laboratory Technology (MLT), Radiology & Imaging (MIT), Operation Theater Technology (OTT), and Human Nutrition & Dietetics (HND).",
-        "description": "School of Allied Health Sciences at Prime Medical & Dental College Islamabad: BS Medical Laboratory Technology, BS Medical Imaging Technology (Radiology), BS Operation Theater Technology, BS Human Nutrition & Dietetics. Specialized undergraduate tracks: Medical Laboratory Technology (MLT), Radiology & Imaging (MIT), Operation Theater Technology (OTT), and Human Nutrition & Dietetics (HND).",
-        "images": [
-          {
-            "src": "/media/pmci/gallery/pmci-08-pathology-histology-lab.jpeg",
-            "alt": "School of Allied Health Sciences"
-          }
-        ],
-        "sections": [
-          {
-            "type": "cards",
-            "cards": [
-              {
-                "tag": "4 Years (8 Semesters)",
-                "title": "BS Medical Laboratory Technology",
-                "text": "Medical Laboratory Technology (MLT)",
-                "items": [
-                  "Hands-on training in automated diagnostic biochemistry & hematology labs"
-                ],
-                "image": {
-                  "src": "/media/pmci/gallery/pmci-08-pathology-histology-lab.jpeg",
-                  "alt": "BS Medical Laboratory Technology"
-                },
-                "href": "/programs/allied-health-sciences/bs-mlt"
-              },
-              {
-                "tag": "4 Years (8 Semesters)",
-                "title": "BS Medical Imaging Technology (Radiology)",
-                "text": "Radiology & Imaging (MIT)",
-                "items": [
-                  "Clinical imaging training on 1.5T MRI, 128-Slice CT, and Doppler Ultrasound"
-                ],
-                "image": {
-                  "src": "/media/pmci/facilities/teaching-hospital.jpg",
-                  "alt": "BS Medical Imaging Technology (Radiology)"
-                },
-                "href": "/programs/allied-health-sciences/bs-mit"
-              },
-              {
-                "tag": "4 Years (8 Semesters)",
-                "title": "BS Operation Theater Technology",
-                "text": "Operation Theater Technology (OTT)",
-                "items": [
-                  "Modular Operation Theatres with laminar airflow systems"
-                ],
-                "image": {
-                  "src": "/media/pmci/facilities/teaching-hospital.jpg",
-                  "alt": "BS Operation Theater Technology"
-                },
-                "href": "/programs/allied-health-sciences/bs-ott"
-              },
-              {
-                "tag": "4 Years (8 Semesters)",
-                "title": "BS Human Nutrition & Dietetics",
-                "text": "Human Nutrition & Dietetics (HND)",
-                "items": [
-                  "Clinical Dietetics internships in inpatient hospital nutrition"
-                ],
-                "image": {
-                  "src": "/media/pmci/gallery/pmci-05-central-digital-library.jpeg",
-                  "alt": "BS Human Nutrition & Dietetics"
-                },
-                "href": "/programs/allied-health-sciences/bs-hnd"
-              }
-            ],
-            "columns": 2,
-            "media": true
-          }
-        ]
-      },
-      {
-        "path": "programs/public-health",
-        "title": "School of Public Health",
-        "label": "PUBLIC HEALTH DISCIPLINE",
-        "text": "Designed to train epidemiologists, healthcare policy analysts, and infectious disease surveillance professionals.",
-        "description": "School of Public Health at Prime Medical & Dental College Islamabad: BS Public Health (BSPH). Designed to train epidemiologists, healthcare policy analysts, and infectious disease surveillance professionals.",
-        "images": [
-          {
-            "src": "/media/pmci/gallery/pmci-01-campus-academic-blocks.jpeg",
-            "alt": "School of Public Health"
-          }
-        ],
-        "sections": [
-          {
-            "type": "cards",
-            "cards": [
-              {
-                "tag": "4 Years",
-                "title": "BS Public Health (BSPH)",
-                "text": "Designed to train epidemiologists, healthcare policy analysts, and infectious disease surveillance professionals.",
-                "items": [
-                  "Field epidemiology community health projects",
-                  "Biostatistics and data science modules using SPSS & R",
-                  "Collaborations with national health institutes and NGOs"
-                ],
-                "image": {
-                  "src": "/media/pmci/gallery/pmci-01-campus-academic-blocks.jpeg",
-                  "alt": "BS Public Health (BSPH)"
-                },
-                "href": "/programs/public-health/bsph"
-              }
-            ],
-            "columns": 1,
-            "media": true
           }
         ]
       },
@@ -16632,7 +16391,7 @@
               },
               {
                 "label": "MBBS Curriculum & Academic Portal",
-                "href": "/programs/medicine/mbbs/curriculum",
+                "href": "/programs/mbbs/curriculum",
                 "tag": "MBBS"
               }
             ]
@@ -16645,55 +16404,55 @@
                 "tag": "School of Medicine",
                 "title": "MBBS (Bachelor of Medicine & Bachelor of Surgery)",
                 "text": "5 Years + 1 Year House Job",
-                "href": "/programs/medicine/mbbs"
+                "href": "/programs/mbbs"
               },
               {
                 "tag": "School of Dentistry",
                 "title": "BDS (Bachelor of Dental Surgery)",
                 "text": "4 Years + 1 Year House Job",
-                "href": "/programs/dentistry/bds"
+                "href": "/programs/bds"
               },
               {
                 "tag": "School of Nursing",
                 "title": "BS Nursing (Generic BSN)",
                 "text": "4 Years + 1 Year Internship",
-                "href": "/programs/nursing/bs-nursing"
+                "href": "/programs/bs-nursing"
               },
               {
                 "tag": "School of Rehabilitation Sciences",
                 "title": "Doctor of Physical Therapy (DPT)",
                 "text": "5 Years",
-                "href": "/programs/rehabilitation-sciences/dpt"
+                "href": "/programs/dpt"
               },
               {
                 "tag": "School of Allied Health Sciences",
                 "title": "BS Medical Laboratory Technology",
                 "text": "4 Years (8 Semesters)",
-                "href": "/programs/allied-health-sciences/bs-mlt"
+                "href": "/programs/bs-mlt"
               },
               {
                 "tag": "School of Allied Health Sciences",
                 "title": "BS Medical Imaging Technology (Radiology)",
                 "text": "4 Years (8 Semesters)",
-                "href": "/programs/allied-health-sciences/bs-mit"
+                "href": "/programs/bs-mit"
               },
               {
                 "tag": "School of Allied Health Sciences",
                 "title": "BS Operation Theater Technology",
                 "text": "4 Years (8 Semesters)",
-                "href": "/programs/allied-health-sciences/bs-ott"
+                "href": "/programs/bs-ott"
               },
               {
                 "tag": "School of Allied Health Sciences",
                 "title": "BS Human Nutrition & Dietetics",
                 "text": "4 Years (8 Semesters)",
-                "href": "/programs/allied-health-sciences/bs-hnd"
+                "href": "/programs/bs-hnd"
               },
               {
                 "tag": "School of Public Health",
                 "title": "BS Public Health (BSPH)",
                 "text": "4 Years",
-                "href": "/programs/public-health/bsph"
+                "href": "/programs/bsph"
               }
             ],
             "columns": 3,

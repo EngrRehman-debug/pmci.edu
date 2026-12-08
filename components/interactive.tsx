@@ -534,14 +534,10 @@ export function SpinBadge({ icon, ring }: { icon: string; ring: string }) {
 /* Programs hub: all courses with a school filter                       */
 /* ------------------------------------------------------------------ */
 type CourseCard = { slug: string; school: string; schoolTitle: string; title: string; discipline: string; duration: string; overview: string; track?: string; homeHighlights: string[]; image: string; href: string };
-export function ProgramGrid({ courses, schools, linkLabel }: { courses: CourseCard[]; schools: { slug: string; title: string }[]; linkLabel: string }) {
-  const [f, setF] = useState(0);
-  const options = ["All Programs", ...schools.map((s) => s.title.replace(/^School of /, ""))];
-  const counts = [courses.length, ...schools.map((s) => courses.filter((c) => c.school === s.slug).length)];
-  const list = f === 0 ? courses : courses.filter((c) => c.school === schools[f - 1].slug);
+export function ProgramGrid({ courses, linkLabel }: { courses: CourseCard[]; linkLabel: string }) {
+  const list = courses;
   return (
     <div className="flex flex-col gap-[36px] max-md:gap-[24px]">
-      <FilterPills options={options} value={f} onChange={setF} counts={counts} />
       <motion.div layout className="grid grid-cols-3 gap-[22px] max-xl:grid-cols-2 max-md:grid-cols-1">
         <AnimatePresence mode="popLayout">
           {list.map((p, i) => (
@@ -635,7 +631,7 @@ export function SiteSearch({ index, placeholder }: { index: { title: string; hre
 /* Old live-site hash URLs (#/mission …) → their new pages (sitemap v2 §6) */
 const HASH_ROUTES: Record<string, string> = {
   home: "/", about: "/about", "about-pmci": "/about/overview", mission: "/about/mission-vision", vision: "/about/mission-vision",
-  principal: "/about/principal-message", academics: "/programs", "mbbs-curriculum": "/programs/medicine/mbbs/curriculum",
+  principal: "/about/principal-message", academics: "/programs", "mbbs-curriculum": "/programs/mbbs/curriculum",
   faculty: "/academics/faculty", admissions: "/admissions", hospital: "/hospital", "campus-life": "/campus-life",
   gallery: "/campus-life/gallery", library: "/academics/library", research: "/research", "research-cell": "/research",
   qec: "/qec", policy: "/policies", downloads: "/downloads", contact: "/contact", lms: "/lms",

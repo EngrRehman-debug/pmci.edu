@@ -1506,7 +1506,7 @@ const site = {
           { label: "Medical Education", href: "/academics/medical-education" },
           { label: "Academic Calendar", href: "/academics/academic-calendar" },
           { label: "Library", href: "/academics/library" },
-          { label: "MBBS Curriculum", href: "/programs/medicine/mbbs/curriculum" },
+          { label: "MBBS Curriculum", href: "/programs/mbbs/curriculum" },
         ],
       },
       {
@@ -1940,7 +1940,7 @@ for (const s of SCHOOLS) {
   }
 }
 for (const c of courses) {
-  c.href = `/programs/${c.school}/${c.slug}`;
+  c.href = `/programs/${c.slug}`;
   c.homeHighlights = c.highlights.slice(0, 3);
   c.careers = careerText[c.slug]?.filter(Boolean);
 }
@@ -1985,7 +1985,7 @@ for (const c of courses) {
   const related = [...courses.filter((o) => o.school === c.school && o !== c), ...courses.filter((o) => o.school !== c.school)].slice(0, 4);
   const facs = (facilityFor[c.school] ?? ["clinical-skills-simulation", "teaching-hospital", "library"]).map((sl) => facilities.find((f) => f.slug === sl));
   page({
-    path: `programs/${c.school}/${c.slug}`,
+    path: `programs/${c.slug}`,
     title: c.title,
     label: c.discipline,
     text: `${school.title} · ${c.duration} · ${c.recognizedBy}`,
@@ -2012,7 +2012,7 @@ for (const c of courses) {
   });
   if (c.slug !== "mbbs") {
     page({
-      path: `programs/${c.school}/${c.slug}/curriculum`,
+      path: `programs/${c.slug}/curriculum`,
       title: `${c.shortTitle} Curriculum`,
       label: c.discipline,
       text: c.title,
@@ -2025,7 +2025,7 @@ for (const c of courses) {
     });
   }
   page({
-    path: `programs/${c.school}/${c.slug}/admission`,
+    path: `programs/${c.slug}/admission`,
     title: `${c.shortTitle} Admission`,
     label: c.discipline,
     text: c.title,
@@ -2041,22 +2041,7 @@ for (const c of courses) {
     ],
   });
 }
-for (const s of SCHOOLS) {
-  const list = courses.filter((c) => c.school === s.slug);
-  const p = progById[s.program];
-  page({
-    path: `programs/${s.slug}`,
-    title: s.title,
-    label: srcCase(p.discipline),
-    text: p.overview,
-    description: `${s.title} at Prime Medical & Dental College Islamabad: ${list.map((c) => c.title).join(", ")}. ${p.overview}`,
-    images: [img(p.image, s.title)],
-    sections: [
-      cards(undefined, list.map((c) => ({ tag: c.duration, title: c.title, text: c.track ?? c.overview, items: c.homeHighlights, image: img(c.image, c.title), href: c.href })), { columns: Math.min(list.length, 2), media: true }),
-      PH([`School names are provisional: the live site calls this group "${srcCase(p.discipline)}".`], "School name — to be confirmed with PMCI"),
-    ],
-  });
-}
+// No school (category) pages: each course lives directly at /programs/<course>; /programs filters by school.
 
 // Academics hub, dental sciences, medical education, research & quality hub
 {
@@ -2107,7 +2092,7 @@ for (const s of SCHOOLS) {
         { label: dme.title, href: "/academics/medical-education", tag: ac.title },
         { label: W.academicCalendar.title, href: "/academics/academic-calendar", tag: "Academic Calendar" },
         { label: lib.title, href: "/academics/library", tag: lib.label },
-        { label: "MBBS Curriculum & Academic Portal", href: "/programs/medicine/mbbs/curriculum", tag: "MBBS" },
+        { label: "MBBS Curriculum & Academic Portal", href: "/programs/mbbs/curriculum", tag: "MBBS" },
       ] },
       cards("Programs", courses.map((c) => ({ tag: c.schoolTitle, title: c.title, text: c.duration, href: c.href })), { columns: 3, small: true, tone: "cream" }),
     ],
@@ -2135,7 +2120,7 @@ for (const s of SCHOOLS) {
 const REMAP = [
   ["academics/mbbs-curriculum/academic-calendar", "academics/academic-calendar"],
   ["academics/mbbs-curriculum/assessment-cell", "academics/medical-education"],
-  ["academics/mbbs-curriculum", "programs/medicine/mbbs/curriculum"],
+  ["academics/mbbs-curriculum", "programs/mbbs/curriculum"],
   ["departments/clinical-sciences", "academics/departments/clinical-sciences"],
   ["departments/dental-sciences", "academics/departments/dental-sciences"],
   ["departments", "academics/departments"],
@@ -2143,11 +2128,9 @@ const REMAP = [
   ["faculty", "academics/faculty"],
   ["about/mission", "about/mission-vision"],
   ["about/vision", "about/mission-vision"],
-  ["programs/mbbs", "programs/medicine/mbbs"],
-  ["programs/bds", "programs/dentistry/bds"],
-  ["programs/bs-nursing", "programs/nursing/bs-nursing"],
-  ["programs/dpt", "programs/rehabilitation-sciences/dpt"],
-  ["programs/bs-public-health", "programs/public-health/bsph"],
+  ["programs/bs-public-health", "programs/bsph"],
+  // Allied Health has four degrees and no page of its own: its links go to the program list
+  ["programs/allied-health-sciences", "programs"],
 ];
 const remapPath = (p) => {
   for (const [from, to] of REMAP) if (p === from || p.startsWith(from + "/")) return to + p.slice(from.length);
@@ -2163,7 +2146,10 @@ const remapAll = (v, key) => {
 /* ------------------------------------------------------------------ */
 /* Write                                                                */
 /* ------------------------------------------------------------------ */
-site.nav.links.find((l) => l.label === "Programs").children = [{ label: "All Programs", href: "/programs" }, ...SCHOOLS.map((x) => ({ label: x.title, href: `/programs/${x.slug}` }))];
+// Menu and footer list every course by name (bracketed long forms dropped so each fits on one line)
+const courseLinks = courses.map((c) => ({ label: c.title.replace(/\s*\(.*\)$/, ""), href: c.href }));
+site.nav.links.find((l) => l.label === "Programs").children = [{ label: "All Programs", href: "/programs" }, ...courseLinks];
+site.footer.menus[0].links = courseLinks;
 // v2 merged Mission + Vision: keep one tab per page
 {
   const seen = new Set();
@@ -2179,7 +2165,7 @@ const out = remapAll({
   site,
   pages: pagesOut,
   collections: {
-    schools: SCHOOLS.map((x) => ({ ...x, href: `/programs/${x.slug}` })),
+    schools: SCHOOLS,
     programs: courses,
     faculty,
     departments: [...basicDepts, ...clinicalDepts],
