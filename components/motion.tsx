@@ -333,3 +333,18 @@ export function PopTag({
 }
 
 export const MotionSpan = motion.span;
+
+/** Image wrapper that starts zoomed in and eases back to rest once scrolled into view (like the hero Ken Burns). */
+export function ZoomIn({ children, className }: { children: ReactNode; className?: string }) {
+  return (
+    <motion.div
+      className={className}
+      initial={{ scale: 1.18 }}
+      whileInView={{ scale: 1 }}
+      viewport={{ once: true, amount: 0.3 }}
+      transition={{ duration: 2.4, ease: [0.22, 1, 0.36, 1] }}
+    >
+      {children}
+    </motion.div>
+  );
+}

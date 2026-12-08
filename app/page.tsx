@@ -4,19 +4,12 @@ import Link from "next/link";
 import { ArrowRight } from "@/components/icons";
 import { ArrowButton, Img, SectionLabel, cx } from "@/components/ui";
 import { mediaInfo } from "@/lib/media";
-import { Counter, Marquee, Reveal, ScrollText, TextEffect, TWEEN_1S } from "@/components/motion";
+import { Counter, Marquee, Reveal, ScrollText, TextEffect, TWEEN_1S, ZoomIn } from "@/components/motion";
 import { FacilityCard, NewsCard, TeamCard } from "@/components/cards";
 import { FaqList, FeatureTabs, QualitySection, SiteForm, SpinBadge } from "@/components/interactive";
 import { JsonLd } from "@/components/JsonLd";
 import { faqJsonLd, meta } from "@/lib/seo";
 
-/** Positions / springs of the four sticky "Quality" tags (taken from the Framer original). */
-const TAG_MOTION = [
-  { variant: "light", x: 50, y: -9, rotate: -15, damping: 80, duration: 0.3 },
-  { variant: "accent", x: 339, y: 206, rotate: -23, damping: 80, duration: 0.4 },
-  { variant: "accent", x: 1031, y: 101, rotate: 30, damping: 60, duration: 0.4 },
-  { variant: "light", x: 866, y: 394, rotate: 17, damping: 60, duration: 0.5 },
-] as const;
 const FACT_STYLES = ["outline", "cream", "image", "cream", "outline"] as const;
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -25,13 +18,14 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function Home() {
-  const [home, site, faculty, facilities, news, faqs] = await Promise.all([
+  const [home, site, faculty, facilities, news, faqs, programs] = await Promise.all([
     getPage("home"),
     getSite(),
     getCollection("faculty"),
     getCollection("facilities"),
     getCollection("news"),
     getCollection("faqs"),
+    getCollection("programs"),
   ]);
   const { hero, about, ticker, featured, quality, facts, tour, brands, admission, chairman } = home;
   const inquiry = site.forms.inquiry;
@@ -82,7 +76,7 @@ export default async function Home() {
           </div>
           <div className="relative grid grid-cols-3 items-start gap-[20px] max-xl:grid-cols-2 max-md:grid-cols-1 max-md:gap-[16px]">
             {about.cards.map((c, i) => (
-              <Reveal key={c.title} delay={0.2 + i * 0.2} style={{ paddingTop: i * 30 }} className="max-xl:!pt-0">
+              <Reveal key={c.title} y={70} threshold={0.35} transition={{ duration: 0.9, delay: 0.15 + i * 0.4, ease: [0.22, 1, 0.36, 1] }} style={{ paddingTop: i * 30 }} className="max-xl:!pt-0">
                 <div className="hairline card-shadow flex h-[343px] flex-col justify-between rounded-[18px] bg-white p-[30px] max-xl:h-auto max-xl:gap-[60px] max-xl:p-[20px]">
                   <h3 className="t-h4 w-[260px] text-brand capitalize max-xl:w-auto">{c.title}</h3>
                   <p className="t-body">{c.text}</p>
@@ -110,29 +104,28 @@ export default async function Home() {
       </Reveal>
 
       {/* ---------------- Featured programs ---------------- */}
-      <section className="relative overflow-hidden section-x sec-py">
+      <section className="relative overflow-x-clip section-x sec-py">
         <div className="container-x relative flex flex-col gap-[80px] max-xl:gap-[50px] max-md:gap-[32px]">
           <Reveal delay={0.2} className="flex w-[700px] max-w-full flex-col gap-[20px] max-xl:w-full max-md:gap-[16px]">
             <SectionLabel>{featured.label}</SectionLabel>
             <h2 className="t-h2 text-brand">{featured.title}</h2>
             <p className="t-body">{featured.text}</p>
           </Reveal>
-          <div className="flex justify-between gap-[40px] max-xl:flex-col max-md:gap-[32px]">
-            <Reveal delay={0.4} className="relative h-[550px] w-[460px] shrink-0 overflow-hidden rounded-[18px] max-xl:h-[600px] max-xl:w-full max-md:h-[418px]">
-              <Img src={featured.image.src} alt={featured.image.alt} className="absolute inset-0 h-full w-full object-cover" />
-            </Reveal>
-            <Reveal delay={0.6} className="flex w-[760px] max-w-full flex-col gap-[50px] pl-[40px] max-xl:w-full max-xl:gap-[40px] max-xl:pl-0 max-md:gap-[32px]">
-              <FeatureTabs tabs={featured.tabs} />
-              <div>
-                <ArrowButton href={featured.button.href} label={featured.button.label} />
-              </div>
-            </Reveal>
-          </div>
+          <Reveal delay={0.4}>
+            <FeatureTabs
+              tabs={featured.tabs}
+              images={featured.tabs.map((t) => {
+                const p = programs.find((p) => p.href === t.link.href || p.href.startsWith(t.link.href + "/"));
+                return p?.image ? { src: p.image, alt: p.title } : featured.image;
+              })}
+              button={featured.button}
+            />
+          </Reveal>
         </div>
       </section>
 
       {/* ---------------- Quality (sticky) ---------------- */}
-      <QualitySection label={quality.label} title={quality.title} tags={quality.tags.map((label, i) => ({ label, ...TAG_MOTION[i % 4] }))} />
+      <QualitySection label={quality.label} title={quality.title} image={{ src: "/media/pmci/gallery/pmci-04-smart-amphitheater-lecture-hall.jpeg", alt: "PMCI smart amphitheater lecture hall" }} />
 
       {/* ---------------- Facts ---------------- */}
       <section className="section-x sec-py">
@@ -263,14 +256,9 @@ export default async function Home() {
             <h2 className="t-h2 text-brand">{admission.title}</h2>
             <p className="t-body">{admission.text}</p>
           </Reveal>
-          <div className="flex w-full justify-between gap-[40px] max-xl:flex-col max-md:gap-[32px]">
-            <Reveal delay={0.4} className="relative h-[600px] w-[430px] shrink-0 overflow-hidden rounded-[18px] max-xl:h-[500px] max-xl:w-full max-md:h-[320px]">
-              <Img src={admission.image.src} alt={admission.image.alt} className="absolute inset-0 h-full w-full object-cover" />
-            </Reveal>
-            <Reveal delay={0.6} className="w-[800px] max-w-full max-xl:w-full">
-              <SiteForm fields={inquiry.fields} submit={inquiry.submit} steps={inquiry.steps} consent={inquiry.consent} />
-            </Reveal>
-          </div>
+          <Reveal delay={0.4} className="w-[960px] max-w-full">
+            <SiteForm fields={inquiry.fields} submit={inquiry.submit} steps={inquiry.steps} consent={inquiry.consent} />
+          </Reveal>
         </div>
       </section>
 
@@ -281,7 +269,9 @@ export default async function Home() {
           <Reveal delay={0.1} className="relative max-lg:mx-auto max-lg:w-full max-lg:max-w-[520px]">
             <span className="absolute -top-[18px] -left-[18px] h-[70%] w-[70%] rounded-[24px] border-2 border-gold/50 max-md:hidden" aria-hidden />
             <div className="relative aspect-[4/5] overflow-hidden rounded-[22px] bg-cream shadow-[0_30px_60px_-28px_rgba(12,35,64,0.55)]">
-              <Img src={chairman.image.src} alt={chairman.image.alt} sizes="(max-width: 1024px) 100vw, 480px" className="absolute inset-0 h-full w-full object-cover object-top" />
+              <ZoomIn className="absolute inset-0">
+                <Img src={chairman.image.src} alt={chairman.image.alt} sizes="(max-width: 1024px) 100vw, 480px" className="absolute inset-0 h-full w-full object-cover object-top" />
+              </ZoomIn>
               <div className="absolute inset-x-0 bottom-0 h-[45%] bg-gradient-to-t from-deep/90 via-deep/40 to-transparent" aria-hidden />
               <div className="absolute inset-x-[20px] bottom-[20px] flex flex-col gap-[4px] border-l-[3px] border-gold pl-[14px]">
                 <h3 className="font-serif text-[22px] leading-[28px] font-bold text-white max-md:text-[19px] max-md:leading-[25px]">{chairman.name}</h3>

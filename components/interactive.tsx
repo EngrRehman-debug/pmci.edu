@@ -2,12 +2,11 @@
 
 import Link from "next/link";
 import { useEffect, useId, useMemo, useRef, useState } from "react";
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "motion/react";
 import type { Doc, FacultyMember } from "@/lib/content";
 import { ArrowRight, Chevron, Cross, Plus } from "./icons";
-import { ArrowButton, Img, SectionLabel, Square, cx, GuideLines } from "./ui";
+import { ArrowButton, Img, Square, cx } from "./ui";
 import { TeamCard } from "./cards";
-import { PopTag, Reveal } from "./motion";
 import { rankSearch } from "./NavSearch";
 
 /* ------------------------------------------------------------------ */
@@ -15,51 +14,91 @@ import { rankSearch } from "./NavSearch";
 /* ------------------------------------------------------------------ */
 type Tab = { title: string; count: string; text: string; items: string[]; link: { label: string; href: string } };
 
-export function FeatureTabs({ tabs }: { tabs: Tab[] }) {
+/**
+ * Home programs accordion (original look) with a matching photo on the left.
+ * On wide screens (≥1280px) the photo stays put while the list scrolls; scrolling through the list
+ * opens the next program and swaps the photo. Clicking a row still works everywhere.
+ */
+export function FeatureTabs({ tabs, images, button }: { tabs: Tab[]; images: { src: string; alt: string }[]; button?: { label: string; href: string } }) {
   const [open, setOpen] = useState(0);
-  // Framer's phone variant opens the third program by default
+  const [wide, setWide] = useState(false);
+  const list = useRef<HTMLDivElement>(null);
+  const n = tabs.length;
+
   useEffect(() => {
-    if (window.innerWidth < 768 && tabs.length > 2) setOpen(2);
-  }, [tabs.length]);
+    const mq = window.matchMedia("(min-width: 1280px)");
+    const on = () => setWide(mq.matches);
+    on();
+    mq.addEventListener("change", on);
+    // Framer's phone variant opens the third program by default
+    if (window.innerWidth < 768 && n > 2) setOpen(2);
+    return () => mq.removeEventListener("change", on);
+  }, [n]);
+
+  const { scrollYProgress } = useScroll({ target: list, offset: ["start 65%", "end 65%"] });
+  useMotionValueEvent(scrollYProgress, "change", (v) => {
+    if (wide) setOpen(Math.min(n - 1, Math.max(0, Math.floor(v * n))));
+  });
+
   return (
-    <div className="relative flex w-full flex-col gap-[32px] pt-[32px] max-md:gap-[20px] max-md:pt-[20px]">
-      <span className="absolute inset-x-0 top-0 h-px bg-line" />
-      {tabs.map((t, i) => {
-        const isOpen = i === open;
-        return (
-          <div key={t.title} className="relative flex flex-col pb-[32px] max-md:pb-[20px]">
-            <span className={cx("absolute inset-x-0 bottom-0 h-px transition-colors duration-[400ms] ease-[var(--ease-framer)]", isOpen ? "bg-accent" : "bg-line")} />
-            <button type="button" onClick={() => setOpen(i)} className="flex w-full cursor-pointer items-start gap-[30px] text-left max-md:gap-[12px]">
-              <span className="flex flex-1 items-center gap-[12px]">
-                <span className="t-h4 flex-1 text-brand">{t.title}</span>
-                <span className="text-[18px] leading-[30.6px] whitespace-nowrap text-gray">{t.count}</span>
-              </span>
-              {/* Framer "Icon Area": a plus on closed rows, empty while open */}
-              <span className="flex h-[28px] w-[16px] shrink-0 items-end justify-center text-brand">
-                {isOpen ? null : <Plus className="size-[16px]" />}
-              </span>
-            </button>
-            <div className={cx("grid transition-[grid-template-rows] duration-[400ms] ease-[var(--ease-framer)]", isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]")}>
-              <div className="overflow-hidden">
-                <div className="flex flex-col gap-[30px] pt-[20px] max-md:gap-[16px]">
-                  <p className="t-body max-w-[430px]">{t.text}</p>
-                  <div className="flex flex-col gap-[50px] max-md:gap-[24px]">
-                    <div className="grid grid-cols-2 gap-[20px] max-md:grid-cols-1 max-md:gap-[12px]">
-                      {t.items.map((it) => (
-                        <div key={it} className="flex gap-[10px]">
-                          <Square />
-                          <p className="text-[18px] leading-[18px] font-medium text-brand">{it}</p>
+    <div className="flex justify-between gap-[40px] max-xl:flex-col max-md:gap-[32px]">
+      <div className="relative h-[550px] w-[460px] shrink-0 overflow-hidden rounded-[18px] max-xl:h-[600px] max-xl:w-full max-md:h-[418px] xl:sticky xl:top-[140px] xl:self-start">
+        {tabs.map((t, i) => {
+          const img = images[i] ?? images[0];
+          return (
+            <Img
+              key={t.title}
+              src={img.src}
+              alt={i === open ? img.alt : ""}
+              className={cx("absolute inset-0 h-full w-full object-cover transition-[opacity,scale] duration-700 ease-[var(--ease-framer)]", i === open ? "scale-100 opacity-100" : "scale-[1.05] opacity-0")}
+            />
+          );
+        })}
+      </div>
+      <div className="flex w-[760px] max-w-full flex-col gap-[50px] pl-[40px] max-xl:w-full max-xl:gap-[40px] max-xl:pl-0 max-md:gap-[32px]">
+        <div ref={list} className="relative flex w-full flex-col gap-[32px] pt-[32px] max-md:gap-[20px] max-md:pt-[20px]">
+          <span className="absolute inset-x-0 top-0 h-px bg-line" />
+          {tabs.map((t, i) => {
+            const isOpen = i === open;
+            return (
+              <div key={t.title} className="relative flex flex-col pb-[32px] max-md:pb-[20px]">
+                <span className={cx("absolute inset-x-0 bottom-0 h-px transition-colors duration-[400ms] ease-[var(--ease-framer)]", isOpen ? "bg-accent" : "bg-line")} />
+                <button type="button" onClick={() => setOpen(i)} aria-expanded={isOpen} className="flex w-full cursor-pointer items-start gap-[30px] text-left max-md:gap-[12px]">
+                  <span className="flex flex-1 items-center gap-[12px]">
+                    <span className="t-h4 flex-1 text-brand">{t.title}</span>
+                    <span className="text-[18px] leading-[30.6px] whitespace-nowrap text-gray">{t.count}</span>
+                  </span>
+                  {/* Framer "Icon Area": a plus on closed rows, empty while open */}
+                  <span className="flex h-[28px] w-[16px] shrink-0 items-end justify-center text-brand">{isOpen ? null : <Plus className="size-[16px]" />}</span>
+                </button>
+                <div className={cx("grid transition-[grid-template-rows] duration-[400ms] ease-[var(--ease-framer)]", isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]")}>
+                  <div className="overflow-hidden">
+                    <div className="flex flex-col gap-[30px] pt-[20px] max-md:gap-[16px]">
+                      <p className="t-body max-w-[430px]">{t.text}</p>
+                      <div className="flex flex-col gap-[50px] max-md:gap-[24px]">
+                        <div className="grid grid-cols-2 gap-[20px] max-md:grid-cols-1 max-md:gap-[12px]">
+                          {t.items.map((it) => (
+                            <div key={it} className="flex gap-[10px]">
+                              <Square />
+                              <p className="text-[18px] leading-[18px] font-medium text-brand">{it}</p>
+                            </div>
+                          ))}
                         </div>
-                      ))}
+                        <TextLink href={t.link.href} label={t.link.label} />
+                      </div>
                     </div>
-                    <TextLink href={t.link.href} label={t.link.label} />
                   </div>
                 </div>
               </div>
-            </div>
+            );
+          })}
+        </div>
+        {button && (
+          <div>
+            <ArrowButton href={button.href} label={button.label} />
           </div>
-        );
-      })}
+        )}
+      </div>
     </div>
   );
 }
@@ -95,71 +134,59 @@ export function TextLink({ href, label, dim }: { href: string; label: string; di
 /* ------------------------------------------------------------------ */
 /* Home → Quality section (sticky headline, tags pop in on scroll)     */
 /* ------------------------------------------------------------------ */
-type QTag = { label: string; variant: string; x: number; y: number; rotate: number; damping: number; duration: number };
-
-// Tag positions on the tablet layout (720px wide headline), measured from the original.
-const TABLET_POS = [
-  { x: -4, y: -30 },
-  { x: 250, y: 125 },
-  { x: 590, y: 45 },
-  { x: 430, y: 330 },
-];
-
-export function QualitySection({ label, title, tags }: { label: string; title: string; tags: QTag[] }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const [scrolled, setScrolled] = useState(-1e9);
-  const [bp, setBp] = useState<"desktop" | "tablet" | "phone">("desktop");
-  useEffect(() => {
-    const onScroll = () => {
-      const el = ref.current;
-      if (!el) return;
-      setScrolled(-el.getBoundingClientRect().top);
-      const w = window.innerWidth;
-      setBp(w >= 1200 ? "desktop" : w >= 768 ? "tablet" : "phone");
-    };
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
-    return () => {
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
-    };
-  }, []);
-  // Framer: each tag is tied to a 900px scroll marker (first one 596px / 484px into the section, then every 910px)
-  const first = bp === "desktop" ? 596 : 484;
-
+/** Full-width photo band: navy overlay, label and headline revealed word by word. */
+export function QualitySection({ label, title, image }: { label: string; title: string; image: { src: string; alt: string } }) {
+  const words = title.split(" ");
   return (
-    <section className="relative bg-cream section-x">
-      <div ref={ref} className="container-x relative h-[4346px] py-[120px] max-xl:h-[4194px] max-xl:py-[80px] max-md:h-auto max-md:py-[60px]">
-        <GuideLines />
-        <Reveal delay={0.2} once={false} className="sticky top-[120px] flex flex-col items-center gap-[20px] max-xl:top-[80px] max-md:static max-md:gap-[16px]">
-          <SectionLabel>{label}</SectionLabel>
-          <div className="relative w-full max-w-[1200px] max-xl:max-w-[720px]">
-            <h2 className="t-quality text-center font-serif text-[56px] leading-[70px] font-black tracking-[-1px] text-brand">{title}</h2>
-            <div className="max-md:mt-[16px] max-md:flex max-md:flex-col max-md:gap-[16px]">
-              {tags.map((t, i) => {
-                const shown = bp === "phone" || scrolled >= first + 910 * i - 120;
-                const pos = bp === "tablet" ? TABLET_POS[i] ?? { x: t.x, y: t.y } : { x: t.x, y: t.y };
-                return (
-                  <PopTag
-                    key={t.label}
-                    shown={shown}
-                    rotate={bp === "phone" ? 0 : t.rotate}
-                    damping={t.damping}
-                    duration={t.duration}
-                    className={cx(
-                      "absolute rounded-[6px] px-[20px] py-[14px] text-[14px] leading-[14px] font-semibold whitespace-nowrap capitalize backdrop-blur-[20px] max-md:static max-md:block",
-                      t.variant === "accent" ? "bg-accent text-white" : "bg-white text-brand",
-                    )}
-                    style={bp === "phone" ? undefined : { left: pos.x, top: pos.y }}
-                  >
-                    {t.label}
-                  </PopTag>
-                );
-              })}
-            </div>
-          </div>
-        </Reveal>
+    <section className="relative isolate overflow-hidden section-x">
+      <motion.div
+        className="absolute inset-0 -z-10"
+        initial={{ scale: 1.12 }}
+        whileInView={{ scale: 1 }}
+        viewport={{ once: true, amount: 0.2 }}
+        transition={{ duration: 1.8, ease: [0.22, 1, 0.36, 1] }}
+      >
+        <Img src={image.src} alt={image.alt} sizes="100vw" className="absolute inset-0 h-full w-full object-cover" />
+      </motion.div>
+      <div className="absolute inset-0 -z-10 bg-gradient-to-b from-deep/85 via-brand/75 to-deep/90" aria-hidden />
+      <div className="container-x flex min-h-[620px] flex-col items-center justify-center gap-[24px] py-[140px] text-center max-xl:min-h-[520px] max-xl:py-[100px] max-md:min-h-[440px] max-md:py-[80px]">
+        <motion.span
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.6 }}
+          transition={{ duration: 0.6 }}
+          className="text-[12.5px] font-extrabold tracking-[1.6px] text-gold-light uppercase"
+        >
+          {label}
+        </motion.span>
+        <motion.h2
+          className="max-w-[1100px] font-serif text-[56px] leading-[70px] font-black tracking-[-1px] text-white max-xl:text-[44px] max-xl:leading-[56px] max-md:text-[30px] max-md:leading-[40px]"
+          initial="hidden"
+          whileInView="shown"
+          viewport={{ once: true, amount: 0.5 }}
+          transition={{ staggerChildren: 0.06, delayChildren: 0.2 }}
+        >
+          {words.map((w, i) => (
+            <span key={i} className="inline-block overflow-hidden pb-[6px] align-bottom">
+              <motion.span
+                className="inline-block"
+                variants={{ hidden: { y: "105%", opacity: 0 }, shown: { y: "0%", opacity: 1 } }}
+                transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+              >
+                {w}
+                {i < words.length - 1 && " "}
+              </motion.span>
+            </span>
+          ))}
+        </motion.h2>
+        <motion.span
+          initial={{ scaleX: 0 }}
+          whileInView={{ scaleX: 1 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.9, delay: 0.6 }}
+          className="block h-[3px] w-[90px] origin-center rounded-full bg-gold"
+          aria-hidden
+        />
       </div>
     </section>
   );
