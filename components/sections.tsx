@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { getCollection, getSite, pageTitle, type Card, type ContentPage, type Image, type Link as LinkT, type Section } from "@/lib/content";
-import { Reveal, ZoomIn } from "./motion";
+import { Counter, Reveal, ZoomIn } from "./motion";
 import { ArrowButton, Img, SectionLabel, Square, cx } from "./ui";
 import { TeamCard } from "./cards";
 import { DocList, FaqList, Gallery, MeritCalculator, SiteForm } from "./interactive";
@@ -343,6 +343,13 @@ function LogoCard({ c, featured }: { c: Card; featured?: boolean }) {
   );
 }
 
+/** "500+" / "98.4%" / "3,500+" count up; anything else (e.g. "24/7") shows as written. */
+function StatValue({ v, delay }: { v: string; delay?: number }) {
+  const m = String(v).match(/^([\d,]+(?:\.(\d+))?)(.*)$/);
+  if (!m || m[3].startsWith("/")) return <>{v}</>;
+  return <Counter value={Number(m[1].replace(/,/g, ""))} decimals={m[2]?.length ?? 0} suffix={m[3]} delay={delay} />;
+}
+
 const colsCls = (n = 3) =>
   cx("grid gap-[20px]", n >= 2 && "md:grid-cols-2", n >= 3 && "xl:grid-cols-3", n >= 4 && "xl:grid-cols-4");
 
@@ -593,7 +600,9 @@ async function SectionView({ s }: { s: Section }) {
               <Reveal key={i} delay={i * 0.12} className="group relative flex flex-col-reverse gap-[10px] overflow-hidden rounded-[22px] bg-[linear-gradient(135deg,#0a1e36,#0d284f)] p-[28px] transition-transform duration-500 ease-[var(--spring)] hover:-translate-y-[4px] max-md:p-[22px]">
                 <span className="absolute -top-[40px] -right-[40px] size-[120px] rounded-full border-[18px] border-white/[0.05] transition-transform duration-700 group-hover:scale-125" aria-hidden />
                 <dt className="relative text-[13px] leading-[18px] font-bold tracking-[0.6px] text-slate-300 uppercase">{it.label}</dt>
-                <dd className="ffs-normal relative font-serif text-[48px] leading-[54px] font-black text-gold-light max-md:text-[38px] max-md:leading-[44px]">{it.value}</dd>
+                <dd className="ffs-normal relative font-serif text-[48px] leading-[54px] font-black text-gold-light max-md:text-[38px] max-md:leading-[44px]">
+                  <StatValue v={it.value} delay={i * 0.12} />
+                </dd>
               </Reveal>
             ))}
           </dl>

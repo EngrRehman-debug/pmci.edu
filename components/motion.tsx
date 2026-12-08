@@ -175,24 +175,53 @@ function ScrollChar({
  * Framer "Counter" code component (speed 0, startOnViewport off, restartOnViewport on):
  * counts from 0 at ~4.8 units/ms and restarts every time it re-enters the viewport.
  */
-export function Counter({ value, suffix, decimals = 0, className, suffixClassName }: { value: number; suffix?: string; decimals?: number; className?: string; suffixClassName?: string }) {
+/**
+ * Number that counts up from 0 once it is well into view (ease-out, ~2s).
+ * The server renders the final value (crawlable); it resets to 0 on mount until it is seen.
+ */
+export function Counter({
+  value,
+  suffix,
+  decimals = 0,
+  delay = 0,
+  duration = 2,
+  className,
+  suffixClassName,
+}: {
+  value: number;
+  suffix?: string;
+  decimals?: number;
+  delay?: number;
+  duration?: number;
+  className?: string;
+  suffixClassName?: string;
+}) {
   const ref = useRef<HTMLSpanElement>(null);
-  const inView = useInView(ref, { amount: 0 });
+  const inView = useInView(ref, { once: true, amount: 0.6 });
   const [n, setN] = useState(value);
+  const started = useRef(false);
+
   useEffect(() => {
-    if (!inView) return;
+    if (!started.current) setN(0);
+  }, []);
+
+  useEffect(() => {
+    if (!inView || started.current) return;
+    started.current = true;
     let raf = 0;
-    const start = performance.now();
+    let t0 = 0;
     const tick = (t: number) => {
+      if (!t0) t0 = t;
+      const p = Math.min(1, Math.max(0, (t - t0) / 1000 - delay) / duration);
+      const eased = 1 - Math.pow(1 - p, 4);
       const f = 10 ** decimals;
-      const v = Math.min(value, Math.floor((t - start) * 4.8 * f) / f);
-      setN(v);
-      if (v < value) raf = requestAnimationFrame(tick);
+      setN(Math.round(value * eased * f) / f);
+      if (p < 1) raf = requestAnimationFrame(tick);
     };
-    setN(0);
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
-  }, [inView, value, decimals]);
+  }, [inView, value, decimals, delay, duration]);
+
   return (
     <span ref={ref} className={cx("ffs-normal inline-flex items-center", className)}>
       <span>{n.toLocaleString("en-US", { minimumFractionDigits: decimals, maximumFractionDigits: decimals })}</span>

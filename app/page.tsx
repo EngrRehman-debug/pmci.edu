@@ -164,6 +164,7 @@ export default async function Home() {
                       <Counter
                         value={f.value}
                         decimals={f.decimals}
+                        delay={0.3 + (i % 3) * 0.2}
                         suffix={f.suffix}
                         className={cx("text-[100px] leading-normal font-semibold max-xl:text-[80px] max-md:text-[60px]", img ? "text-white" : "text-brand")}
                       />
@@ -251,10 +252,10 @@ export default async function Home() {
       {/* ---------------- Admission inquiry ---------------- */}
       <section className="relative overflow-hidden bg-soft section-x sec-py">
         <div className="container-x relative flex flex-col items-center sec-gap">
-          <Reveal delay={0.2} className="flex w-[760px] max-w-full flex-col items-center gap-[20px] text-center">
+          <Reveal delay={0.2} className="flex w-[1120px] max-w-full flex-col items-center gap-[20px] text-center">
             <SectionLabel>{admission.label}</SectionLabel>
             <h2 className="t-h2 text-brand">{admission.title}</h2>
-            <p className="t-body">{admission.text}</p>
+            <p className="t-body text-balance">{admission.text}</p>
           </Reveal>
           <Reveal delay={0.4} className="w-[960px] max-w-full">
             <SiteForm fields={inquiry.fields} submit={inquiry.submit} steps={inquiry.steps} consent={inquiry.consent} />
