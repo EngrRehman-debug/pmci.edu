@@ -310,22 +310,35 @@ function InfoCard({ c, media, small, index, wide }: { c: Card; media?: boolean; 
 }
 
 /** Affiliation / accreditation card: official logo (or monogram) on a navy disc */
-function LogoCard({ c }: { c: Card }) {
+/** Affiliation card: logo tile + acronym + full name. `featured` is the wide navy card (first item). */
+function LogoCard({ c, featured }: { c: Card; featured?: boolean }) {
+  const logo = (size: number) =>
+    c.logo ? (
+      <Img src={c.logo} alt={`${c.title} logo`} sizes={`${size}px`} className="size-full object-contain p-[10px]" />
+    ) : (
+      <span className="flex size-full items-center justify-center font-serif text-[22px] font-black tracking-[-0.5px] text-brand">{c.title}</span>
+    );
+  if (featured)
+    return (
+      <div className="group relative flex h-full items-center gap-[32px] overflow-hidden rounded-[22px] bg-[linear-gradient(120deg,#0a1e36,#0d284f_60%,#143258)] p-[36px] text-white max-md:flex-col max-md:items-start max-md:gap-[20px] max-md:p-[24px]">
+        <span className="absolute -top-[80px] -right-[80px] size-[260px] rounded-full border-[28px] border-white/[0.04]" aria-hidden />
+        <span className="relative flex size-[128px] shrink-0 items-center justify-center overflow-hidden rounded-[24px] bg-white shadow-[0_18px_40px_-18px_rgba(0,0,0,0.6)] transition-transform duration-700 ease-[var(--spring)] group-hover:scale-[1.04] max-md:size-[96px]">
+          {logo(128)}
+        </span>
+        <div className="relative flex flex-col gap-[10px]">
+          <span className="w-fit rounded-full bg-gold px-[12px] py-[4px] text-[12px] font-extrabold tracking-[1px] text-brand uppercase">{c.title}</span>
+          {c.text && <h3 className="font-serif text-[28px] leading-[36px] font-bold max-md:text-[21px] max-md:leading-[29px]">{c.text}</h3>}
+        </div>
+      </div>
+    );
   return (
-    <div className="group relative flex h-full flex-col items-center gap-[18px] overflow-hidden rounded-[22px] border border-line bg-white px-[28px] pt-[36px] pb-[30px] text-center transition-[transform,box-shadow,border-color] duration-500 ease-[var(--spring)] hover:-translate-y-[6px] hover:border-gold/50 hover:shadow-[0_28px_50px_-24px_rgba(12,35,64,0.35)]">
-      <span className="absolute inset-x-0 top-0 h-[84px] bg-[linear-gradient(135deg,#0a1e36,#0d284f)]" aria-hidden />
-      <span className="relative flex size-[104px] items-center justify-center overflow-hidden rounded-full border-[5px] border-white bg-white shadow-[0_12px_28px_-12px_rgba(12,35,64,0.5)] transition-transform duration-700 ease-[var(--spring)] group-hover:scale-[1.06]">
-        {c.logo ? (
-          <Img src={c.logo} alt={`${c.title} logo`} sizes="104px" className="size-full object-contain p-[10px]" />
-        ) : (
-          <span className="flex size-full items-center justify-center rounded-full bg-cream font-serif text-[22px] font-black tracking-[-0.5px] text-brand ring-2 ring-gold/70 ring-inset">
-            {c.title}
-          </span>
-        )}
-      </span>
-      <h3 className="font-serif text-[22px] leading-[28px] font-black text-brand">{c.title}</h3>
-      {c.text && <p className="t-body max-w-[280px] !text-[15px] !leading-[24px]">{c.text}</p>}
-      <span className="mt-auto h-[3px] w-[40px] rounded-full bg-gold transition-[width] duration-700 ease-[var(--spring)] group-hover:w-[90px]" aria-hidden />
+    <div className="group flex h-full items-center gap-[22px] rounded-[20px] border border-line bg-white p-[22px] transition-[transform,box-shadow,border-color] duration-500 ease-[var(--spring)] hover:-translate-y-[4px] hover:border-gold/60 hover:shadow-[0_24px_44px_-26px_rgba(12,35,64,0.45)] max-md:gap-[16px] max-md:p-[18px]">
+      <span className="flex size-[92px] shrink-0 items-center justify-center overflow-hidden rounded-[18px] border border-line bg-soft transition-colors duration-500 group-hover:bg-white max-md:size-[76px]">{logo(92)}</span>
+      <div className="flex min-w-0 flex-col gap-[6px]">
+        <h3 className="font-serif text-[22px] leading-[28px] font-black text-brand">{c.title}</h3>
+        {c.text && <p className="text-[15px] leading-[22px] text-gray">{c.text}</p>}
+        <span className="mt-[4px] h-[3px] w-[32px] rounded-full bg-gold transition-[width] duration-500 group-hover:w-[64px]" aria-hidden />
+      </div>
     </div>
   );
 }
@@ -395,6 +408,19 @@ async function SectionView({ s }: { s: Section }) {
                     <h3 className="t-h4 w-[260px] text-brand capitalize max-xl:w-auto">{c.title}</h3>
                     {c.text && <p className="t-body">{c.text}</p>}
                   </div>
+                </Reveal>
+              ))}
+            </div>
+          </Shell>
+        );
+      if (s.variant === "logos")
+        return (
+          <Shell tone={s.tone}>
+            <Head s={s} />
+            <div className="grid gap-[20px] md:grid-cols-2">
+              {s.cards.map((c, i) => (
+                <Reveal key={i} delay={i * 0.1} y={40} className={cx("h-full", i === 0 && "md:col-span-2")}>
+                  <LogoCard c={c} featured={i === 0} />
                 </Reveal>
               ))}
             </div>
