@@ -611,8 +611,6 @@ async function SectionView({ s }: { s: Section }) {
                 delay={i * 0.12}
                 className="group relative flex min-h-[210px] flex-col-reverse justify-between overflow-hidden rounded-[22px] border border-line bg-white p-[30px] shadow-[0_18px_40px_-30px_rgba(12,35,64,0.45)] transition-[translate,box-shadow,border-color] duration-500 ease-[var(--spring)] hover:-translate-y-[4px] hover:border-gold/50 hover:shadow-[0_24px_48px_-28px_rgba(12,35,64,0.5)] max-md:min-h-[170px] max-md:p-[24px]"
               >
-                {/* Gold rule that grows on hover */}
-                <span className="absolute inset-x-0 top-0 h-[3px] origin-left scale-x-[0.18] bg-gold transition-transform duration-700 ease-[var(--spring)] group-hover:scale-x-100" aria-hidden />
                 <dt className="text-[13px] leading-[18px] font-bold tracking-[0.8px] text-gray uppercase">{it.label}</dt>
                 <dd className="ffs-normal pt-[6px] font-serif text-[56px] leading-[60px] font-black text-brand max-md:text-[42px] max-md:leading-[48px]">
                   <StatValue v={it.value} delay={i * 0.12} />
