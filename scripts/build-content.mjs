@@ -1993,22 +1993,37 @@ for (const c of courses) {
     images: [img(c.image, c.title)],
     buttons: [APPLY, MERIT],
     course: { name: c.title, description: c.overview, duration: c.duration, credential: c.degree },
+    // One program block (overview, highlights, careers beside a snapshot card with the fee PDF and apply button),
+    // then eligibility and where to go next, facilities, FAQs and other programs as photo cards.
     sections: [
-      { type: "intro", label: L.overview, title: c.title, text: [c.overview, ...(c.track ? [`Track: ${c.track}`] : [])] },
-      c.highlights.length ? { type: "list", title: L.highlights, items: c.highlights, columns: 2 } : PH(["Curricular highlights for this track are not published on the live site yet."], L.highlights),
-      cards(L.snapshot, snapshotCards(c), { columns: 4, small: true, tone: "cream" }),
-      { type: "intro", title: L.eligibility, text: eligibilityText(c), more: MERIT },
-      ...feeSections(c),
+      {
+        type: "program",
+        label: L.overview,
+        overview: [c.overview, ...(c.track ? [`Track: ${c.track}`] : [])],
+        highlightsTitle: L.highlights,
+        highlights: c.highlights,
+        careers: c.careers?.length ? { title: "Career Pathways", items: c.careers } : undefined,
+        snapshotTitle: L.snapshot,
+        facts: snapshotCards(c).map((x) => ({ label: x.tag, value: x.title, note: x.footer })),
+        fee: { label: FEE_TITLE, url: feeDoc.url, size: feeDoc.size },
+        apply: APPLY,
+        eligibility: { title: L.eligibility, items: eligibilityText(c), more: MERIT },
+        explore: {
+          title: "Curriculum & Admission",
+          links: [
+            { label: `${c.shortTitle} Curriculum`, href: `${c.href}/curriculum` },
+            { label: `${c.shortTitle} Admission`, href: `${c.href}/admission` },
+            ...(deptSection(c).links ?? []),
+          ],
+        },
+      },
+      ...feeSections(c).filter((x) => x.placeholder),
+      deptSection(c).placeholder ? deptSection(c) : null,
+      c.careers?.length ? null : PH([`Career pathways for ${c.shortTitle} graduates are not published on the live site yet.`], "Career pathways — to be confirmed with PMCI"),
       cards(FACILITY_HEADING.label, facs.map((f) => ({ tag: f.badge, title: f.title, image: img(f.image, f.title), href: `/campus-life/facilities/${f.slug}` })), { columns: 3, media: true, variant: "photo", more: { label: hosp.title, href: "/hospital" } }),
-      deptSection(c),
-      c.careers?.length ? { type: "list", title: "Career Pathways", items: c.careers } : PH([`Career pathways for ${c.shortTitle} graduates are not published on the live site yet.`], "Career pathways — to be confirmed with PMCI"),
       qa(`${c.shortTitle} — Frequently Asked Questions`, courseQa(c)),
-      { type: "links", title: "Curriculum & Admission", links: [
-        { label: `${c.shortTitle} Curriculum`, href: `${c.href}/curriculum`, tag: "Curriculum" },
-        { label: `${c.shortTitle} Admission`, href: `${c.href}/admission`, tag: "Admission" },
-      ] },
-      { type: "links", title: "Related Courses", links: related.map((o) => ({ label: o.title, href: o.href, tag: o.schoolTitle })) },
-    ],
+      cards("Related Programs", related.slice(0, 3).map((o) => ({ tag: o.duration, title: o.title, image: img(o.image, o.title), href: o.href, footer: "View Program" })), { columns: 3, media: true, variant: "photo", tone: "cream" }),
+    ].filter(Boolean),
   });
   if (c.slug !== "mbbs") {
     page({

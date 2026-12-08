@@ -50,6 +50,19 @@ export type Section = Head &
     | { type: "links"; links: { label: string; href: string; tag?: string; text?: string }[] }
     | { type: "cta"; buttons: Link[] }
     | { type: "banner"; image: Image }
+    | {
+        type: "program";
+        overview: string[];
+        highlightsTitle: string;
+        highlights: string[];
+        careers?: { title: string; items: string[] };
+        snapshotTitle: string;
+        facts: { label: string; value: string; note?: string }[];
+        fee: { label: string; url: string; size?: string };
+        apply: Link;
+        eligibility: { title: string; items: string[]; more: Link };
+        explore: { title: string; links: Link[] };
+      }
     | { type: "callout"; text: string | string[]; placeholder?: boolean }
     | { type: "committee"; members: string[]; clauses: string[] }
     | { type: "form"; form: "inquiry" | "contact" | "visit" }

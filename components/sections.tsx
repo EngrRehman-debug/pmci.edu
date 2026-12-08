@@ -513,7 +513,7 @@ async function SectionView({ s }: { s: Section }) {
             {s.cards.map((c, i) => (
               // One after another: each card rises in once the previous one is on its way
               <Reveal key={i} y={60} threshold={0.3} transition={{ duration: 0.85, delay: 0.1 + (i % 3) * 0.3, ease: [0.22, 1, 0.36, 1] }} className="h-full">
-                {s.variant === "logos" ? <LogoCard c={c} /> : s.variant === "photo" && c.image && c.href ? <PhotoCard href={c.href} image={c.image} title={c.title} meta={c.tag} linkLabel="Learn more" /> : <InfoCard c={c} media={s.media} small={s.small} wide={s.media && (s.columns ?? 3) === 1} />}
+                {s.variant === "logos" ? <LogoCard c={c} /> : s.variant === "photo" && c.image && c.href ? <PhotoCard href={c.href} image={c.image} title={c.title} meta={c.tag} linkLabel={c.footer ?? "Learn more"} /> : <InfoCard c={c} media={s.media} small={s.small} wide={s.media && (s.columns ?? 3) === 1} />}
               </Reveal>
             ))}
           </div>
@@ -551,6 +551,8 @@ async function SectionView({ s }: { s: Section }) {
           </ol>
         </Shell>
       );
+    case "program":
+      return <ProgramView s={s} />;
     case "list":
       return (
         <Shell>
@@ -918,6 +920,124 @@ async function SectionView({ s }: { s: Section }) {
       );
     }
   }
+}
+
+/**
+ * Program detail: overview, highlights and careers on the left, the snapshot (facts, fee PDF, apply) held beside
+ * them on laptop+; then a cream band with eligibility and the program's next pages.
+ */
+function ProgramView({ s }: { s: Extract<Section, { type: "program" }> }) {
+  const sub = "text-[13px] leading-[16px] font-extrabold tracking-[1.2px] text-royal uppercase";
+  return (
+    <>
+      <section className="section-x sec-py">
+        <div className="container-x grid items-start gap-[64px] lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] max-xl:gap-[44px] max-md:gap-[32px]">
+          <div className="flex flex-col gap-[44px] max-md:gap-[32px]">
+            <Reveal className="flex flex-col gap-[20px]">
+              {s.label && <SectionLabel>{s.label}</SectionLabel>}
+              <p className="font-serif text-[26px] leading-[40px] font-bold text-brand max-xl:text-[22px] max-xl:leading-[34px] max-md:text-[19px] max-md:leading-[30px]">{s.overview[0]}</p>
+              {s.overview.slice(1).map((t, i) => (
+                <p key={i} className="t-body">
+                  {t}
+                </p>
+              ))}
+            </Reveal>
+            {s.highlights.length > 0 && (
+              <Reveal className="flex flex-col gap-[18px]">
+                <h2 className={sub}>{s.highlightsTitle}</h2>
+                <ul className={cx("grid gap-[12px]", s.highlights.length > 1 && "md:grid-cols-2")}>
+                  {s.highlights.map((it, i) => (
+                    <li key={i} className="flex gap-[12px] rounded-[14px] bg-cream p-[18px] max-md:p-[16px]">
+                      <CheckIcon />
+                      <span className="flex-1 text-[15px] leading-[25px] text-brand">{it}</span>
+                    </li>
+                  ))}
+                </ul>
+              </Reveal>
+            )}
+            {s.careers && (
+              <Reveal className="flex flex-col gap-[18px]">
+                <h2 className={sub}>{s.careers.title}</h2>
+                <ul className="flex flex-col gap-[12px]">
+                  {s.careers.items.map((it, i) => (
+                    <li key={i} className="flex gap-[12px]">
+                      <CheckIcon />
+                      <span className="t-body flex-1">{it}</span>
+                    </li>
+                  ))}
+                </ul>
+              </Reveal>
+            )}
+          </div>
+          <Reveal delay={0.15} className="lg:sticky lg:top-[130px]">
+            <aside className="flex flex-col gap-[22px] rounded-[22px] bg-brand p-[30px] text-white shadow-[0_30px_60px_-30px_rgba(12,35,64,0.6)] max-md:p-[22px]">
+              <h2 className="text-[13px] leading-[16px] font-extrabold tracking-[1.2px] text-gold-light uppercase">{s.snapshotTitle}</h2>
+              <dl className="grid grid-cols-2 gap-[10px] max-sm:grid-cols-1">
+                {s.facts.map((f) => (
+                  <div key={f.label} className="flex flex-col gap-[6px] rounded-[14px] bg-white/[0.06] p-[16px]">
+                    <dt className="text-[12px] leading-[16px] font-semibold text-slate-300">{f.label}</dt>
+                    <dd className="font-serif text-[17px] leading-[24px] font-bold">{f.value}</dd>
+                    {f.note && <dd className="text-[12px] leading-[16px] text-slate-300">{f.note}</dd>}
+                  </div>
+                ))}
+              </dl>
+              <a
+                href={s.fee.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group flex items-center justify-between gap-[12px] rounded-[14px] bg-white/[0.06] px-[16px] py-[14px] transition-colors hover:bg-white/[0.12]"
+              >
+                <span className="flex flex-col gap-[2px]">
+                  <span className="text-[15px] leading-[20px] font-semibold">{s.fee.label}</span>
+                  {s.fee.size && <span className="text-[12px] leading-[16px] text-slate-300">PDF · {s.fee.size}</span>}
+                </span>
+                <span className="flex size-[34px] shrink-0 items-center justify-center rounded-[10px] bg-gold text-brand">
+                  <ArrowRight className="size-[14px] -rotate-45 transition-transform duration-300 group-hover:rotate-0" />
+                </span>
+              </a>
+              <ArrowButton href={s.apply.href} label={s.apply.label} variant="accent" />
+            </aside>
+          </Reveal>
+        </div>
+      </section>
+      <section className="section-x bg-cream sec-py">
+        <div className="container-x grid gap-[20px] lg:grid-cols-2">
+          <Reveal className="hairline flex flex-col gap-[22px] rounded-[22px] bg-white p-[36px] max-md:p-[22px]">
+            <h2 className="t-h3 text-brand">{s.eligibility.title}</h2>
+            <ul className="flex flex-col gap-[14px]">
+              {s.eligibility.items.map((it, i) => (
+                <li key={i} className="flex gap-[12px]">
+                  <CheckIcon />
+                  <span className="t-body flex-1">{it}</span>
+                </li>
+              ))}
+            </ul>
+            <div className="mt-auto pt-[6px]">
+              <ArrowButton href={s.eligibility.more.href} label={s.eligibility.more.label} />
+            </div>
+          </Reveal>
+          <Reveal delay={0.15} className="hairline flex flex-col gap-[22px] rounded-[22px] bg-white p-[36px] max-md:p-[22px]">
+            <h2 className="t-h3 text-brand">{s.explore.title}</h2>
+            <ul className="flex flex-col gap-[10px]">
+              {s.explore.links.map((l) => (
+                <li key={l.href}>
+                  <Link
+                    href={l.href}
+                    className="group flex items-center justify-between gap-[16px] rounded-[14px] border border-line py-[14px] pr-[14px] pl-[20px] transition-[border-color,background-color] duration-300 hover:border-brand hover:bg-brand"
+                  >
+                    <span className="font-serif text-[17px] leading-[24px] font-bold text-brand transition-colors group-hover:text-white">{l.label}</span>
+                    <span className="flex size-[34px] shrink-0 items-center justify-center rounded-[10px] bg-cream text-royal transition-colors group-hover:bg-gold group-hover:text-brand">
+                      <ArrowRight className="size-[14px] transition-transform duration-300 group-hover:translate-x-[2px]" />
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </Reveal>
+        </div>
+      </section>
+    </>
+  );
 }
 
 /** Renders a generic content page: hero, then its sections. */

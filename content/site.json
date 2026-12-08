@@ -13053,74 +13053,88 @@
         },
         "sections": [
           {
-            "type": "intro",
+            "type": "program",
             "label": "Program Overview & Objectives",
-            "title": "MBBS (Bachelor of Medicine & Bachelor of Surgery)",
-            "text": [
+            "overview": [
               "A comprehensive 5-year integrated modular medical curriculum preparing graduates to excel in global licensing exams and deliver patient-centric care."
-            ]
-          },
-          {
-            "type": "list",
-            "title": "Curricular Highlights & Practical Exposure",
-            "items": [
+            ],
+            "highlightsTitle": "Curricular Highlights & Practical Exposure",
+            "highlights": [
               "Modular system integrated with clinical rotations from Year 2",
               "500+ Bed Multi-Specialty Attached Teaching Hospital",
               "High-fidelity Anatomy Dissection Hall & Digital Anatomage Table",
               "Guaranteed Paid 1-Year House Job for top graduates"
             ],
-            "columns": 2
-          },
-          {
-            "type": "cards",
-            "title": "Program Snapshot",
-            "cards": [
+            "careers": {
+              "title": "Career Pathways",
+              "items": [
+                "Guaranteed Paid 1-Year House Job for top graduates"
+              ]
+            },
+            "snapshotTitle": "Program Snapshot",
+            "facts": [
               {
-                "tag": "Program Duration",
-                "title": "5 Years + 1 Year House Job"
+                "label": "Program Duration",
+                "value": "5 Years + 1 Year House Job"
               },
               {
-                "tag": "Degree Awarded",
-                "title": "MBBS Degree"
+                "label": "Degree Awarded",
+                "value": "MBBS Degree"
               },
               {
-                "tag": "Total Allocated Seats",
-                "title": "100 Seats per Batch"
+                "label": "Total Allocated Seats",
+                "value": "100 Seats per Batch"
               },
               {
-                "tag": "Regulatory Recognition",
-                "title": "Affiliated with SZABMU"
+                "label": "Regulatory Recognition",
+                "value": "Affiliated with SZABMU"
               }
             ],
-            "columns": 4,
-            "small": true,
-            "tone": "cream"
-          },
-          {
-            "type": "intro",
-            "title": "Eligibility Requirements",
-            "text": [
-              "Minimum 60% in F.Sc (Pre-Medical) / A-Level equivalent + Minimum 55% in MDCAT",
-              "Valid MDCAT / NUMS score is mandatory for MBBS and BDS."
-            ],
-            "more": {
-              "label": "Calculate Merit",
-              "href": "/admissions/merit-calculator"
+            "fee": {
+              "label": "Fee Structure (PDF)",
+              "url": "https://pmci.edu.pk/assets/pdfs/Fee%20Structure%20%281%29.pdf",
+              "size": "497 KB"
+            },
+            "apply": {
+              "label": "Register Admission Inquiry",
+              "href": "/admissions/inquiry"
+            },
+            "eligibility": {
+              "title": "Eligibility Requirements",
+              "items": [
+                "Minimum 60% in F.Sc (Pre-Medical) / A-Level equivalent + Minimum 55% in MDCAT",
+                "Valid MDCAT / NUMS score is mandatory for MBBS and BDS."
+              ],
+              "more": {
+                "label": "Calculate Merit",
+                "href": "/admissions/merit-calculator"
+              }
+            },
+            "explore": {
+              "title": "Curriculum & Admission",
+              "links": [
+                {
+                  "label": "MBBS Curriculum",
+                  "href": "/programs/mbbs/curriculum"
+                },
+                {
+                  "label": "MBBS Admission",
+                  "href": "/programs/mbbs/admission"
+                },
+                {
+                  "label": "Basic Medical Sciences (Years 1 & 2)",
+                  "href": "/academics/departments/basic-medical-sciences"
+                },
+                {
+                  "label": "Clinical Sciences (Years 3, 4 & 5)",
+                  "href": "/academics/departments/clinical-sciences"
+                },
+                {
+                  "label": "Faculty Directory",
+                  "href": "/academics/faculty"
+                }
+              ]
             }
-          },
-          {
-            "type": "docs",
-            "title": "Fee Structure (PDF)",
-            "docs": [
-              {
-                "title": "Official College Fee Structure",
-                "category": "Finance",
-                "type": "PDF",
-                "size": "497 KB",
-                "note": "Current Session",
-                "url": "https://pmci.edu.pk/assets/pdfs/Fee%20Structure%20%281%29.pdf"
-              }
-            ]
           },
           {
             "type": "cards",
@@ -13163,31 +13177,6 @@
             }
           },
           {
-            "type": "links",
-            "title": "Departments & Faculty",
-            "links": [
-              {
-                "label": "Basic Medical Sciences (Years 1 & 2)",
-                "href": "/academics/departments/basic-medical-sciences"
-              },
-              {
-                "label": "Clinical Sciences (Years 3, 4 & 5)",
-                "href": "/academics/departments/clinical-sciences"
-              },
-              {
-                "label": "Faculty Directory",
-                "href": "/academics/faculty"
-              }
-            ]
-          },
-          {
-            "type": "list",
-            "title": "Career Pathways",
-            "items": [
-              "Guaranteed Paid 1-Year House Job for top graduates"
-            ]
-          },
-          {
             "type": "accordion",
             "title": "MBBS — Frequently Asked Questions",
             "items": [
@@ -13215,46 +13204,44 @@
             "faq": true
           },
           {
-            "type": "links",
-            "title": "Curriculum & Admission",
-            "links": [
+            "type": "cards",
+            "title": "Related Programs",
+            "cards": [
               {
-                "label": "MBBS Curriculum",
-                "href": "/programs/mbbs/curriculum",
-                "tag": "Curriculum"
-              },
-              {
-                "label": "MBBS Admission",
-                "href": "/programs/mbbs/admission",
-                "tag": "Admission"
-              }
-            ]
-          },
-          {
-            "type": "links",
-            "title": "Related Courses",
-            "links": [
-              {
-                "label": "BDS (Bachelor of Dental Surgery)",
+                "tag": "4 Years + 1 Year House Job",
+                "title": "BDS (Bachelor of Dental Surgery)",
+                "image": {
+                  "src": "/media/pmci/gallery/pmci-03-clinical-skills-simulation-suite.jpeg",
+                  "alt": "BDS (Bachelor of Dental Surgery)"
+                },
                 "href": "/programs/bds",
-                "tag": "School of Dentistry"
+                "footer": "View Program"
               },
               {
-                "label": "BS Nursing (Generic BSN)",
+                "tag": "4 Years + 1 Year Internship",
+                "title": "BS Nursing (Generic BSN)",
+                "image": {
+                  "src": "/media/pmci/gallery/pmci-06-teaching-hospital-wards.jpeg",
+                  "alt": "BS Nursing (Generic BSN)"
+                },
                 "href": "/programs/bs-nursing",
-                "tag": "School of Nursing"
+                "footer": "View Program"
               },
               {
-                "label": "Doctor of Physical Therapy (DPT)",
+                "tag": "5 Years",
+                "title": "Doctor of Physical Therapy (DPT)",
+                "image": {
+                  "src": "/media/pmci/gallery/pmci-07-faculty-mentorship-discussion-room.jpeg",
+                  "alt": "Doctor of Physical Therapy (DPT)"
+                },
                 "href": "/programs/dpt",
-                "tag": "School of Rehabilitation Sciences"
-              },
-              {
-                "label": "BS Medical Laboratory Technology",
-                "href": "/programs/bs-mlt",
-                "tag": "School of Allied Health Sciences"
+                "footer": "View Program"
               }
-            ]
+            ],
+            "columns": 3,
+            "media": true,
+            "variant": "photo",
+            "tone": "cream"
           }
         ]
       },
@@ -13398,74 +13385,78 @@
         },
         "sections": [
           {
-            "type": "intro",
+            "type": "program",
             "label": "Program Overview & Objectives",
-            "title": "BDS (Bachelor of Dental Surgery)",
-            "text": [
+            "overview": [
               "State-of-the-art dental clinical training covering oral & maxillofacial surgery, orthodontics, periodontology, and prosthodontics."
-            ]
-          },
-          {
-            "type": "list",
-            "title": "Curricular Highlights & Practical Exposure",
-            "items": [
+            ],
+            "highlightsTitle": "Curricular Highlights & Practical Exposure",
+            "highlights": [
               "40+ Modern Dental Operatory Units with Intraoral Scanners",
               "Phantom Head Simulation Laboratory for pre-clinical skills",
               "Active OPD serving 150+ dental patients daily",
               "Specialized CAD/CAM Dental Prosthetics Lab"
             ],
-            "columns": 2
-          },
-          {
-            "type": "cards",
-            "title": "Program Snapshot",
-            "cards": [
+            "snapshotTitle": "Program Snapshot",
+            "facts": [
               {
-                "tag": "Program Duration",
-                "title": "4 Years + 1 Year House Job"
+                "label": "Program Duration",
+                "value": "4 Years + 1 Year House Job"
               },
               {
-                "tag": "Degree Awarded",
-                "title": "BDS Degree"
+                "label": "Degree Awarded",
+                "value": "BDS Degree"
               },
               {
-                "tag": "Total Allocated Seats",
-                "title": "50 Seats per Batch"
+                "label": "Total Allocated Seats",
+                "value": "50 Seats per Batch"
               },
               {
-                "tag": "Regulatory Recognition",
-                "title": "Affiliated with SZABMU"
+                "label": "Regulatory Recognition",
+                "value": "Affiliated with SZABMU"
               }
             ],
-            "columns": 4,
-            "small": true,
-            "tone": "cream"
-          },
-          {
-            "type": "intro",
-            "title": "Eligibility Requirements",
-            "text": [
-              "Minimum 60% in F.Sc (Pre-Medical) + Minimum 50% in MDCAT",
-              "Valid MDCAT / NUMS score is mandatory for MBBS and BDS."
-            ],
-            "more": {
-              "label": "Calculate Merit",
-              "href": "/admissions/merit-calculator"
+            "fee": {
+              "label": "Fee Structure (PDF)",
+              "url": "https://pmci.edu.pk/assets/pdfs/Fee%20Structure%20%281%29.pdf",
+              "size": "497 KB"
+            },
+            "apply": {
+              "label": "Register Admission Inquiry",
+              "href": "/admissions/inquiry"
+            },
+            "eligibility": {
+              "title": "Eligibility Requirements",
+              "items": [
+                "Minimum 60% in F.Sc (Pre-Medical) + Minimum 50% in MDCAT",
+                "Valid MDCAT / NUMS score is mandatory for MBBS and BDS."
+              ],
+              "more": {
+                "label": "Calculate Merit",
+                "href": "/admissions/merit-calculator"
+              }
+            },
+            "explore": {
+              "title": "Curriculum & Admission",
+              "links": [
+                {
+                  "label": "BDS Curriculum",
+                  "href": "/programs/bds/curriculum"
+                },
+                {
+                  "label": "BDS Admission",
+                  "href": "/programs/bds/admission"
+                },
+                {
+                  "label": "Dental Sciences",
+                  "href": "/academics/departments/dental-sciences"
+                },
+                {
+                  "label": "Faculty Directory",
+                  "href": "/academics/faculty"
+                }
+              ]
             }
-          },
-          {
-            "type": "docs",
-            "title": "Fee Structure (PDF)",
-            "docs": [
-              {
-                "title": "Official College Fee Structure",
-                "category": "Finance",
-                "type": "PDF",
-                "size": "497 KB",
-                "note": "Current Session",
-                "url": "https://pmci.edu.pk/assets/pdfs/Fee%20Structure%20%281%29.pdf"
-              }
-            ]
           },
           {
             "type": "cards",
@@ -13508,20 +13499,6 @@
             }
           },
           {
-            "type": "links",
-            "title": "Departments & Faculty",
-            "links": [
-              {
-                "label": "Dental Sciences",
-                "href": "/academics/departments/dental-sciences"
-              },
-              {
-                "label": "Faculty Directory",
-                "href": "/academics/faculty"
-              }
-            ]
-          },
-          {
             "type": "accordion",
             "title": "BDS — Frequently Asked Questions",
             "items": [
@@ -13549,46 +13526,44 @@
             "faq": true
           },
           {
-            "type": "links",
-            "title": "Curriculum & Admission",
-            "links": [
+            "type": "cards",
+            "title": "Related Programs",
+            "cards": [
               {
-                "label": "BDS Curriculum",
-                "href": "/programs/bds/curriculum",
-                "tag": "Curriculum"
-              },
-              {
-                "label": "BDS Admission",
-                "href": "/programs/bds/admission",
-                "tag": "Admission"
-              }
-            ]
-          },
-          {
-            "type": "links",
-            "title": "Related Courses",
-            "links": [
-              {
-                "label": "MBBS (Bachelor of Medicine & Bachelor of Surgery)",
+                "tag": "5 Years + 1 Year House Job",
+                "title": "MBBS (Bachelor of Medicine & Bachelor of Surgery)",
+                "image": {
+                  "src": "/media/pmci/gallery/pmci-02-anatomy-dissection-hall.jpeg",
+                  "alt": "MBBS (Bachelor of Medicine & Bachelor of Surgery)"
+                },
                 "href": "/programs/mbbs",
-                "tag": "School of Medicine"
+                "footer": "View Program"
               },
               {
-                "label": "BS Nursing (Generic BSN)",
+                "tag": "4 Years + 1 Year Internship",
+                "title": "BS Nursing (Generic BSN)",
+                "image": {
+                  "src": "/media/pmci/gallery/pmci-06-teaching-hospital-wards.jpeg",
+                  "alt": "BS Nursing (Generic BSN)"
+                },
                 "href": "/programs/bs-nursing",
-                "tag": "School of Nursing"
+                "footer": "View Program"
               },
               {
-                "label": "Doctor of Physical Therapy (DPT)",
+                "tag": "5 Years",
+                "title": "Doctor of Physical Therapy (DPT)",
+                "image": {
+                  "src": "/media/pmci/gallery/pmci-07-faculty-mentorship-discussion-room.jpeg",
+                  "alt": "Doctor of Physical Therapy (DPT)"
+                },
                 "href": "/programs/dpt",
-                "tag": "School of Rehabilitation Sciences"
-              },
-              {
-                "label": "BS Medical Laboratory Technology",
-                "href": "/programs/bs-mlt",
-                "tag": "School of Allied Health Sciences"
+                "footer": "View Program"
               }
-            ]
+            ],
+            "columns": 3,
+            "media": true,
+            "variant": "photo",
+            "tone": "cream"
           }
         ]
       },
@@ -13766,73 +13741,75 @@
         },
         "sections": [
           {
-            "type": "intro",
+            "type": "program",
             "label": "Program Overview & Objectives",
-            "title": "BS Nursing (Generic BSN)",
-            "text": [
+            "overview": [
               "Four-year degree program emphasizing evidence-based nursing care, emergency triage, ICU nursing, and clinical healthcare ethics."
-            ]
-          },
-          {
-            "type": "list",
-            "title": "Curricular Highlights & Practical Exposure",
-            "items": [
+            ],
+            "highlightsTitle": "Curricular Highlights & Practical Exposure",
+            "highlights": [
               "Clinical placement in Intensive Care, Coronary Care & Emergency",
               "Advanced Nursing Skills Simulation Center",
               "Global placement assistance (UK, Gulf, US licensing)",
               "High stipend opportunities during clinical rotations"
             ],
-            "columns": 2
-          },
-          {
-            "type": "cards",
-            "title": "Program Snapshot",
-            "cards": [
+            "careers": {
+              "title": "Career Pathways",
+              "items": [
+                "Clinical placement in Intensive Care, Coronary Care & Emergency"
+              ]
+            },
+            "snapshotTitle": "Program Snapshot",
+            "facts": [
               {
-                "tag": "Program Duration",
-                "title": "4 Years + 1 Year Internship"
+                "label": "Program Duration",
+                "value": "4 Years + 1 Year Internship"
               },
               {
-                "tag": "Degree Awarded",
-                "title": "BS Nursing"
+                "label": "Degree Awarded",
+                "value": "BS Nursing"
               },
               {
-                "tag": "Total Allocated Seats",
-                "title": "75 Seats per Batch"
+                "label": "Total Allocated Seats",
+                "value": "75 Seats per Batch"
               },
               {
-                "tag": "Regulatory Recognition",
-                "title": "Nursing Council (PNC) Guidelines"
+                "label": "Regulatory Recognition",
+                "value": "Nursing Council (PNC) Guidelines"
               }
             ],
-            "columns": 4,
-            "small": true,
-            "tone": "cream"
-          },
-          {
-            "type": "intro",
-            "title": "Eligibility Requirements",
-            "text": [
-              "F.Sc (Pre-Medical) with minimum 50% marks (Physics, Chemistry, Biology)"
-            ],
-            "more": {
-              "label": "Calculate Merit",
-              "href": "/admissions/merit-calculator"
+            "fee": {
+              "label": "Fee Structure (PDF)",
+              "url": "https://pmci.edu.pk/assets/pdfs/Fee%20Structure%20%281%29.pdf",
+              "size": "497 KB"
+            },
+            "apply": {
+              "label": "Register Admission Inquiry",
+              "href": "/admissions/inquiry"
+            },
+            "eligibility": {
+              "title": "Eligibility Requirements",
+              "items": [
+                "F.Sc (Pre-Medical) with minimum 50% marks (Physics, Chemistry, Biology)"
+              ],
+              "more": {
+                "label": "Calculate Merit",
+                "href": "/admissions/merit-calculator"
+              }
+            },
+            "explore": {
+              "title": "Curriculum & Admission",
+              "links": [
+                {
+                  "label": "BS Nursing Curriculum",
+                  "href": "/programs/bs-nursing/curriculum"
+                },
+                {
+                  "label": "BS Nursing Admission",
+                  "href": "/programs/bs-nursing/admission"
+                }
+              ]
             }
-          },
-          {
-            "type": "docs",
-            "title": "Fee Structure (PDF)",
-            "docs": [
-              {
-                "title": "Official College Fee Structure",
-                "category": "Finance",
-                "type": "PDF",
-                "size": "497 KB",
-                "note": "Current Session",
-                "url": "https://pmci.edu.pk/assets/pdfs/Fee%20Structure%20%281%29.pdf"
-              }
-            ]
           },
           {
             "type": "cards",
@@ -13875,13 +13852,6 @@
             }
           },
           {
-            "type": "list",
-            "title": "Career Pathways",
-            "items": [
-              "Clinical placement in Intensive Care, Coronary Care & Emergency"
-            ]
-          },
-          {
             "type": "accordion",
             "title": "BS Nursing — Frequently Asked Questions",
             "items": [
@@ -13909,46 +13879,44 @@
             "faq": true
           },
           {
-            "type": "links",
-            "title": "Curriculum & Admission",
-            "links": [
+            "type": "cards",
+            "title": "Related Programs",
+            "cards": [
               {
-                "label": "BS Nursing Curriculum",
-                "href": "/programs/bs-nursing/curriculum",
-                "tag": "Curriculum"
-              },
-              {
-                "label": "BS Nursing Admission",
-                "href": "/programs/bs-nursing/admission",
-                "tag": "Admission"
-              }
-            ]
-          },
-          {
-            "type": "links",
-            "title": "Related Courses",
-            "links": [
-              {
-                "label": "MBBS (Bachelor of Medicine & Bachelor of Surgery)",
+                "tag": "5 Years + 1 Year House Job",
+                "title": "MBBS (Bachelor of Medicine & Bachelor of Surgery)",
+                "image": {
+                  "src": "/media/pmci/gallery/pmci-02-anatomy-dissection-hall.jpeg",
+                  "alt": "MBBS (Bachelor of Medicine & Bachelor of Surgery)"
+                },
                 "href": "/programs/mbbs",
-                "tag": "School of Medicine"
+                "footer": "View Program"
               },
               {
-                "label": "BDS (Bachelor of Dental Surgery)",
+                "tag": "4 Years + 1 Year House Job",
+                "title": "BDS (Bachelor of Dental Surgery)",
+                "image": {
+                  "src": "/media/pmci/gallery/pmci-03-clinical-skills-simulation-suite.jpeg",
+                  "alt": "BDS (Bachelor of Dental Surgery)"
+                },
                 "href": "/programs/bds",
-                "tag": "School of Dentistry"
+                "footer": "View Program"
               },
               {
-                "label": "Doctor of Physical Therapy (DPT)",
+                "tag": "5 Years",
+                "title": "Doctor of Physical Therapy (DPT)",
+                "image": {
+                  "src": "/media/pmci/gallery/pmci-07-faculty-mentorship-discussion-room.jpeg",
+                  "alt": "Doctor of Physical Therapy (DPT)"
+                },
                 "href": "/programs/dpt",
-                "tag": "School of Rehabilitation Sciences"
-              },
-              {
-                "label": "BS Medical Laboratory Technology",
-                "href": "/programs/bs-mlt",
-                "tag": "School of Allied Health Sciences"
+                "footer": "View Program"
               }
-            ]
+            ],
+            "columns": 3,
+            "media": true,
+            "variant": "photo",
+            "tone": "cream"
           }
         ]
       },
@@ -14122,73 +14090,69 @@
         },
         "sections": [
           {
-            "type": "intro",
+            "type": "program",
             "label": "Program Overview & Objectives",
-            "title": "Doctor of Physical Therapy (DPT)",
-            "text": [
+            "overview": [
               "Professional doctorate program specializing in musculoskeletal rehabilitation, sports medicine, neuro-rehabilitation, and cardiopulmonary therapy."
-            ]
-          },
-          {
-            "type": "list",
-            "title": "Curricular Highlights & Practical Exposure",
-            "items": [
+            ],
+            "highlightsTitle": "Curricular Highlights & Practical Exposure",
+            "highlights": [
               "Hands-on practice at PMCI Physical Therapy & Rehab Clinics",
               "Gait Analysis & Biomechanics Laboratory",
               "Sports injury management partnership with regional sports clubs",
               "Electrotherapy and Hydrotherapy units"
             ],
-            "columns": 2
-          },
-          {
-            "type": "cards",
-            "title": "Program Snapshot",
-            "cards": [
+            "snapshotTitle": "Program Snapshot",
+            "facts": [
               {
-                "tag": "Program Duration",
-                "title": "5 Years"
+                "label": "Program Duration",
+                "value": "5 Years"
               },
               {
-                "tag": "Degree Awarded",
-                "title": "Doctor of Physical Therapy"
+                "label": "Degree Awarded",
+                "value": "Doctor of Physical Therapy"
               },
               {
-                "tag": "Total Allocated Seats",
-                "title": "60 Seats per Batch"
+                "label": "Total Allocated Seats",
+                "value": "60 Seats per Batch"
               },
               {
-                "tag": "Regulatory Recognition",
-                "title": "HEC & National Health Bodies"
+                "label": "Regulatory Recognition",
+                "value": "HEC & National Health Bodies"
               }
             ],
-            "columns": 4,
-            "small": true,
-            "tone": "cream"
-          },
-          {
-            "type": "intro",
-            "title": "Eligibility Requirements",
-            "text": [
-              "F.Sc (Pre-Medical) with minimum 60% marks"
-            ],
-            "more": {
-              "label": "Calculate Merit",
-              "href": "/admissions/merit-calculator"
+            "fee": {
+              "label": "Fee Structure (PDF)",
+              "url": "https://pmci.edu.pk/assets/pdfs/Fee%20Structure%20%281%29.pdf",
+              "size": "497 KB"
+            },
+            "apply": {
+              "label": "Register Admission Inquiry",
+              "href": "/admissions/inquiry"
+            },
+            "eligibility": {
+              "title": "Eligibility Requirements",
+              "items": [
+                "F.Sc (Pre-Medical) with minimum 60% marks"
+              ],
+              "more": {
+                "label": "Calculate Merit",
+                "href": "/admissions/merit-calculator"
+              }
+            },
+            "explore": {
+              "title": "Curriculum & Admission",
+              "links": [
+                {
+                  "label": "Doctor of Physical Therapy Curriculum",
+                  "href": "/programs/dpt/curriculum"
+                },
+                {
+                  "label": "Doctor of Physical Therapy Admission",
+                  "href": "/programs/dpt/admission"
+                }
+              ]
             }
-          },
-          {
-            "type": "docs",
-            "title": "Fee Structure (PDF)",
-            "docs": [
-              {
-                "title": "Official College Fee Structure",
-                "category": "Finance",
-                "type": "PDF",
-                "size": "497 KB",
-                "note": "Current Session",
-                "url": "https://pmci.edu.pk/assets/pdfs/Fee%20Structure%20%281%29.pdf"
-              }
-            ]
           },
           {
             "type": "cards",
@@ -14258,46 +14222,44 @@
             "faq": true
           },
           {
-            "type": "links",
-            "title": "Curriculum & Admission",
-            "links": [
+            "type": "cards",
+            "title": "Related Programs",
+            "cards": [
               {
-                "label": "Doctor of Physical Therapy Curriculum",
-                "href": "/programs/dpt/curriculum",
-                "tag": "Curriculum"
-              },
-              {
-                "label": "Doctor of Physical Therapy Admission",
-                "href": "/programs/dpt/admission",
-                "tag": "Admission"
-              }
-            ]
-          },
-          {
-            "type": "links",
-            "title": "Related Courses",
-            "links": [
-              {
-                "label": "MBBS (Bachelor of Medicine & Bachelor of Surgery)",
+                "tag": "5 Years + 1 Year House Job",
+                "title": "MBBS (Bachelor of Medicine & Bachelor of Surgery)",
+                "image": {
+                  "src": "/media/pmci/gallery/pmci-02-anatomy-dissection-hall.jpeg",
+                  "alt": "MBBS (Bachelor of Medicine & Bachelor of Surgery)"
+                },
                 "href": "/programs/mbbs",
-                "tag": "School of Medicine"
+                "footer": "View Program"
               },
               {
-                "label": "BDS (Bachelor of Dental Surgery)",
+                "tag": "4 Years + 1 Year House Job",
+                "title": "BDS (Bachelor of Dental Surgery)",
+                "image": {
+                  "src": "/media/pmci/gallery/pmci-03-clinical-skills-simulation-suite.jpeg",
+                  "alt": "BDS (Bachelor of Dental Surgery)"
+                },
                 "href": "/programs/bds",
-                "tag": "School of Dentistry"
+                "footer": "View Program"
               },
               {
-                "label": "BS Nursing (Generic BSN)",
+                "tag": "4 Years + 1 Year Internship",
+                "title": "BS Nursing (Generic BSN)",
+                "image": {
+                  "src": "/media/pmci/gallery/pmci-06-teaching-hospital-wards.jpeg",
+                  "alt": "BS Nursing (Generic BSN)"
+                },
                 "href": "/programs/bs-nursing",
-                "tag": "School of Nursing"
-              },
-              {
-                "label": "BS Medical Laboratory Technology",
-                "href": "/programs/bs-mlt",
-                "tag": "School of Allied Health Sciences"
+                "footer": "View Program"
               }
-            ]
+            ],
+            "columns": 3,
+            "media": true,
+            "variant": "photo",
+            "tone": "cream"
           }
         ]
       },
@@ -14471,72 +14433,68 @@
         },
         "sections": [
           {
-            "type": "intro",
+            "type": "program",
             "label": "Program Overview & Objectives",
-            "title": "BS Medical Laboratory Technology",
-            "text": [
+            "overview": [
               "Specialized undergraduate tracks: Medical Laboratory Technology (MLT), Radiology & Imaging (MIT), Operation Theater Technology (OTT), and Human Nutrition & Dietetics (HND).",
               "Track: Medical Laboratory Technology (MLT)"
-            ]
-          },
-          {
-            "type": "list",
-            "title": "Curricular Highlights & Practical Exposure",
-            "items": [
+            ],
+            "highlightsTitle": "Curricular Highlights & Practical Exposure",
+            "highlights": [
               "Hands-on training in automated diagnostic biochemistry & hematology labs"
             ],
-            "columns": 2
-          },
-          {
-            "type": "cards",
-            "title": "Program Snapshot",
-            "cards": [
+            "snapshotTitle": "Program Snapshot",
+            "facts": [
               {
-                "tag": "Program Duration",
-                "title": "4 Years (8 Semesters)"
+                "label": "Program Duration",
+                "value": "4 Years (8 Semesters)"
               },
               {
-                "tag": "Degree Awarded",
-                "title": "BS (Honors)"
+                "label": "Degree Awarded",
+                "value": "BS (Honors)"
               },
               {
-                "tag": "Total Allocated Seats",
-                "title": "120 Seats per Batch",
-                "footer": "Shared across Allied Health Sciences"
+                "label": "Total Allocated Seats",
+                "value": "120 Seats per Batch",
+                "note": "Shared across Allied Health Sciences"
               },
               {
-                "tag": "Regulatory Recognition",
-                "title": "HEC Approved"
+                "label": "Regulatory Recognition",
+                "value": "HEC Approved"
               }
             ],
-            "columns": 4,
-            "small": true,
-            "tone": "cream"
-          },
-          {
-            "type": "intro",
-            "title": "Eligibility Requirements",
-            "text": [
-              "F.Sc (Pre-Medical) with minimum 50% marks"
-            ],
-            "more": {
-              "label": "Calculate Merit",
-              "href": "/admissions/merit-calculator"
+            "fee": {
+              "label": "Fee Structure (PDF)",
+              "url": "https://pmci.edu.pk/assets/pdfs/Fee%20Structure%20%281%29.pdf",
+              "size": "497 KB"
+            },
+            "apply": {
+              "label": "Register Admission Inquiry",
+              "href": "/admissions/inquiry"
+            },
+            "eligibility": {
+              "title": "Eligibility Requirements",
+              "items": [
+                "F.Sc (Pre-Medical) with minimum 50% marks"
+              ],
+              "more": {
+                "label": "Calculate Merit",
+                "href": "/admissions/merit-calculator"
+              }
+            },
+            "explore": {
+              "title": "Curriculum & Admission",
+              "links": [
+                {
+                  "label": "BS MLT Curriculum",
+                  "href": "/programs/bs-mlt/curriculum"
+                },
+                {
+                  "label": "BS MLT Admission",
+                  "href": "/programs/bs-mlt/admission"
+                }
+              ]
             }
-          },
-          {
-            "type": "docs",
-            "title": "Fee Structure (PDF)",
-            "docs": [
-              {
-                "title": "Official College Fee Structure",
-                "category": "Finance",
-                "type": "PDF",
-                "size": "497 KB",
-                "note": "Current Session",
-                "url": "https://pmci.edu.pk/assets/pdfs/Fee%20Structure%20%281%29.pdf"
-              }
-            ]
           },
           {
             "type": "cards",
@@ -14606,46 +14564,44 @@
             "faq": true
           },
           {
-            "type": "links",
-            "title": "Curriculum & Admission",
-            "links": [
+            "type": "cards",
+            "title": "Related Programs",
+            "cards": [
               {
-                "label": "BS MLT Curriculum",
-                "href": "/programs/bs-mlt/curriculum",
-                "tag": "Curriculum"
-              },
-              {
-                "label": "BS MLT Admission",
-                "href": "/programs/bs-mlt/admission",
-                "tag": "Admission"
-              }
-            ]
-          },
-          {
-            "type": "links",
-            "title": "Related Courses",
-            "links": [
-              {
-                "label": "BS Medical Imaging Technology (Radiology)",
+                "tag": "4 Years (8 Semesters)",
+                "title": "BS Medical Imaging Technology (Radiology)",
+                "image": {
+                  "src": "/media/pmci/facilities/teaching-hospital.jpg",
+                  "alt": "BS Medical Imaging Technology (Radiology)"
+                },
                 "href": "/programs/bs-mit",
-                "tag": "School of Allied Health Sciences"
+                "footer": "View Program"
               },
               {
-                "label": "BS Operation Theater Technology",
+                "tag": "4 Years (8 Semesters)",
+                "title": "BS Operation Theater Technology",
+                "image": {
+                  "src": "/media/pmci/facilities/teaching-hospital.jpg",
+                  "alt": "BS Operation Theater Technology"
+                },
                 "href": "/programs/bs-ott",
-                "tag": "School of Allied Health Sciences"
+                "footer": "View Program"
               },
               {
-                "label": "BS Human Nutrition & Dietetics",
+                "tag": "4 Years (8 Semesters)",
+                "title": "BS Human Nutrition & Dietetics",
+                "image": {
+                  "src": "/media/pmci/gallery/pmci-05-central-digital-library.jpeg",
+                  "alt": "BS Human Nutrition & Dietetics"
+                },
                 "href": "/programs/bs-hnd",
-                "tag": "School of Allied Health Sciences"
-              },
-              {
-                "label": "MBBS (Bachelor of Medicine & Bachelor of Surgery)",
-                "href": "/programs/mbbs",
-                "tag": "School of Medicine"
+                "footer": "View Program"
               }
-            ]
+            ],
+            "columns": 3,
+            "media": true,
+            "variant": "photo",
+            "tone": "cream"
           }
         ]
       },
@@ -14817,72 +14773,68 @@
         },
         "sections": [
           {
-            "type": "intro",
+            "type": "program",
             "label": "Program Overview & Objectives",
-            "title": "BS Medical Imaging Technology (Radiology)",
-            "text": [
+            "overview": [
               "Specialized undergraduate tracks: Medical Laboratory Technology (MLT), Radiology & Imaging (MIT), Operation Theater Technology (OTT), and Human Nutrition & Dietetics (HND).",
               "Track: Radiology & Imaging (MIT)"
-            ]
-          },
-          {
-            "type": "list",
-            "title": "Curricular Highlights & Practical Exposure",
-            "items": [
+            ],
+            "highlightsTitle": "Curricular Highlights & Practical Exposure",
+            "highlights": [
               "Clinical imaging training on 1.5T MRI, 128-Slice CT, and Doppler Ultrasound"
             ],
-            "columns": 2
-          },
-          {
-            "type": "cards",
-            "title": "Program Snapshot",
-            "cards": [
+            "snapshotTitle": "Program Snapshot",
+            "facts": [
               {
-                "tag": "Program Duration",
-                "title": "4 Years (8 Semesters)"
+                "label": "Program Duration",
+                "value": "4 Years (8 Semesters)"
               },
               {
-                "tag": "Degree Awarded",
-                "title": "BS (Honors)"
+                "label": "Degree Awarded",
+                "value": "BS (Honors)"
               },
               {
-                "tag": "Total Allocated Seats",
-                "title": "120 Seats per Batch",
-                "footer": "Shared across Allied Health Sciences"
+                "label": "Total Allocated Seats",
+                "value": "120 Seats per Batch",
+                "note": "Shared across Allied Health Sciences"
               },
               {
-                "tag": "Regulatory Recognition",
-                "title": "HEC Approved"
+                "label": "Regulatory Recognition",
+                "value": "HEC Approved"
               }
             ],
-            "columns": 4,
-            "small": true,
-            "tone": "cream"
-          },
-          {
-            "type": "intro",
-            "title": "Eligibility Requirements",
-            "text": [
-              "F.Sc (Pre-Medical) with minimum 50% marks"
-            ],
-            "more": {
-              "label": "Calculate Merit",
-              "href": "/admissions/merit-calculator"
+            "fee": {
+              "label": "Fee Structure (PDF)",
+              "url": "https://pmci.edu.pk/assets/pdfs/Fee%20Structure%20%281%29.pdf",
+              "size": "497 KB"
+            },
+            "apply": {
+              "label": "Register Admission Inquiry",
+              "href": "/admissions/inquiry"
+            },
+            "eligibility": {
+              "title": "Eligibility Requirements",
+              "items": [
+                "F.Sc (Pre-Medical) with minimum 50% marks"
+              ],
+              "more": {
+                "label": "Calculate Merit",
+                "href": "/admissions/merit-calculator"
+              }
+            },
+            "explore": {
+              "title": "Curriculum & Admission",
+              "links": [
+                {
+                  "label": "BS MIT Curriculum",
+                  "href": "/programs/bs-mit/curriculum"
+                },
+                {
+                  "label": "BS MIT Admission",
+                  "href": "/programs/bs-mit/admission"
+                }
+              ]
             }
-          },
-          {
-            "type": "docs",
-            "title": "Fee Structure (PDF)",
-            "docs": [
-              {
-                "title": "Official College Fee Structure",
-                "category": "Finance",
-                "type": "PDF",
-                "size": "497 KB",
-                "note": "Current Session",
-                "url": "https://pmci.edu.pk/assets/pdfs/Fee%20Structure%20%281%29.pdf"
-              }
-            ]
           },
           {
             "type": "cards",
@@ -14952,46 +14904,44 @@
             "faq": true
           },
           {
-            "type": "links",
-            "title": "Curriculum & Admission",
-            "links": [
+            "type": "cards",
+            "title": "Related Programs",
+            "cards": [
               {
-                "label": "BS MIT Curriculum",
-                "href": "/programs/bs-mit/curriculum",
-                "tag": "Curriculum"
-              },
-              {
-                "label": "BS MIT Admission",
-                "href": "/programs/bs-mit/admission",
-                "tag": "Admission"
-              }
-            ]
-          },
-          {
-            "type": "links",
-            "title": "Related Courses",
-            "links": [
-              {
-                "label": "BS Medical Laboratory Technology",
+                "tag": "4 Years (8 Semesters)",
+                "title": "BS Medical Laboratory Technology",
+                "image": {
+                  "src": "/media/pmci/gallery/pmci-08-pathology-histology-lab.jpeg",
+                  "alt": "BS Medical Laboratory Technology"
+                },
                 "href": "/programs/bs-mlt",
-                "tag": "School of Allied Health Sciences"
+                "footer": "View Program"
               },
               {
-                "label": "BS Operation Theater Technology",
+                "tag": "4 Years (8 Semesters)",
+                "title": "BS Operation Theater Technology",
+                "image": {
+                  "src": "/media/pmci/facilities/teaching-hospital.jpg",
+                  "alt": "BS Operation Theater Technology"
+                },
                 "href": "/programs/bs-ott",
-                "tag": "School of Allied Health Sciences"
+                "footer": "View Program"
               },
               {
-                "label": "BS Human Nutrition & Dietetics",
+                "tag": "4 Years (8 Semesters)",
+                "title": "BS Human Nutrition & Dietetics",
+                "image": {
+                  "src": "/media/pmci/gallery/pmci-05-central-digital-library.jpeg",
+                  "alt": "BS Human Nutrition & Dietetics"
+                },
                 "href": "/programs/bs-hnd",
-                "tag": "School of Allied Health Sciences"
-              },
-              {
-                "label": "MBBS (Bachelor of Medicine & Bachelor of Surgery)",
-                "href": "/programs/mbbs",
-                "tag": "School of Medicine"
+                "footer": "View Program"
               }
-            ]
+            ],
+            "columns": 3,
+            "media": true,
+            "variant": "photo",
+            "tone": "cream"
           }
         ]
       },
@@ -15163,72 +15113,68 @@
         },
         "sections": [
           {
-            "type": "intro",
+            "type": "program",
             "label": "Program Overview & Objectives",
-            "title": "BS Operation Theater Technology",
-            "text": [
+            "overview": [
               "Specialized undergraduate tracks: Medical Laboratory Technology (MLT), Radiology & Imaging (MIT), Operation Theater Technology (OTT), and Human Nutrition & Dietetics (HND).",
               "Track: Operation Theater Technology (OTT)"
-            ]
-          },
-          {
-            "type": "list",
-            "title": "Curricular Highlights & Practical Exposure",
-            "items": [
+            ],
+            "highlightsTitle": "Curricular Highlights & Practical Exposure",
+            "highlights": [
               "Modular Operation Theatres with laminar airflow systems"
             ],
-            "columns": 2
-          },
-          {
-            "type": "cards",
-            "title": "Program Snapshot",
-            "cards": [
+            "snapshotTitle": "Program Snapshot",
+            "facts": [
               {
-                "tag": "Program Duration",
-                "title": "4 Years (8 Semesters)"
+                "label": "Program Duration",
+                "value": "4 Years (8 Semesters)"
               },
               {
-                "tag": "Degree Awarded",
-                "title": "BS (Honors)"
+                "label": "Degree Awarded",
+                "value": "BS (Honors)"
               },
               {
-                "tag": "Total Allocated Seats",
-                "title": "120 Seats per Batch",
-                "footer": "Shared across Allied Health Sciences"
+                "label": "Total Allocated Seats",
+                "value": "120 Seats per Batch",
+                "note": "Shared across Allied Health Sciences"
               },
               {
-                "tag": "Regulatory Recognition",
-                "title": "HEC Approved"
+                "label": "Regulatory Recognition",
+                "value": "HEC Approved"
               }
             ],
-            "columns": 4,
-            "small": true,
-            "tone": "cream"
-          },
-          {
-            "type": "intro",
-            "title": "Eligibility Requirements",
-            "text": [
-              "F.Sc (Pre-Medical) with minimum 50% marks"
-            ],
-            "more": {
-              "label": "Calculate Merit",
-              "href": "/admissions/merit-calculator"
+            "fee": {
+              "label": "Fee Structure (PDF)",
+              "url": "https://pmci.edu.pk/assets/pdfs/Fee%20Structure%20%281%29.pdf",
+              "size": "497 KB"
+            },
+            "apply": {
+              "label": "Register Admission Inquiry",
+              "href": "/admissions/inquiry"
+            },
+            "eligibility": {
+              "title": "Eligibility Requirements",
+              "items": [
+                "F.Sc (Pre-Medical) with minimum 50% marks"
+              ],
+              "more": {
+                "label": "Calculate Merit",
+                "href": "/admissions/merit-calculator"
+              }
+            },
+            "explore": {
+              "title": "Curriculum & Admission",
+              "links": [
+                {
+                  "label": "BS OTT Curriculum",
+                  "href": "/programs/bs-ott/curriculum"
+                },
+                {
+                  "label": "BS OTT Admission",
+                  "href": "/programs/bs-ott/admission"
+                }
+              ]
             }
-          },
-          {
-            "type": "docs",
-            "title": "Fee Structure (PDF)",
-            "docs": [
-              {
-                "title": "Official College Fee Structure",
-                "category": "Finance",
-                "type": "PDF",
-                "size": "497 KB",
-                "note": "Current Session",
-                "url": "https://pmci.edu.pk/assets/pdfs/Fee%20Structure%20%281%29.pdf"
-              }
-            ]
           },
           {
             "type": "cards",
@@ -15298,46 +15244,44 @@
             "faq": true
           },
           {
-            "type": "links",
-            "title": "Curriculum & Admission",
-            "links": [
+            "type": "cards",
+            "title": "Related Programs",
+            "cards": [
               {
-                "label": "BS OTT Curriculum",
-                "href": "/programs/bs-ott/curriculum",
-                "tag": "Curriculum"
-              },
-              {
-                "label": "BS OTT Admission",
-                "href": "/programs/bs-ott/admission",
-                "tag": "Admission"
-              }
-            ]
-          },
-          {
-            "type": "links",
-            "title": "Related Courses",
-            "links": [
-              {
-                "label": "BS Medical Laboratory Technology",
+                "tag": "4 Years (8 Semesters)",
+                "title": "BS Medical Laboratory Technology",
+                "image": {
+                  "src": "/media/pmci/gallery/pmci-08-pathology-histology-lab.jpeg",
+                  "alt": "BS Medical Laboratory Technology"
+                },
                 "href": "/programs/bs-mlt",
-                "tag": "School of Allied Health Sciences"
+                "footer": "View Program"
               },
               {
-                "label": "BS Medical Imaging Technology (Radiology)",
+                "tag": "4 Years (8 Semesters)",
+                "title": "BS Medical Imaging Technology (Radiology)",
+                "image": {
+                  "src": "/media/pmci/facilities/teaching-hospital.jpg",
+                  "alt": "BS Medical Imaging Technology (Radiology)"
+                },
                 "href": "/programs/bs-mit",
-                "tag": "School of Allied Health Sciences"
+                "footer": "View Program"
               },
               {
-                "label": "BS Human Nutrition & Dietetics",
+                "tag": "4 Years (8 Semesters)",
+                "title": "BS Human Nutrition & Dietetics",
+                "image": {
+                  "src": "/media/pmci/gallery/pmci-05-central-digital-library.jpeg",
+                  "alt": "BS Human Nutrition & Dietetics"
+                },
                 "href": "/programs/bs-hnd",
-                "tag": "School of Allied Health Sciences"
-              },
-              {
-                "label": "MBBS (Bachelor of Medicine & Bachelor of Surgery)",
-                "href": "/programs/mbbs",
-                "tag": "School of Medicine"
+                "footer": "View Program"
               }
-            ]
+            ],
+            "columns": 3,
+            "media": true,
+            "variant": "photo",
+            "tone": "cream"
           }
         ]
       },
@@ -15509,72 +15453,68 @@
         },
         "sections": [
           {
-            "type": "intro",
+            "type": "program",
             "label": "Program Overview & Objectives",
-            "title": "BS Human Nutrition & Dietetics",
-            "text": [
+            "overview": [
               "Specialized undergraduate tracks: Medical Laboratory Technology (MLT), Radiology & Imaging (MIT), Operation Theater Technology (OTT), and Human Nutrition & Dietetics (HND).",
               "Track: Human Nutrition & Dietetics (HND)"
-            ]
-          },
-          {
-            "type": "list",
-            "title": "Curricular Highlights & Practical Exposure",
-            "items": [
+            ],
+            "highlightsTitle": "Curricular Highlights & Practical Exposure",
+            "highlights": [
               "Clinical Dietetics internships in inpatient hospital nutrition"
             ],
-            "columns": 2
-          },
-          {
-            "type": "cards",
-            "title": "Program Snapshot",
-            "cards": [
+            "snapshotTitle": "Program Snapshot",
+            "facts": [
               {
-                "tag": "Program Duration",
-                "title": "4 Years (8 Semesters)"
+                "label": "Program Duration",
+                "value": "4 Years (8 Semesters)"
               },
               {
-                "tag": "Degree Awarded",
-                "title": "BS (Honors)"
+                "label": "Degree Awarded",
+                "value": "BS (Honors)"
               },
               {
-                "tag": "Total Allocated Seats",
-                "title": "120 Seats per Batch",
-                "footer": "Shared across Allied Health Sciences"
+                "label": "Total Allocated Seats",
+                "value": "120 Seats per Batch",
+                "note": "Shared across Allied Health Sciences"
               },
               {
-                "tag": "Regulatory Recognition",
-                "title": "HEC Approved"
+                "label": "Regulatory Recognition",
+                "value": "HEC Approved"
               }
             ],
-            "columns": 4,
-            "small": true,
-            "tone": "cream"
-          },
-          {
-            "type": "intro",
-            "title": "Eligibility Requirements",
-            "text": [
-              "F.Sc (Pre-Medical) with minimum 50% marks"
-            ],
-            "more": {
-              "label": "Calculate Merit",
-              "href": "/admissions/merit-calculator"
+            "fee": {
+              "label": "Fee Structure (PDF)",
+              "url": "https://pmci.edu.pk/assets/pdfs/Fee%20Structure%20%281%29.pdf",
+              "size": "497 KB"
+            },
+            "apply": {
+              "label": "Register Admission Inquiry",
+              "href": "/admissions/inquiry"
+            },
+            "eligibility": {
+              "title": "Eligibility Requirements",
+              "items": [
+                "F.Sc (Pre-Medical) with minimum 50% marks"
+              ],
+              "more": {
+                "label": "Calculate Merit",
+                "href": "/admissions/merit-calculator"
+              }
+            },
+            "explore": {
+              "title": "Curriculum & Admission",
+              "links": [
+                {
+                  "label": "BS HND Curriculum",
+                  "href": "/programs/bs-hnd/curriculum"
+                },
+                {
+                  "label": "BS HND Admission",
+                  "href": "/programs/bs-hnd/admission"
+                }
+              ]
             }
-          },
-          {
-            "type": "docs",
-            "title": "Fee Structure (PDF)",
-            "docs": [
-              {
-                "title": "Official College Fee Structure",
-                "category": "Finance",
-                "type": "PDF",
-                "size": "497 KB",
-                "note": "Current Session",
-                "url": "https://pmci.edu.pk/assets/pdfs/Fee%20Structure%20%281%29.pdf"
-              }
-            ]
           },
           {
             "type": "cards",
@@ -15644,46 +15584,44 @@
             "faq": true
           },
           {
-            "type": "links",
-            "title": "Curriculum & Admission",
-            "links": [
+            "type": "cards",
+            "title": "Related Programs",
+            "cards": [
               {
-                "label": "BS HND Curriculum",
-                "href": "/programs/bs-hnd/curriculum",
-                "tag": "Curriculum"
-              },
-              {
-                "label": "BS HND Admission",
-                "href": "/programs/bs-hnd/admission",
-                "tag": "Admission"
-              }
-            ]
-          },
-          {
-            "type": "links",
-            "title": "Related Courses",
-            "links": [
-              {
-                "label": "BS Medical Laboratory Technology",
+                "tag": "4 Years (8 Semesters)",
+                "title": "BS Medical Laboratory Technology",
+                "image": {
+                  "src": "/media/pmci/gallery/pmci-08-pathology-histology-lab.jpeg",
+                  "alt": "BS Medical Laboratory Technology"
+                },
                 "href": "/programs/bs-mlt",
-                "tag": "School of Allied Health Sciences"
+                "footer": "View Program"
               },
               {
-                "label": "BS Medical Imaging Technology (Radiology)",
+                "tag": "4 Years (8 Semesters)",
+                "title": "BS Medical Imaging Technology (Radiology)",
+                "image": {
+                  "src": "/media/pmci/facilities/teaching-hospital.jpg",
+                  "alt": "BS Medical Imaging Technology (Radiology)"
+                },
                 "href": "/programs/bs-mit",
-                "tag": "School of Allied Health Sciences"
+                "footer": "View Program"
               },
               {
-                "label": "BS Operation Theater Technology",
+                "tag": "4 Years (8 Semesters)",
+                "title": "BS Operation Theater Technology",
+                "image": {
+                  "src": "/media/pmci/facilities/teaching-hospital.jpg",
+                  "alt": "BS Operation Theater Technology"
+                },
                 "href": "/programs/bs-ott",
-                "tag": "School of Allied Health Sciences"
-              },
-              {
-                "label": "MBBS (Bachelor of Medicine & Bachelor of Surgery)",
-                "href": "/programs/mbbs",
-                "tag": "School of Medicine"
+                "footer": "View Program"
               }
-            ]
+            ],
+            "columns": 3,
+            "media": true,
+            "variant": "photo",
+            "tone": "cream"
           }
         ]
       },
@@ -15855,73 +15793,75 @@
         },
         "sections": [
           {
-            "type": "intro",
+            "type": "program",
             "label": "Program Overview & Objectives",
-            "title": "BS Public Health (BSPH)",
-            "text": [
+            "overview": [
               "Designed to train epidemiologists, healthcare policy analysts, and infectious disease surveillance professionals."
-            ]
-          },
-          {
-            "type": "list",
-            "title": "Curricular Highlights & Practical Exposure",
-            "items": [
+            ],
+            "highlightsTitle": "Curricular Highlights & Practical Exposure",
+            "highlights": [
               "Field epidemiology community health projects",
               "Biostatistics and data science modules using SPSS & R",
               "Collaborations with national health institutes and NGOs",
               "Focus on maternal, neonatal and planetary healthcare"
             ],
-            "columns": 2
-          },
-          {
-            "type": "cards",
-            "title": "Program Snapshot",
-            "cards": [
+            "careers": {
+              "title": "Career Pathways",
+              "items": [
+                "Designed to train epidemiologists, healthcare policy analysts, and infectious disease surveillance professionals."
+              ]
+            },
+            "snapshotTitle": "Program Snapshot",
+            "facts": [
               {
-                "tag": "Program Duration",
-                "title": "4 Years"
+                "label": "Program Duration",
+                "value": "4 Years"
               },
               {
-                "tag": "Degree Awarded",
-                "title": "BS Public Health"
+                "label": "Degree Awarded",
+                "value": "BS Public Health"
               },
               {
-                "tag": "Total Allocated Seats",
-                "title": "40 Seats per Batch"
+                "label": "Total Allocated Seats",
+                "value": "40 Seats per Batch"
               },
               {
-                "tag": "Regulatory Recognition",
-                "title": "HEC Approved"
+                "label": "Regulatory Recognition",
+                "value": "HEC Approved"
               }
             ],
-            "columns": 4,
-            "small": true,
-            "tone": "cream"
-          },
-          {
-            "type": "intro",
-            "title": "Eligibility Requirements",
-            "text": [
-              "F.Sc (Pre-Medical / Pre-Engineering) or FA with 50% marks"
-            ],
-            "more": {
-              "label": "Calculate Merit",
-              "href": "/admissions/merit-calculator"
+            "fee": {
+              "label": "Fee Structure (PDF)",
+              "url": "https://pmci.edu.pk/assets/pdfs/Fee%20Structure%20%281%29.pdf",
+              "size": "497 KB"
+            },
+            "apply": {
+              "label": "Register Admission Inquiry",
+              "href": "/admissions/inquiry"
+            },
+            "eligibility": {
+              "title": "Eligibility Requirements",
+              "items": [
+                "F.Sc (Pre-Medical / Pre-Engineering) or FA with 50% marks"
+              ],
+              "more": {
+                "label": "Calculate Merit",
+                "href": "/admissions/merit-calculator"
+              }
+            },
+            "explore": {
+              "title": "Curriculum & Admission",
+              "links": [
+                {
+                  "label": "BS Public Health Curriculum",
+                  "href": "/programs/bsph/curriculum"
+                },
+                {
+                  "label": "BS Public Health Admission",
+                  "href": "/programs/bsph/admission"
+                }
+              ]
             }
-          },
-          {
-            "type": "docs",
-            "title": "Fee Structure (PDF)",
-            "docs": [
-              {
-                "title": "Official College Fee Structure",
-                "category": "Finance",
-                "type": "PDF",
-                "size": "497 KB",
-                "note": "Current Session",
-                "url": "https://pmci.edu.pk/assets/pdfs/Fee%20Structure%20%281%29.pdf"
-              }
-            ]
           },
           {
             "type": "cards",
@@ -15964,13 +15904,6 @@
             }
           },
           {
-            "type": "list",
-            "title": "Career Pathways",
-            "items": [
-              "Designed to train epidemiologists, healthcare policy analysts, and infectious disease surveillance professionals."
-            ]
-          },
-          {
             "type": "accordion",
             "title": "BS Public Health — Frequently Asked Questions",
             "items": [
@@ -15998,46 +15931,44 @@
             "faq": true
           },
           {
-            "type": "links",
-            "title": "Curriculum & Admission",
-            "links": [
+            "type": "cards",
+            "title": "Related Programs",
+            "cards": [
               {
-                "label": "BS Public Health Curriculum",
-                "href": "/programs/bsph/curriculum",
-                "tag": "Curriculum"
-              },
-              {
-                "label": "BS Public Health Admission",
-                "href": "/programs/bsph/admission",
-                "tag": "Admission"
-              }
-            ]
-          },
-          {
-            "type": "links",
-            "title": "Related Courses",
-            "links": [
-              {
-                "label": "MBBS (Bachelor of Medicine & Bachelor of Surgery)",
+                "tag": "5 Years + 1 Year House Job",
+                "title": "MBBS (Bachelor of Medicine & Bachelor of Surgery)",
+                "image": {
+                  "src": "/media/pmci/gallery/pmci-02-anatomy-dissection-hall.jpeg",
+                  "alt": "MBBS (Bachelor of Medicine & Bachelor of Surgery)"
+                },
                 "href": "/programs/mbbs",
-                "tag": "School of Medicine"
+                "footer": "View Program"
               },
               {
-                "label": "BDS (Bachelor of Dental Surgery)",
+                "tag": "4 Years + 1 Year House Job",
+                "title": "BDS (Bachelor of Dental Surgery)",
+                "image": {
+                  "src": "/media/pmci/gallery/pmci-03-clinical-skills-simulation-suite.jpeg",
+                  "alt": "BDS (Bachelor of Dental Surgery)"
+                },
                 "href": "/programs/bds",
-                "tag": "School of Dentistry"
+                "footer": "View Program"
               },
               {
-                "label": "BS Nursing (Generic BSN)",
+                "tag": "4 Years + 1 Year Internship",
+                "title": "BS Nursing (Generic BSN)",
+                "image": {
+                  "src": "/media/pmci/gallery/pmci-06-teaching-hospital-wards.jpeg",
+                  "alt": "BS Nursing (Generic BSN)"
+                },
                 "href": "/programs/bs-nursing",
-                "tag": "School of Nursing"
-              },
-              {
-                "label": "Doctor of Physical Therapy (DPT)",
-                "href": "/programs/dpt",
-                "tag": "School of Rehabilitation Sciences"
+                "footer": "View Program"
               }
-            ]
+            ],
+            "columns": 3,
+            "media": true,
+            "variant": "photo",
+            "tone": "cream"
           }
         ]
       },

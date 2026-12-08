@@ -148,7 +148,9 @@
       "/hospital/units/opd",
       "/hospital/units/operation-theaters",
       "/hospital/units/radiology",
+      "/programs/bs-hnd",
       "/programs/bs-mit",
+      "/programs/bs-mlt",
       "/programs/bs-ott"
     ]
   },
@@ -274,6 +276,10 @@
       "/departments",
       "/news/purpose-built-campus-complex",
       "/programs",
+      "/programs/bds",
+      "/programs/bs-nursing",
+      "/programs/bsph",
+      "/programs/dpt",
       "/programs/mbbs"
     ]
   },
@@ -412,7 +418,10 @@
       "/campus-life/gallery/academic",
       "/careers",
       "/faculty",
+      "/programs/bds",
+      "/programs/bs-nursing",
       "/programs/dpt",
+      "/programs/mbbs",
       "/research",
       "/research-quality"
     ]
@@ -429,7 +438,10 @@
       "/campus-life/gallery",
       "/campus-life/gallery/laboratories",
       "/programs/allied-health-sciences",
+      "/programs/bs-hnd",
+      "/programs/bs-mit",
       "/programs/bs-mlt",
+      "/programs/bs-ott",
       "/research",
       "/research-quality"
     ]
