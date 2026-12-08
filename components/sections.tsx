@@ -365,11 +365,28 @@ async function SectionView({ s }: { s: Section }) {
       const hasImage = !!s.image;
       return (
         <Shell>
-          <div className={cx("flex justify-between gap-[60px] max-xl:gap-[40px] max-lg:flex-col", s.reverse && "flex-row-reverse")}>
-            <Reveal className={cx("flex flex-col gap-[20px]", hasImage ? "w-[640px] max-w-full max-lg:w-full" : "max-w-[900px]")}>
+          <div className={cx(hasImage ? "grid items-center gap-[64px] lg:grid-cols-2 max-xl:gap-[44px] max-lg:gap-[32px]" : "flex")}>
+            <Reveal className={cx("flex flex-col gap-[20px]", hasImage ? (s.reverse ? "lg:order-2" : "") : "max-w-[900px]")}>
               {s.label && <SectionLabel>{s.label}</SectionLabel>}
               {s.title && <h2 className="t-h2 text-brand">{s.title}</h2>}
-              <Paras text={s.text} />
+              {!s.label && !s.title && hasImage ? (
+                // No heading: lead with the first paragraph, set larger beside a gold rule
+                (() => {
+                  const list = s.text == null ? [] : Array.isArray(s.text) ? s.text : [s.text];
+                  return (
+                    <>
+                      {list[0] && <p className="border-l-[3px] border-gold pl-[20px] font-serif text-[22px] leading-[36px] font-bold text-brand max-md:text-[18px] max-md:leading-[30px]">{list[0]}</p>}
+                      {list.slice(1).map((t, i) => (
+                        <p key={i} className="t-body">
+                          {t}
+                        </p>
+                      ))}
+                    </>
+                  );
+                })()
+              ) : (
+                <Paras text={s.text} />
+              )}
               {s.items && <Bullets items={s.items} />}
               {s.more && (
                 <div className="pt-[10px]">
@@ -378,8 +395,13 @@ async function SectionView({ s }: { s: Section }) {
               )}
             </Reveal>
             {s.image && (
-              <Reveal delay={0.2} className="relative aspect-[4/3] w-[560px] shrink-0 overflow-hidden rounded-[18px] max-lg:w-full">
-                <Img src={s.image.src} alt={s.image.alt} className="absolute inset-0 h-full w-full object-cover" />
+              <Reveal delay={0.2} className={cx("relative", s.reverse && "lg:order-1")}>
+                <span className="absolute -right-[14px] -bottom-[14px] h-[70%] w-[70%] rounded-[22px] border-2 border-gold/50 max-md:hidden" aria-hidden />
+                <div className="relative aspect-[4/3] overflow-hidden rounded-[22px] bg-cream shadow-[0_30px_60px_-30px_rgba(12,35,64,0.5)]">
+                  <ZoomIn className="absolute inset-0">
+                    <Img src={s.image.src} alt={s.image.alt} sizes="(max-width: 1023px) 100vw, 50vw" className="absolute inset-0 h-full w-full object-cover" />
+                  </ZoomIn>
+                </div>
               </Reveal>
             )}
           </div>
