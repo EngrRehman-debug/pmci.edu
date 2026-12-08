@@ -211,33 +211,17 @@ export function QualitySection({ label, title, image }: { label: string; title: 
 /* ------------------------------------------------------------------ */
 /* FAQ accordion                                                       */
 /* ------------------------------------------------------------------ */
-/** FAQs sorted by type: a row of type chips ("All" first, with counts) over the boxed questions of the chosen type. */
+/** FAQs sorted by type: each type's heading over its boxed questions (the first question of the first type open). */
 type QA = { q: string; a?: string; list?: string[] };
 export function FaqGroups({ groups }: { groups: { title: string; items: QA[] }[] }) {
-  const all = groups.flatMap((g) => g.items);
-  const tabs = [{ title: "All", items: all }, ...groups];
-  const [pick, setPick] = useState(0);
   return (
-    <div className="flex flex-col gap-[20px]">
-      <div className="flex flex-wrap gap-[8px]" role="tablist" aria-label="Question type">
-        {tabs.map((t, i) => (
-          <button
-            key={t.title}
-            type="button"
-            role="tab"
-            aria-selected={pick === i}
-            onClick={() => setPick(i)}
-            className={cx(
-              "flex h-[40px] cursor-pointer items-center gap-[8px] rounded-[10px] border px-[14px] text-[14px] font-semibold transition-colors",
-              pick === i ? "border-brand bg-brand text-white" : "border-line bg-white text-brand hover:border-brand",
-            )}
-          >
-            {t.title}
-            <span className={cx("rounded-[6px] px-[6px] py-[2px] text-[12px] leading-[14px]", pick === i ? "bg-white/15 text-gold-light" : "bg-cream text-royal")}>{t.items.length}</span>
-          </button>
-        ))}
-      </div>
-      <FaqList key={pick} items={tabs[pick].items} size="sm" initial={0} boxed />
+    <div className="flex flex-col gap-[36px] max-md:gap-[28px]">
+      {groups.map((g, i) => (
+        <div key={g.title} className="flex flex-col gap-[14px]">
+          <h3 className="font-serif text-[22px] leading-[30px] font-bold text-brand max-md:text-[19px] max-md:leading-[26px]">{g.title}</h3>
+          <FaqList items={g.items} size="sm" initial={i === 0 ? 0 : null} boxed />
+        </div>
+      ))}
     </div>
   );
 }
