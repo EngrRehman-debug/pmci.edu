@@ -4,7 +4,7 @@ import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { JsonLd } from "@/components/JsonLd";
-import { getSite } from "@/lib/content";
+import { getSearchIndex, getSite } from "@/lib/content";
 import { SITE_URL, meta, orgJsonLd } from "@/lib/seo";
 import { SmoothScroll } from "@/components/motion";
 import { HashRedirect } from "@/components/interactive";
@@ -29,14 +29,14 @@ const merriweather = Merriweather({ subsets: ["latin"], weight: ["400", "700", "
 export const viewport: Viewport = { themeColor: "#0c2340" };
 
 export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  const site = await getSite();
+  const [site, searchIndex] = await Promise.all([getSite(), getSearchIndex()]);
   return (
     <html lang="en-PK" className={`${inter.variable} ${merriweather.variable}`}>
       <body className="antialiased">
         <JsonLd data={orgJsonLd()} />
         <SmoothScroll />
         <HashRedirect />
-        <Header site={site} />
+        <Header site={site} searchIndex={searchIndex} />
         <main>{children}</main>
         <Footer site={site} />
       </body>

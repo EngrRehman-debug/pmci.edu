@@ -8,6 +8,7 @@ import { ArrowRight, Chevron, Cross, Plus } from "./icons";
 import { ArrowButton, Img, SectionLabel, Square, cx, GuideLines } from "./ui";
 import { TeamCard } from "./cards";
 import { PopTag, Reveal } from "./motion";
+import { rankSearch } from "./NavSearch";
 
 /* ------------------------------------------------------------------ */
 /* Home → Featured programs accordion tabs                             */
@@ -561,7 +562,7 @@ export function SiteSearch({ index, placeholder }: { index: { title: string; hre
     if (p) setQ(p);
   }, []);
   const terms = q.trim().toLowerCase().split(/\s+/).filter(Boolean);
-  const list = terms.length ? index.filter((i) => terms.every((t) => `${i.title} ${i.text} ${i.tag ?? ""}`.toLowerCase().includes(t))).slice(0, 50) : [];
+  const list = rankSearch(index.map((i) => ({ ...i, tag: i.tag ?? "" })), q, 50);
   return (
     <div className="flex flex-col gap-[30px]">
       <label className="hairline flex h-[60px] items-center rounded-[12px] bg-white px-[24px]">

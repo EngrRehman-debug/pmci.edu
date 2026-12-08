@@ -109,3 +109,22 @@ export function pageTitle(path: string): string | undefined {
   return contentPages.find((p) => p.path === path)?.title;
 }
 
+
+export type SearchEntry = { title: string; href: string; text: string; tag: string };
+
+/** Everything the site search covers (header suggestions and /search): pages, programs, faculty, news. */
+export async function getSearchIndex(): Promise<SearchEntry[]> {
+  const { programs, faculty, news } = data.collections;
+  const sections = data.site.nav.links.map((l) => ({ label: l.label, hrefs: [l.href, ...(("children" in l && l.children) || []).map((c: { href: string }) => c.href)] }));
+  const tagFor = (href: string) =>
+    sections.find((s) => s.hrefs.some((h) => h !== "/" && (href === h || href.startsWith(h + "/"))))?.label ?? "Page";
+  const clip = (s = "") => (s.length > 160 ? s.slice(0, 157).trimEnd() + "…" : s);
+  const all: SearchEntry[] = [
+    ...programs.map((p) => ({ title: p.title, href: p.href, text: clip(`${p.degree}, ${p.duration}. ${p.schoolTitle}.`), tag: "Program" })),
+    ...contentPages.map((p) => ({ title: p.title, href: `/${p.path}`, text: clip(p.description), tag: tagFor(`/${p.path}`) })),
+    ...faculty.map((m) => ({ title: m.name, href: `/academics/faculty/${m.slug}`, text: clip(`${m.designation}, ${m.dept}. ${m.qualification}`), tag: "Faculty" })),
+    ...news.map((n) => ({ title: n.title, href: `/news/${n.slug}`, text: clip(n.excerpt), tag: "News" })),
+  ];
+  const seen = new Set<string>();
+  return all.filter((e) => !seen.has(e.href) && seen.add(e.href));
+}

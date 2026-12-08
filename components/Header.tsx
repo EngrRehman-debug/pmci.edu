@@ -2,9 +2,10 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
-import type { Site } from "@/lib/content";
-import { Img, cx } from "./ui";
+import { useEffect, useState } from "react";
+import type { SearchEntry, Site } from "@/lib/content";
+import NavSearch from "./NavSearch";
+import { ArrowButton, Img, cx } from "./ui";
 import { ArrowRight, Calendar, Chevron, Close, Mail, MapPin, Menu, Phone } from "./icons";
 
 const tel = (n: string) => `tel:+92${n.replace(/\D/g, "").replace(/^0/, "")}`;
@@ -22,20 +23,17 @@ function SearchIcon({ className }: { className?: string }) {
  * Framer-style floating nav (rounded, blurred bar) in PMCI colours.
  * A navy info bar sits above it and slides away on scroll; a Menu button on the right opens the full menu.
  */
-export default function Header({ site }: { site: Site }) {
+export default function Header({ site, searchIndex }: { site: Site; searchIndex: SearchEntry[] }) {
   const pathname = usePathname();
   const onHome = pathname === "/";
-  const [open, setOpen] = useState<string | null>(null);
   const [menuOpen, setMenuOpen] = useState(false);
   const [sub, setSub] = useState<string | null>(null);
   const [scrolled, setScrolled] = useState(false);
-  const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const c = site.contact;
   const admissions = c.phones.find((p) => p.label === "Admissions")?.value;
   const glass = onHome && !scrolled && !menuOpen; // transparent over the home hero only
 
   useEffect(() => {
-    setOpen(null);
     setMenuOpen(false);
   }, [pathname]);
 
@@ -44,10 +42,7 @@ export default function Header({ site }: { site: Site }) {
     on();
     window.addEventListener("scroll", on, { passive: true });
     const esc = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
-        setMenuOpen(false);
-        setOpen(null);
-      }
+      if (e.key === "Escape") setMenuOpen(false);
     };
     window.addEventListener("keydown", esc);
     return () => {
@@ -56,17 +51,13 @@ export default function Header({ site }: { site: Site }) {
     };
   }, []);
 
-  const enter = (label: string | null) => {
-    if (closeTimer.current) clearTimeout(closeTimer.current);
-    setOpen(label);
-  };
-  const leave = () => {
-    closeTimer.current = setTimeout(() => setOpen(null), 160);
-  };
-
   const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(href + "/"));
   const utility = site.nav.utility.filter((u) => ["News", "Careers", "Downloads", "Gallery"].includes(u.label));
   const links = site.nav.links;
+  const popular = ["School of Medicine", "School of Dentistry", "Fee Structure", "Merit Calculator", "Hostels", "Faculty"]
+    .map((label) => links.flatMap((l) => l.children ?? []).find((ch) => ch.label === label))
+    .filter((l): l is { label: string; href: string } => !!l);
+  const quick = site.nav.utility.filter((u) => !["Search", "LMS"].includes(u.label));
 
   return (
     <header className={cx("pointer-events-none fixed inset-x-0 top-0 z-50 [&>*]:pointer-events-auto", (scrolled || menuOpen) && "scrolled")}>
@@ -122,76 +113,16 @@ export default function Header({ site }: { site: Site }) {
               </span>
             </Link>
 
-            {/* Desktop links with hover dropdowns */}
-            <ul className="hidden items-center gap-[2px] min-[1360px]:flex">
-              {links
-                .filter((l) => l.href !== "/contact")
-                .map((l) => {
-                  const active = isActive(l.href) || l.children?.some((ch) => isActive(ch.href));
-                  const isOpen = open === l.label;
-                  const linkCls = cx(
-                    "relative flex items-center gap-[4px] rounded-[10px] px-[11px] py-[9px] text-[13.5px] leading-[16px] font-semibold whitespace-nowrap transition-colors duration-200",
-                    glass ? "text-white hover:bg-white/10" : "text-brand hover:bg-cream",
-                    (active || isOpen) && (glass ? "bg-white/10" : "bg-cream text-royal"),
-                  );
-                  return (
-                    <li key={l.label} className="relative" onMouseEnter={() => enter(l.children ? l.label : null)} onMouseLeave={leave}>
-                      {l.children ? (
-                        <button type="button" onClick={() => setOpen((v) => (v === l.label ? null : l.label))} className={cx(linkCls, "cursor-pointer")} aria-expanded={isOpen}>
-                          {l.label}
-                          <Chevron className={cx("size-[14px] transition-transform duration-300", isOpen && "rotate-180")} />
-                        </button>
-                      ) : (
-                        <Link href={l.href} className={linkCls}>
-                          {l.label}
-                        </Link>
-                      )}
-                      {l.children && (
-                        <div
-                          className={cx(
-                            "absolute top-full left-1/2 w-[290px] -translate-x-1/2 pt-[14px] transition-[opacity,translate,visibility] duration-300 ease-[var(--spring)]",
-                            isOpen ? "visible translate-y-0 opacity-100" : "invisible translate-y-[10px] opacity-0",
-                          )}
-                        >
-                          {/* caret */}
-                          <span className="absolute top-[8px] left-1/2 size-[12px] -translate-x-1/2 rotate-45 rounded-[2px] border-t border-l border-line bg-white" aria-hidden />
-                          <div className="overflow-hidden rounded-[16px] border border-line bg-white shadow-[0_24px_48px_-18px_rgba(12,35,64,0.35)]">
-                            <Link href={l.href} className="flex items-center justify-between border-b border-line bg-cream px-[18px] py-[12px] text-[12px] font-extrabold tracking-[0.8px] text-royal uppercase hover:text-brand">
-                              {l.label}
-                              <ArrowRight className="size-[13px]" />
-                            </Link>
-                            <ul className="p-[8px]">
-                              {l.children.map((p) => (
-                                <li key={p.href + p.label}>
-                                  <Link
-                                    href={p.href}
-                                    className={cx(
-                                      "group/item flex items-center justify-between gap-[10px] rounded-[10px] px-[12px] py-[10px] text-[14px] leading-[18px] font-medium transition-colors hover:bg-cream hover:text-royal",
-                                      pathname === p.href ? "bg-cream text-royal" : "text-ink",
-                                    )}
-                                  >
-                                    <span className="flex items-center gap-[10px]">
-                                      <span className="block size-[6px] shrink-0 rounded-full bg-gold" />
-                                      {p.label}
-                                    </span>
-                                    <ArrowRight className="size-[12px] -translate-x-[6px] opacity-0 transition-all duration-300 group-hover/item:translate-x-0 group-hover/item:opacity-100" />
-                                  </Link>
-                                </li>
-                              ))}
-                            </ul>
-                          </div>
-                        </div>
-                      )}
-                    </li>
-                  );
-                })}
-            </ul>
+            {/* Search with live suggestions (the full menu lives behind the Menu button) */}
+            <div className="hidden min-w-0 flex-1 justify-center px-[8px] md:flex">
+              <NavSearch index={searchIndex} glass={glass} popular={popular} />
+            </div>
 
             <div className="flex shrink-0 items-center gap-[8px]">
               <Link
                 href="/search"
                 aria-label="Search"
-                className={cx("flex size-[42px] items-center justify-center rounded-[10px] transition-colors max-[400px]:hidden", glass ? "text-white hover:bg-white/10" : "text-brand hover:bg-cream")}
+                className={cx("flex size-[42px] items-center justify-center rounded-[10px] transition-colors md:hidden", glass ? "text-white hover:bg-white/10" : "text-brand hover:bg-cream")}
               >
                 <SearchIcon />
               </Link>
@@ -204,7 +135,7 @@ export default function Header({ site }: { site: Site }) {
               <button
                 type="button"
                 className={cx(
-                  "flex h-[42px] cursor-pointer items-center gap-[8px] rounded-[10px] px-[14px] text-[12.5px] font-extrabold tracking-[0.4px] uppercase transition-colors max-md:w-[42px] max-md:justify-center max-md:px-0 min-[1360px]:w-[42px] min-[1360px]:justify-center min-[1360px]:px-0",
+                  "flex h-[42px] cursor-pointer items-center gap-[8px] rounded-[10px] px-[14px] text-[12.5px] font-extrabold tracking-[0.4px] uppercase transition-colors max-lg:w-[42px] max-lg:justify-center max-lg:px-0",
                   menuOpen ? "bg-gold text-brand" : glass ? "bg-white text-brand" : "bg-brand text-white hover:bg-brand-2",
                 )}
                 onClick={() => setMenuOpen((v) => !v)}
@@ -212,7 +143,7 @@ export default function Header({ site }: { site: Site }) {
                 aria-expanded={menuOpen}
                 aria-controls="site-menu"
               >
-                <span className="max-md:hidden min-[1360px]:hidden">{menuOpen ? "Close" : "Menu"}</span>
+                <span className="max-lg:hidden">{menuOpen ? "Close" : "Menu"}</span>
                 {menuOpen ? <Close className="size-[18px]" /> : <Menu className="size-[18px]" />}
               </button>
             </div>
@@ -279,10 +210,18 @@ export default function Header({ site }: { site: Site }) {
             {/* Contact card */}
             <aside className="flex flex-col gap-[18px] bg-brand p-[28px] text-[14px] leading-[20px] text-slate-300 max-md:p-[20px]">
               <p className="text-[12px] font-extrabold tracking-[1px] text-gold-light uppercase">Quick Links</p>
-              <div className="flex flex-wrap gap-[8px]">
-                {site.nav.utility.map((u) => (
-                  <Link key={u.href} href={u.href} className="rounded-full border border-white/15 px-[12px] py-[6px] text-[13px] font-semibold text-white transition-colors hover:border-gold hover:text-gold-light">
-                    {u.label}
+              <div className="grid grid-cols-2 gap-[8px]">
+                {quick.map((u) => (
+                  <Link
+                    key={u.href}
+                    href={u.href}
+                    className="group/q flex items-center justify-between gap-[8px] rounded-[10px] bg-white/[0.06] px-[12px] py-[10px] text-[13.5px] font-semibold text-white ring-1 ring-white/10 transition-all hover:bg-white/[0.12] hover:ring-gold/60"
+                  >
+                    <span className="flex items-center gap-[8px]">
+                      <span className="block size-[5px] shrink-0 rounded-full bg-gold" />
+                      {u.label}
+                    </span>
+                    <ArrowRight className="size-[12px] text-gold-light opacity-50 transition-all group-hover/q:translate-x-[2px] group-hover/q:opacity-100" />
                   </Link>
                 ))}
               </div>
@@ -307,9 +246,18 @@ export default function Header({ site }: { site: Site }) {
                   {c.address}
                 </li>
               </ul>
-              <Link href={site.nav.cta.href} className="mt-auto rounded-[10px] bg-gold px-[16px] py-[13px] text-center text-[13px] font-extrabold tracking-[0.3px] text-brand uppercase hover:bg-[#d6ad3a]">
-                {site.nav.cta.label}
-              </Link>
+              <div className="mt-auto flex flex-col gap-[10px] pt-[6px]">
+                <ArrowButton href={site.nav.cta.href} label={site.nav.cta.label} variant="accent" full />
+                <a
+                  href={c.lms}
+                  target="_blank"
+                  rel="noopener"
+                  className="flex h-[50px] items-center justify-center gap-[8px] rounded-[12px] border border-white/25 text-[13px] font-bold tracking-[0.3px] text-white uppercase transition-colors hover:border-gold hover:text-gold-light"
+                >
+                  Portal Login
+                  <ArrowRight className="size-[13px] -rotate-45" />
+                </a>
+              </div>
             </aside>
           </div>
         </div>

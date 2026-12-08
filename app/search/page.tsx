@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { getCollection, getContentPages, getSite } from "@/lib/content";
+import { getSearchIndex, getSite } from "@/lib/content";
 import { SiteSearch } from "@/components/interactive";
 import { PageHero, crumbsFor } from "@/components/sections";
 import { meta } from "@/lib/seo";
@@ -10,12 +10,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function SearchPage() {
-  const [pages, faculty, news] = await Promise.all([getContentPages(), getCollection("faculty"), getCollection("news")]);
-  const index = [
-    ...pages.map((p) => ({ title: p.title, href: `/${p.path}`, text: p.description, tag: p.label })),
-    ...faculty.map((m) => ({ title: m.name, href: `/academics/faculty/${m.slug}`, text: `${m.designation}, ${m.dept}. ${m.qualification}`, tag: "Faculty" })),
-    ...news.map((n) => ({ title: n.title, href: `/news/${n.slug}`, text: n.excerpt, tag: n.label })),
-  ];
+  const index = await getSearchIndex();
   return (
     <>
       <PageHero title="Search PMCI" crumbs={crumbsFor("search", "Search")} />
