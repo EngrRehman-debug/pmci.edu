@@ -651,11 +651,27 @@ async function SectionView({ s }: { s: Section }) {
     }
     case "links":
       // Plain "go next" links (no heading, no descriptions): a compact stacked list on the right
-      if (!s.title && !s.label && s.links.length <= 4 && s.links.every((l) => !l.text && !l.tag))
+      if (!s.title && !s.label && s.links.length <= 4 && s.links.every((l) => !l.text && !l.tag)) {
+        const site = await getSite();
         return (
           <Shell>
-            <div className="flex justify-end">
-              <nav aria-label="Read more" className="w-[460px] max-w-full">
+            <div className="grid grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] items-center gap-[48px] max-lg:grid-cols-1 max-lg:gap-[32px]">
+              {/* College summary fills the left side */}
+              <Reveal className="relative flex flex-col gap-[18px] overflow-hidden rounded-[22px] bg-[linear-gradient(150deg,#0d284f,#0a1e36)] p-[40px] text-white max-md:p-[26px]">
+                <span className="pointer-events-none absolute -right-[70px] -bottom-[90px] size-[260px] rounded-full bg-[radial-gradient(circle,rgba(197,155,39,0.18),transparent_65%)]" aria-hidden />
+                <div className="relative flex items-center gap-[14px]">
+                  <Img src={site.logos.crest} alt={site.logos.alt} sizes="56px" className="size-[56px] shrink-0 rounded-full bg-white object-contain" />
+                  <div className="flex flex-col">
+                    <span className="font-serif text-[22px] leading-[26px] font-black uppercase max-md:text-[18px] max-md:leading-[23px]">{site.name}</span>
+                    <span className="text-[13px] leading-[18px] font-semibold text-gold-light">{site.shortName} · Project of PIHS</span>
+                  </div>
+                </div>
+                <p className="relative max-w-[560px] text-[16px] leading-[27px] text-slate-300">{site.about}</p>
+                <div className="relative pt-[4px]">
+                  <ArrowButton href={site.nav.cta.href} label={site.nav.cta.label} variant="accent" />
+                </div>
+              </Reveal>
+              <nav aria-label="Read more" className="w-full">
                 <p className="mb-[12px] text-[12px] font-extrabold tracking-[1.2px] text-gray uppercase">Read more about</p>
                 <ul className="flex flex-col gap-[10px]">
                   {s.links.map((l, i) => (
@@ -676,6 +692,7 @@ async function SectionView({ s }: { s: Section }) {
             </div>
           </Shell>
         );
+      }
       return (
         <Shell>
           <Head s={s} />
