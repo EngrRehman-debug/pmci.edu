@@ -5,7 +5,7 @@ import { Reveal } from "./motion";
 import { ArrowButton, Img, SectionLabel, Square, cx } from "./ui";
 import { TeamCard } from "./cards";
 import { DocList, FaqList, Gallery, MeritCalculator, SiteForm } from "./interactive";
-import { ArrowRight } from "./icons";
+import { ArrowRight, Chevron } from "./icons";
 
 /* ------------------------------------------------------------------ */
 /* Breadcrumbs (visible trail; JSON-LD is emitted by the page)          */
@@ -42,24 +42,38 @@ const TOP: Record<string, string> = {
   "research-quality": "Research & Quality",
 };
 
+function HomeIcon({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden>
+      <path d="M3 10.5 12 3l9 7.5" />
+      <path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5" />
+    </svg>
+  );
+}
+
+/** One-line trail: home icon, › separators; long labels end in "…" (full text on hover). */
 export function Breadcrumbs({ items, center, light }: { items: Crumb[]; center?: boolean; light?: boolean }) {
   return (
-    <nav aria-label="Breadcrumb" className={cx("flex", center && "justify-center")}>
-      <ol className={cx("flex flex-wrap items-center gap-[10px] text-[12.5px] leading-[16px] font-semibold tracking-[0.3px] uppercase", light ? "text-slate-200" : "text-brand")}>
-        {items.map((c, i) => (
-          <li key={c.href} className="flex items-center gap-[10px]">
-            {i > 0 && <span className="block size-[5px] shrink-0 rounded-full bg-gold" aria-hidden />}
-            {i === items.length - 1 ? (
-              <span aria-current="page" className="opacity-70">
-                {c.label}
-              </span>
-            ) : (
-              <Link href={c.href} className="nav-link">
-                {c.label}
-              </Link>
-            )}
-          </li>
-        ))}
+    <nav aria-label="Breadcrumb" className={cx("flex min-w-0", center && "justify-center")}>
+      <ol className={cx("flex min-w-0 max-w-full flex-nowrap items-center gap-[8px] text-[12.5px] leading-[16px] font-semibold tracking-[0.3px] whitespace-nowrap uppercase", light ? "text-slate-200" : "text-brand")}>
+        {items.map((c, i) => {
+          const last = i === items.length - 1;
+          const home = i === 0 && c.href === "/";
+          return (
+            <li key={c.href} className={cx("flex min-w-0 items-center gap-[8px]", last ? "shrink" : home ? "shrink-0" : "max-w-[42%] shrink-0 max-md:max-w-[34%]")}>
+              {i > 0 && <Chevron className="size-[13px] shrink-0 -rotate-90 text-gold" aria-hidden />}
+              {last ? (
+                <span aria-current="page" title={c.label} className="truncate opacity-70">
+                  {c.label}
+                </span>
+              ) : (
+                <Link href={c.href} title={c.label} aria-label={home ? c.label : undefined} className="nav-link truncate">
+                  {home ? <HomeIcon className="size-[15px]" /> : c.label}
+                </Link>
+              )}
+            </li>
+          );
+        })}
       </ol>
     </nav>
   );
