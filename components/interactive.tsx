@@ -553,7 +553,7 @@ export function ProgramGrid({ courses, linkLabel }: { courses: CourseCard[]; lin
                 href={p.href}
                 className="group relative flex h-full flex-col overflow-hidden rounded-[22px] border border-line bg-white transition-[transform,box-shadow,border-color] duration-500 ease-[var(--spring)] hover:-translate-y-[6px] hover:border-gold/50 hover:shadow-[0_28px_50px_-24px_rgba(12,35,64,0.4)]"
               >
-                <div className="relative aspect-[16/10] overflow-hidden">
+                <div className="relative m-[14px] mb-0 aspect-[16/10] overflow-hidden rounded-[14px] max-md:m-[12px] max-md:mb-0">
                   <Img src={p.image} alt={p.title} sizes="(max-width: 767px) 100vw, (max-width: 1199px) 50vw, 420px" className="card-zoom absolute inset-0 h-full w-full object-cover" />
                   <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(8,23,44,0.05)_30%,rgba(8,23,44,0.75))]" />
                   <span className="absolute top-[14px] left-[14px] rounded-[8px] bg-white/95 px-[12px] py-[5px] text-[11px] leading-[14px] font-extrabold tracking-[0.6px] text-brand uppercase shadow-sm">{p.schoolTitle}</span>
@@ -562,7 +562,7 @@ export function ProgramGrid({ courses, linkLabel }: { courses: CourseCard[]; lin
                     {p.duration}
                   </span>
                 </div>
-                <div className="flex flex-1 flex-col gap-[14px] p-[24px] max-md:p-[20px]">
+                <div className="flex flex-1 flex-col gap-[14px] px-[24px] pt-[20px] pb-[24px] max-md:p-[20px]">
                   <h2 className="line-clamp-2 min-h-[56px] font-serif text-[20px] leading-[28px] font-bold text-brand transition-colors group-hover:text-royal max-md:min-h-0">{p.title}</h2>
                   <p className="t-body line-clamp-2 !text-[15px] !leading-[24px]">{p.track ? `${p.track} — ${p.overview}` : p.overview}</p>
                   <div className="mt-auto flex items-center justify-between pt-[14px]">
