@@ -1,11 +1,12 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useId, useMemo, useRef, useState } from "react";
+import { useEffect, useId, useMemo, useRef, useState, type CSSProperties } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import type { Doc, FacultyMember } from "@/lib/content";
 import { ArrowRight, Chevron, Cross, Plus } from "./icons";
 import { ArrowButton, Img, Square, cx } from "./ui";
+import { showPhoto } from "./motion";
 import { TeamCard } from "./cards";
 import { rankSearch } from "./NavSearch";
 
@@ -647,4 +648,108 @@ export function HashRedirect() {
     if (to && window.location.pathname === "/") window.location.replace(to);
   }, []);
   return null;
+}
+
+/* ------------------------------------------------------------------ */
+/* Mission / vision pillars: one open at a time                        */
+/* ------------------------------------------------------------------ */
+const STEP_TOP = 130; // where the list is held on laptop+ (just under the floating nav)
+
+/**
+ * Pillars under a mission / vision statement. Only one is open at a time; the rest show just their title.
+ * Laptop+: the list is held in place and scrolling walks through the pillars, opening each in turn and
+ * swapping the held photo beside it (PhotoSwap `group`, slide i + 1). Phones: tap a title to open it.
+ */
+export function PillarSteps({ group, title, items, dark }: { group: string; title: string; items: { title: string; text?: string }[]; dark?: boolean }) {
+  const [active, setActive] = useState(0);
+  const outer = useRef<HTMLDivElement>(null);
+  const panel = useRef<HTMLDivElement>(null);
+  const photo = useRef(0);
+
+  useEffect(() => {
+    let raf = 0;
+    const update = () => {
+      raf = 0;
+      const o = outer.current;
+      const p = panel.current;
+      if (!o || !p || window.innerWidth < 1024) return;
+      const r = o.getBoundingClientRect();
+      const distance = Math.max(r.height - p.offsetHeight, 1);
+      const progress = (STEP_TOP - r.top) / distance;
+      const idx = Math.min(items.length - 1, Math.max(0, Math.floor(progress * items.length)));
+      setActive(idx);
+      const slide = r.top < window.innerHeight * 0.55 ? idx + 1 : 0;
+      if (slide !== photo.current) {
+        photo.current = slide;
+        showPhoto(group, slide);
+      }
+    };
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      if (raf) cancelAnimationFrame(raf);
+    };
+  }, [group, items.length]);
+
+  const open = (i: number) => {
+    const o = outer.current;
+    const p = panel.current;
+    if (o && p && window.innerWidth >= 1024) {
+      // laptop+: scroll to the middle of that pillar's stretch, the scroll handler opens it
+      const r = o.getBoundingClientRect();
+      const distance = Math.max(r.height - p.offsetHeight, 1);
+      window.scrollTo({ top: window.scrollY + r.top - STEP_TOP + ((i + 0.5) / items.length) * distance, behavior: "smooth" });
+    } else setActive(i);
+  };
+
+  return (
+    <div ref={outer} className="mt-[90px] max-xl:mt-[64px] max-md:mt-[44px] lg:h-[calc(var(--steps)*55vh+min(620px,100vh-170px))]" style={{ "--steps": items.length } as CSSProperties}>
+      <div ref={panel} className="lg:sticky lg:min-h-[min(620px,calc(100vh-170px))]" style={{ top: STEP_TOP }}>
+        <h3 className={cx("t-h3 pb-[24px] max-md:pb-[16px]", dark ? "text-white" : "text-brand")}>{title}</h3>
+        <div className={cx("border-b", dark ? "border-white/15" : "border-line")}>
+          {items.map((c, i) => {
+            const on = i === active;
+            return (
+              <div key={i} className={cx("border-t", dark ? "border-white/15" : "border-line")}>
+                <button
+                  type="button"
+                  onClick={() => open(i)}
+                  aria-expanded={on}
+                  className={cx(
+                    "flex w-full cursor-pointer items-center justify-between gap-[20px] py-[24px] text-left transition-opacity duration-500 max-md:py-[18px]",
+                    on ? "opacity-100" : "opacity-40 hover:opacity-70",
+                  )}
+                >
+                  <span className={cx("t-h4", dark ? "text-white" : "text-brand")}>{c.title}</span>
+                  <Chevron className={cx("shrink-0 transition-transform duration-500", on && "rotate-180", dark ? "text-white" : "text-brand")} />
+                </button>
+                <AnimatePresence initial={false}>
+                  {on && c.text && (
+                    <motion.div
+                      key="text"
+                      initial={{ height: 0, opacity: 0 }}
+                      animate={{ height: "auto", opacity: 1 }}
+                      exit={{ height: 0, opacity: 0 }}
+                      transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+                      className="overflow-hidden"
+                    >
+                      <p className={cx("t-body max-w-[560px] pb-[26px] !text-[17px] !leading-[28px] max-md:pb-[20px] max-md:!text-[16px] max-md:!leading-[26px]", dark && "!text-white/75")}>
+                        {c.text}
+                      </p>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+    </div>
+  );
 }

@@ -12702,26 +12702,36 @@
             "image": {
               "src": "/media/pmci/gallery/pmci-01-campus-academic-blocks.jpeg",
               "alt": "PMCI Campus Infrastructure & Academic Blocks"
+            },
+            "pillars": {
+              "title": "Three Mission Pillars",
+              "cards": [
+                {
+                  "title": "Educational Excellence",
+                  "text": "Distinguished educational programs that prepare competent physicians with Islamic and human values.",
+                  "image": {
+                    "src": "/media/pmci/gallery/pmci-04-smart-amphitheater-lecture-hall.jpeg",
+                    "alt": "Smart Multimedia Amphitheater & Lecture Hall"
+                  }
+                },
+                {
+                  "title": "Research & Training",
+                  "text": "Advanced training and scientific research engagement with local and international healthcare communities.",
+                  "image": {
+                    "src": "/media/pmci/gallery/pmci-08-pathology-histology-lab.jpeg",
+                    "alt": "Pathology, Histology & Diagnostics Laboratory"
+                  }
+                },
+                {
+                  "title": "Quality Healthcare",
+                  "text": "Providing high-quality health care and specialized training for continuous professional development.",
+                  "image": {
+                    "src": "/media/pmci/gallery/pmci-06-teaching-hospital-wards.jpeg",
+                    "alt": "Teaching Hospital Inpatient Wards & Specialty Clinics"
+                  }
+                }
+              ]
             }
-          },
-          {
-            "type": "cards",
-            "title": "Three Mission Pillars",
-            "cards": [
-              {
-                "title": "Educational Excellence",
-                "text": "Distinguished educational programs that prepare competent physicians with Islamic and human values."
-              },
-              {
-                "title": "Research & Training",
-                "text": "Advanced training and scientific research engagement with local and international healthcare communities."
-              },
-              {
-                "title": "Quality Healthcare",
-                "text": "Providing high-quality health care and specialized training for continuous professional development."
-              }
-            ],
-            "variant": "rows"
           },
           {
             "type": "cards",
@@ -12754,28 +12764,38 @@
             "label": "Our Aspiration",
             "reverse": true,
             "image": {
-              "src": "/media/pmci/gallery/pmci-06-teaching-hospital-wards.jpeg",
-              "alt": "Teaching Hospital Inpatient Wards & Specialty Clinics"
+              "src": "/media/pmci/gallery/pmci-10-campus-courtyard-green-zone.jpeg",
+              "alt": "Campus Courtyard & Green Student Recreational Zone"
+            },
+            "pillars": {
+              "title": "Three Vision Pillars",
+              "cards": [
+                {
+                  "title": "Quality Physicians",
+                  "text": "Produce high-quality, innovative, compassionate, and empathetic physicians and scientific researchers.",
+                  "image": {
+                    "src": "/media/pmci/gallery/pmci-07-faculty-mentorship-discussion-room.jpeg",
+                    "alt": "Faculty Mentorship & Small Group Discussion Room"
+                  }
+                },
+                {
+                  "title": "Healthcare Delivery",
+                  "text": "Provide high-quality, standard, and affordable healthcare delivery system through our teaching hospital.",
+                  "image": {
+                    "src": "/media/pmci/gallery/pmci-06-teaching-hospital-wards.jpeg",
+                    "alt": "Teaching Hospital Inpatient Wards & Specialty Clinics"
+                  }
+                },
+                {
+                  "title": "Advanced Technology",
+                  "text": "Commitment to cutting-edge technology and state-of-the-art simulation facilities in specialized medical disciplines.",
+                  "image": {
+                    "src": "/media/pmci/gallery/pmci-03-clinical-skills-simulation-suite.jpeg",
+                    "alt": "Clinical Skills Training & Bedside Simulation Suite"
+                  }
+                }
+              ]
             }
-          },
-          {
-            "type": "cards",
-            "title": "Three Vision Pillars",
-            "cards": [
-              {
-                "title": "Quality Physicians",
-                "text": "Produce high-quality, innovative, compassionate, and empathetic physicians and scientific researchers."
-              },
-              {
-                "title": "Healthcare Delivery",
-                "text": "Provide high-quality, standard, and affordable healthcare delivery system through our teaching hospital."
-              },
-              {
-                "title": "Advanced Technology",
-                "text": "Commitment to cutting-edge technology and state-of-the-art simulation facilities in specialized medical disciplines."
-              }
-            ],
-            "variant": "rows"
           },
           {
             "type": "cards",

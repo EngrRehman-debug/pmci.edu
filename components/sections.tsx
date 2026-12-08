@@ -1,10 +1,10 @@
 import Link from "next/link";
 import { Fragment, type ReactNode } from "react";
 import { getCollection, getSite, pageTitle, type Card, type ContentPage, type Image, type Link as LinkT, type Section } from "@/lib/content";
-import { Counter, ParallaxReveal, Reveal, ScrollText, ZoomIn } from "./motion";
+import { Counter, ParallaxReveal, PhotoSwap, Reveal, ScrollText, ZoomIn } from "./motion";
 import { ArrowButton, Img, SectionLabel, Square, cx } from "./ui";
 import { TeamCard } from "./cards";
-import { DocList, FaqList, Gallery, MeritCalculator, SiteForm } from "./interactive";
+import { DocList, FaqList, Gallery, MeritCalculator, PillarSteps, SiteForm } from "./interactive";
 import { ArrowRight, Chevron } from "./icons";
 
 /* ------------------------------------------------------------------ */
@@ -461,31 +461,6 @@ async function SectionView({ s }: { s: Section }) {
             </div>
           </Shell>
         );
-      if (s.variant === "rows")
-        // Editorial list: heading held on the left while the rows (title | text) rise in on the right
-        return (
-          <Shell tone={s.tone}>
-            <div className="grid grid-cols-[minmax(0,0.75fr)_minmax(0,1.5fr)] items-start gap-[80px] max-xl:gap-[48px] max-lg:grid-cols-1 max-lg:gap-[24px]">
-              <div className="lg:sticky lg:top-[140px]">
-                <Head s={s} />
-              </div>
-              <div className="flex flex-col">
-                {s.cards.map((c, i) => (
-                  <Reveal
-                    key={i}
-                    y={40}
-                    threshold={0.4}
-                    transition={{ duration: 0.8, delay: i * 0.12, ease: [0.22, 1, 0.36, 1] }}
-                    className="group grid grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)] items-baseline gap-[40px] border-t border-line py-[36px] last:border-b max-md:grid-cols-1 max-md:gap-[10px] max-md:py-[24px]"
-                  >
-                    <h3 className="t-h3 text-brand transition-transform duration-500 ease-out group-hover:translate-x-[8px]">{c.title}</h3>
-                    {c.text && <p className="t-body !text-[17px] !leading-[28px] max-md:!text-[16px] max-md:!leading-[26px]">{c.text}</p>}
-                  </Reveal>
-                ))}
-              </div>
-            </div>
-          </Shell>
-        );
       if (s.variant === "columns")
         // The stagger cards (title on top, text at the bottom, space between) but level in one straight row
         return (
@@ -616,20 +591,31 @@ async function SectionView({ s }: { s: Section }) {
       );
     case "quote":
       if (s.variant === "statement") {
-        // Mission / vision: a campus photo that wipes open with a slow parallax, beside the statement set
-        // large in the serif and read out letter by letter as it scrolls past. `reverse` = the dark half.
+        // Mission / vision: a campus photo (wipes open, slow parallax) held in place on laptop+ while the statement,
+        // read out letter by letter, and then its pillars (one open at a time, each with its own photo) scroll past.
+        // `reverse` = the dark half.
         const dark = s.reverse;
         return (
           <section className={cx("section-x sec-py", dark && "bg-brand")}>
             <div
               className={cx(
-                "container-x grid items-center gap-[80px] max-xl:gap-[48px] max-lg:grid-cols-1 max-lg:gap-[36px]",
+                "container-x grid items-start gap-[80px] max-xl:gap-[48px] max-lg:grid-cols-1 max-lg:gap-[36px]",
                 dark ? "lg:grid-cols-[minmax(0,1.4fr)_minmax(0,0.85fr)]" : "lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.4fr)]",
               )}
             >
               {s.image && (
-                <ParallaxReveal className={cx("aspect-[4/5] rounded-[22px] max-lg:aspect-[16/10] max-md:aspect-[4/3] max-md:rounded-[16px]", dark && "lg:order-2")}>
-                  <Img src={s.image.src} alt={s.image.alt} sizes="(max-width: 1023px) 100vw, 480px" className="h-full w-full object-cover" />
+                <ParallaxReveal
+                  className={cx(
+                    "rounded-[22px] lg:sticky lg:top-[130px] lg:h-[min(620px,calc(100vh-170px))] max-lg:aspect-[16/10] max-md:aspect-[4/3] max-md:rounded-[16px]",
+                    dark && "lg:order-2",
+                  )}
+                >
+                  <PhotoSwap
+                    group={s.name}
+                    slides={[s.image, ...(s.pillars?.cards.map((c) => c.image ?? s.image) ?? [])].map((im, i) =>
+                      im ? <Img key={i} src={im.src} alt={im.alt} sizes="(max-width: 1023px) 100vw, 480px" className="h-full w-full object-cover" /> : null,
+                    )}
+                  />
                 </ParallaxReveal>
               )}
               <div className="flex flex-col gap-[22px] max-md:gap-[16px]">
@@ -656,6 +642,7 @@ async function SectionView({ s }: { s: Section }) {
                 <Reveal delay={0.2}>
                   <p className={cx("text-[13px] font-bold tracking-[0.6px] uppercase", dark ? "text-white/60" : "text-gray")}>{s.role}</p>
                 </Reveal>
+                {s.pillars && <PillarSteps group={s.name} title={s.pillars.title} items={s.pillars.cards} dark={dark} />}
               </div>
             </div>
           </section>

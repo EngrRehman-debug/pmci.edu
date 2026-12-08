@@ -290,6 +290,7 @@
     "pages": [
       "/",
       "/about",
+      "/about/mission-vision",
       "/campus-life/facilities",
       "/campus-life/facilities/academic-blocks",
       "/campus-life/facilities/anatomy-dissection-hall",
@@ -323,6 +324,7 @@
     "bytes": 137791,
     "pages": [
       "/about",
+      "/about/mission-vision",
       "/about/overview",
       "/academics",
       "/academics/mbbs-curriculum",
@@ -413,6 +415,7 @@
     "bytes": 132256,
     "pages": [
       "/about",
+      "/about/mission-vision",
       "/academics/mbbs-curriculum",
       "/campus-life/gallery",
       "/campus-life/gallery/academic",
@@ -433,6 +436,7 @@
     "bytes": 153856,
     "pages": [
       "/about",
+      "/about/mission-vision",
       "/campus-life/gallery",
       "/campus-life/gallery/laboratories",
       "/programs/allied-health-sciences",
@@ -465,6 +469,7 @@
     "bytes": 73448,
     "pages": [
       "/about",
+      "/about/mission-vision",
       "/campus-life",
       "/campus-life/gallery"
     ]

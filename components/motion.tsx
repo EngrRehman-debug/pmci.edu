@@ -389,6 +389,43 @@ export function ParallaxReveal({ children, className }: { children: ReactNode; c
   );
 }
 
+/** Tell the PhotoSwap of `group` which slide to show. */
+export function showPhoto(group: string, index: number) {
+  window.dispatchEvent(new CustomEvent("photoswap", { detail: { group, index } }));
+}
+
+/**
+ * Stack of pictures that shows one at a time (slides[0] first) and switches when `showPhoto(group, n)`
+ * is called. Pictures cross-fade with a slight settle-in zoom.
+ */
+export function PhotoSwap({ group, slides }: { group: string; slides: ReactNode[] }) {
+  const [active, setActive] = useState(0);
+  useEffect(() => {
+    const on = (e: Event) => {
+      const d = (e as CustomEvent<{ group: string; index: number }>).detail;
+      if (d.group === group) setActive(d.index);
+    };
+    window.addEventListener("photoswap", on);
+    return () => window.removeEventListener("photoswap", on);
+  }, [group]);
+  return (
+    <>
+      {slides.map((slide, i) => (
+        <motion.div
+          key={i}
+          className="absolute inset-0"
+          initial={false}
+          animate={{ opacity: i === active ? 1 : 0, scale: i === active ? 1 : 1.06 }}
+          transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
+          aria-hidden={i !== active}
+        >
+          {slide}
+        </motion.div>
+      ))}
+    </>
+  );
+}
+
 /** Image wrapper that starts zoomed in and eases back to rest once scrolled into view (like the hero Ken Burns). */
 export function ZoomIn({ children, className }: { children: ReactNode; className?: string }) {
   return (

@@ -1843,29 +1843,33 @@ const PH = (text, title) => ({ type: "callout", placeholder: true, title, text }
   };
   const m = findPage("about/mission");
   const v = findPage("about/vision");
+  // Every pillar brings its own gallery photo, swapped in beside it as it opens (photos only, no new claims)
+  const photos = [
+    { statement: "pmci-01-campus-academic-blocks", pillars: ["pmci-04-smart-amphitheater-lecture-hall", "pmci-08-pathology-histology-lab", "pmci-06-teaching-hospital-wards"] },
+    { statement: "pmci-10-campus-courtyard-green-zone", pillars: ["pmci-07-faculty-mentorship-discussion-room", "pmci-06-teaching-hospital-wards", "pmci-03-clinical-skills-simulation-suite"] },
+  ];
   page({
     path: "about/mission-vision",
     title: "Mission & Vision",
     label: `${m.label} · ${v.label}`,
     text: m.text,
     description: `${m.description} ${v.description}`,
-    // Each half: a campus photo beside the statement (read out on scroll), then the pillars as rows and the values as open columns.
+    // Each half: a campus photo held beside the statement with its pillars listed under it, then the values cards.
     // The vision half is the dark one and mirrors the photo to the other side.
-    sections: [m, v].flatMap((p, half) =>
-      p.sections.map((s, si) =>
-        s.type === "quote"
-          ? {
-              ...s,
-              variant: "statement",
-              label: p.label,
-              reverse: half === 1,
-              image: galleryImg(half === 0 ? "pmci-01-campus-academic-blocks" : "pmci-06-teaching-hospital-wards"),
-            }
-          : s.type === "cards"
-            ? { ...s, variant: si === 1 ? "rows" : "columns" } // pillars as rows, values as open columns
-            : s,
-      ),
-    ),
+    sections: [m, v].flatMap((p, half) => {
+      const [quote, pillarCards, values] = p.sections;
+      return [
+        {
+          ...quote,
+          variant: "statement",
+          label: p.label,
+          reverse: half === 1,
+          image: galleryImg(photos[half].statement),
+          pillars: { title: pillarCards.title, cards: pillarCards.cards.map((c, i) => ({ ...c, image: galleryImg(photos[half].pillars[i]) })) },
+        },
+        { ...values, variant: "columns" },
+      ];
+    }),
   });
   dropPage("about/mission");
   dropPage("about/vision");
