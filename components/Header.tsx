@@ -235,10 +235,7 @@ export default function Header({ site, searchIndex }: { site: Site; searchIndex:
                     href={u.href}
                     className="group/q flex items-center justify-between gap-[8px] rounded-[10px] bg-white/[0.06] px-[12px] py-[10px] text-[13.5px] font-semibold text-white ring-1 ring-white/10 transition-all hover:bg-white/[0.12] hover:ring-gold/60"
                   >
-                    <span className="flex items-center gap-[8px]">
-                      <span className="block size-[5px] shrink-0 rounded-full bg-gold" />
-                      {u.label}
-                    </span>
+                    <span>{u.label}</span>
                     <ArrowRight className="size-[12px] text-gold-light opacity-50 transition-all group-hover/q:translate-x-[2px] group-hover/q:opacity-100" />
                   </Link>
                 ))}
