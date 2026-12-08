@@ -1849,10 +1849,10 @@ const PH = (text, title) => ({ type: "callout", placeholder: true, title, text }
     label: `${m.label} · ${v.label}`,
     text: m.text,
     description: `${m.description} ${v.description}`,
-    // Each half: a campus photo beside the statement (read out on scroll), then cards rising in one by one.
+    // Each half: a campus photo beside the statement (read out on scroll), then the pillars as rows and the values as open columns.
     // The vision half is the dark one and mirrors the photo to the other side.
     sections: [m, v].flatMap((p, half) =>
-      p.sections.map((s) =>
+      p.sections.map((s, si) =>
         s.type === "quote"
           ? {
               ...s,
@@ -1862,7 +1862,7 @@ const PH = (text, title) => ({ type: "callout", placeholder: true, title, text }
               image: galleryImg(half === 0 ? "pmci-01-campus-academic-blocks" : "pmci-06-teaching-hospital-wards"),
             }
           : s.type === "cards"
-            ? { ...s, variant: "stagger" }
+            ? { ...s, variant: si === 1 ? "rows" : "columns" } // pillars as rows, values as open columns
             : s,
       ),
     ),

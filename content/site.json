@@ -12721,7 +12721,7 @@
                 "text": "Providing high-quality health care and specialized training for continuous professional development."
               }
             ],
-            "variant": "stagger"
+            "variant": "rows"
           },
           {
             "type": "cards",
@@ -12741,7 +12741,7 @@
               }
             ],
             "tone": "cream",
-            "variant": "stagger"
+            "variant": "columns"
           },
           {
             "type": "quote",
@@ -12775,7 +12775,7 @@
                 "text": "Commitment to cutting-edge technology and state-of-the-art simulation facilities in specialized medical disciplines."
               }
             ],
-            "variant": "stagger"
+            "variant": "rows"
           },
           {
             "type": "cards",
@@ -12795,7 +12795,7 @@
               }
             ],
             "tone": "cream",
-            "variant": "stagger"
+            "variant": "columns"
           }
         ]
       },

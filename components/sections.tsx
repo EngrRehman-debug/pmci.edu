@@ -461,6 +461,52 @@ async function SectionView({ s }: { s: Section }) {
             </div>
           </Shell>
         );
+      if (s.variant === "rows")
+        // Editorial list: heading held on the left while the rows (title | text) rise in on the right
+        return (
+          <Shell tone={s.tone}>
+            <div className="grid grid-cols-[minmax(0,0.75fr)_minmax(0,1.5fr)] items-start gap-[80px] max-xl:gap-[48px] max-lg:grid-cols-1 max-lg:gap-[24px]">
+              <div className="lg:sticky lg:top-[140px]">
+                <Head s={s} />
+              </div>
+              <div className="flex flex-col">
+                {s.cards.map((c, i) => (
+                  <Reveal
+                    key={i}
+                    y={40}
+                    threshold={0.4}
+                    transition={{ duration: 0.8, delay: i * 0.12, ease: [0.22, 1, 0.36, 1] }}
+                    className="group grid grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)] items-baseline gap-[40px] border-t border-line py-[36px] last:border-b max-md:grid-cols-1 max-md:gap-[10px] max-md:py-[24px]"
+                  >
+                    <h3 className="t-h3 text-brand transition-transform duration-500 ease-out group-hover:translate-x-[8px]">{c.title}</h3>
+                    {c.text && <p className="t-body !text-[17px] !leading-[28px] max-md:!text-[16px] max-md:!leading-[26px]">{c.text}</p>}
+                  </Reveal>
+                ))}
+              </div>
+            </div>
+          </Shell>
+        );
+      if (s.variant === "columns")
+        // Open columns split by hairlines (no boxes): centred heading, then each value rising in after the last
+        return (
+          <Shell tone={s.tone}>
+            <Head s={s} center />
+            <div className="grid grid-cols-3 max-lg:grid-cols-1">
+              {s.cards.map((c, i) => (
+                <Reveal
+                  key={i}
+                  y={50}
+                  threshold={0.3}
+                  transition={{ duration: 0.9, delay: 0.1 + i * 0.25, ease: [0.22, 1, 0.36, 1] }}
+                  className="flex flex-col items-center gap-[16px] px-[44px] py-[12px] text-center not-first:border-l not-first:border-line max-xl:px-[28px] max-lg:px-0 max-lg:py-[28px] max-lg:not-first:border-t max-lg:not-first:border-l-0"
+                >
+                  <h3 className="t-h3 text-brand">{c.title}</h3>
+                  {c.text && <p className="t-body max-w-[340px]">{c.text}</p>}
+                </Reveal>
+              ))}
+            </div>
+          </Shell>
+        );
       if (s.variant === "logos")
         return (
           <Shell tone={s.tone}>
