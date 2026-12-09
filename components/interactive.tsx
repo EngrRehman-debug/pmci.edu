@@ -48,9 +48,10 @@ export function FeatureTabs({ tabs, images, button }: { tabs: Tab[]; images: { s
               <div key={t.title} className="relative flex flex-col pb-[32px] max-md:pb-[20px]">
                 <span className={cx("absolute inset-x-0 bottom-0 h-px transition-colors duration-[400ms] ease-[var(--ease-framer)]", isOpen ? "bg-accent" : "bg-line")} />
                 <button type="button" onClick={() => setOpen(i)} aria-expanded={isOpen} className="flex w-full cursor-pointer items-start gap-[30px] text-left max-md:gap-[12px]">
-                  <span className="flex min-w-0 flex-1 items-center gap-[12px] max-md:flex-col max-md:items-start max-md:gap-[6px]">
-                    <span className="t-h4 flex-1 text-brand max-md:text-[20px] max-md:leading-[27px]">{t.title}</span>
-                    <span className="text-[18px] leading-[30.6px] whitespace-nowrap text-gray max-md:text-[15px] max-md:leading-[20px]">{t.count}</span>
+                  {/* Phone, like Eduvera: duration on the title's row, right-aligned (26px title, 18px duration) */}
+                  <span className="flex min-w-0 flex-1 items-center gap-[12px] max-md:items-start">
+                    <span className="t-h4 flex-1 text-brand max-md:text-[26px] max-md:leading-[31.2px] max-md:tracking-[-0.52px]">{t.title}</span>
+                    <span className="text-[18px] leading-[30.6px] whitespace-nowrap text-gray max-md:leading-[31.2px]">{t.count}</span>
                   </span>
                   {/* Framer "Icon Area": a plus on closed rows, empty while open */}
                   <span className="flex h-[28px] w-[16px] shrink-0 items-end justify-center text-brand">{isOpen ? null : <Plus className="size-[16px]" />}</span>
@@ -64,7 +65,7 @@ export function FeatureTabs({ tabs, images, button }: { tabs: Tab[]; images: { s
                           {t.items.map((it) => (
                             <div key={it} className="flex gap-[10px]">
                               <Square />
-                              <p className="text-[18px] leading-[24px] font-medium text-brand max-md:text-[16px] max-md:leading-[22px]">{it}</p>
+                              <p className="text-[18px] leading-[24px] font-medium text-brand">{it}</p>
                             </div>
                           ))}
                         </div>
