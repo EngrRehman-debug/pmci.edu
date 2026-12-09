@@ -174,8 +174,9 @@ export default async function Home() {
         <Img src="/media/pmci/gallery/pmci-07-faculty-mentorship-discussion-room.jpeg" alt="PMCI faculty discussion room" sizes="100vw" className="absolute inset-0 h-full w-full object-cover" />
         <div className="absolute inset-0" style={{ background: "linear-gradient(rgba(0,0,0,0) 0%, rgba(6,6,6,0.38) 65.92%, #060606 100%)" }} />
         {/* No entrance slide here: on phones the 50px rise pushed the short title out of the clipped band, so it never showed */}
-        <div className="relative w-full px-[80px] max-xl:px-[40px] max-md:px-[10px]">
-          <LetterWaveTitle text={site.name} maxSize={400} className="text-center font-semibold tracking-[-0.015em]" />
+        {/* Same edges as the content below (container-x); the name without "College" so it can run larger */}
+        <div className="container-x relative">
+          <LetterWaveTitle text={site.name.replace(/\s+College$/, "")} maxSize={400} className="text-center font-semibold tracking-[-0.015em]" />
         </div>
       </section>
 
