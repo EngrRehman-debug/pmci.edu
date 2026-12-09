@@ -6,8 +6,8 @@ import { Dot, Img, cx } from "./ui";
 /** Faculty card (clone "Team" card). */
 export function TeamCard({ m }: { m: FacultyMember }) {
   return (
-    <Link href={`/academics/faculty/${m.slug}`} className="hairline card-shadow group flex h-full flex-col gap-[30px] rounded-[18px] bg-white p-[30px] max-xl:gap-[20px] max-xl:p-[20px]">
-      <div className="relative aspect-square w-full overflow-hidden rounded-[18px]">
+    <Link href={`/academics/faculty/${m.slug}`} className="hairline card-shadow group flex h-full flex-col gap-[30px] rounded-[10px] bg-white p-[30px] max-xl:gap-[20px] max-xl:p-[20px]">
+      <div className="relative aspect-square w-full overflow-hidden rounded-[10px]">
         <Img src={m.image} alt={m.name} sizes="(max-width: 767px) 100vw, 420px" className="card-zoom absolute inset-0 h-full w-full object-cover" />
       </div>
       <div className="flex flex-1 flex-col gap-[10px]">
@@ -30,7 +30,7 @@ export function TeamCard({ m }: { m: FacultyMember }) {
 export function FacilityCard({ f }: { f: { title: string; badge?: string; image: string; href: string; meta?: string } }) {
   return (
     <Link href={f.href} className="group flex flex-col gap-[30px] max-xl:gap-[20px]">
-      <div className="relative aspect-square w-full overflow-hidden rounded-[18px]">
+      <div className="relative aspect-square w-full overflow-hidden rounded-[10px]">
         <Img src={f.image} alt={f.title} sizes="(max-width: 767px) 100vw, 420px" className="card-zoom absolute inset-0 h-full w-full object-cover" />
         {f.badge && (
           <div className="t-spring6 absolute top-[20px] right-[20px] flex max-w-[60%] flex-col items-center rounded-[8px] bg-white px-[16px] py-[12px] text-center transition-[top,right] group-hover:top-[32px] group-hover:right-[32px]">
@@ -50,7 +50,7 @@ export function FacilityCard({ f }: { f: { title: string; badge?: string; image:
 export function NewsCard({ p, tall }: { p: NewsItem; tall?: boolean }) {
   return (
     <Link href={`/news/${p.slug}`} className="group flex flex-col gap-[30px] max-xl:gap-[20px]">
-      <div className={cx("relative w-full overflow-hidden rounded-[18px] border border-line bg-cream max-md:h-[250px]", tall ? "h-[400px] max-xl:h-[329px]" : "h-[300px] max-xl:h-[329px]")}>
+      <div className={cx("relative w-full overflow-hidden rounded-[10px] border border-line bg-cream max-md:h-[250px]", tall ? "h-[400px] max-xl:h-[329px]" : "h-[300px] max-xl:h-[329px]")}>
         <Img src={p.image} alt={p.title} sizes="(max-width: 767px) 100vw, 420px" className="card-zoom absolute inset-0 h-full w-full object-cover" />
         <span className="absolute top-[16px] left-[16px] rounded-[8px] bg-white px-[12px] py-[8px] text-[13px] leading-[13px] font-semibold text-brand capitalize shadow-[0_2px_10px_rgba(0,0,0,0.12)]">
           {p.category}
@@ -81,7 +81,7 @@ export function Meta({ author, date, className }: { author: string; date: string
  */
 export function TextCard({ title, text }: { title: string; text?: string }) {
   return (
-    <div className="hairline card-shadow flex h-full min-h-[300px] flex-col justify-between gap-[48px] rounded-[18px] bg-white p-[30px] max-lg:min-h-0 max-md:gap-[32px] max-md:p-[20px]">
+    <div className="hairline card-shadow flex h-full min-h-[300px] flex-col justify-between gap-[48px] rounded-[10px] bg-white p-[30px] max-lg:min-h-0 max-md:gap-[32px] max-md:p-[20px]">
       <h3 className="t-h4 max-w-[300px] text-brand max-lg:max-w-none">{title}</h3>
       {text && <p className="t-body">{text}</p>}
     </div>
@@ -97,11 +97,11 @@ export function PhotoCard({ href, image, title, meta, text, linkLabel, sizes, he
   return (
     <Link
       href={href}
-      className="group relative flex h-full flex-col overflow-hidden rounded-[22px] border border-line bg-white transition-[transform,box-shadow,border-color] duration-500 ease-[var(--spring)] hover:-translate-y-[6px] hover:border-gold/50 hover:shadow-[0_28px_50px_-24px_rgba(12,35,64,0.4)]"
+      className="group relative flex h-full flex-col overflow-hidden rounded-[10px] border border-line bg-white transition-[transform,box-shadow,border-color] duration-500 ease-[var(--spring)] hover:-translate-y-[6px] hover:border-gold/50 hover:shadow-[0_28px_50px_-24px_rgba(111,53,51,0.4)]"
     >
-      <div className="relative m-[14px] mb-0 aspect-[16/10] overflow-hidden rounded-[14px] max-md:m-[12px] max-md:mb-0">
+      <div className="relative m-[14px] mb-0 aspect-[16/10] overflow-hidden rounded-[10px] max-md:m-[12px] max-md:mb-0">
         <Img src={image.src} alt={image.alt} sizes={sizes ?? "(max-width: 767px) 100vw, (max-width: 1199px) 50vw, 420px"} className="card-zoom absolute inset-0 h-full w-full object-cover" />
-        <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(8,23,44,0.05)_30%,rgba(8,23,44,0.75))]" />
+        <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(79,37,35,0.05)_30%,rgba(79,37,35,0.75))]" />
         {meta && (
           <span className="absolute right-[16px] bottom-[14px] left-[16px] flex items-center gap-[8px] text-[13px] leading-[18px] font-semibold text-white">
             <span className="block size-[6px] rounded-full bg-gold" />

@@ -58,8 +58,14 @@ export function FeatureTabs({ tabs, images, button }: { tabs: Tab[]; images: { s
       setHoldTop(top >= 84 ? top : null); // 84 ≈ bottom of the floating nav
     };
     fit();
+    // Re-measure once fonts and images settle (the first measure can run before the web fonts load)
+    const ro = new ResizeObserver(fit);
+    if (list.current) ro.observe(list.current);
     window.addEventListener("resize", fit);
-    return () => window.removeEventListener("resize", fit);
+    return () => {
+      ro.disconnect();
+      window.removeEventListener("resize", fit);
+    };
   }, [wide, reduce]);
 
   // Scroll position → open row.
@@ -86,7 +92,7 @@ export function FeatureTabs({ tabs, images, button }: { tabs: Tab[]; images: { s
 
   const row = (
     <div style={pin ? { top: holdTop ?? 0 } : undefined} className={cx("flex justify-between gap-[40px] max-xl:flex-col max-md:gap-[32px]", pin && "sticky")}>
-      <div className={cx("relative h-[550px] w-[460px] shrink-0 overflow-hidden rounded-[18px] max-xl:h-[600px] max-xl:w-full max-md:h-[418px] xl:self-start", !pin && "xl:sticky xl:top-[140px]")}>
+      <div className={cx("relative h-[550px] w-[460px] shrink-0 overflow-hidden rounded-[10px] max-xl:h-[600px] max-xl:w-full max-md:h-[418px] xl:self-start", !pin && "xl:sticky xl:top-[140px]")}>
         {tabs.map((t, i) => {
           const img = images[i] ?? images[0];
           return (
@@ -109,18 +115,18 @@ export function FeatureTabs({ tabs, images, button }: { tabs: Tab[]; images: { s
                 <span className={cx("absolute inset-x-0 bottom-0 h-px transition-colors duration-[400ms] ease-[var(--ease-framer)]", isOpen ? "bg-accent" : "bg-line")} />
                 <button type="button" onClick={() => setOpen(i)} aria-expanded={isOpen} className="flex w-full cursor-pointer items-start gap-[30px] text-left max-md:gap-[12px]">
                   <span className="flex min-w-0 flex-1 items-center gap-[12px] max-md:flex-col max-md:items-start max-md:gap-[6px]">
-                    <span className="t-h4 flex-1 text-brand max-md:text-[20px] max-md:leading-[27px]">{t.title}</span>
-                    <span className="text-[18px] leading-[30.6px] whitespace-nowrap text-gray max-md:rounded-[6px] max-md:border max-md:border-line max-md:bg-soft max-md:px-[10px] max-md:py-[3px] max-md:text-[13px] max-md:leading-[18px] max-md:font-semibold">{t.count}</span>
+                    <span className={cx("t-h4 flex-1 transition-colors duration-[400ms] ease-[var(--ease-framer)] max-md:text-[20px] max-md:leading-[27px]", isOpen ? "text-brand" : "text-brand/35")}>{t.title}</span>
+                    <span className={cx("text-[18px] leading-[30.6px] whitespace-nowrap text-gray transition-opacity duration-[400ms] ease-[var(--ease-framer)] max-md:rounded-[6px] max-md:border max-md:border-line max-md:bg-soft max-md:px-[10px] max-md:py-[3px] max-md:text-[13px] max-md:leading-[18px] max-md:font-semibold", !isOpen && "opacity-50")}>{t.count}</span>
                   </span>
                   {/* Framer "Icon Area": a plus on closed rows, empty while open */}
-                  <span className="flex h-[28px] w-[16px] shrink-0 items-end justify-center text-brand">{isOpen ? null : <Plus className="size-[16px]" />}</span>
+                  <span className="flex h-[28px] w-[16px] shrink-0 items-end justify-center text-brand/50">{isOpen ? null : <Plus className="size-[16px]" />}</span>
                 </button>
                 <div className={cx("grid transition-[grid-template-rows] duration-[400ms] ease-[var(--ease-framer)]", isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]")}>
                   <div className="overflow-hidden">
-                    <div data-panel className="flex flex-col gap-[30px] pt-[20px] max-md:gap-[16px] xl:gap-[20px] xl:pt-[14px]">
+                    <div data-panel className="flex flex-col gap-[30px] pt-[26px] max-md:gap-[16px] max-md:pt-[18px] xl:gap-[20px]">
                       <p className="t-body max-w-[430px]">{t.text}</p>
-                      <div className="flex flex-col gap-[50px] max-md:gap-[24px] xl:gap-[26px]">
-                        <div className="grid grid-cols-2 gap-x-[40px] gap-y-[24px] max-md:grid-cols-1 max-md:gap-[14px]">
+                      <div className="flex flex-col gap-[50px] max-md:gap-[24px] xl:gap-[20px]">
+                        <div className="grid grid-cols-2 gap-x-[40px] gap-y-[24px] max-md:grid-cols-1 xl:gap-y-[16px] max-md:gap-[14px]">
                           {t.items.map((it) => (
                             <div key={it} className="flex items-start gap-[12px]">
                               <span className="mt-[4px]"><Square /></span>
@@ -283,8 +289,8 @@ export function FaqList({ items, initial = 0, size = "lg", boxed }: { items: { q
             <div
               key={it.q + i}
               className={cx(
-                "rounded-[18px] border transition-[background-color,border-color,box-shadow] duration-300",
-                isOpen ? "border-line bg-white shadow-[0_24px_48px_-28px_rgba(12,35,64,0.35)]" : "border-transparent bg-cream hover:border-line",
+                "rounded-[10px] border transition-[background-color,border-color,box-shadow] duration-300",
+                isOpen ? "border-line bg-white shadow-[0_24px_48px_-28px_rgba(111,53,51,0.35)]" : "border-transparent bg-cream hover:border-line",
               )}
             >
               <h3>
@@ -376,7 +382,7 @@ export function FilterPills({ options, value, onChange, counts }: { options: str
               value === i ? "text-white" : "text-brand hover:bg-white",
             )}
           >
-            {value === i && <motion.span layoutId={`pill-${id}`} className="absolute inset-0 rounded-[11px] bg-brand shadow-[0_8px_18px_-8px_rgba(12,35,64,0.6)]" transition={{ type: "spring", bounce: 0.2, duration: 0.5 }} />}
+            {value === i && <motion.span layoutId={`pill-${id}`} className="absolute inset-0 rounded-[11px] bg-brand shadow-[0_8px_18px_-8px_rgba(111,53,51,0.6)]" transition={{ type: "spring", bounce: 0.2, duration: 0.5 }} />}
             <span className="relative flex items-center gap-[8px]">
               {o}
               {counts && (
@@ -404,8 +410,8 @@ export function TeamDirectory({ filters, placeholder, members }: { filters: stri
     <div className="flex flex-col gap-[50px] max-xl:gap-[40px] max-md:gap-[32px]">
       <div className="flex items-start justify-between gap-[20px] max-md:flex-col">
         <FilterPills options={filters} value={f} onChange={setF} />
-        <label className="hairline flex h-[49px] w-[300px] items-center rounded-[12px] bg-white px-[24px] max-md:w-full">
-          <svg viewBox="0 0 24 24" width={16} height={16} fill="none" stroke="#0c2340" strokeWidth={2} strokeLinecap="round" className="mr-[8px] shrink-0" aria-hidden>
+        <label className="hairline flex h-[49px] w-[300px] items-center rounded-[10px] bg-white px-[24px] max-md:w-full">
+          <svg viewBox="0 0 24 24" width={16} height={16} fill="none" stroke="#6f3533" strokeWidth={2} strokeLinecap="round" className="mr-[8px] shrink-0" aria-hidden>
             <circle cx="11" cy="11" r="7" />
             <path d="m20 20-3.5-3.5" />
           </svg>
@@ -443,7 +449,7 @@ export function DocList({ docs, filters }: { docs: Doc[]; filters?: string[] }) 
               href={d.url}
               target="_blank"
               rel="noopener"
-              className="hairline card-shadow group flex h-full items-center justify-between gap-[20px] rounded-[18px] bg-white p-[24px] max-md:p-[20px]"
+              className="hairline card-shadow group flex h-full items-center justify-between gap-[20px] rounded-[10px] bg-white p-[24px] max-md:p-[20px]"
             >
               <span className="flex min-w-0 flex-col gap-[12px]">
                 <span className="flex flex-wrap items-center gap-[10px] text-[14px] leading-[14px] text-brand uppercase">
@@ -456,7 +462,7 @@ export function DocList({ docs, filters }: { docs: Doc[]; filters?: string[] }) 
                 <span className="t-spring6 text-[20px] leading-[26px] font-semibold text-brand transition-colors group-hover:text-accent">{d.title}</span>
                 {d.text && <span className="t-body">{d.text}</span>}
               </span>
-              <span className="arrow-btn btn-host relative flex size-10 shrink-0 items-center justify-center overflow-hidden rounded-[8px] text-white" style={{ ["--ic" as string]: "#0c2340", backgroundColor: "#0c2340" }}>
+              <span className="arrow-btn btn-host relative flex size-10 shrink-0 items-center justify-center overflow-hidden rounded-[8px] text-white" style={{ ["--ic" as string]: "#6f3533", backgroundColor: "#6f3533" }}>
                 <ArrowRight className="arrow-a rotate-90" />
               </span>
             </a>
@@ -479,7 +485,7 @@ export function Gallery({ images, filters }: { images: { src: string; alt: strin
       <div className="grid grid-cols-3 gap-[20px] max-xl:grid-cols-2 max-md:grid-cols-1">
         {list.map((g) => (
           <figure key={g.src} className="group flex flex-col gap-[16px]">
-            <div className="relative aspect-[4/3] overflow-hidden rounded-[18px]">
+            <div className="relative aspect-[4/3] overflow-hidden rounded-[10px]">
               <Img src={g.src} alt={g.alt} sizes="(max-width: 767px) 100vw, 420px" className="card-zoom absolute inset-0 h-full w-full object-cover" />
             </div>
             <figcaption className="flex flex-col gap-[8px]">
@@ -534,7 +540,7 @@ function FormField({ f }: { f: Field }) {
 
 export function SiteForm({ fields, submit, steps, consent, card = true }: { fields: Field[]; submit: string; steps?: string[]; consent?: string; card?: boolean }) {
   return (
-    <form action="#" className={cx("flex w-full flex-col gap-[40px] bg-white max-md:gap-[24px]", card && "rounded-[18px] p-[40px] max-xl:p-[28px] max-md:p-[20px]")}>
+    <form action="#" className={cx("flex w-full flex-col gap-[40px] bg-white max-md:gap-[24px]", card && "rounded-[10px] p-[40px] max-xl:p-[28px] max-md:p-[20px]")}>
       {(steps ?? [""]).map((s, si) => (
         <fieldset key={si} className="flex flex-col gap-[30px] max-md:gap-[20px]">
           {s && <legend className="mb-[24px] text-[14px] leading-[14px] font-semibold text-accent uppercase">{s}</legend>}
@@ -549,7 +555,7 @@ export function SiteForm({ fields, submit, steps, consent, card = true }: { fiel
       ))}
       {consent && (
         <label className="flex cursor-pointer items-start gap-[10px]">
-          <input type="checkbox" required className="mt-[4px] size-[20px] shrink-0 cursor-pointer appearance-none rounded-[4px] bg-white checked:bg-brand" style={{ border: "1px solid #0c2340" }} />
+          <input type="checkbox" required className="mt-[4px] size-[20px] shrink-0 cursor-pointer appearance-none rounded-[4px] bg-white checked:bg-brand" style={{ border: "1px solid #6f3533" }} />
           <span className="t-body">{consent}</span>
         </label>
       )}
@@ -587,12 +593,12 @@ export function MeritCalculator({
   const over = (i: number) => Number(vals[i].got) > (Number(vals[i].total) || parts[i].total);
   const name = (l: string) => l.replace(/^\d+\.\s*/, "").replace(/\s*\([^)]*\)$/, "");
   const weightTag = (l: string, w: number) => l.match(/\(([^)]*)\)$/)?.[1] ?? `${w}%`;
-  const field = "flex h-[54px] items-center gap-[8px] rounded-[12px] border bg-white px-[16px] transition-colors focus-within:border-brand";
+  const field = "flex h-[54px] items-center gap-[8px] rounded-[10px] border bg-white px-[16px] transition-colors focus-within:border-brand";
   return (
     <div className="grid items-start gap-[28px] lg:grid-cols-[minmax(0,1.35fr)_minmax(0,0.85fr)]">
       <div className="flex flex-col gap-[16px]">
         {parts.map((p, i) => (
-          <div key={p.label} className="flex flex-col gap-[18px] rounded-[20px] bg-cream p-[26px] max-md:p-[20px]">
+          <div key={p.label} className="flex flex-col gap-[18px] rounded-[10px] bg-cream p-[26px] max-md:p-[20px]">
             <div className="flex flex-wrap items-center justify-between gap-[10px]">
               <p className="font-serif text-[22px] leading-[30px] font-bold text-brand max-md:text-[19px] max-md:leading-[26px]">{name(p.label)}</p>
               <span className="rounded-[8px] bg-brand px-[10px] py-[6px] text-[12px] leading-[14px] font-bold tracking-[0.4px] text-gold-light">{weightTag(p.label, p.weight)}</span>
@@ -625,7 +631,7 @@ export function MeritCalculator({
           </div>
         ))}
       </div>
-      <div className="flex flex-col gap-[22px] rounded-[22px] bg-brand p-[30px] text-white lg:sticky lg:top-[130px] max-md:p-[22px]">
+      <div className="flex flex-col gap-[22px] rounded-[10px] bg-brand p-[30px] text-white lg:sticky lg:top-[130px] max-md:p-[22px]">
         <p className="text-[13px] leading-[16px] font-extrabold tracking-[1.2px] text-gold-light uppercase">{result}</p>
         <p className="font-serif text-[64px] leading-[68px] font-bold tabular-nums max-md:text-[52px] max-md:leading-[56px]" aria-live="polite">
           {shown ? agg.toFixed(2) : "—"}
@@ -636,8 +642,8 @@ export function MeritCalculator({
         </span>
         <ul className="flex flex-col gap-[8px]">
           {parts.map((p, i) => (
-            <li key={p.label} className="flex items-center justify-between gap-[12px] rounded-[12px] bg-white/[0.06] px-[16px] py-[12px] text-[14px]">
-              <span className="text-slate-300">{name(p.label)}</span>
+            <li key={p.label} className="flex items-center justify-between gap-[12px] rounded-[10px] bg-white/[0.06] px-[16px] py-[12px] text-[14px]">
+              <span className="text-white/75">{name(p.label)}</span>
               <span className="font-semibold tabular-nums">{shown ? shares[i].toFixed(2) : "—"}</span>
             </li>
           ))}
@@ -645,7 +651,7 @@ export function MeritCalculator({
         <button
           type="button"
           onClick={() => setShown(true)}
-          className="flex h-[54px] items-center justify-between rounded-[12px] bg-gold pr-[6px] pl-[20px] text-[14px] font-extrabold tracking-[0.4px] text-brand uppercase transition-colors hover:bg-gold-light"
+          className="flex h-[54px] items-center justify-between rounded-[10px] bg-gold pr-[6px] pl-[20px] text-[14px] font-extrabold tracking-[0.4px] text-brand uppercase transition-colors hover:bg-gold-light"
         >
           {button}
           <span className="flex size-[42px] items-center justify-center rounded-[9px] bg-brand text-white">
@@ -726,7 +732,7 @@ export function SiteSearch({ index, placeholder }: { index: { title: string; hre
   const list = rankSearch(index.map((i) => ({ ...i, tag: i.tag ?? "" })), q, 50);
   return (
     <div className="flex flex-col gap-[30px]">
-      <label className="hairline flex h-[60px] items-center rounded-[12px] bg-white px-[24px]">
+      <label className="hairline flex h-[60px] items-center rounded-[10px] bg-white px-[24px]">
         <span className="sr-only">{placeholder}</span>
         <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder={placeholder} autoFocus className="w-full bg-transparent text-[18px] text-brand placeholder:text-brand/50" />
       </label>
@@ -738,7 +744,7 @@ export function SiteSearch({ index, placeholder }: { index: { title: string; hre
       <ul className="flex flex-col gap-[16px]">
         {list.map((r) => (
           <li key={r.href}>
-            <Link href={r.href} className="hairline group flex flex-col gap-[8px] rounded-[18px] bg-white p-[24px] max-md:p-[20px]">
+            <Link href={r.href} className="hairline group flex flex-col gap-[8px] rounded-[10px] bg-white p-[24px] max-md:p-[20px]">
               {r.tag && <span className="text-[12px] leading-[15px] font-extrabold tracking-[0.8px] text-accent uppercase">{r.tag}</span>}
               <span className="t-spring6 text-[20px] leading-[26px] font-semibold text-brand transition-colors group-hover:text-accent">{r.title}</span>
               <span className="t-body line-clamp-2">{r.text}</span>
@@ -950,14 +956,14 @@ function StepCard({ st, i, n, on, row, stair, progress }: { st: Step; i: number;
     <motion.li style={stair && i > 0 ? { y, opacity } : undefined}>
       <div
         className={cx(
-          "flex h-full flex-col gap-[14px] rounded-[20px] border p-[32px] transition-[background-color,border-color,box-shadow] duration-500 max-md:gap-[10px] max-md:p-[22px]",
+          "flex h-full flex-col gap-[14px] rounded-[10px] border p-[32px] transition-[background-color,border-color,box-shadow] duration-500 max-md:gap-[10px] max-md:p-[22px]",
           row && "lg:min-h-[280px]",
-          on ? "border-brand bg-brand text-white shadow-[0_30px_60px_-30px_rgba(12,35,64,0.65)]" : "border-transparent bg-cream text-brand",
+          on ? "border-brand bg-brand text-white shadow-[0_30px_60px_-30px_rgba(111,53,51,0.65)]" : "border-transparent bg-cream text-brand",
         )}
       >
         {st.tag && <p className={cx("text-[13px] leading-[16px] font-extrabold tracking-[1.2px] uppercase transition-colors duration-500", on ? "text-gold-light" : "text-accent")}>{st.tag}</p>}
         <h3 className="font-serif text-[26px] leading-[34px] font-bold max-xl:text-[23px] max-xl:leading-[31px] max-md:text-[20px] max-md:leading-[28px]">{st.title}</h3>
-        {st.text && <p className={cx("text-[16px] leading-[26px] transition-colors duration-500 max-md:text-[15px] max-md:leading-[24px]", row && "lg:mt-auto", on ? "text-slate-300" : "text-gray")}>{st.text}</p>}
+        {st.text && <p className={cx("text-[16px] leading-[26px] transition-colors duration-500 max-md:text-[15px] max-md:leading-[24px]", row && "lg:mt-auto", on ? "text-white/75" : "text-gray")}>{st.text}</p>}
         {st.meta && st.meta.length > 0 && (
           <ul className="flex flex-wrap gap-[8px] pt-[4px]">
             {st.meta.map((m) => (

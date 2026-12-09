@@ -174,7 +174,7 @@ export default function NavSearch({ index, glass, popular }: { index: SearchEntr
         className={cx(
           "flex h-[42px] min-w-0 items-center rounded-[10px] border transition-[background-color,border-color] duration-200",
           inline ? "w-full max-w-[680px] border-line bg-white pl-[16px]" : "border-transparent",
-          inline && showPanel && "rounded-b-none border-b-line/60 shadow-[0_-8px_24px_-14px_rgba(12,35,64,0.3)]",
+          inline && showPanel && "rounded-b-none border-b-line/60 shadow-[0_-8px_24px_-14px_rgba(111,53,51,0.3)]",
         )}
       >
         {inline && (
@@ -208,8 +208,8 @@ export default function NavSearch({ index, glass, popular }: { index: SearchEntr
       >
         <div
           className={cx(
-            "overflow-hidden border border-line bg-white text-ink shadow-[0_24px_48px_-18px_rgba(12,35,64,0.35)]",
-            wide ? "rounded-b-[12px] border-t-0" : "rounded-[16px]",
+            "overflow-hidden border border-line bg-white text-ink shadow-[0_24px_48px_-18px_rgba(111,53,51,0.35)]",
+            wide ? "rounded-b-[10px] border-t-0" : "rounded-[16px]",
           )}
         >
           {!wide && (

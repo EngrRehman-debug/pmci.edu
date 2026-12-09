@@ -118,3 +118,12 @@ export function Close(props: P) {
     </svg>
   );
 }
+
+/** Eduvera four-point star (ticker / about mark) */
+export function Sparkle(props: P) {
+  return (
+    <svg viewBox="0 0 68 68" fill="none" aria-hidden {...props}>
+      <path d="M34 4c1.6 14.6 7.4 22.4 30 30-22.6 7.6-28.4 15.4-30 30-1.6-14.6-7.4-22.4-30-30 22.6-7.6 28.4-15.4 30-30Z" stroke="currentColor" strokeWidth="3" strokeLinejoin="round" />
+    </svg>
+  );
+}

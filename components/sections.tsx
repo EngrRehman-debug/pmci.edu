@@ -55,7 +55,7 @@ function HomeIcon({ className }: { className?: string }) {
 export function Breadcrumbs({ items, center, light }: { items: Crumb[]; center?: boolean; light?: boolean }) {
   return (
     <nav aria-label="Breadcrumb" className={cx("flex w-full max-w-full min-w-0", center && "justify-center")}>
-      <ol className={cx("flex min-w-0 max-w-full flex-nowrap items-center gap-[8px] text-[12.5px] leading-[16px] font-semibold tracking-[0.3px] whitespace-nowrap uppercase", light ? "text-slate-200" : "text-brand")}>
+      <ol className={cx("flex min-w-0 max-w-full flex-nowrap items-center gap-[8px] text-[12.5px] leading-[16px] font-semibold tracking-[0.3px] whitespace-nowrap uppercase", light ? "text-white/85" : "text-brand")}>
         {items.map((c, i) => {
           const last = i === items.length - 1;
           const home = i === 0 && c.href === "/";
@@ -102,7 +102,7 @@ const docType = (href: string) => (href.startsWith("https://pmci.edu.pk/assets/p
 function DocButton({ label, href, type }: { label: string; href: string; type: string }) {
   const name = label.replace(/^Download\s+/i, "").replace(/\s*\((PDF|DOCX?)\)$/i, "");
   return (
-    <div className="flex h-[50px] items-center gap-[6px] rounded-[12px] border border-white/25 bg-white/[0.06] py-[5px] pr-[5px] pl-[14px] text-white backdrop-blur-[10px] max-sm:w-full">
+    <div className="flex h-[50px] items-center gap-[6px] rounded-[10px] border border-white/25 bg-white/[0.06] py-[5px] pr-[5px] pl-[14px] text-white backdrop-blur-[10px] max-sm:w-full">
       <span className="rounded-[6px] bg-white/15 px-[7px] py-[3px] text-[11px] leading-[14px] font-extrabold tracking-[0.6px]">{type}</span>
       <span className="flex-1 px-[6px] text-[14px] leading-[18px] font-extrabold tracking-[0.3px] whitespace-nowrap uppercase">{name}</span>
       {type === "PDF" && (
@@ -124,9 +124,9 @@ function FileCard({ label, href, size }: { label: string; href: string; size?: s
   const type = docType(href) ?? "FILE";
   const name = label.replace(/^Download\s+/i, "").replace(/\s*\((PDF|DOCX?)\)$/i, "");
   return (
-    <div className="flex flex-wrap items-center gap-x-[14px] gap-y-[12px] rounded-[16px] border border-brand/10 bg-white p-[14px] shadow-[0_14px_30px_-24px_rgba(12,35,64,0.4)]">
+    <div className="flex flex-wrap items-center gap-x-[14px] gap-y-[12px] rounded-[16px] border border-brand/10 bg-white p-[14px] shadow-[0_14px_30px_-24px_rgba(111,53,51,0.4)]">
       {/* File icon: a page with a folded corner and its type, red for PDF and blue for Word */}
-      <span className={cx("flex size-[52px] shrink-0 items-center justify-center rounded-[12px]", type === "PDF" ? "bg-red-50 text-red-600" : "bg-blue-50 text-blue-600")} aria-hidden>
+      <span className={cx("flex size-[52px] shrink-0 items-center justify-center rounded-[10px]", type === "PDF" ? "bg-red-50 text-red-600" : "bg-blue-50 text-blue-600")} aria-hidden>
         <svg viewBox="0 0 32 40" width={28} height={35} className="overflow-visible">
           <path d="M4 1h17l10 10v25a3 3 0 0 1-3 3H4a3 3 0 0 1-3-3V4a3 3 0 0 1 3-3z" fill="white" stroke="currentColor" strokeWidth={1.6} />
           <path d="M21 1v7a3 3 0 0 0 3 3h7" fill="none" stroke="currentColor" strokeWidth={1.6} strokeLinejoin="round" />
@@ -178,7 +178,7 @@ export function PageHero({
     <div className="flex flex-wrap gap-[12px]">
       {buttons.map((b, i) => {
         const type = docType(b.href);
-        return type ? <DocButton key={b.href} label={b.label} href={b.href} type={type} /> : <ArrowButton key={b.href + b.label} href={b.href} label={b.label} variant={i ? "primary" : "accent"} />;
+        return type ? <DocButton key={b.href} label={b.label} href={b.href} type={type} /> : <ArrowButton key={b.href + b.label} href={b.href} label={b.label} variant={i ? (images.length === 1 ? "primary" : "secondary") : images.length === 1 ? "accent" : "dark"} />;
       })}
     </div>
   );
@@ -189,14 +189,14 @@ export function PageHero({
         <div className="hero-kenburns absolute inset-0">
           <Img src={img.src} alt={img.alt} eager sizes="100vw" className="absolute inset-0 h-full w-full object-cover" />
         </div>
-        <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(8,23,44,0.95)_0%,rgba(10,30,54,0.82)_40%,rgba(13,40,79,0.35)_100%)] max-md:bg-[linear-gradient(180deg,rgba(8,23,44,0.45)_0%,rgba(8,23,44,0.92)_60%)]" />
-        <div className="absolute inset-x-0 bottom-0 h-[3px] bg-[linear-gradient(90deg,#c59b27,transparent)]" />
+        <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(79,37,35,0.95)_0%,rgba(90,42,40,0.82)_40%,rgba(120,63,61,0.35)_100%)] max-md:bg-[linear-gradient(180deg,rgba(79,37,35,0.45)_0%,rgba(79,37,35,0.92)_60%)]" />
+        <div className="absolute inset-x-0 bottom-0 h-[3px] bg-[linear-gradient(90deg,#ff6c48,transparent)]" />
         <Reveal delay={0.2} className="container-x relative flex flex-col gap-[26px] max-md:gap-[20px]">
           {crumbs && <Breadcrumbs items={crumbs} light />}
           <div className="flex max-w-[760px] flex-col gap-[16px]">
             {label && <SectionLabel light>{label}</SectionLabel>}
             <h1 className="t-h1-sm text-white">{title}</h1>
-            {text && <p className="t-body max-w-[640px] !text-[17px] !leading-[28px] !text-slate-200">{text}</p>}
+            {text && <p className="t-body max-w-[640px] !text-[17px] !leading-[28px] !text-white/85">{text}</p>}
           </div>
           {btns}
         </Reveal>
@@ -206,11 +206,11 @@ export function PageHero({
   return (
     <>
       <section className={cx("hero-band relative overflow-hidden section-x", images.length > 1 ? "hero-pt pb-[150px] max-lg:pb-[110px] max-md:pb-[80px]" : "pt-[230px] pb-[120px] max-lg:pt-[180px] max-lg:pb-[90px] max-md:pt-[160px] max-md:pb-[64px]")}>
-        <Reveal delay={0.2} y={20} className="container-x relative mx-auto flex max-w-[1000px] flex-col items-center gap-[18px] text-center">
-          {crumbs && <Breadcrumbs items={crumbs} center light />}
-          {label && <SectionLabel light>{label}</SectionLabel>}
-          <h1 className="t-h1-sm text-white">{title}</h1>
-          {text && <p className="t-body max-w-[760px] !text-slate-300">{text}</p>}
+        <Reveal delay={0.2} y={20} className="container-x relative mx-auto flex max-w-[1000px] flex-col items-center gap-[20px] text-center">
+          {crumbs && <Breadcrumbs items={crumbs} center />}
+          {label && <SectionLabel>{label}</SectionLabel>}
+          <h1 className="t-h1-sm text-brand">{title}</h1>
+          {text && <p className="t-body max-w-[760px]">{text}</p>}
           {btns}
         </Reveal>
       </section>
@@ -218,7 +218,7 @@ export function PageHero({
         <div className="relative z-[1] section-x mt-[-110px] half-pb max-lg:mt-[-80px] max-md:mt-[-56px]">
           <div className="container-x grid grid-cols-2 gap-[20px] max-md:gap-[12px]">
             {images.slice(0, 2).map((img, i) => (
-              <Reveal key={img.src} delay={i ? 0.6 : 0.4} x={i ? 50 : -50} y={0} className="relative h-[420px] overflow-hidden rounded-[22px] shadow-[0_24px_48px_-20px_rgba(12,35,64,0.45)] max-lg:aspect-[640/440] max-lg:h-auto">
+              <Reveal key={img.src} delay={i ? 0.6 : 0.4} x={i ? 50 : -50} y={0} className="relative h-[420px] overflow-hidden rounded-[10px] max-lg:aspect-[640/440] max-lg:h-auto">
                 <Img src={img.src} alt={img.alt} eager className="absolute inset-0 h-full w-full object-cover" />
               </Reveal>
             ))}
@@ -303,7 +303,7 @@ function InfoCard({ c, media, small, index, wide }: { c: Card; media?: boolean; 
     // Wide photo card (programs on a school page): photo inset in the card, then label, title, text, highlights and a button
     const inner = (
       <>
-        <div className="relative aspect-[4/3] overflow-hidden rounded-[16px] max-md:aspect-[16/10] max-md:rounded-[12px]">
+        <div className="relative aspect-[4/3] overflow-hidden rounded-[16px] max-md:aspect-[16/10] max-md:rounded-[10px]">
           <Img src={c.image!.src} alt={c.image!.alt} sizes="(max-width: 767px) 100vw, 620px" className="card-zoom absolute inset-0 h-full w-full object-cover" />
         </div>
         <div className="flex flex-col gap-[18px] py-[24px] pr-[28px] max-xl:py-[12px] max-xl:pr-[12px] max-md:gap-[14px] max-md:p-[10px_8px_14px]">
@@ -328,7 +328,7 @@ function InfoCard({ c, media, small, index, wide }: { c: Card; media?: boolean; 
         </div>
       </>
     );
-    const wcls = "btn-host group hairline card-shadow grid items-center gap-[44px] rounded-[22px] bg-white p-[16px] md:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] max-xl:gap-[28px] max-md:gap-[8px] max-md:p-[12px]";
+    const wcls = "btn-host group hairline card-shadow grid items-center gap-[44px] rounded-[10px] bg-white p-[16px] md:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] max-xl:gap-[28px] max-md:gap-[8px] max-md:p-[12px]";
     return c.href ? (
       <Link href={c.href} className={wcls}>
         {inner}
@@ -342,7 +342,7 @@ function InfoCard({ c, media, small, index, wide }: { c: Card; media?: boolean; 
       {hasImg && (
         <div className={cx("relative overflow-hidden", wide ? "aspect-[4/3] md:aspect-auto md:w-[46%] md:shrink-0" : "aspect-[16/10] w-full")}>
           <Img src={c.image!.src} alt={c.image!.alt} sizes={wide ? "(max-width: 767px) 100vw, 600px" : "(max-width: 767px) 100vw, 440px"} className="card-zoom absolute inset-0 h-full w-full object-cover" />
-          <div className="absolute inset-0 bg-[linear-gradient(180deg,transparent_55%,rgba(8,23,44,0.45))]" />
+          <div className="absolute inset-0 bg-[linear-gradient(180deg,transparent_55%,rgba(79,37,35,0.45))]" />
           {c.tag && (
             <span className="absolute bottom-[14px] left-[16px] rounded-[8px] bg-white/95 px-[12px] py-[5px] text-[11px] leading-[14px] font-extrabold tracking-[0.8px] text-brand uppercase shadow-sm">
               {c.tag}
@@ -354,7 +354,7 @@ function InfoCard({ c, media, small, index, wide }: { c: Card; media?: boolean; 
         {!hasImg && (
           <div className="flex items-start justify-between gap-[12px]">
             {index != null ? (
-              <span className="flex size-[46px] shrink-0 items-center justify-center rounded-[14px] bg-cream font-serif text-[16px] font-black text-royal transition-colors duration-500 group-hover:bg-brand group-hover:text-gold-light">
+              <span className="flex size-[46px] shrink-0 items-center justify-center rounded-[10px] bg-cream font-serif text-[16px] font-black text-royal transition-colors duration-500 group-hover:bg-brand group-hover:text-gold-light">
                 {String(index + 1).padStart(2, "0")}
               </span>
             ) : (
@@ -414,8 +414,8 @@ function InfoCard({ c, media, small, index, wide }: { c: Card; media?: boolean; 
     </>
   );
   const cls = cx(
-    "group relative flex h-full overflow-hidden rounded-[22px] border border-line bg-white transition-[transform,box-shadow,border-color] duration-500 ease-[var(--spring)]",
-    "hover:-translate-y-[6px] hover:border-gold/50 hover:shadow-[0_28px_50px_-24px_rgba(12,35,64,0.35)]",
+    "group relative flex h-full overflow-hidden rounded-[10px] border border-line bg-white transition-[transform,box-shadow,border-color] duration-500 ease-[var(--spring)]",
+    "hover:-translate-y-[6px] hover:border-gold/50 hover:shadow-[0_28px_50px_-24px_rgba(111,53,51,0.35)]",
     hasImg ? (wide ? "flex-col md:flex-row" : "flex-col") : "flex-col p-[28px] max-xl:p-[24px] max-md:p-[20px]",
   );
   return c.href ? (
@@ -438,9 +438,9 @@ function LogoCard({ c, featured }: { c: Card; featured?: boolean }) {
     );
   if (featured)
     return (
-      <div className="group relative flex h-full items-center gap-[32px] overflow-hidden rounded-[22px] bg-[linear-gradient(120deg,#0a1e36,#0d284f_60%,#143258)] p-[36px] text-white max-md:flex-col max-md:items-start max-md:gap-[20px] max-md:p-[24px]">
+      <div className="group relative flex h-full items-center gap-[32px] overflow-hidden rounded-[10px] bg-[linear-gradient(120deg,#5a2a28,#783f3d_60%,#783f3d)] p-[36px] text-white max-md:flex-col max-md:items-start max-md:gap-[20px] max-md:p-[24px]">
         <span className="absolute -top-[80px] -right-[80px] size-[260px] rounded-full border-[28px] border-white/[0.04]" aria-hidden />
-        <span className="relative flex size-[128px] shrink-0 items-center justify-center overflow-hidden rounded-[24px] bg-white shadow-[0_18px_40px_-18px_rgba(0,0,0,0.6)] transition-transform duration-700 ease-[var(--spring)] group-hover:scale-[1.04] max-md:size-[96px]">
+        <span className="relative flex size-[128px] shrink-0 items-center justify-center overflow-hidden rounded-[10px] bg-white shadow-[0_18px_40px_-18px_rgba(0,0,0,0.6)] transition-transform duration-700 ease-[var(--spring)] group-hover:scale-[1.04] max-md:size-[96px]">
           {logo(128)}
         </span>
         <div className="relative flex flex-col gap-[10px]">
@@ -450,8 +450,8 @@ function LogoCard({ c, featured }: { c: Card; featured?: boolean }) {
       </div>
     );
   return (
-    <div className="group flex h-full items-center gap-[22px] rounded-[20px] border border-line bg-white p-[22px] transition-[transform,box-shadow,border-color] duration-500 ease-[var(--spring)] hover:-translate-y-[4px] hover:border-gold/60 hover:shadow-[0_24px_44px_-26px_rgba(12,35,64,0.45)] max-md:gap-[16px] max-md:p-[18px]">
-      <span className="flex size-[92px] shrink-0 items-center justify-center overflow-hidden rounded-[18px] border border-line bg-soft transition-colors duration-500 group-hover:bg-white max-md:size-[76px]">{logo(92)}</span>
+    <div className="group flex h-full items-center gap-[22px] rounded-[10px] border border-line bg-white p-[22px] transition-[transform,box-shadow,border-color] duration-500 ease-[var(--spring)] hover:-translate-y-[4px] hover:border-gold/60 hover:shadow-[0_24px_44px_-26px_rgba(111,53,51,0.45)] max-md:gap-[16px] max-md:p-[18px]">
+      <span className="flex size-[92px] shrink-0 items-center justify-center overflow-hidden rounded-[10px] border border-line bg-soft transition-colors duration-500 group-hover:bg-white max-md:size-[76px]">{logo(92)}</span>
       <div className="flex min-w-0 flex-col gap-[6px]">
         <h3 className="font-serif text-[22px] leading-[28px] font-black text-brand">{c.title}</h3>
         {c.text && <p className="text-[15px] leading-[22px] text-gray">{c.text}</p>}
@@ -543,8 +543,8 @@ async function SectionView({ s }: { s: Section }) {
             </Reveal>
             {s.image && (
               <Reveal delay={0.2} className={cx("relative", s.reverse && "lg:order-1")}>
-                <span className="absolute -right-[14px] -bottom-[14px] h-[70%] w-[70%] rounded-[22px] border-2 border-gold/50 max-md:hidden" aria-hidden />
-                <div className="relative aspect-[4/3] overflow-hidden rounded-[22px] bg-cream shadow-[0_30px_60px_-30px_rgba(12,35,64,0.5)]">
+                <span className="absolute -right-[14px] -bottom-[14px] h-[70%] w-[70%] rounded-[10px] border-2 border-gold/50 max-md:hidden" aria-hidden />
+                <div className="relative aspect-[4/3] overflow-hidden rounded-[10px] bg-cream shadow-[0_30px_60px_-30px_rgba(111,53,51,0.5)]">
                   <ZoomIn className="absolute inset-0">
                     <Img src={s.image.src} alt={s.image.alt} sizes="(max-width: 1023px) 100vw, 50vw" className="absolute inset-0 h-full w-full object-cover" />
                   </ZoomIn>
@@ -647,7 +647,7 @@ async function SectionView({ s }: { s: Section }) {
           <ul className="grid gap-[12px] md:grid-cols-2">
             {items.map((it, i) => (
               <Reveal as="li" key={it} delay={(i % 2) * 0.08} className="h-full">
-                <div className="flex h-full items-start gap-[14px] rounded-[16px] bg-white p-[18px] shadow-[0_14px_30px_-24px_rgba(12,35,64,0.4)]">
+                <div className="flex h-full items-start gap-[14px] rounded-[16px] bg-white p-[18px] shadow-[0_14px_30px_-24px_rgba(111,53,51,0.4)]">
                   <span className="flex size-[40px] shrink-0 items-center justify-center rounded-[10px] bg-cream text-royal" aria-hidden>
                     <svg viewBox="0 0 24 24" width={18} height={18} fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round">
                       <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" />
@@ -719,21 +719,21 @@ async function SectionView({ s }: { s: Section }) {
                 {s.title && <h2 className="t-h2 text-brand">{s.title}</h2>}
               </Reveal>
               <Reveal className="max-lg:order-3">
-                <div className="flex flex-col gap-[18px] rounded-[22px] bg-brand p-[28px] text-white max-md:p-[22px]">
+                <div className="flex flex-col gap-[18px] rounded-[10px] bg-brand p-[28px] text-white max-md:p-[22px]">
                   <p className="text-[13px] leading-[16px] font-extrabold tracking-[1.2px] text-gold-light uppercase">{s.help.title}</p>
                   <ul className="flex flex-col gap-[10px]">
                     {s.help.phones.map((p) => (
                       <li key={p.label}>
-                        <a href={`tel:${p.value.replace(/[^\d+]/g, "")}`} className="flex items-center justify-between gap-[12px] rounded-[12px] bg-white/[0.06] px-[16px] py-[12px] transition-colors hover:bg-white/[0.12]">
-                          <span className="text-[14px] text-slate-300">{p.label}</span>
+                        <a href={`tel:${p.value.replace(/[^\d+]/g, "")}`} className="flex items-center justify-between gap-[12px] rounded-[10px] bg-white/[0.06] px-[16px] py-[12px] transition-colors hover:bg-white/[0.12]">
+                          <span className="text-[14px] text-white/75">{p.label}</span>
                           <span className="font-serif text-[17px] font-bold">{p.value}</span>
                         </a>
                       </li>
                     ))}
                     {s.help.email && (
                       <li>
-                        <a href={`mailto:${s.help.email.value}`} className="flex items-center justify-between gap-[12px] rounded-[12px] bg-white/[0.06] px-[16px] py-[12px] transition-colors hover:bg-white/[0.12]">
-                          <span className="text-[14px] text-slate-300">{s.help.email.label}</span>
+                        <a href={`mailto:${s.help.email.value}`} className="flex items-center justify-between gap-[12px] rounded-[10px] bg-white/[0.06] px-[16px] py-[12px] transition-colors hover:bg-white/[0.12]">
+                          <span className="text-[14px] text-white/75">{s.help.email.label}</span>
                           <span className="truncate text-[15px] font-semibold">{s.help.email.value}</span>
                         </a>
                       </li>
@@ -741,7 +741,7 @@ async function SectionView({ s }: { s: Section }) {
                   </ul>
                   <Link
                     href={s.help.apply.href}
-                    className="group flex items-center justify-between gap-[12px] rounded-[14px] bg-gold py-[10px] pr-[10px] pl-[20px] text-[14px] leading-[18px] font-extrabold tracking-[0.4px] text-brand uppercase transition-colors hover:bg-gold-light"
+                    className="group flex items-center justify-between gap-[12px] rounded-[10px] bg-gold py-[10px] pr-[10px] pl-[20px] text-[14px] leading-[18px] font-extrabold tracking-[0.4px] text-brand uppercase transition-colors hover:bg-gold-light"
                   >
                     {s.help.apply.label}
                     <span className="flex size-[40px] shrink-0 items-center justify-center rounded-[10px] bg-brand text-gold-light">
@@ -776,7 +776,7 @@ async function SectionView({ s }: { s: Section }) {
               <Head s={{ label: s.label, title: s.title }} />
             )}
             {s.text && (
-              <Reveal className="flex items-center gap-[14px] rounded-[14px] border border-gold/40 bg-gold/10 px-[18px] py-[14px]">
+              <Reveal className="flex items-center gap-[14px] rounded-[10px] border border-gold/40 bg-gold/10 px-[18px] py-[14px]">
                 <span className="flex size-[30px] shrink-0 items-center justify-center rounded-[8px] bg-gold font-serif text-[16px] font-black text-brand" aria-hidden>
                   i
                 </span>
@@ -793,7 +793,7 @@ async function SectionView({ s }: { s: Section }) {
               </div>
               {s.rows.map((r, i) => (
                 <Reveal key={i} delay={i * 0.05}>
-                  <div className="grid items-center gap-x-[32px] gap-y-[10px] rounded-[16px] border border-line bg-white px-[26px] py-[20px] transition-[border-color,box-shadow] duration-300 hover:border-brand/40 hover:shadow-[0_18px_36px_-26px_rgba(12,35,64,0.45)] md:grid-cols-[minmax(0,1.1fr)_minmax(0,1.6fr)_180px] max-md:px-[18px] max-md:py-[16px]">
+                  <div className="grid items-center gap-x-[32px] gap-y-[10px] rounded-[16px] border border-line bg-white px-[26px] py-[20px] transition-[border-color,box-shadow] duration-300 hover:border-brand/40 hover:shadow-[0_18px_36px_-26px_rgba(111,53,51,0.45)] md:grid-cols-[minmax(0,1.1fr)_minmax(0,1.6fr)_180px] max-md:px-[18px] max-md:py-[16px]">
                     <span className="font-serif text-[17px] leading-[24px] font-bold text-brand">{r[0]}</span>
                     <span className="text-[15px] leading-[24px] text-gray">{r[1]}</span>
                     {r[2] && <span className="justify-self-start rounded-[8px] bg-cream px-[12px] py-[6px] text-[14px] leading-[18px] font-semibold whitespace-nowrap text-brand md:justify-self-end">{r[2]}</span>}
@@ -806,7 +806,7 @@ async function SectionView({ s }: { s: Section }) {
       return (
         <Shell>
           <Head s={s} />
-          <Reveal className="hairline overflow-x-auto rounded-[18px] bg-white">
+          <Reveal className="hairline overflow-x-auto rounded-[10px] bg-white">
             <table className="w-full min-w-[640px] border-collapse text-left">
               <thead className="bg-brand text-white">
                 <tr>
@@ -856,7 +856,7 @@ async function SectionView({ s }: { s: Section }) {
               {s.image && (
                 <ParallaxReveal
                   className={cx(
-                    "rounded-[22px] lg:sticky lg:top-[130px] lg:h-[min(620px,calc(100vh-170px))] max-lg:aspect-[16/10] max-md:aspect-[4/3] max-md:rounded-[16px]",
+                    "rounded-[10px] lg:sticky lg:top-[130px] lg:h-[min(620px,calc(100vh-170px))] max-lg:aspect-[16/10] max-md:aspect-[4/3] max-md:rounded-[16px]",
                     dark && "lg:order-2",
                   )}
                 >
@@ -901,10 +901,10 @@ async function SectionView({ s }: { s: Section }) {
       return (
         <Shell>
           <Head s={s} />
-          <Reveal className={cx("grid items-start gap-[56px] rounded-[28px] bg-cream p-[48px] max-xl:gap-[36px] max-xl:p-[36px] max-lg:grid-cols-1 max-md:p-[20px]", s.image && "lg:grid-cols-[420px_minmax(0,1fr)]")}>
+          <Reveal className={cx("grid items-start gap-[56px] rounded-[10px] bg-cream p-[48px] max-xl:gap-[36px] max-xl:p-[36px] max-lg:grid-cols-1 max-md:p-[20px]", s.image && "lg:grid-cols-[420px_minmax(0,1fr)]")}>
             {s.image && (
               <div className="relative max-lg:mx-auto max-lg:w-full max-lg:max-w-[460px]">
-                <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[22px] bg-white shadow-[0_30px_60px_-28px_rgba(12,35,64,0.55)]">
+                <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[10px] bg-white shadow-[0_30px_60px_-28px_rgba(111,53,51,0.55)]">
                   <ZoomIn className="absolute inset-0">
                     <Img src={s.image.src} alt={s.image.alt} sizes="(max-width: 1023px) 460px, 420px" className="absolute inset-0 h-full w-full object-cover object-top" />
                   </ZoomIn>
@@ -917,7 +917,7 @@ async function SectionView({ s }: { s: Section }) {
               </div>
             )}
             <figure className="flex flex-col gap-[24px]">
-              <span className="flex size-[52px] items-center justify-center rounded-[14px] bg-gold pt-[14px] font-serif text-[44px] leading-none font-black text-brand" aria-hidden>
+              <span className="flex size-[52px] items-center justify-center rounded-[10px] bg-gold pt-[14px] font-serif text-[44px] leading-none font-black text-brand" aria-hidden>
                 &ldquo;
               </span>
               <blockquote className="flex flex-col gap-[16px]">
@@ -948,7 +948,7 @@ async function SectionView({ s }: { s: Section }) {
                 className={cx(
                   "group relative flex min-h-[210px] flex-col-reverse justify-between",
                   // Desktop: every other card flips (label on top, number below); phones always number first
-                  "overflow-hidden rounded-[22px] border border-line bg-white p-[30px] shadow-[0_18px_40px_-30px_rgba(12,35,64,0.45)] transition-[translate,box-shadow,border-color] duration-500 ease-[var(--spring)] hover:-translate-y-[4px] hover:border-gold/50 hover:shadow-[0_24px_48px_-28px_rgba(12,35,64,0.5)] max-md:min-h-[170px] max-md:p-[24px]",
+                  "overflow-hidden rounded-[10px] border border-line bg-white p-[30px] shadow-[0_18px_40px_-30px_rgba(111,53,51,0.45)] transition-[translate,box-shadow,border-color] duration-500 ease-[var(--spring)] hover:-translate-y-[4px] hover:border-gold/50 hover:shadow-[0_24px_48px_-28px_rgba(111,53,51,0.5)] max-md:min-h-[170px] max-md:p-[24px]",
                   i % 2 === 1 && "md:flex-col",
                 )}
               >
@@ -993,8 +993,8 @@ async function SectionView({ s }: { s: Section }) {
           <Shell>
             <div className="grid grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] items-stretch gap-[48px] max-lg:grid-cols-1 max-lg:gap-[32px]">
               {/* College summary fills the left side, as tall as the list */}
-              <Reveal className="relative flex h-full flex-col justify-center gap-[18px] overflow-hidden rounded-[22px] bg-[linear-gradient(150deg,#0d284f,#0a1e36)] p-[40px] text-white max-md:p-[26px]">
-                <span className="pointer-events-none absolute -right-[70px] -bottom-[90px] size-[260px] rounded-full bg-[radial-gradient(circle,rgba(197,155,39,0.18),transparent_65%)]" aria-hidden />
+              <Reveal className="relative flex h-full flex-col justify-center gap-[18px] overflow-hidden rounded-[10px] bg-[linear-gradient(150deg,#783f3d,#5a2a28)] p-[40px] text-white max-md:p-[26px]">
+                <span className="pointer-events-none absolute -right-[70px] -bottom-[90px] size-[260px] rounded-full bg-[radial-gradient(circle,rgba(255,108,72,0.18),transparent_65%)]" aria-hidden />
                 <div className="relative flex items-center gap-[14px]">
                   <Img src={site.logos.crest} alt={site.logos.alt} sizes="56px" className="size-[56px] shrink-0 rounded-full bg-white object-contain" />
                   <div className="flex flex-col">
@@ -1002,7 +1002,7 @@ async function SectionView({ s }: { s: Section }) {
                     <span className="text-[13px] leading-[18px] font-semibold text-gold-light">{site.shortName} · Project of PIHS</span>
                   </div>
                 </div>
-                <p className="relative max-w-[560px] text-[16px] leading-[27px] text-slate-300">{site.about}</p>
+                <p className="relative max-w-[560px] text-[16px] leading-[27px] text-white/75">{site.about}</p>
                 <div className="relative flex flex-wrap gap-[12px] pt-[4px]">
                   {/* the section's own call (admissions pages: the inquiry) takes the place of "Admissions Info" */}
                   {s.more ? <ArrowButton href={s.more.href} label={s.more.label} variant="accent" /> : <ArrowButton href={site.nav.cta.href} label={site.nav.cta.label} variant="accent" />}
@@ -1015,7 +1015,7 @@ async function SectionView({ s }: { s: Section }) {
                     <Reveal as="li" key={l.href + i} delay={i * 0.1} x={24} y={0}>
                       <Link
                         href={l.href}
-                        className="group flex items-center justify-between gap-[16px] rounded-[14px] border border-line bg-white py-[14px] pr-[14px] pl-[20px] transition-[border-color,box-shadow,background-color] duration-300 hover:border-brand hover:bg-brand hover:shadow-[0_16px_32px_-20px_rgba(12,35,64,0.5)]"
+                        className="group flex items-center justify-between gap-[16px] rounded-[10px] border border-line bg-white py-[14px] pr-[14px] pl-[20px] transition-[border-color,box-shadow,background-color] duration-300 hover:border-brand hover:bg-brand hover:shadow-[0_16px_32px_-20px_rgba(111,53,51,0.5)]"
                       >
                         <span className="font-serif text-[17px] leading-[24px] font-bold text-brand transition-colors group-hover:text-white">{l.label}</span>
                         <span className="flex size-[34px] shrink-0 items-center justify-center rounded-[10px] bg-cream text-royal transition-colors group-hover:bg-gold group-hover:text-brand">
@@ -1039,11 +1039,11 @@ async function SectionView({ s }: { s: Section }) {
               <Reveal as="li" key={l.href + i} delay={(i % 3) * 0.12} className="h-full">
                 <Link
                   href={l.href}
-                  className="group flex h-full min-h-[170px] flex-col gap-[10px] rounded-[18px] border border-line bg-white p-[24px] transition-[background-color,border-color,box-shadow,transform] duration-500 ease-[var(--spring)] hover:-translate-y-[3px] hover:border-brand hover:bg-brand hover:shadow-[0_24px_44px_-26px_rgba(12,35,64,0.6)] max-md:min-h-0 max-md:p-[20px]"
+                  className="group flex h-full min-h-[170px] flex-col gap-[10px] rounded-[10px] border border-line bg-white p-[24px] transition-[background-color,border-color,box-shadow,transform] duration-500 ease-[var(--spring)] hover:-translate-y-[3px] hover:border-brand hover:bg-brand hover:shadow-[0_24px_44px_-26px_rgba(111,53,51,0.6)] max-md:min-h-0 max-md:p-[20px]"
                 >
                   {l.tag && <span className="text-[12px] leading-[15px] font-extrabold tracking-[1px] text-accent uppercase transition-colors group-hover:text-gold-light">{l.tag}</span>}
                   <span className="line-clamp-2 font-serif text-[18px] leading-[26px] font-bold text-brand transition-colors group-hover:text-white">{l.label}</span>
-                  {l.text && <span className="line-clamp-2 text-[14px] leading-[22px] text-gray transition-colors group-hover:text-slate-300">{l.text}</span>}
+                  {l.text && <span className="line-clamp-2 text-[14px] leading-[22px] text-gray transition-colors group-hover:text-white/75">{l.text}</span>}
                   <span className="mt-auto flex justify-end pt-[8px]">
                     <span className="flex size-[36px] items-center justify-center rounded-[10px] bg-cream text-royal transition-colors duration-300 group-hover:bg-gold group-hover:text-brand">
                       <ArrowRight className="size-[14px] transition-transform duration-300 group-hover:translate-x-[2px]" />
@@ -1062,7 +1062,7 @@ async function SectionView({ s }: { s: Section }) {
           <ParallaxReveal className="h-[560px] max-xl:h-[480px] max-md:h-[400px]">
             <Img src={s.image.src} alt={s.image.alt} sizes="100vw" className="h-full w-full object-cover" />
           </ParallaxReveal>
-          <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(8,23,44,0.55),rgba(8,23,44,0.8))]" aria-hidden />
+          <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(79,37,35,0.55),rgba(79,37,35,0.8))]" aria-hidden />
           <div className="section-x absolute inset-0 flex items-center justify-center">
             <div className="flex max-w-[920px] flex-col items-center gap-[20px] text-center">
               {s.label && (
@@ -1082,7 +1082,7 @@ async function SectionView({ s }: { s: Section }) {
     case "cta":
       return (
         <Shell>
-          <Reveal className="flex items-center justify-between gap-[30px] rounded-[18px] bg-brand p-[60px] max-xl:p-[40px] max-md:flex-col max-md:items-start max-md:p-[24px]">
+          <Reveal className="flex items-center justify-between gap-[30px] rounded-[10px] bg-brand p-[60px] max-xl:p-[40px] max-md:flex-col max-md:items-start max-md:p-[24px]">
             <div className="flex max-w-[760px] flex-col gap-[14px]">
               {s.label && <SectionLabel light>{s.label}</SectionLabel>}
               {s.title && <h2 className="t-h3 text-white">{s.title}</h2>}
@@ -1101,7 +1101,7 @@ async function SectionView({ s }: { s: Section }) {
         <Shell>
           <Reveal
             className={cx(
-              "flex flex-col gap-[12px] rounded-[18px] p-[30px] max-md:p-[20px]",
+              "flex flex-col gap-[12px] rounded-[10px] p-[30px] max-md:p-[20px]",
               s.placeholder ? "border-2 border-dashed border-brand/30 bg-white" : "border-l-[4px] border-accent bg-cream",
             )}
           >
@@ -1118,11 +1118,11 @@ async function SectionView({ s }: { s: Section }) {
         <Shell>
           <Head s={s} />
           <div className="grid gap-[20px] lg:grid-cols-2">
-            <Reveal className="hairline flex flex-col gap-[20px] rounded-[18px] bg-white p-[30px] max-md:p-[20px]">
+            <Reveal className="hairline flex flex-col gap-[20px] rounded-[10px] bg-white p-[30px] max-md:p-[20px]">
               <h3 className="t-h5 text-brand">Members</h3>
               <Bullets items={s.members} />
             </Reveal>
-            <Reveal delay={0.2} className="hairline flex flex-col gap-[20px] rounded-[18px] bg-white p-[30px] max-md:p-[20px]">
+            <Reveal delay={0.2} className="hairline flex flex-col gap-[20px] rounded-[10px] bg-white p-[30px] max-md:p-[20px]">
               <h3 className="t-h5 text-brand">Terms of Reference</h3>
               <Bullets items={s.clauses} numbered />
             </Reveal>
@@ -1153,7 +1153,7 @@ async function SectionView({ s }: { s: Section }) {
           <MeritCalculator parts={m.parts} obtained={m.obtained} totalLabel={m.totalLabel} button={m.button} result={m.result} />
           {s.formula && (
             // How the aggregate is worked out: the published answer, then the weights as one bar split by share
-            <Reveal className="flex flex-col gap-[28px] rounded-[22px] border border-line bg-white p-[36px] max-md:gap-[22px] max-md:p-[22px]">
+            <Reveal className="flex flex-col gap-[28px] rounded-[10px] border border-line bg-white p-[36px] max-md:gap-[22px] max-md:p-[22px]">
               <div className="flex max-w-[860px] flex-col gap-[10px]">
                 <h3 className="font-serif text-[24px] leading-[32px] font-bold text-brand max-md:text-[20px] max-md:leading-[28px]">{s.formula.q}</h3>
                 {s.formula.a && <p className="t-body">{s.formula.a}</p>}
@@ -1207,7 +1207,7 @@ function ProgramView({ s }: { s: Extract<Section, { type: "program" }> }) {
                 <h2 className={sub}>{s.highlightsTitle}</h2>
                 <ul className={cx("grid gap-[12px]", s.highlights.length > 1 && "md:grid-cols-2")}>
                   {s.highlights.map((it, i) => (
-                    <li key={i} className="flex gap-[12px] rounded-[14px] bg-cream p-[18px] max-md:p-[16px]">
+                    <li key={i} className="flex gap-[12px] rounded-[10px] bg-cream p-[18px] max-md:p-[16px]">
                       <CheckIcon />
                       <span className="flex-1 text-[15px] leading-[25px] text-brand">{it}</span>
                     </li>
@@ -1230,22 +1230,22 @@ function ProgramView({ s }: { s: Extract<Section, { type: "program" }> }) {
             )}
           </div>
           <Reveal delay={0.15} className="lg:sticky lg:top-[130px]">
-            <aside className="flex flex-col gap-[22px] rounded-[22px] bg-brand p-[30px] text-white shadow-[0_30px_60px_-30px_rgba(12,35,64,0.6)] max-md:p-[22px]">
+            <aside className="flex flex-col gap-[22px] rounded-[10px] bg-brand p-[30px] text-white shadow-[0_30px_60px_-30px_rgba(111,53,51,0.6)] max-md:p-[22px]">
               <h2 className="text-[13px] leading-[16px] font-extrabold tracking-[1.2px] text-gold-light uppercase">{s.snapshotTitle}</h2>
               <dl className="grid grid-cols-2 gap-[10px] max-sm:grid-cols-1">
                 {s.facts.map((f) => (
-                  <div key={f.label} className="flex flex-col gap-[6px] rounded-[14px] bg-white/[0.06] p-[16px]">
-                    <dt className="text-[12px] leading-[16px] font-semibold text-slate-300">{f.label}</dt>
+                  <div key={f.label} className="flex flex-col gap-[6px] rounded-[10px] bg-white/[0.06] p-[16px]">
+                    <dt className="text-[12px] leading-[16px] font-semibold text-white/75">{f.label}</dt>
                     <dd className="font-serif text-[17px] leading-[24px] font-bold">{f.value}</dd>
-                    {f.note && <dd className="text-[12px] leading-[16px] text-slate-300">{f.note}</dd>}
+                    {f.note && <dd className="text-[12px] leading-[16px] text-white/75">{f.note}</dd>}
                   </div>
                 ))}
               </dl>
               {/* Fee PDF: open it in the browser, or save it */}
-              <div className="flex items-center justify-between gap-[12px] rounded-[14px] bg-white/[0.06] py-[12px] pr-[12px] pl-[16px] max-sm:flex-col max-sm:items-stretch">
+              <div className="flex items-center justify-between gap-[12px] rounded-[10px] bg-white/[0.06] py-[12px] pr-[12px] pl-[16px] max-sm:flex-col max-sm:items-stretch">
                 <span className="flex flex-col gap-[2px]">
                   <span className="text-[15px] leading-[20px] font-semibold">{s.fee.label}</span>
-                  {s.fee.size && <span className="text-[12px] leading-[16px] text-slate-300">PDF · {s.fee.size}</span>}
+                  {s.fee.size && <span className="text-[12px] leading-[16px] text-white/75">PDF · {s.fee.size}</span>}
                 </span>
                 <span className="flex shrink-0 gap-[8px]">
                   <a
@@ -1269,7 +1269,7 @@ function ProgramView({ s }: { s: Extract<Section, { type: "program" }> }) {
               </div>
               <Link
                 href={s.apply.href}
-                className="group flex items-center justify-between gap-[12px] rounded-[14px] bg-gold py-[10px] pr-[10px] pl-[20px] text-[14px] leading-[18px] font-extrabold tracking-[0.4px] text-brand uppercase transition-colors hover:bg-gold-light"
+                className="group flex items-center justify-between gap-[12px] rounded-[10px] bg-gold py-[10px] pr-[10px] pl-[20px] text-[14px] leading-[18px] font-extrabold tracking-[0.4px] text-brand uppercase transition-colors hover:bg-gold-light"
               >
                 {s.apply.label}
                 <span className="flex size-[40px] shrink-0 items-center justify-center rounded-[10px] bg-brand text-gold-light">
@@ -1282,13 +1282,13 @@ function ProgramView({ s }: { s: Extract<Section, { type: "program" }> }) {
       </section>
       <section className="section-x bg-cream sec-py">
         <div className="container-x grid gap-[20px] lg:grid-cols-2">
-          <Reveal className="flex flex-col gap-[22px] rounded-[22px] bg-brand p-[36px] text-white max-md:p-[22px]">
+          <Reveal className="flex flex-col gap-[22px] rounded-[10px] bg-brand p-[36px] text-white max-md:p-[22px]">
             <h2 className="t-h3 text-white">{s.eligibility.title}</h2>
             <ul className="flex flex-col gap-[14px]">
               {s.eligibility.items.map((it, i) => (
                 <li key={i} className="flex gap-[12px]">
                   <CheckIcon />
-                  <span className="flex-1 text-[16px] leading-[27px] text-slate-200">{it}</span>
+                  <span className="flex-1 text-[16px] leading-[27px] text-white/85">{it}</span>
                 </li>
               ))}
             </ul>
@@ -1296,14 +1296,14 @@ function ProgramView({ s }: { s: Extract<Section, { type: "program" }> }) {
               <ArrowButton href={s.eligibility.more.href} label={s.eligibility.more.label} variant="accent" />
             </div>
           </Reveal>
-          <Reveal delay={0.15} className="hairline flex flex-col gap-[22px] rounded-[22px] bg-white p-[36px] max-md:p-[22px]">
+          <Reveal delay={0.15} className="hairline flex flex-col gap-[22px] rounded-[10px] bg-white p-[36px] max-md:p-[22px]">
             <h2 className="t-h3 text-brand">{s.explore.title}</h2>
             <ul className="flex flex-col gap-[10px]">
               {s.explore.links.map((l) => (
                 <li key={l.href}>
                   <Link
                     href={l.href}
-                    className="group flex items-center justify-between gap-[16px] rounded-[14px] border border-line py-[14px] pr-[14px] pl-[20px] transition-[border-color,background-color] duration-300 hover:border-brand hover:bg-brand"
+                    className="group flex items-center justify-between gap-[16px] rounded-[10px] border border-line py-[14px] pr-[14px] pl-[20px] transition-[border-color,background-color] duration-300 hover:border-brand hover:bg-brand"
                   >
                     <span className="font-serif text-[17px] leading-[24px] font-bold text-brand transition-colors group-hover:text-white">{l.label}</span>
                     <span className="flex size-[34px] shrink-0 items-center justify-center rounded-[10px] bg-cream text-royal transition-colors group-hover:bg-gold group-hover:text-brand">

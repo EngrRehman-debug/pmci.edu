@@ -24,7 +24,7 @@ export default async function FaqsPage() {
           <Reveal delay={0.2} className="flex-1">
             <FaqList items={page.items} />
           </Reveal>
-          <Reveal delay={0.4} className="flex w-[400px] max-w-full shrink-0 flex-col gap-[20px] self-start rounded-[18px] bg-brand p-[30px] max-xl:w-full max-md:p-[20px]">
+          <Reveal delay={0.4} className="flex w-[400px] max-w-full shrink-0 flex-col gap-[20px] self-start rounded-[10px] bg-brand p-[30px] max-xl:w-full max-md:p-[20px]">
             <h2 className="t-h4 text-white">{page.box.title}</h2>
             <p className="text-[16px] leading-[27.2px] text-white/80">{page.box.text}</p>
             <div>

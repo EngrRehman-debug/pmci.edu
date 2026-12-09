@@ -23,7 +23,7 @@ export default async function FacultyPage() {
       <section className="section-x half-pt sec-pb">
         <div className="container-x flex flex-col gap-[80px] max-md:gap-[50px]">
           <TeamDirectory filters={page.filters} placeholder={page.searchPlaceholder} members={faculty} />
-          <Reveal className="flex items-center justify-between gap-[30px] rounded-[18px] bg-cream p-[50px] max-lg:flex-col max-lg:items-start max-md:p-[24px]">
+          <Reveal className="flex items-center justify-between gap-[30px] rounded-[10px] bg-cream p-[50px] max-lg:flex-col max-lg:items-start max-md:p-[24px]">
             <div className="flex max-w-[760px] flex-col gap-[14px]">
               <SectionLabel>{c.label}</SectionLabel>
               <h2 className="t-h3 text-brand">{c.title}</h2>

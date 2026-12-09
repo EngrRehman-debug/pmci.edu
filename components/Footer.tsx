@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { Site } from "@/lib/content";
-import { Img } from "./ui";
+import { ArrowButton, Img } from "./ui";
 import { ArrowRight, Mail, MapPin, Phone } from "./icons";
 
 const tel = (n: string) => `tel:+92${n.replace(/\D/g, "").replace(/^0/, "")}`;
@@ -32,38 +32,36 @@ export default function Footer({ site }: { site: Site }) {
   for (const g of groups.filter((g) => !placed.has(g.label))) columns.sort((a, b) => a.length - b.length)[0].push(g);
 
   return (
-    <footer className="border-t-4 border-gold bg-deep text-[14px] leading-[22px] text-slate-300">
-      <div className="section-x">
+    <footer className="relative overflow-hidden bg-white text-[16px] leading-[27.2px] text-gray">
+      <div className="relative section-x">
         {/* Brand + sections */}
-        <div className="container-x grid grid-cols-[minmax(0,1.1fr)_minmax(0,3fr)] gap-[56px] py-[72px] max-xl:grid-cols-1 max-xl:gap-[48px] max-md:py-[52px]">
+        <div className="container-x grid grid-cols-[minmax(0,1.1fr)_minmax(0,3fr)] gap-[56px] border-t border-brand py-[120px] max-xl:grid-cols-1 max-xl:gap-[48px] max-xl:py-[80px] max-md:py-[60px]">
           <div className="flex flex-col gap-[22px]">
             <Link href="/" className="flex items-center gap-[12px]" aria-label={`${site.name} home`}>
               <Img src={site.logos.crest} alt={site.logos.alt} sizes="60px" className="size-[60px] shrink-0 rounded-full bg-white object-contain" />
               <span className="flex flex-col">
-                <span className="font-serif text-[22px] leading-[26px] font-black text-white">{site.shortName}</span>
-                <span className="text-[11px] leading-[15px] font-semibold tracking-[0.5px] text-slate-400 uppercase">{site.name}</span>
+                <span className="text-[32px] leading-[34px] font-semibold tracking-[-0.64px] text-brand">{site.shortName}</span>
+                <span className="text-[12px] leading-[15px] font-medium tracking-[0.3px] text-gray uppercase">{site.name}</span>
               </span>
             </Link>
-            <p className="max-w-[400px] text-slate-400">{site.about}</p>
+            <p className="max-w-[400px] text-gray">{site.about}</p>
             <ul className="flex flex-col gap-[12px]">
               <li>
-                <a href={c.mapUrl} target="_blank" rel="noopener" className="flex gap-[10px] hover:text-gold-light">
-                  <MapPin className="mt-[3px] size-[15px] shrink-0 text-gold" />
+                <a href={c.mapUrl} target="_blank" rel="noopener" className="flex gap-[10px] foot-link font-medium text-brand">
+                  <MapPin className="mt-[5px] size-[15px] shrink-0 text-accent" />
                   {c.address}
                 </a>
               </li>
               <li>
-                <a href={`mailto:${c.email}`} className="flex gap-[10px] hover:text-gold-light">
-                  <Mail className="mt-[3px] size-[15px] shrink-0 text-gold" />
+                <a href={`mailto:${c.email}`} className="flex gap-[10px] foot-link font-medium text-brand">
+                  <Mail className="mt-[5px] size-[15px] shrink-0 text-accent" />
                   {c.email}
                 </a>
               </li>
             </ul>
             <div className="flex flex-wrap gap-[10px] pt-[4px]">
-              <Link href={site.nav.cta.href} className="rounded-[10px] bg-gold px-[16px] py-[11px] text-[12.5px] font-extrabold tracking-[0.3px] text-brand uppercase transition-colors hover:bg-gold-light">
-                {site.nav.cta.label}
-              </Link>
-              <a href={c.lms} target="_blank" rel="noopener" className="flex items-center gap-[6px] rounded-[10px] border border-white/20 px-[16px] py-[11px] text-[12.5px] font-extrabold tracking-[0.3px] text-white uppercase transition-colors hover:border-gold hover:text-gold-light">
+              <ArrowButton href={site.nav.cta.href} label={site.nav.cta.label} variant="dark" />
+              <a href={c.lms} target="_blank" rel="noopener" className="foot-link hairline flex h-[52px] items-center gap-[8px] rounded-[10px] px-[20px] text-[14px] font-semibold text-brand uppercase">
                 Portal Login
                 <ArrowRight className="size-[12px] -rotate-45" />
               </a>
@@ -75,13 +73,13 @@ export default function Footer({ site }: { site: Site }) {
               <div key={i} className="flex flex-col gap-[34px]">
                 {col.map((g) => (
                   <div key={g.label} className="flex flex-col gap-[14px]">
-                    <Link href={g.href} className="w-fit font-serif text-[15px] leading-[20px] font-bold text-white transition-colors hover:text-gold-light">
+                    <Link href={g.href} className="foot-link w-fit text-[20px] leading-[24px] font-semibold tracking-[-0.4px] text-brand">
                       {g.label}
                     </Link>
                     <ul className="flex flex-col gap-[9px]">
                       {g.links.map((l) => (
                         <li key={l.href + l.label}>
-                          <Link href={l.href} className="group inline-flex items-center gap-[6px] text-[14px] leading-[19px] text-slate-400 transition-colors hover:text-gold-light">
+                          <Link href={l.href} className="group inline-flex items-center gap-[6px] foot-link text-[15px] leading-[20px] font-medium text-brand/75">
                             <ArrowRight className="size-[11px] -ml-[17px] opacity-0 transition-all duration-300 group-hover:ml-0 group-hover:opacity-100" />
                             {l.label}
                           </Link>
@@ -96,21 +94,21 @@ export default function Footer({ site }: { site: Site }) {
         </div>
 
         {/* Helplines + hours */}
-        <div className="container-x flex items-start justify-between gap-[32px] border-t border-white/10 py-[28px] max-lg:flex-col max-lg:gap-[18px]">
+        <div className="container-x flex items-start justify-between gap-[32px] border-t border-line py-[28px] max-lg:flex-col max-lg:gap-[18px]">
           <ul className="flex flex-wrap gap-x-[40px] gap-y-[14px] max-md:grid max-md:grid-cols-2 max-md:gap-x-[20px]">
             {c.phones.map((p) => (
               <li key={p.value}>
                 <a href={tel(p.value)} className="group flex flex-col gap-[2px]">
-                  <span className="text-[11.5px] font-semibold tracking-[0.6px] text-slate-500 uppercase">{p.label}</span>
-                  <span className="flex items-center gap-[7px] text-[15px] font-semibold text-white transition-colors group-hover:text-gold-light">
-                    <Phone className="size-[13px] text-gold" />
+                  <span className="text-[12px] tracking-[0.3px] text-gray uppercase">{p.label}</span>
+                  <span className="flex items-center gap-[7px] t-link18 text-brand transition-colors group-hover:text-accent">
+                    <Phone className="size-[13px] text-accent" />
                     {p.value}
                   </span>
                 </a>
               </li>
             ))}
           </ul>
-          <ul className="flex flex-col gap-[2px] text-[13px] leading-[19px] text-slate-400 lg:text-right">
+          <ul className="flex flex-col gap-[2px] text-[14px] leading-[22px] text-gray lg:text-right">
             {f.hours.map((h) => (
               <li key={h} className="whitespace-nowrap">
                 {h}
@@ -120,14 +118,14 @@ export default function Footer({ site }: { site: Site }) {
         </div>
 
         {/* Copyright */}
-        <div className="container-x flex items-center justify-between gap-[16px] border-t border-white/10 py-[20px] text-[12.5px] text-slate-400 max-md:flex-col max-md:items-start max-md:gap-[10px]">
+        <div className="container-x flex items-center justify-between gap-[16px] border-t border-line py-[20px] text-[16px] text-brand max-md:flex-col max-md:items-start max-md:gap-[10px]">
           <p>{f.copyright}</p>
           <div className="flex flex-wrap gap-x-[18px] gap-y-[6px]">
-            <a href={c.whatsapp} target="_blank" rel="noopener" className="hover:text-gold-light">
+            <a href={c.whatsapp} target="_blank" rel="noopener" className="foot-link">
               WhatsApp
             </a>
             {f.legal.map((l) => (
-              <Link key={l.label} href={l.href} className="hover:text-gold-light">
+              <Link key={l.label} href={l.href} className="foot-link">
                 {l.label}
               </Link>
             ))}

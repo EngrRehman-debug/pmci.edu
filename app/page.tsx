@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { getCollection, getPage, getSite } from "@/lib/content";
 import Link from "next/link";
-import { ArrowRight } from "@/components/icons";
-import { ArrowButton, Img, SectionLabel, cx } from "@/components/ui";
+import { ArrowRight, Sparkle } from "@/components/icons";
+import { ArrowButton, Img, SectionLabel, Squiggle, cx } from "@/components/ui";
 import { mediaInfo } from "@/lib/media";
 import { Counter, Marquee, Reveal, ScrollText, TextEffect, TWEEN_1S, ZoomIn } from "@/components/motion";
 import { FacilityCard, NewsCard, TeamCard } from "@/components/cards";
@@ -36,20 +36,20 @@ export default async function Home() {
       {/* ---------------- Hero ---------------- */}
       <section className="relative flex h-[100vh] min-h-[760px] items-end overflow-hidden section-x pt-[120px] pb-[80px] max-xl:h-auto max-xl:min-h-0 max-xl:pt-[250px] max-md:pt-[150px] max-md:pb-[60px]">
         <Img src={hero.image.src} alt={hero.image.alt} sizes="100vw" className="absolute inset-0 h-full w-full object-cover" eager />
-        {/* PMCI navy wash (live hero gradient #0a1e36 → #0d284f) */}
-        <div className="absolute inset-0 max-xl:hidden" style={{ background: "linear-gradient(90deg, rgba(10,30,54,0.92) 0%, rgba(13,40,79,0.7) 45%, rgba(10,30,54,0.25) 100%), linear-gradient(rgba(10,30,54,0) 50%, rgba(8,23,44,0.9) 100%)" }} />
-        <div className="absolute inset-0 xl:hidden" style={{ background: "linear-gradient(rgba(10,30,54,0.55) 0%, rgba(13,40,79,0.8) 46%, #08172c 100%)" }} />
+        {/* Eduvera hero wash: clear at the top, ink at the bottom */}
+        <div className="absolute inset-0 max-xl:hidden" style={{ background: "linear-gradient(rgba(6,6,6,0.15) 0%, rgba(6,6,6,0.15) 40%, #060606 100%)" }} />
+        <div className="absolute inset-0 xl:hidden" style={{ background: "linear-gradient(rgba(6,6,6,0.3) 0%, rgba(6,6,6,0.6) 46.0656%, #060606 100%)" }} />
         <div className="container-x relative flex flex-col gap-[40px] max-md:gap-[24px]">
           <div className="flex items-end justify-between gap-[40px] max-md:flex-col max-md:items-center max-md:gap-[16px] max-md:text-center">
             <div className="flex w-[720px] max-w-full flex-col gap-[20px] max-md:items-center">
-              <p className="text-[13px] leading-[18px] font-extrabold tracking-[1.2px] text-gold-light uppercase">{hero.eyebrow}</p>
+              <SectionLabel light>{hero.eyebrow}</SectionLabel>
               <TextEffect text={hero.title} className="t-h1 text-white" />
             </div>
             <Reveal once={false} transition={TWEEN_1S} className="flex w-[450px] max-w-full flex-col items-start gap-[30px] max-xl:w-[340px] max-xl:gap-[24px] max-md:w-full max-md:items-center max-md:gap-[20px]">
-              <p className="t-body !text-white">{hero.text}</p>
+              <p className="t-body !text-white opacity-80">{hero.text}</p>
               <div className="flex flex-wrap gap-[12px] max-md:justify-center">
-                <ArrowButton href={hero.button.href} label={hero.button.label} variant="accent" />
-                <ArrowButton href={hero.secondary.href} label={hero.secondary.label} variant="primary" />
+                <ArrowButton href={hero.button.href} label={hero.button.label} variant="primary" />
+                <ArrowButton href={hero.secondary.href} label={hero.secondary.label} variant="light" />
               </div>
             </Reveal>
           </div>
@@ -74,10 +74,11 @@ export default async function Home() {
               </div>
             </Reveal>
           </div>
+          <Squiggle className="top-[415px] left-[625px] z-0 h-[641px] w-[735px] max-xl:top-[214px] max-xl:left-[290px] max-xl:h-[567px] max-xl:w-[650px] max-md:hidden" />
           <div className="relative grid grid-cols-3 items-start gap-[20px] max-xl:grid-cols-2 max-md:grid-cols-1 max-md:gap-[16px]">
             {about.cards.map((c, i) => (
               <Reveal key={c.title} y={70} threshold={0.35} transition={{ duration: 0.9, delay: 0.15 + i * 0.4, ease: [0.22, 1, 0.36, 1] }} style={{ paddingTop: i * 30 }} className="max-xl:!pt-0">
-                <div className="hairline card-shadow flex h-[343px] flex-col justify-between rounded-[18px] bg-white p-[30px] max-xl:h-auto max-xl:gap-[60px] max-xl:p-[20px]">
+                <div className="hairline card-shadow flex h-[343px] flex-col justify-between rounded-[10px] bg-white p-[30px] max-xl:h-auto max-xl:gap-[60px] max-xl:p-[20px]">
                   <h3 className="t-h4 w-[260px] text-brand capitalize max-xl:w-auto">{c.title}</h3>
                   <p className="t-body">{c.text}</p>
                 </div>
@@ -94,7 +95,7 @@ export default async function Home() {
             <div key={dup} className="flex shrink-0 items-center gap-[80px] pr-[80px] max-xl:gap-[60px] max-xl:pr-[60px] max-md:gap-[32px] max-md:pr-[32px]" aria-hidden={dup === 1}>
               {ticker.items.map((t, i) => (
                 <div key={i} className="flex shrink-0 items-center gap-[80px] max-xl:gap-[60px] max-md:gap-[32px]">
-                  <span className="block size-[16px] shrink-0 rotate-45 rounded-[3px] bg-gold max-md:size-[10px]" aria-hidden />
+                  <Sparkle className="size-[68px] shrink-0 text-accent max-xl:size-[58px] max-md:size-[40px]" />
                   <span className={cx("t-h1 whitespace-nowrap", i % 2 ? "text-accent" : "text-brand")}>{t}</span>
                 </div>
               ))}
@@ -105,6 +106,7 @@ export default async function Home() {
 
       {/* ---------------- Featured programs ---------------- */}
       <section className="relative overflow-x-clip section-x sec-py">
+        <Squiggle className="top-[280px] left-[-100px] h-[621px] w-[713px] max-xl:hidden" />
         <div className="container-x relative flex flex-col gap-[80px] max-xl:gap-[50px] max-md:gap-[32px]">
           <Reveal delay={0.2} className="flex w-[700px] max-w-full flex-col gap-[20px] max-xl:w-full max-md:gap-[16px]">
             <SectionLabel>{featured.label}</SectionLabel>
@@ -148,7 +150,7 @@ export default async function Home() {
                 >
                   <div
                     className={cx(
-                      "relative flex flex-col justify-center overflow-hidden rounded-[18px] p-[30px] max-xl:!h-[260px] max-md:!h-[220px] max-md:p-[24px]",
+                      "relative flex flex-col justify-center overflow-hidden rounded-[10px] p-[30px] max-xl:!h-[260px] max-md:!h-[220px] max-md:p-[24px]",
                       heights[i],
                       style === "outline" && "hairline",
                       style === "cream" && "bg-cream",
@@ -181,7 +183,7 @@ export default async function Home() {
       {/* ---------------- Virtual tour (image band in place of the original video) ---------------- */}
       <section className="relative flex h-[775px] flex-col items-center justify-end overflow-hidden section-x pt-[520px] pb-[60px] max-xl:h-auto max-xl:pt-[250px] max-md:pt-[180px]">
         <Img src={tour.image.src} alt={tour.image.alt} sizes="100vw" className="absolute inset-0 h-full w-full object-cover" />
-        <div className="absolute inset-0" style={{ background: "linear-gradient(rgba(0,0,0,0) 0%, rgba(8,23,44,0.5) 60%, #08172c 100%)" }} />
+        <div className="absolute inset-0" style={{ background: "linear-gradient(rgba(6,6,6,0) 0%, rgba(6,6,6,0.45) 55%, rgba(6,6,6,0.85) 100%)" }} />
         <Reveal delay={0.2} className="relative flex w-full max-w-[1232px] flex-col items-center gap-[24px] text-center">
           <SectionLabel light>{tour.label}</SectionLabel>
           <h2 className="t-h1 max-w-[1000px] text-white">{tour.title}</h2>
@@ -228,7 +230,7 @@ export default async function Home() {
                   delay={i * 0.08}
                   y={30}
                   className={cx(
-                    "group flex flex-col items-center gap-[12px] rounded-[20px] border border-line bg-white px-[16px] pt-[24px] pb-[20px] text-center transition-[transform,box-shadow,border-color] duration-500 ease-[var(--spring)] hover:-translate-y-[5px] hover:border-gold/50 hover:shadow-[0_24px_44px_-24px_rgba(12,35,64,0.35)]",
+                    "group flex flex-col items-center gap-[12px] rounded-[10px] border border-line bg-white px-[16px] pt-[24px] pb-[20px] text-center transition-[transform,box-shadow,border-color] duration-500 ease-[var(--spring)] hover:-translate-y-[5px] hover:border-accent hover:shadow-[0_20px_40px_rgba(0,0,0,0.1)]",
                     i === site.accreditations.length - 1 && "max-md:col-span-2",
                   )}
                 >
@@ -236,12 +238,11 @@ export default async function Home() {
                     {hasLogo ? (
                       <Img src={logo} alt={`${a.name} logo`} sizes="84px" className="size-full object-contain p-[8px]" />
                     ) : (
-                      <span className="flex size-full items-center justify-center rounded-full bg-cream font-serif text-[18px] font-black text-brand ring-2 ring-gold/70 ring-inset">{a.name}</span>
+                      <span className="flex size-full items-center justify-center rounded-full bg-cream font-serif text-[18px] font-black text-brand ring-1 ring-line ring-inset">{a.name}</span>
                     )}
                   </span>
                   <span className="font-serif text-[18px] leading-[24px] font-black text-brand">{a.name}</span>
                   <span className="text-[13px] leading-[19px] text-gray">{a.detail}</span>
-                  <span className="mt-auto h-[3px] w-[28px] rounded-full bg-gold transition-[width] duration-700 ease-[var(--spring)] group-hover:w-[64px]" aria-hidden />
                 </Reveal>
               );
             })}
@@ -268,13 +269,12 @@ export default async function Home() {
         <div className="container-x grid grid-cols-[minmax(0,480px)_1fr] items-center gap-[72px] max-xl:gap-[48px] max-lg:grid-cols-1 max-lg:gap-[36px]">
           {/* Portrait with name plate */}
           <Reveal delay={0.1} className="relative max-lg:mx-auto max-lg:w-full max-lg:max-w-[520px]">
-            <span className="absolute -top-[18px] -left-[18px] h-[70%] w-[70%] rounded-[24px] border-2 border-gold/50 max-md:hidden" aria-hidden />
-            <div className="relative aspect-[4/5] overflow-hidden rounded-[22px] bg-cream shadow-[0_30px_60px_-28px_rgba(12,35,64,0.55)]">
+            <div className="relative aspect-[4/5] overflow-hidden rounded-[10px] bg-cream shadow-[0_30px_60px_-28px_rgba(111,53,51,0.55)]">
               <ZoomIn className="absolute inset-0">
                 <Img src={chairman.image.src} alt={chairman.image.alt} sizes="(max-width: 1024px) 100vw, 480px" className="absolute inset-0 h-full w-full object-cover object-top" />
               </ZoomIn>
               <div className="absolute inset-x-0 bottom-0 h-[45%] bg-gradient-to-t from-deep/90 via-deep/40 to-transparent" aria-hidden />
-              <div className="absolute inset-x-[20px] bottom-[20px] flex flex-col gap-[4px] border-l-[3px] border-gold pl-[14px]">
+              <div className="absolute inset-x-[20px] bottom-[20px] flex flex-col gap-[4px] pl-0">
                 <h3 className="font-serif text-[22px] leading-[28px] font-bold text-white max-md:text-[19px] max-md:leading-[25px]">{chairman.name}</h3>
                 <p className="text-[13.5px] leading-[19px] text-white/80">{chairman.role}</p>
               </div>
@@ -287,11 +287,11 @@ export default async function Home() {
               <SectionLabel>{chairman.label}</SectionLabel>
               <h2 className="t-h2 text-brand">{chairman.title}</h2>
             </div>
-            <figure className="relative flex flex-col gap-[22px] rounded-[20px] bg-cream p-[36px] pt-[44px] max-md:p-[24px] max-md:pt-[36px]">
-              <span className="absolute -top-[22px] left-[30px] flex size-[48px] items-center justify-center rounded-[14px] bg-gold font-serif text-[40px] leading-none font-black text-brand max-md:left-[22px]" aria-hidden>
+            <figure className="relative flex flex-col gap-[22px] rounded-[10px] bg-cream p-[36px] pt-[44px] max-md:p-[24px] max-md:pt-[36px]">
+              <span className="absolute -top-[22px] left-[30px] flex size-[48px] items-center justify-center rounded-[10px] bg-accent text-[40px] leading-none font-semibold text-white max-md:left-[22px]" aria-hidden>
                 &ldquo;
               </span>
-              <blockquote className="font-serif text-[21px] leading-[34px] text-brand max-md:text-[17px] max-md:leading-[28px]">{chairman.text}</blockquote>
+              <blockquote className="text-[22px] leading-[33px] font-medium tracking-[-0.2px] text-brand max-md:text-[17px] max-md:leading-[28px]">{chairman.text}</blockquote>
               <figcaption className="flex flex-col gap-[2px] border-t border-brand/10 pt-[18px]">
                 <span className="text-[15px] font-bold text-brand">{chairman.name}</span>
                 <span className="text-[13.5px] text-gray">{chairman.org}</span>
@@ -301,7 +301,7 @@ export default async function Home() {
               <ArrowButton href={chairman.button.href} label={chairman.button.label} variant="dark" />
               <Link
                 href={chairman.principal.href}
-                className="group hairline flex min-h-[50px] max-w-full items-center gap-[12px] rounded-[12px] bg-white py-[5px] pr-[16px] pl-[5px] transition-colors hover:bg-cream"
+                className="group hairline flex min-h-[50px] max-w-full items-center gap-[12px] rounded-[10px] bg-white py-[5px] pr-[16px] pl-[5px] transition-colors hover:bg-cream"
               >
                 <Img src="/media/pmci/leadership/principal-prof-dr-farmanullah-wazir.png" alt={chairman.principal.name} sizes="40px" className="size-[40px] shrink-0 rounded-[9px] bg-cream object-cover object-top" />
                 <span className="flex min-w-0 flex-col">
