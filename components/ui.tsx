@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { mediaInfo } from "@/lib/media";
 import type { CSSProperties, ReactNode } from "react";
-import { ArrowRight, Bracket } from "./icons";
+import { ArrowRight } from "./icons";
 
 export function cx(...c: (string | false | null | undefined)[]) {
   return c.filter(Boolean).join(" ");
@@ -117,11 +117,7 @@ export function ArrowButton({
 /* ------------------------------------------------------------------ */
 export function SectionLabel({ children, className, light }: { children: ReactNode; className?: string; light?: boolean }) {
   return (
-    <div className={cx("flex w-fit items-center gap-[5px]", className)}>
-      <Bracket className="shrink-0 text-accent" />
-      <span className={cx("text-[14px] leading-[14px] uppercase", light ? "text-white" : "text-brand")}>{children}</span>
-      <Bracket flip className="shrink-0 text-accent" />
-    </div>
+    <div className={cx("w-fit text-[14px] leading-[18px] uppercase", light ? "text-white" : "text-brand", className)}>{children}</div>
   );
 }
 

@@ -166,7 +166,7 @@ export default function Header({ site, searchIndex }: { site: Site; searchIndex:
             {/* Contact card */}
             <aside className="flex flex-col gap-[18px] bg-brand p-[28px] text-[14px] leading-[20px] text-white/75 max-md:p-[20px]">
               {/* Phones keep only the Admissions button here */}
-              <p className="text-[14px] leading-[14px] text-white uppercase max-md:hidden">[ Quick Links ]</p>
+              <p className="text-[14px] leading-[14px] text-white uppercase max-md:hidden">Quick Links</p>
               <div className="grid grid-cols-2 gap-[8px] max-md:hidden">
                 {quick.map((u) => (
                   <Link
