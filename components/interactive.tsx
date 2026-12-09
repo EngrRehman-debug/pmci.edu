@@ -119,7 +119,7 @@ export function TextLink({ href, label, dim }: { href: string; label: string; di
 /* Home → Quality section (sticky headline, tags pop in on scroll)     */
 /* ------------------------------------------------------------------ */
 /** Full-width photo band: navy overlay, label and headline revealed word by word. */
-export function QualitySection({ label, title, image }: { label: string; title: string; image: { src: string; alt: string } }) {
+export function QualitySection({ label, title, fullTitle, image, logos = [] }: { label: string; title: string; fullTitle?: string; image: { src: string; alt: string }; logos?: { name: string; src: string; detail?: string }[] }) {
   // 80% of the screen, photo behind, Eduvera "Quality" heading size; no scroll-driven effects
   return (
     <section className="relative isolate flex h-[80vh] min-h-[560px] items-center overflow-hidden section-x max-md:h-auto max-md:min-h-[80vh] max-md:py-[80px]">
@@ -127,7 +127,18 @@ export function QualitySection({ label, title, image }: { label: string; title: 
       <div className="absolute inset-0 -z-10 bg-brand/80" aria-hidden />
       <div className="container-x flex flex-col items-center gap-[20px] text-center max-md:gap-[16px]">
         <SectionLabel light>{label}</SectionLabel>
-        <h2 className="t-quality max-w-[1200px] text-[90px] leading-[108px] font-semibold tracking-[-1.8px] text-white max-xl:max-w-[720px]">{title}</h2>
+        <h2 className="t-quality max-w-[1200px] text-[90px] leading-[108px] font-semibold tracking-[-1.8px] text-white max-xl:max-w-[720px]" title={fullTitle}>
+          {title}
+        </h2>
+        {logos.length > 0 && (
+          <ul className="mt-[20px] flex flex-wrap justify-center gap-[24px] max-md:mt-[12px] max-md:gap-[14px]">
+            {logos.map((l) => (
+              <li key={l.name} className="flex size-[110px] items-center justify-center rounded-full bg-white p-[10px] max-md:size-[76px] max-md:p-[7px]">
+                <Img src={l.src} alt={l.detail ? `${l.name}: ${l.detail}` : `${l.name} logo`} sizes="110px" className="size-full object-contain" />
+              </li>
+            ))}
+          </ul>
+        )}
       </div>
     </section>
   );

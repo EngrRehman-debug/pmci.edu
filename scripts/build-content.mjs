@@ -1768,7 +1768,9 @@ const pagesOut = {
     },
     quality: {
       label: T("home", "Chartered Medical & Healthcare Institution"),
-      title: T("home", "Affiliated with Shaheed Zulfiqar Ali Bhutto Medical University (SZABMU) & Prime Institute"),
+      // Short form of the scraped line; the logos under it carry the full names
+      fullTitle: T("home", "Affiliated with Shaheed Zulfiqar Ali Bhutto Medical University (SZABMU) & Prime Institute"),
+      title: "Affiliated with SZABMU & PIHS",
       tags: ["SZABMU", "PIHS", "HEC", "PNC"],
     },
     facts: {

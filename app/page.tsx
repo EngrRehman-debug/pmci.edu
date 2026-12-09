@@ -120,7 +120,14 @@ export default async function Home() {
       </section>
 
       {/* ---------------- Quality (sticky) ---------------- */}
-      <QualitySection label={quality.label} title={quality.title} image={{ src: "/media/pmci/gallery/pmci-04-smart-amphitheater-lecture-hall.jpeg", alt: "PMCI smart amphitheater lecture hall" }} />
+      <QualitySection
+        label={quality.label}
+        title={quality.title}
+        fullTitle={quality.fullTitle}
+        logos={quality.tags
+          .map((t) => ({ name: t, src: `/media/pmci/affiliations/${t.toLowerCase()}.png`, detail: site.accreditations.find((a) => a.name === t)?.detail }))
+          .filter((l) => !!mediaInfo(l.src))}
+        image={{ src: "/media/pmci/gallery/pmci-04-smart-amphitheater-lecture-hall.jpeg", alt: "PMCI smart amphitheater lecture hall" }} />
 
       {/* ---------------- Facts ---------------- */}
       <section className="section-x sec-py">

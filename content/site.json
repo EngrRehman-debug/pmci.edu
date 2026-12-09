@@ -950,7 +950,8 @@
       },
       "quality": {
         "label": "Chartered Medical & Healthcare Institution",
-        "title": "Affiliated with Shaheed Zulfiqar Ali Bhutto Medical University (SZABMU) & Prime Institute of Health Sciences",
+        "fullTitle": "Affiliated with Shaheed Zulfiqar Ali Bhutto Medical University (SZABMU) & Prime Institute of Health Sciences",
+        "title": "Affiliated with SZABMU & PIHS",
         "tags": [
           "SZABMU",
           "PIHS",
