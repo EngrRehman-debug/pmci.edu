@@ -960,38 +960,33 @@
         ]
       },
       "facts": {
-        "label": "Prime Medical & Dental College",
-        "title": "A premier healthcare institution of the Prime Institute of Health Sciences (PIHS), dedicated to grooming competent, compassionate doctors, dentists, nurses, and allied health professionals with clinical excellence.",
+        "label": "Fun facts about PMCI",
+        "title": "Our growing community reflects medical excellence: a 500-bed teaching hospital, dedicated faculty and ambitious students.",
         "items": [
+          {
+            "value": 3500,
+            "decimals": 0,
+            "suffix": "+",
+            "label": "Graduates & Alumni",
+            "style": "outline",
+            "icon": "/media/eduvera/fact-icon-1.svg"
+          },
           {
             "value": 500,
             "decimals": 0,
             "suffix": "+",
-            "label": "Teaching Hospital Beds"
+            "label": "Teaching Hospital Beds",
+            "style": "cream",
+            "icon": "/media/eduvera/fact-icon-2.svg"
           },
           {
             "value": 120,
             "decimals": 0,
             "suffix": "+",
-            "label": "Faculty Specialists"
-          },
-          {
-            "value": 3500,
-            "decimals": 0,
-            "suffix": "+",
-            "label": "Graduates & Alumni"
-          },
-          {
-            "value": 24,
-            "decimals": 0,
-            "suffix": "+",
-            "label": "Clinical Departments"
-          },
-          {
-            "value": 98.4,
-            "decimals": 1,
-            "suffix": "%",
-            "label": "Pass Percentage"
+            "label": "Faculty Specialists",
+            "style": "image",
+            "icon": "/media/eduvera/fact-icon-3.svg",
+            "image": "/media/eduvera/fact-bg.png"
           }
         ]
       },

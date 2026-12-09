@@ -1774,14 +1774,23 @@ const pagesOut = {
       title: "Affiliated & Recognized by Trusted Institutions",
       tags: ["SZABMU", "PIHS", "HEC", "PNC"],
     },
-    facts: {
-      label: site.name,
-      title: site.about,
-      items: inst.stats.map((s) => {
+    facts: (() => {
+      const stat = (label) => {
+        const s = inst.stats.find((x) => x.label === label);
         const m = /^([\d,.]+)(.*)$/.exec(s.value);
         return { value: Number(m[1].replace(/,/g, "")), decimals: (m[1].split(".")[1] ?? "").length, suffix: m[2], label: s.label };
-      }),
-    },
+      };
+      // Eduvera's fun-facts layout: a 15-word heading and three cards (outline, cream, photo), each with its corner icon
+      return {
+        label: "Fun facts about PMCI",
+        title: "Our growing community reflects medical excellence: a 500-bed teaching hospital, dedicated faculty and ambitious students.",
+        items: [
+          { ...stat("Graduates & Alumni"), style: "outline", icon: "/media/eduvera/fact-icon-1.svg" },
+          { ...stat("Teaching Hospital Beds"), style: "cream", icon: "/media/eduvera/fact-icon-2.svg" },
+          { ...stat("Faculty Specialists"), style: "image", icon: "/media/eduvera/fact-icon-3.svg", image: "/media/eduvera/fact-bg.png" },
+        ],
+      };
+    })(),
     tour: { ...tour, image: img(G(6), "Teaching Hospital Inpatient Wards & Specialty Clinics"), button: { label: T("home", "Launch Virtual Tour"), href: "/campus-life/virtual-tour" } },
     team: {
       label: T("faculty", "Distinguished Faculty"),

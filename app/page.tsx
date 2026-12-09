@@ -10,7 +10,6 @@ import { FaqList, FeatureTabs, QualitySection, SiteForm, SpinBadge } from "@/com
 import { JsonLd } from "@/components/JsonLd";
 import { faqJsonLd, meta } from "@/lib/seo";
 
-const FACT_STYLES = ["outline", "cream", "image", "cream", "outline"] as const;
 
 export async function generateMetadata(): Promise<Metadata> {
   const site = await getSite();
@@ -130,49 +129,38 @@ export default async function Home() {
         })}
         image={{ src: "/media/pmci/gallery/pmci-04-smart-amphitheater-lecture-hall.jpeg", alt: "PMCI smart amphitheater lecture hall" }} />
 
-      {/* ---------------- Facts ---------------- */}
+      {/* ---------------- Fun facts (Eduvera layout) ---------------- */}
       <section className="section-x sec-py">
         <div className="container-x flex flex-col">
-          <Reveal delay={0.2} className="flex w-[900px] max-w-full flex-col gap-[20px]">
+          <Reveal delay={0.2} className="flex w-[750px] max-w-full flex-col gap-[20px]">
             <SectionLabel>{facts.label}</SectionLabel>
             <ScrollText text={facts.title} className="t-h2 text-brand" />
           </Reveal>
-          <div className="mt-[60px] grid grid-cols-6 items-end gap-[20px] max-xl:mt-[40px] max-xl:grid-cols-2 max-md:mt-[32px] max-md:grid-cols-1 max-md:gap-[16px]">
+          <div className="grid grid-cols-3 items-end gap-[20px] max-xl:mt-[40px] max-xl:grid-cols-2 max-md:mt-[32px] max-md:grid-cols-1 max-md:gap-[16px]">
             {facts.items.map((f, i) => {
-              const style = FACT_STYLES[i % FACT_STYLES.length];
-              const img = style === "image";
-              const heights = ["h-[321px]", "h-[407px]", "h-[480px]", "h-[300px]", "h-[300px]"];
+              const heights = ["h-[321px]", "h-[407px]", "h-[597px]"];
+              const img = f.style === "image";
               return (
-                <Reveal
-                  key={f.label}
-                  delay={0.4 + (i % 3) * 0.2}
-                  threshold={0.3}
-                  className={cx(i < 3 ? "col-span-2" : "col-span-3", "max-xl:col-span-1", i === 4 && "max-xl:col-span-2 max-md:col-span-1")}
-                >
+                <Reveal key={f.label} delay={0.4 + i * 0.2} threshold={0.5} className={i === 2 ? "max-xl:col-span-2 max-md:col-span-1" : undefined}>
                   <div
                     className={cx(
-                      "relative flex flex-col justify-center overflow-hidden rounded-[10px] p-[30px] max-xl:!h-[260px] max-md:!h-[220px] max-md:p-[24px]",
+                      "relative flex flex-col overflow-hidden rounded-[10px] px-[30px] pt-[50px] pb-[30px] max-xl:!h-[297px] max-md:!h-[240px] max-md:p-[24px]",
                       heights[i],
-                      style === "outline" && "hairline",
-                      style === "cream" && "bg-cream",
+                      f.style === "outline" && "hairline",
+                      f.style === "cream" && "bg-cream",
                     )}
                   >
-                    {img && (
-                      <>
-                        <Img src={tour.image.src} alt="" className="absolute inset-0 h-full w-full object-cover" />
-                        <div className="absolute inset-0 bg-black/40" />
-                      </>
-                    )}
+                    {img && f.image && <Img src={f.image} alt="" className="absolute inset-0 h-full w-full object-cover" />}
                     <div className="relative flex flex-col items-center gap-[16px]">
                       <Counter
                         value={f.value}
                         decimals={f.decimals}
-                        delay={0.3 + (i % 3) * 0.2}
                         suffix={f.suffix}
                         className={cx("text-[100px] leading-normal font-semibold max-xl:text-[80px] max-md:text-[60px]", img ? "text-white" : "text-brand")}
                       />
-                      <p className={cx("text-center text-[20px] leading-[24px]", img ? "text-white" : "text-gray")}>{f.label}</p>
+                      <p className={cx("text-center text-[20px] leading-[20px]", img ? "text-white" : "text-gray")}>{f.label}</p>
                     </div>
+                    {f.icon && <Img src={f.icon} alt="" className="absolute right-[30px] bottom-[30px] size-[60px] max-md:right-[24px] max-md:bottom-[24px]" />}
                   </div>
                 </Reveal>
               );
