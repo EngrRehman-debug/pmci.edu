@@ -856,13 +856,14 @@
         },
         "tabs": [
           {
-            "title": "MBBS (Bachelor of Medicine & Bachelor of Surgery)",
+            "title": "MBBS",
             "count": "5 Years + 1 Year House Job",
-            "text": "A comprehensive 5-year integrated modular medical curriculum preparing graduates to excel in global licensing exams and deliver patient-centric care.",
+            "text": "A 5-year integrated modular curriculum preparing graduates for global licensing exams and patient-centric care.",
             "items": [
-              "Modular system integrated with clinical rotations from Year 2",
-              "500+ Bed Multi-Specialty Attached Teaching Hospital",
-              "High-fidelity Anatomy Dissection Hall & Digital Anatomage Table"
+              "Modular Curriculum",
+              "500+ Bed Hospital",
+              "Anatomy Dissection Hall",
+              "1-Year House Job"
             ],
             "link": {
               "label": "View Curriculum",
@@ -870,13 +871,14 @@
             }
           },
           {
-            "title": "BDS (Bachelor of Dental Surgery)",
+            "title": "BDS",
             "count": "4 Years + 1 Year House Job",
-            "text": "State-of-the-art dental clinical training covering oral & maxillofacial surgery, orthodontics, periodontology, and prosthodontics.",
+            "text": "Dental clinical training in oral & maxillofacial surgery, orthodontics, periodontology and prosthodontics.",
             "items": [
-              "40+ Modern Dental Operatory Units with Intraoral Scanners",
-              "Phantom Head Simulation Laboratory for pre-clinical skills",
-              "Active OPD serving 150+ dental patients daily"
+              "40+ Dental Units",
+              "Phantom Head Lab",
+              "150+ Patients Daily",
+              "CAD/CAM Prosthetics Lab"
             ],
             "link": {
               "label": "View Curriculum",
@@ -884,13 +886,14 @@
             }
           },
           {
-            "title": "BS Nursing (Generic BSN)",
+            "title": "BS Nursing",
             "count": "4 Years + 1 Year Internship",
-            "text": "Four-year degree program emphasizing evidence-based nursing care, emergency triage, ICU nursing, and clinical healthcare ethics.",
+            "text": "A four-year degree in evidence-based nursing care, emergency triage, ICU nursing and healthcare ethics.",
             "items": [
-              "Clinical placement in Intensive Care, Coronary Care & Emergency",
-              "Advanced Nursing Skills Simulation Center",
-              "Global placement assistance (UK, Gulf, US licensing)"
+              "ICU & Emergency Placements",
+              "Nursing Simulation Center",
+              "Global Placement Support",
+              "Stipend Opportunities"
             ],
             "link": {
               "label": "View Curriculum",

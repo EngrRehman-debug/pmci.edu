@@ -1699,6 +1699,22 @@ const site = {
 /* ------------------------------------------------------------------ */
 /* Bespoke pages (home, about, programs, faculty, news, careers, …)     */
 /* ------------------------------------------------------------------ */
+// Home programs block: shortened from each program's overview and highlights (no new claims)
+const HOME_PROGRAM_SHORT = {
+  mbbs: {
+    text: "A 5-year integrated modular curriculum preparing graduates for global licensing exams and patient-centric care.",
+    items: ["Modular Curriculum", "500+ Bed Hospital", "Anatomy Dissection Hall", "1-Year House Job"],
+  },
+  bds: {
+    text: "Dental clinical training in oral & maxillofacial surgery, orthodontics, periodontology and prosthodontics.",
+    items: ["40+ Dental Units", "Phantom Head Lab", "150+ Patients Daily", "CAD/CAM Prosthetics Lab"],
+  },
+  "bs-nursing": {
+    text: "A four-year degree in evidence-based nursing care, emergency triage, ICU nursing and healthcare ethics.",
+    items: ["ICU & Emergency Placements", "Nursing Simulation Center", "Global Placement Support", "Stipend Opportunities"],
+  },
+};
+
 const homeHero = {
   eyebrow: T("home", "Prime Medical & Dental College • Sector H-15"),
   // Eduvera hero: two-line title, two-line text. Both are cut from the scraped home copy.
@@ -1737,7 +1753,17 @@ const pagesOut = {
       title: T("home", "Undergraduate Medical Disciplines"),
       text: T("home", "Affiliated with Shaheed Zulfiqar Ali Bhutto Medical University (SZABMU)."),
       image: img(G(3), "Clinical Skills Training & Bedside Simulation Suite"),
-      tabs: programs.map((p) => ({ title: p.title, count: p.duration, text: p.overview, items: p.homeHighlights, link: { label: programLabels.viewCurriculum, href: `/programs/${p.slug}` } })),
+      // Eduvera-length rows: short title, two-line text, four short bullets, all condensed from each program's own copy
+      tabs: programs.map((p) => {
+        const s = HOME_PROGRAM_SHORT[p.slug];
+        return {
+          title: s ? p.shortTitle : p.title,
+          count: p.duration,
+          text: s?.text ?? p.overview,
+          items: s?.items ?? p.homeHighlights,
+          link: { label: programLabels.viewCurriculum, href: `/programs/${p.slug}` },
+        };
+      }),
       button: { label: T("home", "Explore All Academic Departments"), href: "/departments" },
     },
     quality: {
