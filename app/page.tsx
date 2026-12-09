@@ -123,7 +123,7 @@ export default async function Home() {
         label={quality.label}
         title={quality.title}
         fullTitle={quality.fullTitle}
-        logos={site.accreditations.map((a) => {
+        logos={[...site.accreditations].sort((a, b) => Number(b.name === "HEC") - Number(a.name === "HEC")).map((a) => {
           const src = `/media/pmci/affiliations/${a.name.toLowerCase()}.png`;
           return { name: a.name, detail: a.detail, src: mediaInfo(src) ? src : undefined };
         })}
