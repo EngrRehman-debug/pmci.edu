@@ -6,7 +6,7 @@ import { AnimatePresence, motion, useMotionValue, useMotionValueEvent, useReduce
 import type { Doc, FacultyMember } from "@/lib/content";
 import { ArrowRight, Chevron, Cross, Plus } from "./icons";
 import { ArrowButton, Img, Square, cx } from "./ui";
-import { showPhoto } from "./motion";
+import { Reveal, showPhoto } from "./motion";
 import { PhotoCard, TeamCard } from "./cards";
 import { rankSearch } from "./NavSearch";
 
@@ -14,85 +14,19 @@ import { rankSearch } from "./NavSearch";
 /* Home → Featured programs accordion tabs                             */
 /* ------------------------------------------------------------------ */
 type Tab = { title: string; count: string; text: string; items: string[]; link: { label: string; href: string } };
-const PROGRAM_HOLD_TOP = 130; // just under the floating nav
-const PROGRAM_STEP = 220; // scroll (px) per program while the block is held
 
-/**
- * Home programs accordion (original look) with a matching photo on the left. Clicking a row works everywhere.
- * Laptop+ (≥1280px): when the photo and list fit under the nav, the block is held on screen while the page
- * scrolls through a spacer and each PROGRAM_STEP of scroll opens the next program. On a screen too short
- * to hold it, the photo stays put while the list scrolls and scrolling through the list opens the next one.
- */
+/** Home programs: Eduvera layout, photo left and a click accordion right; the photo follows the open program. */
 export function FeatureTabs({ tabs, images, button }: { tabs: Tab[]; images: { src: string; alt: string }[]; button?: { label: string; href: string } }) {
   const [open, setOpen] = useState(0);
-  const [wide, setWide] = useState(false);
-  const [holdTop, setHoldTop] = useState<number | null>(null);
-  const track = useRef<HTMLDivElement>(null);
-  const list = useRef<HTMLDivElement>(null);
-  const reduce = useReducedMotion();
-  const n = tabs.length;
-  const pin = wide && !reduce && holdTop !== null;
-
+  // Framer's phone variant opens the third program by default
   useEffect(() => {
-    const mq = window.matchMedia("(min-width: 1280px)");
-    const on = () => setWide(mq.matches);
-    on();
-    mq.addEventListener("change", on);
-    // Framer's phone variant opens the third program by default
-    if (window.innerWidth < 768 && n > 2) setOpen(2);
-    return () => mq.removeEventListener("change", on);
-  }, [n]);
+    if (window.innerWidth < 768 && tabs.length > 2) setOpen(2);
+  }, [tabs.length]);
 
-  // Height of the block with its tallest program open (closed rows + the biggest panel), so the
-  // decision to hold it never changes as the open row swaps. Held only if that fits under the nav.
-  useEffect(() => {
-    if (!wide || reduce) return setHoldTop(null);
-    const fit = () => {
-      const el = list.current;
-      if (!el) return;
-      const panels = [...el.querySelectorAll<HTMLElement>("[data-panel]")];
-      const shown = panels.reduce((sum, p) => sum + (p.parentElement?.offsetHeight ?? 0), 0);
-      const biggest = Math.max(0, ...panels.map((p) => p.offsetHeight));
-      const tallest = Math.max(550, el.offsetHeight - shown + biggest);
-      const top = Math.min(PROGRAM_HOLD_TOP, window.innerHeight - tallest - 16);
-      setHoldTop(top >= 84 ? top : null); // 84 ≈ bottom of the floating nav
-    };
-    fit();
-    // Re-measure once fonts and images settle (the first measure can run before the web fonts load)
-    const ro = new ResizeObserver(fit);
-    if (list.current) ro.observe(list.current);
-    window.addEventListener("resize", fit);
-    return () => {
-      ro.disconnect();
-      window.removeEventListener("resize", fit);
-    };
-  }, [wide, reduce]);
-
-  // Scroll position → open row.
-  useEffect(() => {
-    if (!wide) return;
-    const on = () => {
-      if (pin) {
-        const el = track.current;
-        if (!el || holdTop === null) return;
-        const step = Math.floor((holdTop - el.getBoundingClientRect().top) / PROGRAM_STEP);
-        setOpen(Math.min(n - 1, Math.max(0, step)));
-        return;
-      }
-      // Not held: measured from the list's top in fixed steps, with a little hysteresis
-      const el = list.current;
-      if (!el) return;
-      const raw = (window.innerHeight * 0.6 - el.getBoundingClientRect().top) / 200;
-      setOpen((cur) => (raw > cur - 0.15 && raw < cur + 1.15 ? cur : Math.min(n - 1, Math.max(0, Math.floor(raw)))));
-    };
-    on();
-    window.addEventListener("scroll", on, { passive: true });
-    return () => window.removeEventListener("scroll", on);
-  }, [wide, pin, holdTop, n]);
-
-  const row = (
-    <div style={pin ? { top: holdTop ?? 0 } : undefined} className={cx("flex justify-between gap-[40px] max-xl:flex-col max-md:gap-[32px]", pin && "sticky")}>
-      <div className={cx("relative h-[550px] w-[460px] shrink-0 overflow-hidden rounded-[10px] max-xl:h-[600px] max-xl:w-full max-md:h-[418px] xl:self-start", !pin && "xl:sticky xl:top-[140px]")}>
+  return (
+    <div className="flex justify-between gap-[40px] max-xl:flex-col max-md:gap-[32px]">
+      {/* Eduvera feature image: 460 × 550, shows the open program's photo */}
+      <Reveal delay={0.4} className="relative h-[550px] w-[460px] shrink-0 overflow-hidden rounded-[10px] max-xl:h-[600px] max-xl:w-full max-md:h-[418px]">
         {tabs.map((t, i) => {
           const img = images[i] ?? images[0];
           return (
@@ -104,33 +38,33 @@ export function FeatureTabs({ tabs, images, button }: { tabs: Tab[]; images: { s
             />
           );
         })}
-      </div>
-      <div className="flex w-[760px] max-w-full flex-col gap-[50px] pl-[40px] max-xl:w-full max-xl:gap-[40px] max-xl:pl-0 max-md:gap-[32px]">
-        <div ref={list} className="relative flex w-full flex-col gap-[32px] pt-[32px] max-md:gap-[20px] max-md:pt-[20px] xl:gap-[16px] xl:pt-[16px]">
+      </Reveal>
+      <Reveal delay={0.6} className="flex w-[760px] max-w-full flex-col gap-[50px] pl-[40px] max-xl:w-full max-xl:gap-[40px] max-xl:pl-0 max-md:gap-[32px]">
+        <div className="relative flex w-full flex-col gap-[32px] pt-[32px] max-md:gap-[20px] max-md:pt-[20px]">
           <span className="absolute inset-x-0 top-0 h-px bg-line" />
           {tabs.map((t, i) => {
             const isOpen = i === open;
             return (
-              <div key={t.title} className="relative flex flex-col pb-[32px] max-md:pb-[20px] xl:pb-[16px]">
+              <div key={t.title} className="relative flex flex-col pb-[32px] max-md:pb-[20px]">
                 <span className={cx("absolute inset-x-0 bottom-0 h-px transition-colors duration-[400ms] ease-[var(--ease-framer)]", isOpen ? "bg-accent" : "bg-line")} />
                 <button type="button" onClick={() => setOpen(i)} aria-expanded={isOpen} className="flex w-full cursor-pointer items-start gap-[30px] text-left max-md:gap-[12px]">
                   <span className="flex min-w-0 flex-1 items-center gap-[12px] max-md:flex-col max-md:items-start max-md:gap-[6px]">
-                    <span className={cx("t-h4 flex-1 transition-colors duration-[400ms] ease-[var(--ease-framer)] max-md:text-[20px] max-md:leading-[27px]", isOpen ? "text-brand" : "text-brand/35")}>{t.title}</span>
-                    <span className={cx("text-[18px] leading-[30.6px] whitespace-nowrap text-gray transition-opacity duration-[400ms] ease-[var(--ease-framer)] max-md:rounded-[6px] max-md:border max-md:border-line max-md:bg-soft max-md:px-[10px] max-md:py-[3px] max-md:text-[13px] max-md:leading-[18px] max-md:font-semibold", !isOpen && "opacity-50")}>{t.count}</span>
+                    <span className="t-h4 flex-1 text-brand max-md:text-[20px] max-md:leading-[27px]">{t.title}</span>
+                    <span className="text-[18px] leading-[30.6px] whitespace-nowrap text-gray max-md:text-[15px] max-md:leading-[20px]">{t.count}</span>
                   </span>
                   {/* Framer "Icon Area": a plus on closed rows, empty while open */}
-                  <span className="flex h-[28px] w-[16px] shrink-0 items-end justify-center text-brand/50">{isOpen ? null : <Plus className="size-[16px]" />}</span>
+                  <span className="flex h-[28px] w-[16px] shrink-0 items-end justify-center text-brand">{isOpen ? null : <Plus className="size-[16px]" />}</span>
                 </button>
                 <div className={cx("grid transition-[grid-template-rows] duration-[400ms] ease-[var(--ease-framer)]", isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]")}>
                   <div className="overflow-hidden">
-                    <div data-panel className="flex flex-col gap-[30px] pt-[26px] max-md:gap-[16px] max-md:pt-[18px] xl:gap-[20px]">
+                    <div className="flex flex-col gap-[30px] pt-[20px] max-md:gap-[16px]">
                       <p className="t-body max-w-[430px]">{t.text}</p>
-                      <div className="flex flex-col gap-[50px] max-md:gap-[24px] xl:gap-[20px]">
-                        <div className="grid grid-cols-2 gap-x-[40px] gap-y-[24px] max-md:grid-cols-1 xl:gap-y-[16px] max-md:gap-[14px]">
+                      <div className="flex flex-col gap-[50px] max-md:gap-[24px]">
+                        <div className="grid grid-cols-2 gap-[20px] max-md:grid-cols-1 max-md:gap-[12px]">
                           {t.items.map((it) => (
-                            <div key={it} className="flex items-start gap-[12px]">
-                              <span className="mt-[4px]"><Square /></span>
-                              <p className="text-[17px] leading-[26px] font-medium text-brand max-md:text-[15px] max-md:leading-[22px]">{it}</p>
+                            <div key={it} className="flex gap-[10px]">
+                              <Square />
+                              <p className="text-[18px] leading-[24px] font-medium text-brand max-md:text-[16px] max-md:leading-[22px]">{it}</p>
                             </div>
                           ))}
                         </div>
@@ -143,29 +77,12 @@ export function FeatureTabs({ tabs, images, button }: { tabs: Tab[]; images: { s
             );
           })}
         </div>
-        {button && !pin && (
+        {button && (
           <div>
             <ArrowButton href={button.href} label={button.label} />
           </div>
         )}
-      </div>
-    </div>
-  );
-
-  if (!pin) return row;
-  return (
-    <div className="flex flex-col gap-[50px]">
-      <div ref={track} className="relative">
-        {row}
-        <div style={{ height: n * PROGRAM_STEP }} aria-hidden />
-      </div>
-      {button && (
-        <div className="flex justify-end">
-          <div className="w-[760px] max-w-full pl-[40px]">
-            <ArrowButton href={button.href} label={button.label} />
-          </div>
-        </div>
-      )}
+      </Reveal>
     </div>
   );
 }

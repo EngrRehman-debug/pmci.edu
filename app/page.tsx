@@ -61,9 +61,10 @@ export default async function Home() {
                 <ScrollText text={about.title} className="t-h2 max-w-[900px] text-brand" />
                 <p className="t-body max-w-[750px]">{about.text}</p>
               </div>
-              {about.buttons[0] && (
+              {/* One button; programs already has the hero button, so this one goes to Contact */}
+              {(about.buttons[1] ?? about.buttons[0]) && (
                 <div className="pt-[10px]">
-                  <ArrowButton href={about.buttons[0].href} label={about.buttons[0].label} />
+                  <ArrowButton href={(about.buttons[1] ?? about.buttons[0]).href} label={(about.buttons[1] ?? about.buttons[0]).label} />
                 </div>
               )}
             </Reveal>
@@ -102,21 +103,18 @@ export default async function Home() {
       <section className="relative overflow-x-clip section-x sec-py">
         <Squiggle className="top-[280px] left-[-100px] h-[621px] w-[713px] max-xl:hidden" />
         <div className="container-x relative flex flex-col gap-[80px] max-xl:gap-[50px] max-md:gap-[32px]">
-          <Reveal delay={0.2} className="flex w-[700px] max-w-full flex-col gap-[20px] max-xl:w-full max-md:gap-[16px]">
+          <Reveal delay={0.2} className="flex w-[600px] max-w-full flex-col gap-[20px] max-xl:w-full max-md:gap-[16px]">
             <SectionLabel>{featured.label}</SectionLabel>
             <h2 className="t-h2 text-brand">{featured.title}</h2>
-            <p className="t-body">{featured.text}</p>
           </Reveal>
-          <Reveal delay={0.4}>
-            <FeatureTabs
+          <FeatureTabs
               tabs={featured.tabs}
               images={featured.tabs.map((t) => {
                 const p = programs.find((p) => p.href === t.link.href || p.href.startsWith(t.link.href + "/"));
                 return p?.image ? { src: p.image, alt: p.title } : featured.image;
               })}
-              button={featured.button}
-            />
-          </Reveal>
+            button={featured.button}
+          />
         </div>
       </section>
 
