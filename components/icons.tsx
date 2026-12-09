@@ -119,20 +119,18 @@ export function Close(props: P) {
   );
 }
 
-/** Solid ticker marks, one after another: star, medical cross, burst, flower */
+/** Solid ticker marks, a different one for each program in order:
+ *  MBBS cross, BDS tooth, Nursing heart, DPT burst, Allied Health flask, Public Health star */
 const TICKER_SHAPES = [
-  <path key="star" d="M34 2c2 16.5 8.5 25 32 32-23.5 7-30 15.5-32 32-2-16.5-8.5-25-32-32 23.5-7 30-15.5 32-32Z" />,
   <path key="cross" d="M26 6a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v20h20a4 4 0 0 1 4 4v8a4 4 0 0 1-4 4H42v20a4 4 0 0 1-4 4h-8a4 4 0 0 1-4-4V42H6a4 4 0 0 1-4-4v-8a4 4 0 0 1 4-4h20V6Z" />,
+  <path key="tooth" d="M18 5C10 5 5 13 5 22c0 10 6 15 8 24 2 10 4 18 10 18 5 0 6-10 8-18 1-4 5-4 6 0 2 8 3 18 8 18 6 0 8-8 10-18 2-9 8-14 8-24 0-9-5-17-13-17-6 0-10 4-16 4S24 5 18 5Z" />,
+  <path key="heart" d="M34 62C14 48 3 36 3 22 3 12 11 4 21 4c6 0 10 3 13 8 3-5 7-8 13-8 10 0 18 8 18 18 0 14-11 26-31 40Z" />,
   <g key="burst">
     <rect x="12" y="12" width="44" height="44" rx="6" />
     <rect x="12" y="12" width="44" height="44" rx="6" transform="rotate(45 34 34)" />
   </g>,
-  <g key="flower">
-    <circle cx="34" cy="17" r="15" />
-    <circle cx="51" cy="34" r="15" />
-    <circle cx="34" cy="51" r="15" />
-    <circle cx="17" cy="34" r="15" />
-  </g>,
+  <path key="flask" d="M23 3h22a3.5 3.5 0 0 1 0 7h-2v15l19 29a7 7 0 0 1-5.9 11H11a7 7 0 0 1-5.9-11L25 25V10h-2a3.5 3.5 0 0 1 0-7Z" />,
+  <path key="star" d="M34 2c2 16.5 8.5 25 32 32-23.5 7-30 15.5-32 32-2-16.5-8.5-25-32-32 23.5-7 30-15.5 32-32Z" />,
 ];
 
 export function TickerIcon({ n, ...props }: P & { n: number }) {
