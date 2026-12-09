@@ -2,9 +2,9 @@
   "/media/pmci/affiliations/cpsp.png": {
     "source": null,
     "alt": "Prime Medical & Dental College",
-    "width": 240,
-    "height": 240,
-    "bytes": 114988,
+    "width": 300,
+    "height": 300,
+    "bytes": 148778,
     "pages": [
       "/about/affiliations"
     ]
@@ -15,6 +15,16 @@
     "width": 279,
     "height": 300,
     "bytes": 74806,
+    "pages": [
+      "/about/affiliations"
+    ]
+  },
+  "/media/pmci/affiliations/pihs.png": {
+    "source": null,
+    "alt": "Prime Medical & Dental College",
+    "width": 400,
+    "height": 400,
+    "bytes": 309737,
     "pages": [
       "/about/affiliations"
     ]

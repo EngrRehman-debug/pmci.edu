@@ -1770,7 +1770,8 @@ const pagesOut = {
       label: T("home", "Chartered Medical & Healthcare Institution"),
       // Short form of the scraped line; the logos under it carry the full names
       fullTitle: T("home", "Affiliated with Shaheed Zulfiqar Ali Bhutto Medical University (SZABMU) & Prime Institute"),
-      title: "Affiliated with SZABMU & PIHS",
+      // General line: the logos underneath name each body
+      title: "Affiliated & Recognized by Trusted Institutions",
       tags: ["SZABMU", "PIHS", "HEC", "PNC"],
     },
     facts: {

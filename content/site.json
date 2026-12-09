@@ -951,7 +951,7 @@
       "quality": {
         "label": "Chartered Medical & Healthcare Institution",
         "fullTitle": "Affiliated with Shaheed Zulfiqar Ali Bhutto Medical University (SZABMU) & Prime Institute of Health Sciences",
-        "title": "Affiliated with SZABMU & PIHS",
+        "title": "Affiliated & Recognized by Trusted Institutions",
         "tags": [
           "SZABMU",
           "PIHS",
@@ -2979,7 +2979,8 @@
               },
               {
                 "title": "PIHS",
-                "text": "Prime Institute of Health Sciences Project"
+                "text": "Prime Institute of Health Sciences Project",
+                "logo": "/media/pmci/affiliations/pihs.png"
               },
               {
                 "title": "HEC",

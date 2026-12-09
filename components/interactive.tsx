@@ -133,9 +133,9 @@ export function QualitySection({ label, title, fullTitle, image, logos = [] }: {
         {logos.length > 0 && (
           <ul className="mt-[20px] flex flex-wrap justify-center gap-[24px] max-md:mt-[12px] max-md:gap-[14px]">
             {logos.map((l) => (
-              <li key={l.name} className="flex size-[110px] items-center justify-center rounded-full bg-white p-[10px] max-md:size-[76px] max-md:p-[7px]">
+              <li key={l.name} className="flex size-[110px] items-center justify-center overflow-hidden rounded-full bg-white p-[8px] max-md:size-[76px] max-md:p-[6px]">
                 {l.src ? (
-                  <Img src={l.src} alt={l.detail ? `${l.name}: ${l.detail}` : `${l.name} logo`} sizes="110px" className="size-full object-contain" />
+                  <Img src={l.src} alt={l.detail ? `${l.name}: ${l.detail}` : `${l.name} logo`} sizes="110px" className="size-full rounded-full object-contain" />
                 ) : (
                   // No logo file for this one: its name in the same white circle
                   <span className="text-[22px] font-semibold tracking-[-0.4px] text-brand max-md:text-[16px]" title={l.detail}>
