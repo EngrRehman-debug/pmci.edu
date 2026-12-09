@@ -52,19 +52,27 @@
   "/media/pmci/brand/pmci-favicon.png": {
     "source": "https://pmci.edu.pk/assets/img/favicon.png",
     "alt": "Prime Medical & Dental College",
-    "width": 100,
-    "height": 100,
-    "bytes": 25823,
+    "width": 256,
+    "height": 256,
+    "bytes": 33106,
     "pages": [
       "(layout)"
     ]
   },
+  "/media/pmci/brand/pmci-logo-dark.png": {
+    "source": null,
+    "alt": "Prime Medical & Dental College",
+    "width": 800,
+    "height": 800,
+    "bytes": 245578,
+    "pages": []
+  },
   "/media/pmci/brand/pmci-logo.png": {
     "source": "https://pmci.edu.pk/assets/img/logo.png",
     "alt": "Prime Medical & Dental College",
-    "width": 1080,
-    "height": 1020,
-    "bytes": 1451929,
+    "width": 800,
+    "height": 800,
+    "bytes": 429555,
     "pages": [
       "(layout)"
     ]
@@ -314,6 +322,7 @@
       "/campus-life/gallery/clinical",
       "/hospital",
       "/hospital/clinical-training",
+      "/news/medical-education-workshop-on-integrated-modular-curriculum",
       "/programs",
       "/programs/bds",
       "/programs/bs-hnd",
@@ -333,6 +342,7 @@
     "width": 1280,
     "bytes": 137791,
     "pages": [
+      "/",
       "/about",
       "/about/mission-vision",
       "/about/overview",
@@ -443,6 +453,7 @@
     "width": 1280,
     "bytes": 153856,
     "pages": [
+      "/",
       "/about",
       "/about/mission-vision",
       "/campus-life/gallery",
@@ -512,12 +523,10 @@
   },
   "/media/pmci/news/medical-education-workshop.jpg": {
     "source": "https://pmci.edu.pk/assets/img/events/news-event-workshop.jpg",
-    "alt": "Medical Education Workshop on Integrated Modular Curriculum",
+    "alt": "Prime Medical & Dental College",
     "height": 1280,
     "width": 884,
     "bytes": 74031,
-    "pages": [
-      "/news/medical-education-workshop-on-integrated-modular-curriculum"
-    ]
+    "pages": []
   }
 }
