@@ -173,8 +173,8 @@ export default async function Home() {
       <section className="relative flex h-[775px] flex-col items-center justify-end overflow-hidden section-x pb-[20px] max-xl:h-[560px] max-md:h-[420px]">
         <Img src="/media/pmci/gallery/pmci-07-faculty-mentorship-discussion-room.jpeg" alt="PMCI faculty discussion room" sizes="100vw" className="absolute inset-0 h-full w-full object-cover" />
         <div className="absolute inset-0" style={{ background: "linear-gradient(rgba(0,0,0,0) 0%, rgba(6,6,6,0.38) 65.92%, #060606 100%)" }} />
-        <Reveal delay={0.2} className="relative w-full max-w-[1232px]">
-          <LetterWaveTitle text={site.name} className="text-center font-semibold tracking-[-0.015em]" />
+        <Reveal delay={0.2} className="relative w-full">
+          <LetterWaveTitle text={site.name} maxSize={400} className="text-center font-semibold tracking-[-0.015em]" />
         </Reveal>
       </section>
 

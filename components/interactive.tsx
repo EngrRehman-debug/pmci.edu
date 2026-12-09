@@ -888,7 +888,7 @@ export function LetterWaveTitle({ text, className, maxSize = 135 }: { text: stri
       l.style.fontSize = "100px";
       const natural = l.getBoundingClientRect().width;
       l.style.fontSize = "";
-      if (natural > 0) setSize(Math.min(maxSize, Math.floor((100 * h.clientWidth) / natural)));
+      if (natural > 0) setSize(Math.min(maxSize, Math.floor((1000 * h.clientWidth) / natural) / 10));
     };
     fit();
     const ro = new ResizeObserver(fit);
