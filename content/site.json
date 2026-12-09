@@ -13141,12 +13141,8 @@
         ],
         "buttons": [
           {
-            "label": "Register Admission Inquiry",
+            "label": "Apply now",
             "href": "#apply"
-          },
-          {
-            "label": "Calculate Merit",
-            "href": "#merit"
           }
         ],
         "course": {
@@ -13201,7 +13197,7 @@
               }
             ],
             "apply": {
-              "label": "Apply for MBBS",
+              "label": "Apply",
               "href": "#apply"
             },
             "contact": {
@@ -13259,7 +13255,8 @@
               {
                 "title": "Pakistan Medical & Dental Council (PMDC)",
                 "text": "Regulator: Registers the college and licenses MBBS graduates.",
-                "tag": "PMDC"
+                "tag": "PMDC",
+                "logo": "/media/pmci/affiliations/pmdc.png"
               },
               {
                 "title": "Shaheed Zulfiqar Ali Bhutto Medical University (SZABMU)",
@@ -13300,7 +13297,39 @@
                   "Biochemistry",
                   "Islamiat & Pakistan Studies"
                 ],
-                "footer": "1st Professional Exam"
+                "footer": "1st Professional Exam",
+                "other": [
+                  "Behavioural Sciences",
+                  "Medical ethics",
+                  "Communication skills"
+                ],
+                "modules": [
+                  {
+                    "name": "Foundation I",
+                    "from": 0,
+                    "to": 1
+                  },
+                  {
+                    "name": "Blood & Immunology I",
+                    "from": 2,
+                    "to": 2
+                  },
+                  {
+                    "name": "Musculoskeletal I",
+                    "from": 4,
+                    "to": 5
+                  },
+                  {
+                    "name": "Cardiovascular I",
+                    "from": 6,
+                    "to": 6
+                  },
+                  {
+                    "name": "Respiratory I",
+                    "from": 7,
+                    "to": 7
+                  }
+                ]
               },
               {
                 "tag": "Year 2",
@@ -13311,7 +13340,44 @@
                   "Biochemistry",
                   "Behavioural Sciences"
                 ],
-                "footer": "2nd Professional Exam"
+                "footer": "2nd Professional Exam",
+                "other": [
+                  "Islamiat & Pakistan Studies",
+                  "Research basics"
+                ],
+                "modules": [
+                  {
+                    "name": "Head, Neck & Special Senses I",
+                    "from": 0,
+                    "to": 1
+                  },
+                  {
+                    "name": "GIT & Nutrition I",
+                    "from": 2,
+                    "to": 2
+                  },
+                  {
+                    "name": "Neurosciences I",
+                    "from": 4,
+                    "to": 5
+                  },
+                  {
+                    "name": "Renal I",
+                    "from": 6,
+                    "to": 6
+                  },
+                  {
+                    "name": "Endocrine & Reproduction I",
+                    "from": 7,
+                    "to": 7
+                  },
+                  {
+                    "name": "Early clinical exposure",
+                    "from": 4,
+                    "to": 7,
+                    "clinical": true
+                  }
+                ]
               },
               {
                 "tag": "Year 3",
@@ -13322,7 +13388,49 @@
                   "Forensic Medicine",
                   "Community Medicine"
                 ],
-                "footer": "3rd Professional Exam"
+                "footer": "3rd Professional Exam",
+                "other": [
+                  "Research methodology",
+                  "Medicine & Surgery (wards)"
+                ],
+                "modules": [
+                  {
+                    "name": "Foundation II",
+                    "from": 0,
+                    "to": 0
+                  },
+                  {
+                    "name": "Infectious Diseases",
+                    "from": 1,
+                    "to": 2
+                  },
+                  {
+                    "name": "Blood & Immunology II",
+                    "from": 4,
+                    "to": 4
+                  },
+                  {
+                    "name": "Musculoskeletal II",
+                    "from": 5,
+                    "to": 5
+                  },
+                  {
+                    "name": "Cardiovascular II",
+                    "from": 6,
+                    "to": 6
+                  },
+                  {
+                    "name": "Respiratory II",
+                    "from": 7,
+                    "to": 7
+                  },
+                  {
+                    "name": "Ward rotations (Medicine, Surgery)",
+                    "from": 0,
+                    "to": 7,
+                    "clinical": true
+                  }
+                ]
               },
               {
                 "tag": "Year 4",
@@ -13333,7 +13441,44 @@
                   "ENT",
                   "Ophthalmology"
                 ],
-                "footer": "4th Professional Exam"
+                "footer": "4th Professional Exam",
+                "other": [
+                  "Medicine & Surgery (wards)",
+                  "Research project"
+                ],
+                "modules": [
+                  {
+                    "name": "Neurosciences II",
+                    "from": 0,
+                    "to": 1
+                  },
+                  {
+                    "name": "GIT & Hepatobiliary II",
+                    "from": 2,
+                    "to": 2
+                  },
+                  {
+                    "name": "Renal II",
+                    "from": 4,
+                    "to": 4
+                  },
+                  {
+                    "name": "Endocrine & Reproduction II",
+                    "from": 5,
+                    "to": 5
+                  },
+                  {
+                    "name": "ENT & Eye",
+                    "from": 6,
+                    "to": 7
+                  },
+                  {
+                    "name": "Ward rotations (Medicine, Surgery, Gynae)",
+                    "from": 0,
+                    "to": 7,
+                    "clinical": true
+                  }
+                ]
               },
               {
                 "tag": "Year 5",
@@ -13344,7 +13489,45 @@
                   "Obstetrics & Gynaecology",
                   "Paediatrics"
                 ],
-                "footer": "Final Professional Exam"
+                "footer": "Final Professional Exam",
+                "other": [
+                  "Psychiatry",
+                  "Dermatology",
+                  "Radiology",
+                  "Anaesthesia",
+                  "Orthopaedics"
+                ],
+                "modules": [
+                  {
+                    "name": "Medicine & allied",
+                    "from": 0,
+                    "to": 2,
+                    "clinical": true
+                  },
+                  {
+                    "name": "Surgery & allied",
+                    "from": 4,
+                    "to": 5,
+                    "clinical": true
+                  },
+                  {
+                    "name": "Obstetrics & Gynaecology",
+                    "from": 6,
+                    "to": 6,
+                    "clinical": true
+                  },
+                  {
+                    "name": "Paediatrics",
+                    "from": 7,
+                    "to": 7,
+                    "clinical": true
+                  },
+                  {
+                    "name": "Clinical skills & case reviews",
+                    "from": 0,
+                    "to": 7
+                  }
+                ]
               }
             ],
             "id": "structure",
@@ -13352,6 +13535,7 @@
             "text": "How the MBBS program builds up, year by year.",
             "columns": 2,
             "variant": "map",
+            "character": "mbbs",
             "more": {
               "label": "MBBS Curriculum",
               "href": "/programs/mbbs/curriculum"
@@ -13760,26 +13944,31 @@
             "sources": [
               {
                 "tag": "PMDC",
+                "logo": "/media/pmci/affiliations/pmdc.png",
                 "label": "Pakistan Medical & Dental Council",
                 "href": "https://pmdc.pk"
               },
               {
                 "tag": "CPSP",
+                "logo": "/media/pmci/affiliations/cpsp.png",
                 "label": "College of Physicians & Surgeons (FCPS / MCPS)",
                 "href": "https://www.cpsp.edu.pk"
               },
               {
                 "tag": "SZABMU",
+                "logo": "/media/pmci/affiliations/szabmu.png",
                 "label": "Shaheed Zulfiqar Ali Bhutto Medical University",
                 "href": "https://szabmu.edu.pk"
               },
               {
                 "tag": "USMLE",
+                "logo": "/media/pmci/bodies/usmle.png",
                 "label": "US Medical Licensing Examination",
                 "href": "https://www.usmle.org"
               },
               {
                 "tag": "GMC",
+                "logo": "/media/pmci/bodies/gmc.png",
                 "label": "General Medical Council UK (PLAB)",
                 "href": "https://www.gmc-uk.org"
               }
@@ -13924,12 +14113,8 @@
         ],
         "buttons": [
           {
-            "label": "Register Admission Inquiry",
+            "label": "Apply now",
             "href": "#apply"
-          },
-          {
-            "label": "Calculate Merit",
-            "href": "#merit"
           }
         ],
         "course": {
@@ -13984,7 +14169,7 @@
               }
             ],
             "apply": {
-              "label": "Apply for BDS",
+              "label": "Apply",
               "href": "#apply"
             },
             "contact": {
@@ -14042,7 +14227,8 @@
               {
                 "title": "Pakistan Medical & Dental Council (PMDC)",
                 "text": "Regulator: Registers the college and licenses BDS graduates.",
-                "tag": "PMDC"
+                "tag": "PMDC",
+                "logo": "/media/pmci/affiliations/pmdc.png"
               },
               {
                 "title": "Shaheed Zulfiqar Ali Bhutto Medical University (SZABMU)",
@@ -14083,7 +14269,11 @@
                   "Biochemistry",
                   "Oral Biology & Tooth Morphology"
                 ],
-                "footer": "1st Professional Exam"
+                "footer": "1st Professional Exam",
+                "other": [
+                  "Islamiat & Pakistan Studies",
+                  "Behavioural Sciences"
+                ]
               },
               {
                 "tag": "Year 2",
@@ -14094,7 +14284,18 @@
                   "Science of Dental Materials",
                   "Community Dentistry"
                 ],
-                "footer": "2nd Professional Exam"
+                "footer": "2nd Professional Exam",
+                "other": [
+                  "Research basics"
+                ],
+                "modules": [
+                  {
+                    "name": "Phantom head skills lab",
+                    "from": 4,
+                    "to": 7,
+                    "clinical": true
+                  }
+                ]
               },
               {
                 "tag": "Year 3",
@@ -14105,7 +14306,24 @@
                   "Oral Pathology",
                   "Periodontology"
                 ],
-                "footer": "3rd Professional Exam"
+                "footer": "3rd Professional Exam",
+                "other": [
+                  "Oral Medicine"
+                ],
+                "modules": [
+                  {
+                    "name": "Medicine & Surgery wards",
+                    "from": 0,
+                    "to": 2,
+                    "clinical": true
+                  },
+                  {
+                    "name": "Dental OPD rotations",
+                    "from": 4,
+                    "to": 7,
+                    "clinical": true
+                  }
+                ]
               },
               {
                 "tag": "Year 4",
@@ -14116,7 +14334,25 @@
                   "Prosthodontics",
                   "Orthodontics"
                 ],
-                "footer": "Final Professional Exam"
+                "footer": "Final Professional Exam",
+                "other": [
+                  "Paediatric Dentistry",
+                  "Dental Radiology"
+                ],
+                "modules": [
+                  {
+                    "name": "Clinic rotations (all departments)",
+                    "from": 0,
+                    "to": 7,
+                    "clinical": true
+                  },
+                  {
+                    "name": "Case presentations & patient quota",
+                    "from": 4,
+                    "to": 8,
+                    "clinical": true
+                  }
+                ]
               }
             ],
             "id": "structure",
@@ -14124,6 +14360,7 @@
             "text": "How the BDS program builds up, year by year.",
             "columns": 2,
             "variant": "map",
+            "character": "bds",
             "more": {
               "label": "BDS Curriculum",
               "href": "/programs/bds/curriculum"
@@ -14531,21 +14768,25 @@
             "sources": [
               {
                 "tag": "PMDC",
+                "logo": "/media/pmci/affiliations/pmdc.png",
                 "label": "Pakistan Medical & Dental Council",
                 "href": "https://pmdc.pk"
               },
               {
                 "tag": "CPSP",
+                "logo": "/media/pmci/affiliations/cpsp.png",
                 "label": "College of Physicians & Surgeons (FCPS / MCPS)",
                 "href": "https://www.cpsp.edu.pk"
               },
               {
                 "tag": "SZABMU",
+                "logo": "/media/pmci/affiliations/szabmu.png",
                 "label": "Shaheed Zulfiqar Ali Bhutto Medical University",
                 "href": "https://szabmu.edu.pk"
               },
               {
                 "tag": "GDC",
+                "logo": "/media/pmci/bodies/gdc.png",
                 "label": "General Dental Council UK (ORE)",
                 "href": "https://www.gdc-uk.org"
               }
@@ -14724,12 +14965,8 @@
         ],
         "buttons": [
           {
-            "label": "Register Admission Inquiry",
+            "label": "Apply now",
             "href": "#apply"
-          },
-          {
-            "label": "Calculate Merit",
-            "href": "#merit"
           }
         ],
         "course": {
@@ -14784,7 +15021,7 @@
               }
             ],
             "apply": {
-              "label": "Apply for BS Nursing",
+              "label": "Apply",
               "href": "#apply"
             },
             "contact": {
@@ -14926,6 +15163,7 @@
             "text": "How the BS Nursing program builds up, year by year.",
             "columns": 2,
             "variant": "map",
+            "character": "bs-nursing",
             "more": {
               "label": "BS Nursing Curriculum",
               "href": "/programs/bs-nursing/curriculum"
@@ -15335,21 +15573,25 @@
             "sources": [
               {
                 "tag": "PNC",
+                "logo": "/media/pmci/affiliations/pnc.png",
                 "label": "Pakistan Nursing & Midwifery Council",
                 "href": "https://pnc.org.pk"
               },
               {
                 "tag": "HEC",
+                "logo": "/media/pmci/affiliations/hec.png",
                 "label": "Higher Education Commission",
                 "href": "https://www.hec.gov.pk"
               },
               {
                 "tag": "SZABMU",
+                "logo": "/media/pmci/affiliations/szabmu.png",
                 "label": "Shaheed Zulfiqar Ali Bhutto Medical University",
                 "href": "https://szabmu.edu.pk"
               },
               {
                 "tag": "NMC",
+                "logo": "/media/pmci/bodies/nmc.png",
                 "label": "Nursing & Midwifery Council UK",
                 "href": "https://www.nmc.org.uk"
               }
@@ -15528,12 +15770,8 @@
         ],
         "buttons": [
           {
-            "label": "Register Admission Inquiry",
+            "label": "Apply now",
             "href": "#apply"
-          },
-          {
-            "label": "Calculate Merit",
-            "href": "#merit"
           }
         ],
         "course": {
@@ -15588,7 +15826,7 @@
               }
             ],
             "apply": {
-              "label": "Apply for Doctor of Physical Therapy",
+              "label": "Apply",
               "href": "#apply"
             },
             "contact": {
@@ -15734,6 +15972,7 @@
             "text": "How the Doctor of Physical Therapy program builds up, year by year.",
             "columns": 2,
             "variant": "map",
+            "character": "dpt",
             "more": {
               "label": "Doctor of Physical Therapy Curriculum",
               "href": "/programs/dpt/curriculum"
@@ -16142,16 +16381,19 @@
             "sources": [
               {
                 "tag": "HEC",
+                "logo": "/media/pmci/affiliations/hec.png",
                 "label": "Higher Education Commission",
                 "href": "https://www.hec.gov.pk"
               },
               {
                 "tag": "SZABMU",
+                "logo": "/media/pmci/affiliations/szabmu.png",
                 "label": "Shaheed Zulfiqar Ali Bhutto Medical University",
                 "href": "https://szabmu.edu.pk"
               },
               {
                 "tag": "WP",
+                "logo": "/media/pmci/bodies/wp.png",
                 "label": "World Physiotherapy",
                 "href": "https://world.physio"
               }
@@ -16330,12 +16572,8 @@
         ],
         "buttons": [
           {
-            "label": "Register Admission Inquiry",
+            "label": "Apply now",
             "href": "#apply"
-          },
-          {
-            "label": "Calculate Merit",
-            "href": "#merit"
           }
         ],
         "course": {
@@ -16390,7 +16628,7 @@
               }
             ],
             "apply": {
-              "label": "Apply for Allied Health Sciences",
+              "label": "Apply",
               "href": "#apply"
             },
             "contact": {
@@ -16448,7 +16686,8 @@
               {
                 "title": "Allied Health Professionals Council (AHPC)",
                 "text": "Regulator: Registers allied health graduates.",
-                "tag": "AHPC"
+                "tag": "AHPC",
+                "logo": "/media/pmci/affiliations/ahpc.png"
               },
               {
                 "title": "Shaheed Zulfiqar Ali Bhutto Medical University (SZABMU)",
@@ -16530,6 +16769,7 @@
             "text": "How the Allied Health Sciences program builds up, year by year.",
             "columns": 2,
             "variant": "map",
+            "character": "allied-health-sciences",
             "more": {
               "label": "Allied Health Sciences Curriculum",
               "href": "/programs/allied-health-sciences/curriculum"
@@ -16938,11 +17178,13 @@
             "sources": [
               {
                 "tag": "HEC",
+                "logo": "/media/pmci/affiliations/hec.png",
                 "label": "Higher Education Commission",
                 "href": "https://www.hec.gov.pk"
               },
               {
                 "tag": "SZABMU",
+                "logo": "/media/pmci/affiliations/szabmu.png",
                 "label": "Shaheed Zulfiqar Ali Bhutto Medical University",
                 "href": "https://szabmu.edu.pk"
               }
@@ -17121,12 +17363,8 @@
         ],
         "buttons": [
           {
-            "label": "Register Admission Inquiry",
+            "label": "Apply now",
             "href": "#apply"
-          },
-          {
-            "label": "Calculate Merit",
-            "href": "#merit"
           }
         ],
         "course": {
@@ -17181,7 +17419,7 @@
               }
             ],
             "apply": {
-              "label": "Apply for BS Public Health",
+              "label": "Apply",
               "href": "#apply"
             },
             "contact": {
@@ -17316,6 +17554,7 @@
             "text": "How the BS Public Health program builds up, year by year.",
             "columns": 2,
             "variant": "map",
+            "character": "bsph",
             "more": {
               "label": "BS Public Health Curriculum",
               "href": "/programs/bsph/curriculum"
@@ -17724,16 +17963,19 @@
             "sources": [
               {
                 "tag": "HEC",
+                "logo": "/media/pmci/affiliations/hec.png",
                 "label": "Higher Education Commission",
                 "href": "https://www.hec.gov.pk"
               },
               {
                 "tag": "SZABMU",
+                "logo": "/media/pmci/affiliations/szabmu.png",
                 "label": "Shaheed Zulfiqar Ali Bhutto Medical University",
                 "href": "https://szabmu.edu.pk"
               },
               {
                 "tag": "WHO",
+                "logo": "/media/pmci/bodies/who.png",
                 "label": "World Health Organization, Pakistan",
                 "href": "https://www.emro.who.int/countries/pak/"
               }

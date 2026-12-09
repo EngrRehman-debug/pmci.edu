@@ -8,11 +8,16 @@ export const programDetails = {
   mbbs: {
     council: { tag: "Regulator", title: "Pakistan Medical & Dental Council (PMDC)", text: "Registers the college and licenses MBBS graduates." },
     structure: [
-      { tag: "Year 1", title: "Foundation of basic sciences", items: ["Anatomy", "Physiology", "Biochemistry", "Islamiat & Pakistan Studies"], footer: "1st Professional Exam" },
-      { tag: "Year 2", title: "Systems-based basic sciences", items: ["Anatomy", "Physiology", "Biochemistry", "Behavioural Sciences"], footer: "2nd Professional Exam" },
-      { tag: "Year 3", title: "Bridge to clinical medicine", items: ["Pathology", "Pharmacology", "Forensic Medicine", "Community Medicine"], footer: "3rd Professional Exam" },
-      { tag: "Year 4", title: "Clinical specialties", items: ["Special Pathology", "Community Medicine", "ENT", "Ophthalmology"], footer: "4th Professional Exam" },
-      { tag: "Year 5", title: "Major clinical disciplines", items: ["Medicine", "Surgery", "Obstetrics & Gynaecology", "Paediatrics"], footer: "Final Professional Exam" },
+      { tag: "Year 1", title: "Foundation of basic sciences", items: ["Anatomy", "Physiology", "Biochemistry", "Islamiat & Pakistan Studies"], footer: "1st Professional Exam", other: ["Behavioural Sciences", "Medical ethics", "Communication skills"],
+        modules: [{ name: "Foundation I", from: 0, to: 1 }, { name: "Blood & Immunology I", from: 2, to: 2 }, { name: "Musculoskeletal I", from: 4, to: 5 }, { name: "Cardiovascular I", from: 6, to: 6 }, { name: "Respiratory I", from: 7, to: 7 }] },
+      { tag: "Year 2", title: "Systems-based basic sciences", items: ["Anatomy", "Physiology", "Biochemistry", "Behavioural Sciences"], footer: "2nd Professional Exam", other: ["Islamiat & Pakistan Studies", "Research basics"],
+        modules: [{ name: "Head, Neck & Special Senses I", from: 0, to: 1 }, { name: "GIT & Nutrition I", from: 2, to: 2 }, { name: "Neurosciences I", from: 4, to: 5 }, { name: "Renal I", from: 6, to: 6 }, { name: "Endocrine & Reproduction I", from: 7, to: 7 }, { name: "Early clinical exposure", from: 4, to: 7, clinical: true }] },
+      { tag: "Year 3", title: "Bridge to clinical medicine", items: ["Pathology", "Pharmacology", "Forensic Medicine", "Community Medicine"], footer: "3rd Professional Exam", other: ["Research methodology", "Medicine & Surgery (wards)"],
+        modules: [{ name: "Foundation II", from: 0, to: 0 }, { name: "Infectious Diseases", from: 1, to: 2 }, { name: "Blood & Immunology II", from: 4, to: 4 }, { name: "Musculoskeletal II", from: 5, to: 5 }, { name: "Cardiovascular II", from: 6, to: 6 }, { name: "Respiratory II", from: 7, to: 7 }, { name: "Ward rotations (Medicine, Surgery)", from: 0, to: 7, clinical: true }] },
+      { tag: "Year 4", title: "Clinical specialties", items: ["Special Pathology", "Community Medicine", "ENT", "Ophthalmology"], footer: "4th Professional Exam", other: ["Medicine & Surgery (wards)", "Research project"],
+        modules: [{ name: "Neurosciences II", from: 0, to: 1 }, { name: "GIT & Hepatobiliary II", from: 2, to: 2 }, { name: "Renal II", from: 4, to: 4 }, { name: "Endocrine & Reproduction II", from: 5, to: 5 }, { name: "ENT & Eye", from: 6, to: 7 }, { name: "Ward rotations (Medicine, Surgery, Gynae)", from: 0, to: 7, clinical: true }] },
+      { tag: "Year 5", title: "Major clinical disciplines", items: ["Medicine", "Surgery", "Obstetrics & Gynaecology", "Paediatrics"], footer: "Final Professional Exam", other: ["Psychiatry", "Dermatology", "Radiology", "Anaesthesia", "Orthopaedics"],
+        modules: [{ name: "Medicine & allied", from: 0, to: 2, clinical: true }, { name: "Surgery & allied", from: 4, to: 5, clinical: true }, { name: "Obstetrics & Gynaecology", from: 6, to: 6, clinical: true }, { name: "Paediatrics", from: 7, to: 7, clinical: true }, { name: "Clinical skills & case reviews", from: 0, to: 7 }] },
     ],
     clinical: {
       text: "Clinical rotations start in Year 2 and grow every year until most of Year 5 is spent on the wards of the attached 500+ bed teaching hospital.",
@@ -30,10 +35,13 @@ export const programDetails = {
   bds: {
     council: { tag: "Regulator", title: "Pakistan Medical & Dental Council (PMDC)", text: "Registers the college and licenses BDS graduates." },
     structure: [
-      { tag: "Year 1", title: "Basic and dental sciences", items: ["Anatomy", "Physiology", "Biochemistry", "Oral Biology & Tooth Morphology"], footer: "1st Professional Exam" },
-      { tag: "Year 2", title: "Pre-clinical dentistry", items: ["General Pathology", "Pharmacology", "Science of Dental Materials", "Community Dentistry"], footer: "2nd Professional Exam" },
-      { tag: "Year 3", title: "Medicine and oral pathology", items: ["General Medicine", "General Surgery", "Oral Pathology", "Periodontology"], footer: "3rd Professional Exam" },
-      { tag: "Year 4", title: "Clinical dentistry", items: ["Oral & Maxillofacial Surgery", "Operative Dentistry", "Prosthodontics", "Orthodontics"], footer: "Final Professional Exam" },
+      { tag: "Year 1", title: "Basic and dental sciences", items: ["Anatomy", "Physiology", "Biochemistry", "Oral Biology & Tooth Morphology"], footer: "1st Professional Exam", other: ["Islamiat & Pakistan Studies", "Behavioural Sciences"] },
+      { tag: "Year 2", title: "Pre-clinical dentistry", items: ["General Pathology", "Pharmacology", "Science of Dental Materials", "Community Dentistry"], footer: "2nd Professional Exam", other: ["Research basics"],
+        modules: [{ name: "Phantom head skills lab", from: 4, to: 7, clinical: true }] },
+      { tag: "Year 3", title: "Medicine and oral pathology", items: ["General Medicine", "General Surgery", "Oral Pathology", "Periodontology"], footer: "3rd Professional Exam", other: ["Oral Medicine"],
+        modules: [{ name: "Medicine & Surgery wards", from: 0, to: 2, clinical: true }, { name: "Dental OPD rotations", from: 4, to: 7, clinical: true }] },
+      { tag: "Year 4", title: "Clinical dentistry", items: ["Oral & Maxillofacial Surgery", "Operative Dentistry", "Prosthodontics", "Orthodontics"], footer: "Final Professional Exam", other: ["Paediatric Dentistry", "Dental Radiology"],
+        modules: [{ name: "Clinic rotations (all departments)", from: 0, to: 7, clinical: true }, { name: "Case presentations & patient quota", from: 4, to: 8, clinical: true }] },
     ],
     clinical: {
       text: "Pre-clinical skills are built on phantom heads before students treat patients in the dental OPD and the attached teaching hospital.",

@@ -1,4 +1,14 @@
 {
+  "/media/pmci/affiliations/ahpc.png": {
+    "source": null,
+    "alt": "Prime Medical & Dental College",
+    "width": 185,
+    "height": 185,
+    "bytes": 76031,
+    "pages": [
+      "/programs/allied-health-sciences"
+    ]
+  },
   "/media/pmci/affiliations/cpsp.png": {
     "source": null,
     "alt": "Prime Medical & Dental College",
@@ -6,15 +16,17 @@
     "height": 400,
     "bytes": 251020,
     "pages": [
-      "/about/affiliations"
+      "/about/affiliations",
+      "/programs/bds",
+      "/programs/mbbs"
     ]
   },
   "/media/pmci/affiliations/hec.png": {
     "source": null,
     "alt": "Prime Medical & Dental College",
-    "width": 400,
-    "height": 400,
-    "bytes": 93634,
+    "width": 320,
+    "height": 320,
+    "bytes": 91644,
     "pages": [
       "/about/affiliations",
       "/programs/allied-health-sciences",
@@ -38,6 +50,17 @@
       "/programs/bs-nursing",
       "/programs/bsph",
       "/programs/dpt",
+      "/programs/mbbs"
+    ]
+  },
+  "/media/pmci/affiliations/pmdc.png": {
+    "source": null,
+    "alt": "Prime Medical & Dental College",
+    "width": 554,
+    "height": 554,
+    "bytes": 293009,
+    "pages": [
+      "/programs/bds",
       "/programs/mbbs"
     ]
   },
@@ -66,6 +89,66 @@
       "/programs/bsph",
       "/programs/dpt",
       "/programs/mbbs"
+    ]
+  },
+  "/media/pmci/bodies/gdc.png": {
+    "source": null,
+    "alt": "Prime Medical & Dental College",
+    "width": 257,
+    "height": 144,
+    "bytes": 8002,
+    "pages": [
+      "/programs/bds"
+    ]
+  },
+  "/media/pmci/bodies/gmc.png": {
+    "source": null,
+    "alt": "Prime Medical & Dental College",
+    "width": 274,
+    "height": 144,
+    "bytes": 11269,
+    "pages": [
+      "/programs/mbbs"
+    ]
+  },
+  "/media/pmci/bodies/nmc.png": {
+    "source": null,
+    "alt": "Prime Medical & Dental College",
+    "width": 518,
+    "height": 144,
+    "bytes": 18031,
+    "pages": [
+      "/programs/bs-nursing"
+    ]
+  },
+  "/media/pmci/bodies/usmle.png": {
+    "source": null,
+    "alt": "Prime Medical & Dental College",
+    "width": 144,
+    "height": 144,
+    "bytes": 5560,
+    "pages": [
+      "/programs/mbbs"
+    ]
+  },
+  "/media/pmci/bodies/who.png": {
+    "source": null,
+    "alt": "Prime Medical & Dental College",
+    "width": 163,
+    "height": 144,
+    "bytes": 26330,
+    "pages": [
+      "/programs/bsph"
+    ]
+  },
+  "/media/pmci/bodies/wp.png": {
+    "source": null,
+    "alt": "Prime Medical & Dental College",
+    "width": 144,
+    "height": 144,
+    "bytes": 10684,
+    "pages": [
+      "/programs/dpt"
     ]
   },
   "/media/pmci/brand/pmci-favicon.png": {

@@ -2085,17 +2085,17 @@ const PROGRAM_PHOTO = Object.fromEntries(
 // Careers section: a photo of the work (Unsplash, free licence: saved as programs/<slug>-career.jpg) and the official
 // bodies behind the licensing route. Photos: mbbs photo-1576091160550, bds photo-1629909613654, bs-nursing
 // photo-1631815590016, dpt photo-1645005513713, allied-health-sciences photo-1532187863486, bsph photo-1612277795421
-const PMDC = { tag: "PMDC", label: "Pakistan Medical & Dental Council", href: "https://pmdc.pk" };
-const CPSP = { tag: "CPSP", label: "College of Physicians & Surgeons (FCPS / MCPS)", href: "https://www.cpsp.edu.pk" };
-const HEC = { tag: "HEC", label: "Higher Education Commission", href: "https://www.hec.gov.pk" };
-const SZABMU = { tag: "SZABMU", label: "Shaheed Zulfiqar Ali Bhutto Medical University", href: "https://szabmu.edu.pk" };
+const PMDC = { tag: "PMDC", logo: "/media/pmci/affiliations/pmdc.png", label: "Pakistan Medical & Dental Council", href: "https://pmdc.pk" };
+const CPSP = { tag: "CPSP", logo: "/media/pmci/affiliations/cpsp.png", label: "College of Physicians & Surgeons (FCPS / MCPS)", href: "https://www.cpsp.edu.pk" };
+const HEC = { tag: "HEC", logo: "/media/pmci/affiliations/hec.png", label: "Higher Education Commission", href: "https://www.hec.gov.pk" };
+const SZABMU = { tag: "SZABMU", logo: "/media/pmci/affiliations/szabmu.png", label: "Shaheed Zulfiqar Ali Bhutto Medical University", href: "https://szabmu.edu.pk" };
 const CAREER = {
-  mbbs: { caption: "Doctors in hospitals, clinics and research", sources: [PMDC, CPSP, SZABMU, { tag: "USMLE", label: "US Medical Licensing Examination", href: "https://www.usmle.org" }, { tag: "GMC", label: "General Medical Council UK (PLAB)", href: "https://www.gmc-uk.org" }] },
-  bds: { caption: "Dental surgeons in practice and specialist care", sources: [PMDC, CPSP, SZABMU, { tag: "GDC", label: "General Dental Council UK (ORE)", href: "https://www.gdc-uk.org" }] },
-  "bs-nursing": { caption: "Registered nurses on the wards and in the community", sources: [{ tag: "PNC", label: "Pakistan Nursing & Midwifery Council", href: "https://pnc.org.pk" }, HEC, SZABMU, { tag: "NMC", label: "Nursing & Midwifery Council UK", href: "https://www.nmc.org.uk" }] },
-  dpt: { caption: "Physical therapists in rehab, sport and practice", sources: [HEC, SZABMU, { tag: "WP", label: "World Physiotherapy", href: "https://world.physio" }] },
+  mbbs: { caption: "Doctors in hospitals, clinics and research", sources: [PMDC, CPSP, SZABMU, { tag: "USMLE", logo: "/media/pmci/bodies/usmle.png", label: "US Medical Licensing Examination", href: "https://www.usmle.org" }, { tag: "GMC", logo: "/media/pmci/bodies/gmc.png", label: "General Medical Council UK (PLAB)", href: "https://www.gmc-uk.org" }] },
+  bds: { caption: "Dental surgeons in practice and specialist care", sources: [PMDC, CPSP, SZABMU, { tag: "GDC", logo: "/media/pmci/bodies/gdc.png", label: "General Dental Council UK (ORE)", href: "https://www.gdc-uk.org" }] },
+  "bs-nursing": { caption: "Registered nurses on the wards and in the community", sources: [{ tag: "PNC", logo: "/media/pmci/affiliations/pnc.png", label: "Pakistan Nursing & Midwifery Council", href: "https://pnc.org.pk" }, HEC, SZABMU, { tag: "NMC", logo: "/media/pmci/bodies/nmc.png", label: "Nursing & Midwifery Council UK", href: "https://www.nmc.org.uk" }] },
+  dpt: { caption: "Physical therapists in rehab, sport and practice", sources: [HEC, SZABMU, { tag: "WP", logo: "/media/pmci/bodies/wp.png", label: "World Physiotherapy", href: "https://world.physio" }] },
   "allied-health-sciences": { caption: "Technologists in labs, imaging and theatres", sources: [HEC, SZABMU] },
-  bsph: { caption: "Public health in the field, the lab and policy", sources: [HEC, SZABMU, { tag: "WHO", label: "World Health Organization, Pakistan", href: "https://www.emro.who.int/countries/pak/" }] },
+  bsph: { caption: "Public health in the field, the lab and policy", sources: [HEC, SZABMU, { tag: "WHO", logo: "/media/pmci/bodies/who.png", label: "World Health Organization, Pakistan", href: "https://www.emro.who.int/countries/pak/" }] },
 };
 const courseSlug = { mbbs: "mbbs", bds: "bds", nursing: "bs-nursing", dpt: "dpt", "allied-health": "allied-health-sciences", "public-health": "bsph" };
 // Career text published on the live site (verbatim); other courses get a placeholder.
@@ -2244,7 +2244,7 @@ for (const c of courses) {
     text: `${school.title} · ${c.duration} · ${c.recognizedBy}`,
     description: `${c.title} at Prime Medical & Dental College Islamabad. ${c.track ? `${c.track} track. ` : ""}${c.overview} ${c.duration}. ${c.eligibility}.`,
     images: [img(c.image, c.title)],
-    buttons: [{ ...APPLY, href: "#apply" }, { ...MERIT, href: "#merit" }],
+    buttons: [{ label: "Apply now", href: "#apply" }],
     course: { name: c.title, description: c.overview, duration: c.duration, credential: c.degree },
     // Program page, in the order students look for things: overview, recognition, structure, clinical training,
     // admission (requirements, process, documents, merit), fees, scholarships, careers, further study, FAQs, apply.
@@ -2264,7 +2264,7 @@ for (const c of courses) {
           { label: "Further study", href: "#pathways" },
           { label: "FAQs", href: "#faqs" },
         ],
-        apply: { label: `Apply for ${c.shortTitle}`, href: "#apply" },
+        apply: { label: "Apply", href: "#apply" },
         contact: { label: "Contact admissions", href: "/contact" },
       },
       {
@@ -2302,6 +2302,7 @@ for (const c of courses) {
         text: `How the ${c.shortTitle} program builds up, year by year.`,
         columns: 2,
         variant: "map",
+        character: c.slug,
         more: { label: `${c.shortTitle} Curriculum`, href: `${c.href}/curriculum` },
       }),
       {

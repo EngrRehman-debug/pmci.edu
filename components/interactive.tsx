@@ -1620,7 +1620,7 @@ export function RouteSteps({ title, steps }: { title: string; steps: string[] })
  * Course map: the years as stops on one track (the line fills up to the chosen year), and under it the chosen year:
  * a simple calendar bar for that year (teaching then the professional exam, or its two semesters) beside its subjects.
  */
-export function CourseMap({ years }: { years: { tag?: string; title: string; items?: string[]; footer?: string }[] }) {
+export function CourseMap({ years, character }: { years: MapYear[]; character?: string }) {
   const [on, setOn] = useState(0);
   const mapRef = useRef<HTMLDivElement>(null);
   // on narrow screens the map scrolls sideways: keep the chosen stop in view
@@ -1634,39 +1634,100 @@ export function CourseMap({ years }: { years: { tag?: string; title: string; ite
   const n = years.length;
   // the road: stops spread across the map, alternating high and low, joined by smooth S-bends
   const W = 1000;
-  const H = 330;
-  const pts: [number, number][] = years.map((_, i) => [100 + (i * (W - 200)) / Math.max(1, n - 1), i % 2 ? 125 : 215]);
+  const H = 400;
+  const pts: [number, number][] = years.map((_, i) => [100 + (i * (W - 200)) / Math.max(1, n - 1), i % 2 ? 202 : 292]);
   const road = pts.reduce((d: string, [x, yy], i) => {
     if (i === 0) return `M ${x} ${yy}`;
     const [px, py] = pts[i - 1];
     const mx = (px + x) / 2;
     return `${d} C ${mx} ${py}, ${mx} ${yy}, ${x} ${yy}`;
   }, "");
+  // the student walks the road: measure where each stop sits along it, then walk from stop to stop
+  const roadRef = useRef<SVGPathElement>(null);
+  const stops = useRef<number[]>([]);
+  const [walk, setWalk] = useState<{ len: number; x: number; y: number; dir: number; moving: boolean; t: number } | null>(null);
+  const cur = useRef(0);
+  useEffect(() => {
+    const p = roadRef.current;
+    if (!p) return;
+    const total = p.getTotalLength();
+    stops.current = pts.map(([sx, sy]) => {
+      let best = 0;
+      let dist = Infinity;
+      for (let l = 0; l <= total; l += total / 600) {
+        const q = p.getPointAtLength(l);
+        const d = (q.x - sx) ** 2 + (q.y - sy) ** 2;
+        if (d < dist) {
+          dist = d;
+          best = l;
+        }
+      }
+      return best;
+    });
+    const start = stops.current[on] ?? 0;
+    const q = p.getPointAtLength(start);
+    cur.current = start;
+    setWalk({ len: start, x: q.x, y: q.y, dir: 1, moving: false, t: 0 });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [road]);
+  useEffect(() => {
+    const p = roadRef.current;
+    const to = stops.current[on];
+    if (!p || to === undefined) return;
+    const from = cur.current;
+    if (Math.abs(to - from) < 1) return;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const dur = reduce ? 1 : 700 + Math.abs(to - from) * 2.2;
+    const dir = to > from ? 1 : -1;
+    let raf = 0;
+    const t0 = performance.now();
+    const step = (now: number) => {
+      const k = Math.min(1, (now - t0) / dur);
+      const e = k < 0.5 ? 2 * k * k : 1 - (-2 * k + 2) ** 2 / 2;
+      const len = from + (to - from) * e;
+      const q = p.getPointAtLength(len);
+      cur.current = len;
+      setWalk({ len, x: q.x, y: q.y, dir, moving: k < 1, t: now });
+      if (k < 1) raf = requestAnimationFrame(step);
+    };
+    raf = requestAnimationFrame(step);
+    return () => cancelAnimationFrame(raf);
+  }, [on]);
+  const total = roadRef.current?.getTotalLength() ?? 1;
+  // outfit for the stop the student is at (or walking towards)
+  // the outfit changes when the student reaches a stop, not when one is chosen
+  const atStop = useRef(on);
+  if (walk) {
+    const near = stops.current.findIndex((l) => Math.abs(l - walk.len) < 22);
+    if (near >= 0) atStop.current = near;
+  }
+  const stage = atStop.current === 0 ? 0 : atStop.current === n - 1 ? 3 : atStop.current === 1 ? 1 : 2;
   return (
     <>
-    <CourseMapMobile years={years} />
+    <CourseMapMobile years={years} character={character} />
     <div className="hairline flex flex-col overflow-hidden rounded-[14px] bg-white max-lg:hidden">
       {/* the map: a winding road over dotted map paper, a pin for each year, labels above and below the road */}
       <div ref={mapRef} className="no-scrollbar overflow-x-auto py-[6px] max-lg:py-[26px] bg-[radial-gradient(rgba(11,74,125,0.09)_1px,transparent_1px)] [background-size:18px_18px]">
         <div className="relative mx-auto min-w-[700px] px-[10px]" style={{ aspectRatio: `${W} / ${H}` }}>
-          <svg viewBox={`0 0 ${W} ${H}`} className="absolute inset-0 h-full w-full" aria-hidden>
-            <path d={road} fill="none" stroke="#dfe8f1" strokeWidth={16} strokeLinecap="round" />
-            <path d={road} fill="none" stroke="#fff" strokeWidth={2} strokeDasharray="10 12" strokeLinecap="round" />
+          <svg viewBox={`0 0 ${W} ${H}`} className="absolute inset-0 h-full w-full overflow-visible" aria-hidden>
+            {/* a proper road: kerb, tarmac, the stretch already travelled in blue, white centre dashes */}
+            <path ref={roadRef} d={road} fill="none" stroke="#cfdbe7" strokeWidth={34} strokeLinecap="round" />
+            <path d={road} fill="none" stroke="#e8eff6" strokeWidth={28} strokeLinecap="round" />
             <path
               d={road}
-              pathLength={100}
               fill="none"
               stroke="var(--color-brand)"
-              strokeWidth={5}
+              strokeWidth={28}
               strokeLinecap="round"
-              strokeDasharray="100 100"
-              style={{ strokeDashoffset: 100 - (on / (n - 1)) * 100, transition: "stroke-dashoffset 0.9s cubic-bezier(.22,1,.36,1)" }}
+              strokeDasharray={`${walk ? walk.len : 0} ${total * 2}`}
             />
+            <path d={road} fill="none" stroke="#fff" strokeWidth={2.5} strokeDasharray="14 14" strokeLinecap="round" opacity={0.9} />
+            {walk && <Student x={walk.x} y={walk.y} dir={walk.dir} moving={walk.moving} t={walk.t} stage={stage} kind={character} />}
           </svg>
           {pts.map(([x, y], i) => {
             const done = i < on;
             const cur = i === on;
-            const up = y < H / 2;
+            const up = i % 2 === 1;
             const last = i === n - 1;
             const yr = years[i];
             return (
@@ -1675,13 +1736,13 @@ export function CourseMap({ years }: { years: { tag?: string; title: string; ite
                 type="button"
                 onClick={() => setOn(i)}
                 aria-pressed={cur}
-                className="group absolute flex w-[140px] cursor-pointer flex-col items-center gap-[10px] text-center"
-                style={{ left: `${(x / W) * 100}%`, top: `${(y / H) * 100}%`, transform: `translate(-50%, ${up ? "calc(-100% + 22px)" : "-22px"})`, flexDirection: up ? "column-reverse" : "column" }}
+                className="group absolute z-[1] flex w-[140px] cursor-pointer flex-col items-center gap-[10px] text-center transition-transform duration-500"
+                style={{ left: `${(x / W) * 100}%`, top: `${(y / H) * 100}%`, transform: `translate(-50%, ${up ? (cur ? "calc(-100% - 84px)" : "calc(-100% + 22px)") : "-22px"})`, flexDirection: up ? "column-reverse" : "column" }}
               >
                 <span
                   className={cx(
                     "relative z-[1] flex size-[44px] items-center justify-center rounded-full border-[3px] font-serif text-[16px] font-bold transition-all duration-500",
-                    cur ? "scale-110 border-white bg-brand text-white shadow-[0_0_0_6px_rgba(11,74,125,0.15),0_12px_24px_-10px_rgba(11,74,125,0.6)]" : done ? "border-white bg-brand/85 text-white shadow-md" : "border-white bg-white text-gray shadow-[0_4px_14px_-6px_rgba(11,74,125,0.35)] group-hover:text-brand",
+                    cur ? "scale-75 border-white bg-brand text-white opacity-0" : done ? "border-white bg-brand/85 text-white shadow-md" : "border-white bg-white text-gray shadow-[0_4px_14px_-6px_rgba(11,74,125,0.35)] group-hover:text-brand",
                   )}
                 >
                   {last ? (
@@ -1730,14 +1791,81 @@ export function CourseMap({ years }: { years: { tag?: string; title: string; ite
             })}
           </div>
         </div>
-        <YearPlan footer={y.footer} items={y.items ?? []} />
+        {/* the year's courses at a glance */}
+        {(() => {
+          const { main, other } = splitSubjects(y);
+          return (
+            <div className="hairline grid gap-[18px] rounded-[12px] bg-white px-[20px] py-[16px] md:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] md:gap-[28px]">
+              <div className="flex flex-col gap-[10px]">
+                <p className="text-[11.5px] font-semibold tracking-[0.8px] text-gray uppercase">Main courses · {main.length}</p>
+                <div className="flex flex-wrap gap-[6px]">
+                  {main.map((it) => (
+                    <span key={it} className="flex items-center gap-[8px] rounded-[8px] bg-cream px-[11px] py-[7px] text-[13.5px] leading-[17px] font-semibold text-brand">
+                      <span className="size-[6px] bg-gold" aria-hidden />
+                      {it}
+                    </span>
+                  ))}
+                </div>
+              </div>
+              {other.length > 0 && (
+                <div className="flex flex-col gap-[10px] md:border-l md:border-line md:pl-[28px]">
+                  <p className="text-[11.5px] font-semibold tracking-[0.8px] text-gray uppercase">Also studied</p>
+                  <div className="flex flex-wrap gap-[6px]">
+                    {other.map((it) => (
+                      <span key={it} className="rounded-[8px] border border-line px-[10px] py-[6px] text-[13px] leading-[17px] text-brand/80">{it}</span>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </div>
+          );
+        })()}
+        <YearPlan footer={y.footer} items={y.items ?? []} modules={y.modules} />
       </div>
     </div>
     </>
   );
 }
 
-type MapYear = { tag?: string; title: string; items?: string[]; footer?: string };
+type MapYear = { tag?: string; title: string; items?: string[]; footer?: string; modules?: { name: string; from: number; to: number; clinical?: boolean }[]; other?: string[] };
+
+// Supporting subjects (taught and assessed, but not the year's main courses)
+const OTHER_SUBJECT = /Islamiat|Pakistan Studies|English|Computer|Behavioural|Communication|Ethics|Research/i;
+/** A year's main courses and its other subjects. */
+function splitSubjects(y: MapYear) {
+  const items = y.items ?? [];
+  return { main: items.filter((s) => !OTHER_SUBJECT.test(s)), other: [...items.filter((s) => OTHER_SUBJECT.test(s)), ...(y.other ?? [])] };
+}
+
+/** The chosen year's courses, for the popover on the map (desktop) and the callout (phones). */
+function YearCourses({ y, compact, side }: { y: MapYear; compact?: boolean; side?: boolean }) {
+  const { main, other } = splitSubjects(y);
+  return (
+    <div className={cx("gap-[10px]", side ? "grid grid-cols-[1fr_1fr] gap-x-[18px]" : "flex flex-col")}>
+      <div className="flex flex-col gap-[6px]">
+        <p className="text-[11px] font-semibold tracking-[0.8px] text-gray uppercase">Main courses</p>
+        <ul className={cx("grid gap-x-[14px] gap-y-[5px]", !compact && !side && main.length > 3 && "grid-cols-2")}>
+          {main.map((it) => (
+            <li key={it} className="flex items-start gap-[8px]">
+              <span className="mt-[5px] size-[6px] shrink-0 bg-gold" aria-hidden />
+              <span className="text-[13px] leading-[17px] font-medium text-brand">{it}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+      {other.length > 0 && (
+        <div className="flex flex-col gap-[6px]">
+          <p className="text-[11px] font-semibold tracking-[0.8px] text-gray uppercase">Also studied</p>
+          <div className="flex flex-wrap gap-[5px]">
+            {other.map((it) => (
+              <span key={it} className="rounded-[6px] bg-soft px-[8px] py-[3px] text-[12px] leading-[16px] text-brand/80">{it}</span>
+            ))}
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
 type PhaseKind = "teach" | "clinical" | "break" | "test" | "exam";
 type Phase = { label: string; short?: string; from: number; to: number; kind: PhaseKind };
 
@@ -1746,7 +1874,8 @@ type Phase = { label: string; short?: string; from: number; to: number; kind: Ph
  * then the professional exam. Semester programs: September start, two semesters each ending in exams; the year's
  * subjects are shared between its two semesters.
  */
-function yearCalendar(footer: string | undefined, items: string[]) {
+type PlanRow = { name: string; spans: number[][]; exam?: number[]; clinical?: boolean };
+function yearCalendar(footer: string | undefined, items: string[], modules?: MapYear["modules"]): { months: string[]; phases: Phase[]; rows: PlanRow[]; byModule: boolean } {
   const sem = footer?.match(/Semesters?\s+(\d+)\s*[–-]\s*(\d+)/);
   if (sem) {
     const months = ["Sep", "Oct", "Nov", "Dec", "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug"];
@@ -1760,19 +1889,23 @@ function yearCalendar(footer: string | undefined, items: string[]) {
     ];
     const half = Math.ceil(items.length / 2);
     const rows = items.map((name, i) => (i < half ? { name, spans: [[0, 3]], exam: [4, 4] } : { name, spans: [[5, 8]], exam: [9, 9] }));
-    return { months, phases, rows };
+    return { months, phases, rows, byModule: false };
   }
   const months = ["Oct", "Nov", "Dec", "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep"];
   const phases: Phase[] = [
     { label: "Term 1", from: 0, to: 2, kind: "teach" },
     { label: "Winter break", short: "Break", from: 3, to: 3, kind: "break" },
     { label: "Term 2", from: 4, to: 7, kind: "teach" },
-    { label: "Send-up tests", short: "Send-up", from: 8, to: 8, kind: "test" },
+    { label: "Send-up tests", short: "Tests", from: 8, to: 8, kind: "test" },
     { label: "Preparation leave", short: "Prep", from: 9, to: 9, kind: "break" },
     { label: footer ?? "Annual exam", short: "Prof. exam", from: 10, to: 11, kind: "exam" },
   ];
-  const rows = items.map((name) => ({ name, spans: [[0, 2], [4, 8]], exam: [10, 11] }));
-  return { months, phases, rows };
+  // with modules, each module is a block of months (clinical rotations run alongside); otherwise subjects run all year
+  if (modules?.some((m) => !m.clinical)) return { months, phases, rows: modules.map((m) => ({ name: m.name, spans: [[m.from, m.to]], clinical: m.clinical })), byModule: true };
+  const rows: PlanRow[] = items.map((name) => ({ name, spans: [[0, 2], [4, 8]], exam: [10, 11] }));
+  // rotations (clinics, skills labs) run alongside the subjects
+  for (const m of modules ?? []) rows.push({ name: m.name, spans: [[m.from, m.to]], clinical: true });
+  return { months, phases, rows, byModule: false };
 }
 
 const PHASE_TONE: Record<PhaseKind, string> = {
@@ -1784,9 +1917,9 @@ const PHASE_TONE: Record<PhaseKind, string> = {
 };
 
 /** The year as a planner: months across, the phases, then one row per subject (teaching bar, exam bar). */
-function YearPlan({ footer, items }: { footer?: string; items: string[] }) {
-  const cal = yearCalendar(footer, items);
-  const cols = { gridTemplateColumns: "minmax(160px, 190px) repeat(12, minmax(0, 1fr))" };
+function YearPlan({ footer, items, modules }: { footer?: string; items: string[]; modules?: MapYear["modules"] }) {
+  const cal = yearCalendar(footer, items, modules);
+  const cols = { gridTemplateColumns: "minmax(210px, 240px) repeat(12, minmax(0, 1fr))" };
   const at = (a: number, b: number) => ({ gridColumn: `${a + 2} / ${b + 3}`, gridRow: 1 });
   return (
     <div className="flex flex-col gap-[12px]">
@@ -1814,16 +1947,28 @@ function YearPlan({ footer, items }: { footer?: string; items: string[] }) {
             ))}
           </div>
           <div className="relative flex flex-col py-[6px]">
+            <p className="px-[18px] pt-[8px] pb-[2px] text-[11.5px] font-semibold tracking-[0.8px] text-gray uppercase">{cal.byModule ? "Modules & rotations" : cal.rows.some((r) => r.clinical) ? "Subjects & rotations" : "Subjects"}</p>
             {cal.rows.map((r) => (
-              <div key={r.name} className="grid items-center py-[9px]" style={cols}>
-                <span className="flex items-center gap-[10px] px-[18px] text-[14.5px] leading-[19px] font-semibold text-brand" style={{ gridColumn: 1, gridRow: 1 }}>
-                  <Square />
+              <div key={r.name} className="grid min-h-[38px] items-center rounded-[8px] py-[6px] transition-colors hover:bg-soft" style={cols}>
+                <span className="flex items-start gap-[10px] px-[18px] text-[14px] leading-[18px] font-semibold text-brand" style={{ gridColumn: 1, gridRow: 1 }}>
+                  <span className={cx("mt-[6px] size-[7px] shrink-0", r.clinical ? "rounded-full bg-accent" : "bg-gold")} aria-hidden />
                   {r.name}
                 </span>
-                {r.spans.map(([a, b]) => (
-                  <span key={a} className="mx-[4px] h-[8px] rounded-full bg-[#b9cde0]" style={at(a, b)} />
-                ))}
-                <span className="mx-[4px] h-[8px] rounded-full bg-brand" style={at(r.exam[0], r.exam[1])} />
+                {r.spans.map(([a, b]) =>
+                  cal.byModule || r.clinical ? (
+                    // a module is a labelled block of months
+                    <span
+                      key={a}
+                      className={cx("mx-[3px] flex h-[26px] items-center truncate rounded-[6px] px-[8px] text-[11.5px] font-semibold", r.clinical ? "border border-dashed border-accent/50 bg-white text-accent" : "bg-[#d3e1ee] text-brand")}
+                      style={at(a, b)}
+                    >
+                      {b - a >= 1 ? r.name.replace(/\s*\(.*\)$/, "") : ""}
+                    </span>
+                  ) : (
+                    <span key={a} className="mx-[4px] h-[8px] rounded-full bg-[#b9cde0]" style={at(a, b)} />
+                  ),
+                )}
+                {r.exam && <span className="mx-[4px] h-[8px] rounded-full bg-brand" style={at(r.exam[0], r.exam[1])} />}
               </div>
             ))}
           </div>
@@ -1831,8 +1976,18 @@ function YearPlan({ footer, items }: { footer?: string; items: string[] }) {
       </div>
       <div className="flex flex-wrap items-center justify-between gap-x-[24px] gap-y-[8px] text-[12.5px] text-gray">
         <div className="flex flex-wrap gap-x-[18px] gap-y-[6px]">
-          <span className="flex items-center gap-[7px]"><span className="h-[6px] w-[18px] rounded-full bg-[#b9cde0]" />Teaching & clinical</span>
-          <span className="flex items-center gap-[7px]"><span className="h-[6px] w-[18px] rounded-full bg-brand" />Examined</span>
+          {cal.byModule ? (
+            <>
+              <span className="flex items-center gap-[7px]"><span className="h-[10px] w-[18px] rounded-[3px] bg-[#d3e1ee]" />Module</span>
+              <span className="flex items-center gap-[7px]"><span className="h-[10px] w-[18px] rounded-[3px] border border-dashed border-accent/60" />Ward rotations</span>
+              <span className="flex items-center gap-[7px]"><span className="h-[10px] w-[18px] rounded-[3px] bg-brand" />Professional exam</span>
+            </>
+          ) : (
+            <>
+              <span className="flex items-center gap-[7px]"><span className="h-[6px] w-[18px] rounded-full bg-[#b9cde0]" />Teaching & clinical</span>
+              <span className="flex items-center gap-[7px]"><span className="h-[6px] w-[18px] rounded-full bg-brand" />Examined</span>
+            </>
+          )}
           <span className="flex items-center gap-[7px]"><span className="size-[10px] rounded-[2px] bg-[repeating-linear-gradient(135deg,#f1f4f7_0_3px,#dfe6ee_3px_6px)]" />Break</span>
         </div>
         <span>Indicative calendar. Exact dates are announced by PMCI each session.</span>
@@ -1867,14 +2022,36 @@ function MonthStrip({ footer, items }: { footer?: string; items: string[] }) {
  * Phones: the same map, running down the page. A winding road on the left with a pin for each year; the year
  * nearest the middle of the screen opens as a callout beside its pin, the road fills down to it, the rest blur back.
  */
-function CourseMapMobile({ years }: { years: MapYear[] }) {
+function CourseMapMobile({ years, character }: { years: MapYear[]; character?: string }) {
   const n = years.length;
-  const STEP = 310;
+  const STEP = 370;
   const TOP = 34;
-  const H = TOP + (n - 1) * STEP + 290;
+  const [tail, setTail] = useState(300);
+  const H = TOP + (n - 1) * STEP + tail;
+  // the road winds in a band on the left; pins sit on it, alternating in and out
+  const RW = 92;
+  const pts: [number, number][] = years.map((_, i) => [i % 2 ? 66 : 26, TOP + i * STEP]);
+  const road = pts.reduce((d: string, [x, yy], i) => {
+    if (i === 0) return `M ${x} ${yy}`;
+    const [px, py] = pts[i - 1];
+    return `${d} C ${px} ${py + STEP * 0.55}, ${x} ${yy - STEP * 0.55}, ${x} ${yy}`;
+  }, "");
   const [on, setOn] = useState(0);
   const box = useRef<HTMLDivElement>(null);
+  // the student walks down the road with the scroll: where the reading line meets the road
+  const roadRef = useRef<SVGPathElement>(null);
+  const table = useRef<{ l: number; y: number }[]>([]);
+  const stopLens = useRef<number[]>([]);
+  const [walk, setWalk] = useState<{ len: number; x: number; y: number; dir: number; moving: boolean } | null>(null);
+  const still = useRef(0);
   useEffect(() => {
+    const p = roadRef.current;
+    if (p) {
+      const total = p.getTotalLength();
+      table.current = [];
+      for (let l = 0; l <= total; l += 2) table.current.push({ l, y: p.getPointAtLength(l).y });
+      stopLens.current = pts.map(([, sy]) => (table.current.find((r) => r.y >= sy - 0.5) ?? table.current[table.current.length - 1]).l);
+    }
     let raf = 0;
     const pick = () => {
       raf = 0;
@@ -1892,6 +2069,15 @@ function CourseMapMobile({ years }: { years: MapYear[] }) {
         }
       }
       setOn(best);
+      const p = roadRef.current;
+      if (p && table.current.length) {
+        const ty = Math.min(TOP + (n - 1) * STEP, Math.max(TOP, mid - top));
+        const row = table.current.find((r) => r.y >= ty) ?? table.current[table.current.length - 1];
+        const q = p.getPointAtLength(row.l);
+        setWalk((w) => ({ len: row.l, x: q.x, y: q.y, dir: w && Math.abs(q.x - w.x) > 0.3 ? (q.x > w.x ? 1 : -1) : (w?.dir ?? 1), moving: !!w && Math.abs(row.l - w.len) > 0.5 }));
+        window.clearTimeout(still.current);
+        still.current = window.setTimeout(() => setWalk((w) => w && { ...w, moving: false }), 180);
+      }
     };
     const onScroll = () => {
       if (!raf) raf = requestAnimationFrame(pick);
@@ -1903,16 +2089,41 @@ function CourseMapMobile({ years }: { years: MapYear[] }) {
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
       if (raf) cancelAnimationFrame(raf);
+      window.clearTimeout(still.current);
     };
-  }, [n]);
-  // the road winds in a band on the left; pins sit on it, alternating in and out
-  const RW = 92;
-  const pts: [number, number][] = years.map((_, i) => [i % 2 ? 66 : 26, TOP + i * STEP]);
-  const road = pts.reduce((d: string, [x, yy], i) => {
-    if (i === 0) return `M ${x} ${yy}`;
-    const [px, py] = pts[i - 1];
-    return `${d} C ${px} ${py + STEP * 0.55}, ${x} ${yy - STEP * 0.55}, ${x} ${yy}`;
-  }, "");
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [n, road]);
+  // outfit: the last stop the student has reached
+  let reached = 0;
+  if (walk) stopLens.current.forEach((l, i) => {
+    if (walk.len >= l - 14) reached = i;
+  });
+  const stage = reached === 0 ? 0 : reached === n - 1 ? 3 : reached === 1 ? 1 : 2;
+  const callout = (y: MapYear, i: number) => (
+    // a speech bubble from the student: its tail points back at them
+    <div key={`c${i}`} className="relative origin-top-left animate-[bubble-in_.4s_cubic-bezier(.22,1,.36,1)] rounded-[18px] bg-white px-[15px] py-[14px] shadow-[0_24px_48px_-24px_rgba(11,74,125,0.5)] ring-1 ring-line">
+      <span className="absolute top-[22px] -left-[8px] size-[16px] rotate-45 rounded-bl-[4px] border-b border-l border-line bg-white" aria-hidden />
+      <p className="text-[11.5px] font-semibold tracking-[0.8px] text-accent uppercase">{y.tag ?? `Year ${i + 1}`}</p>
+      <h3 className="mt-[2px] text-[18px] leading-[23px] font-semibold text-brand">{y.title}</h3>
+      <div className="mt-[12px]">
+        <MonthStrip footer={y.footer} items={y.items ?? []} />
+      </div>
+      <div className="mt-[11px] border-t border-line pt-[11px]">
+        <YearCourses y={y} compact />
+      </div>
+    </div>
+  );
+  // measure the last year's callout off-screen, so the map ends right below it
+  const measure = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const el = measure.current;
+    if (!el) return;
+    const fit = () => setTail(el.offsetHeight + 4);
+    fit();
+    const ro = new ResizeObserver(fit);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
   const goTo = (i: number) => {
     const el = box.current;
     if (!el) return;
@@ -1922,23 +2133,24 @@ function CourseMapMobile({ years }: { years: MapYear[] }) {
   return (
     <div ref={box} className="relative rounded-[14px] bg-white bg-[radial-gradient(rgba(11,74,125,0.09)_1px,transparent_1px)] [background-size:16px_16px] hairline lg:hidden" style={{ height: H }}>
       <svg viewBox={`0 0 ${RW} ${H}`} width={RW} height={H} className="absolute top-0 left-[8px]" aria-hidden>
-        <path d={road} fill="none" stroke="#dfe8f1" strokeWidth={14} strokeLinecap="round" />
-        <path d={road} fill="none" stroke="#fff" strokeWidth={2} strokeDasharray="9 11" strokeLinecap="round" />
-        <path
-          d={road}
-          pathLength={100}
-          fill="none"
-          stroke="var(--color-brand)"
-          strokeWidth={4.5}
-          strokeLinecap="round"
-          strokeDasharray="100 100"
-          style={{ strokeDashoffset: 100 - (on / Math.max(1, n - 1)) * 100, transition: "stroke-dashoffset 0.8s cubic-bezier(.22,1,.36,1)" }}
-        />
+        <path ref={roadRef} d={road} fill="none" stroke="#cfdbe7" strokeWidth={24} strokeLinecap="round" />
+        <path d={road} fill="none" stroke="#e8eff6" strokeWidth={19} strokeLinecap="round" />
+        <path d={road} fill="none" stroke="var(--color-brand)" strokeWidth={19} strokeLinecap="round" strokeDasharray={`${walk ? walk.len : 0} 99999`} />
+        <path d={road} fill="none" stroke="#fff" strokeWidth={2} strokeDasharray="10 11" strokeLinecap="round" opacity={0.9} />
+      </svg>
+      <div ref={measure} className="pointer-events-none invisible absolute right-[12px] left-[112px] top-0" aria-hidden>
+        {callout(years[n - 1], n - 1)}
+      </div>
+      {/* the student, above the pins */}
+      <svg viewBox={`0 0 ${RW} ${H}`} width={RW} height={H} className="pointer-events-none absolute top-0 left-[8px] z-[3] overflow-visible" aria-hidden>
+        {walk && <Student x={walk.x} y={walk.y} dir={walk.dir} moving={walk.moving} t={walk.len * 12} stage={stage} kind={character} size={1.05} />}
       </svg>
       {years.map((y, i) => {
         const [x, py] = pts[i];
         const cur = i === on;
         const done = i < on;
+        // the pin steps aside while the student stands on it
+        const here = !!walk && stopLens.current[i] !== undefined && Math.abs(walk.len - stopLens.current[i]) < 30;
         return (
           <Fragment key={i}>
             <button
@@ -1947,7 +2159,7 @@ function CourseMapMobile({ years }: { years: MapYear[] }) {
               aria-label={`${y.tag ?? `Year ${i + 1}`}: ${y.title}`}
               className={cx(
                 "absolute z-[2] flex size-[40px] -translate-x-1/2 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border-[3px] border-white font-serif text-[15px] font-bold transition-all duration-500",
-                cur ? "scale-110 bg-brand text-white shadow-[0_0_0_6px_rgba(11,74,125,0.15),0_10px_20px_-8px_rgba(11,74,125,0.6)]" : done ? "bg-brand/85 text-white" : "bg-white text-gray shadow-[0_4px_14px_-6px_rgba(11,74,125,0.35)]",
+                here ? "scale-75 bg-brand text-white opacity-0" : cur ? "scale-110 bg-brand text-white shadow-[0_0_0_6px_rgba(11,74,125,0.15)]" : done ? "bg-brand/85 text-white" : "bg-white text-gray shadow-[0_4px_14px_-6px_rgba(11,74,125,0.35)]",
               )}
               style={{ left: x + 8, top: py }}
             >
@@ -1957,30 +2169,10 @@ function CourseMapMobile({ years }: { years: MapYear[] }) {
                 i + 1
               )}
             </button>
-            {cur && (
-              // the line tying the pin to its callout
-              <span key={`k${i}`} className="absolute z-[1] h-[2px] origin-left animate-[grow-x_.4s_ease-out] bg-brand" style={{ left: x + 8 + 22, top: py - 1, width: 112 - (x + 8 + 22) }} aria-hidden>
-                <span className="absolute -top-[3px] -right-[4px] size-[8px] rounded-full bg-brand ring-[3px] ring-white" />
-              </span>
-            )}
             {/* the stop's label, or (for the chosen year) its callout */}
             <div className="absolute right-[12px] left-[112px]" style={{ top: py - 24 }}>
               {cur ? (
-                <div key={`c${i}`} className="relative animate-[fade-up_.35s_ease-out] rounded-[12px] border-l-[3px] border-brand bg-white py-[13px] pr-[14px] pl-[13px] shadow-[0_24px_48px_-24px_rgba(11,74,125,0.5)] ring-1 ring-line">
-                  <p className="text-[11.5px] font-semibold tracking-[0.8px] text-accent uppercase">{y.tag ?? `Year ${i + 1}`}</p>
-                  <h3 className="mt-[2px] text-[18px] leading-[23px] font-semibold text-brand">{y.title}</h3>
-                  <div className="mt-[12px]">
-                    <MonthStrip footer={y.footer} items={y.items ?? []} />
-                  </div>
-                  <ul className="mt-[11px] flex flex-col gap-[6px] border-t border-line pt-[11px]">
-                    {(y.items ?? []).map((it) => (
-                      <li key={it} className="flex items-start gap-[8px]">
-                        <span className="mt-[5px] size-[6px] shrink-0 bg-gold" aria-hidden />
-                        <span className="text-[12.5px] leading-[17px] text-brand">{it}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
+                callout(y, i)
               ) : (
                 <button type="button" onClick={() => goTo(i)} className="cursor-pointer pt-[6px] text-left opacity-60 blur-[0.6px] transition-all duration-500">
                   <p className="text-[11px] font-semibold tracking-[0.8px] text-accent uppercase">{y.tag ?? `Year ${i + 1}`}</p>
@@ -1992,5 +2184,193 @@ function CourseMapMobile({ years }: { years: MapYear[] }) {
         );
       })}
     </div>
+  );
+}
+
+/**
+ * The student on the course map, drawn at their feet (x, y). Every program starts in a shirt with a backpack and ends
+ * in a graduation gown, cap and scroll; in between the outfit is the program's own (white coat and stethoscope for
+ * MBBS, coat and mask for BDS, scrubs for nursing, a polo and clipboard for physiotherapy, a lab coat and goggles for
+ * allied health, a field jacket for public health). Legs and arms swing while walking.
+ */
+type Outfit = { top: "shirt" | "coat" | "scrubs" | "polo" | "jacket" | "gown"; backpack?: boolean; steth?: boolean; mask?: boolean; goggles?: boolean; clipboard?: boolean; badge?: boolean };
+function outfitFor(kind: string | undefined, stage: number): Outfit {
+  if (stage <= 0) return { top: "shirt", backpack: true };
+  if (stage >= 3) return { top: "gown" };
+  const later = stage === 2;
+  switch (kind) {
+    case "bds":
+      return { top: "coat", mask: later };
+    case "bs-nursing":
+      return { top: "scrubs", steth: later, badge: true };
+    case "dpt":
+      return { top: "polo", clipboard: later };
+    case "allied-health-sciences":
+      return { top: "coat", goggles: later };
+    case "bsph":
+      return { top: "jacket", badge: true, clipboard: later };
+    default:
+      return { top: "coat", steth: later };
+  }
+}
+const TOP_FILL: Record<Outfit["top"], { fill: string; stroke?: string }> = {
+  shirt: { fill: "#5f93c2" },
+  coat: { fill: "#ffffff", stroke: "#c9d6e3" },
+  scrubs: { fill: "#4d9cc4" },
+  polo: { fill: "#1d5b8f" },
+  jacket: { fill: "#6b8fb3" },
+  gown: { fill: "#13284a" },
+};
+
+function Student({ x, y, dir, moving, t, stage, kind, size = 1.45 }: { x: number; y: number; dir: number; moving: boolean; t: number; stage: number; kind?: string; size?: number }) {
+  const o = outfitFor(kind, stage);
+  const swing = moving ? Math.sin(t / 70) * 24 : 0;
+  const bob = moving ? Math.abs(Math.sin(t / 70)) * 2 : 0;
+  const skin = "#f3c6a1";
+  const shade = "#e2a983";
+  const hair = "#2b211c";
+  const top = TOP_FILL[o.top];
+  const gown = o.top === "gown";
+  const coat = o.top === "coat";
+  const pants = o.top === "scrubs" ? "#3f8db8" : gown ? "#1f2a44" : "#24365c";
+  const shoe = o.top === "scrubs" ? "#eef2f6" : "#1b1e24";
+  const arm = (a: number, back: boolean, holding?: ReactNode) => (
+    <g transform={`rotate(${a} 0 -63)`}>
+      <rect x={-3.3} y={-64} width={6.6} height={24} rx={3.3} fill={top.fill} stroke={top.stroke ?? "none"} strokeWidth={1} opacity={back ? 0.92 : 1} />
+      <circle cx={0} cy={-38.5} r={3.4} fill={back ? shade : skin} />
+      {holding}
+    </g>
+  );
+  const leg = (a: number, back: boolean) => (
+    <g transform={`rotate(${a} 0 -36)`}>
+      <path d="M -3.7 -37 L 3.7 -37 L 3.1 -6 L -3.1 -6 Z" fill={pants} opacity={back ? 0.85 : 1} />
+      <path d="M -4 -6.5 L 3 -6.5 Q 9 -6.5 9 -2.2 L 9 -0.4 L -4 -0.4 Z" fill={shoe} />
+      <rect x={-4} y={-1.6} width={13} height={1.4} rx={0.7} fill="#ffffff" opacity={0.35} />
+    </g>
+  );
+  const scroll = (
+    <g transform="translate(0 -37) rotate(62)">
+      <rect x={-2.6} y={-10} width={5.2} height={20} rx={2.6} fill="#fbf6e8" stroke="#d9cfae" strokeWidth={0.8} />
+      <rect x={-2.7} y={-1.6} width={5.4} height={3.2} fill="#b23b3b" />
+    </g>
+  );
+  const clipboard = (
+    <g transform="translate(0 -37) rotate(62)">
+      <rect x={-6.5} y={-9} width={13} height={16} rx={1.6} fill="#c79a5b" />
+      <rect x={-5} y={-6.5} width={10} height={12} rx={0.8} fill="#ffffff" />
+      <line x1={-3.4} y1={-3} x2={3.4} y2={-3} stroke="#9fb4c8" strokeWidth={0.9} />
+      <line x1={-3.4} y1={0} x2={3.4} y2={0} stroke="#9fb4c8" strokeWidth={0.9} />
+      <line x1={-3.4} y1={3} x2={1.5} y2={3} stroke="#9fb4c8" strokeWidth={0.9} />
+      <rect x={-2.8} y={-10.2} width={5.6} height={2.8} rx={1} fill="#6b7a8a" />
+    </g>
+  );
+  const holding = !moving && (gown || o.clipboard);
+  return (
+    <g transform={`translate(${x} ${y})`}>
+      <ellipse cx={0} cy={1.5} rx={16 * size} ry={4 * size} fill="rgba(11,74,125,0.22)" />
+      <g transform={`translate(0 ${-bob}) scale(${dir * size} ${size})`}>
+        {o.backpack && (
+          <>
+            <path d="M -16 -62 Q -16 -66 -12 -66 L -9 -66 L -9 -39 L -14 -39 Q -16 -39 -16 -41.5 Z" fill="#0b4a7d" />
+            <rect x={-15} y={-52} width={5} height={6} rx={1.2} fill="#3d78ad" />
+          </>
+        )}
+        {leg(-swing, true)}
+        {arm(swing * 0.75, true)}
+        {leg(swing, false)}
+        {/* body */}
+        {gown ? (
+          <>
+            <path d="M -10.5 -63 Q -10.5 -68 -5.5 -68.5 L 5.5 -68.5 Q 10.5 -68 10.5 -63 L 14 -21 Q 0 -18 -14 -21 Z" fill={top.fill} />
+            <path d="M -4.5 -68 L -2.5 -38 M 4.5 -68 L 2.5 -38" stroke="#e0b84b" strokeWidth={3} strokeLinecap="round" />
+          </>
+        ) : coat ? (
+          <>
+            <rect x={-9.5} y={-66} width={19} height={30} rx={5} fill="#5f93c2" />
+            <path d="M -10.8 -62.5 Q -10.8 -68 -6 -68.3 L 6 -68.3 Q 10.8 -68 10.8 -62.5 L 12 -26 L -12 -26 Z" fill="#ffffff" stroke="#c9d6e3" strokeWidth={1.1} />
+            <path d="M -4.2 -68.2 L 0 -55 L 4.2 -68.2" fill="#5f93c2" />
+            <path d="M -4.2 -68.2 L -1.2 -50 M 4.2 -68.2 L 1.2 -50" stroke="#c9d6e3" strokeWidth={1} fill="none" />
+            <line x1={0} y1={-50} x2={0} y2={-26.5} stroke="#c9d6e3" strokeWidth={0.9} />
+            <rect x={3.4} y={-38} width={6} height={5} rx={1} fill="none" stroke="#c9d6e3" strokeWidth={0.9} />
+            <rect x={-8.6} y={-53} width={4.6} height={4} rx={0.8} fill="none" stroke="#c9d6e3" strokeWidth={0.9} />
+          </>
+        ) : (
+          <>
+            <path d="M -10 -62.5 Q -10 -67.5 -5.5 -68 L 5.5 -68 Q 10 -67.5 10 -62.5 L 9.6 -35 Q 0 -33 -9.6 -35 Z" fill={top.fill} />
+            {o.top === "shirt" && <path d="M -3.5 -68 L 0 -64 L 3.5 -68" fill="none" stroke="#3d78ad" strokeWidth={1.2} />}
+            {o.top === "scrubs" && (
+              <>
+                <path d="M -4.5 -68 L 0 -60 L 4.5 -68" fill="#2f7aa3" />
+                <rect x={2.5} y={-52} width={6} height={5} rx={1} fill="none" stroke="#2f7aa3" strokeWidth={0.9} />
+              </>
+            )}
+            {o.top === "polo" && (
+              <>
+                <path d="M -6 -68 L -2 -63 L 0 -67 L 2 -63 L 6 -68 Z" fill="#ffffff" />
+                <circle cx={0} cy={-61} r={0.7} fill="#ffffff" />
+                <circle cx={0} cy={-58} r={0.7} fill="#ffffff" />
+              </>
+            )}
+            {o.top === "jacket" && (
+              <>
+                <line x1={0} y1={-67} x2={0} y2={-34} stroke="#4f7598" strokeWidth={1.3} />
+                <path d="M -5 -68 L 0 -63 L 5 -68" fill="#e9eef3" />
+                <rect x={-8.5} y={-46} width={5.5} height={4.5} rx={1} fill="#4f7598" />
+              </>
+            )}
+          </>
+        )}
+        {o.backpack && <path d="M -7.5 -67.5 L -5 -48" stroke="#0b4a7d" strokeWidth={2.2} strokeLinecap="round" />}
+        {o.badge && (
+          <>
+            <line x1={4} y1={-60} x2={5.5} y2={-57} stroke="#0b4a7d" strokeWidth={0.8} />
+            <rect x={3} y={-57} width={5.6} height={7} rx={1} fill="#ffffff" stroke="#0b4a7d" strokeWidth={0.8} />
+            <rect x={4} y={-55.5} width={3.6} height={1.6} fill="#5f93c2" />
+          </>
+        )}
+        {o.steth && (
+          <>
+            <path d="M -5.5 -67.5 Q -7.5 -52 1 -50 Q 8.5 -52 6 -67.5" fill="none" stroke="#1f2a44" strokeWidth={1.8} />
+            <path d="M 1 -50 L 1 -44" stroke="#1f2a44" strokeWidth={1.8} />
+            <circle cx={1} cy={-42.4} r={2.8} fill="#b8c7d6" stroke="#1f2a44" strokeWidth={1.2} />
+          </>
+        )}
+        {/* neck, head and face (a three-quarter view, looking the way they walk) */}
+        <rect x={-2.8} y={-72} width={5.6} height={5.5} rx={1.5} fill={shade} />
+        <ellipse cx={1} cy={-81} rx={10.2} ry={10.6} fill={skin} />
+        <path d="M -9.6 -81 Q -10.5 -93.5 1.5 -93.5 Q 12.5 -93.5 11.4 -83 Q 8 -87.5 2 -87 Q -2.5 -86.8 -4.8 -82.5 Q -6.6 -80 -9.6 -79 Z" fill={hair} />
+        <circle cx={-6} cy={-80} r={2.7} fill={skin} />
+        <circle cx={-6} cy={-80} r={1.2} fill={shade} />
+        <path d="M 2.2 -84.6 L 4.6 -85.2 M 7.4 -85.2 L 9.6 -84.6" stroke={hair} strokeWidth={0.9} strokeLinecap="round" />
+        <circle cx={3.6} cy={-81.4} r={1.25} fill="#2b211c" />
+        <circle cx={8.4} cy={-81.4} r={1.25} fill="#2b211c" />
+        <circle cx={3.9} cy={-81.8} r={0.4} fill="#ffffff" />
+        <circle cx={8.7} cy={-81.8} r={0.4} fill="#ffffff" />
+        <ellipse cx={9.4} cy={-77.4} rx={1.7} ry={1} fill="#f29c8f" opacity={0.55} />
+        {o.mask ? (
+          <>
+            <path d="M 1.6 -78.6 L 11.2 -79 Q 11.4 -73.2 6.6 -72.2 Q 2.4 -72.6 1.6 -75.2 Z" fill="#a8d1e8" stroke="#7fb6d4" strokeWidth={0.6} />
+            <path d="M 1.6 -78 L -5 -80" stroke="#7fb6d4" strokeWidth={0.7} />
+          </>
+        ) : (
+          <path d="M 4.4 -76.6 Q 6.6 -74.8 8.8 -76.8" fill="none" stroke="#9b5a3c" strokeWidth={1} strokeLinecap="round" />
+        )}
+        {o.goggles && (
+          <>
+            <rect x={1.6} y={-84} width={9.6} height={5} rx={2.4} fill="rgba(170,210,235,0.7)" stroke="#1f2a44" strokeWidth={0.9} />
+            <path d="M 1.6 -81.5 L -5 -82" stroke="#1f2a44" strokeWidth={0.9} />
+          </>
+        )}
+        {gown && (
+          <>
+            <rect x={-6} y={-92} width={15} height={4.6} rx={1.2} fill="#13284a" />
+            <path d="M -11.5 -92.2 L 1.5 -97.5 L 15.5 -92.2 L 1.5 -87 Z" fill="#13284a" />
+            <path d="M 1.5 -92.2 L 11 -91 L 11 -83" fill="none" stroke="#e0b84b" strokeWidth={1.2} />
+            <circle cx={11} cy={-82} r={1.5} fill="#e0b84b" />
+          </>
+        )}
+        {arm(holding ? -62 : -swing * 0.75, false, gown ? scroll : o.clipboard ? clipboard : null)}
+      </g>
+    </g>
   );
 }

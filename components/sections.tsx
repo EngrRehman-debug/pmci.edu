@@ -451,7 +451,7 @@ function LogoCard({ c, featured }: { c: Card; featured?: boolean }) {
     );
   return (
     <div className="group flex h-full items-center gap-[22px] rounded-[10px] border border-line bg-white p-[22px] transition-[transform,box-shadow,border-color] duration-500 ease-[var(--spring)] hover:-translate-y-[4px] hover:border-gold/60 hover:shadow-[0_24px_44px_-26px_rgba(11,74,125,0.45)] max-md:gap-[16px] max-md:p-[18px]">
-      <span className="flex size-[120px] shrink-0 items-center justify-center overflow-hidden rounded-[10px] border border-line bg-white max-md:size-[88px]">{logo(120)}</span>
+      <span className="flex size-[120px] shrink-0 items-center justify-center max-md:size-[88px]">{logo(120)}</span>
       <div className="flex min-w-0 flex-col gap-[6px]">
         <h3 className="line-clamp-2 font-serif text-[22px] leading-[28px] font-black text-brand max-md:text-[19px] max-md:leading-[25px]">{c.title}</h3>
         {c.text && <p className="line-clamp-2 text-[15px] leading-[22px] text-gray">{c.text}</p>}
@@ -730,7 +730,7 @@ async function SectionView({ s }: { s: Section }) {
               <Head s={s} />
             )}
             <Reveal>
-              <CourseMap years={s.cards} />
+              <CourseMap years={s.cards} character={s.character} />
             </Reveal>
           </Shell>
         );
@@ -923,18 +923,27 @@ async function SectionView({ s }: { s: Section }) {
               <div className="flex flex-col gap-[16px] rounded-[12px] bg-cream p-[24px] max-md:p-[18px]">
                 <div className="flex flex-wrap items-baseline justify-between gap-[8px]">
                   <h3 className="text-[18px] leading-[24px] font-semibold text-brand">Verify with the official bodies</h3>
-                  <span className="text-[13.5px] text-gray">Opens their websites in a new tab</span>
                 </div>
                 <div className="grid gap-[10px] sm:grid-cols-2 xl:grid-cols-3">
                   {s.sources.map((l, i) => (
                     <Reveal key={l.href} y={16} delay={0.05 + i * 0.07} className="h-full">
-                      <a href={l.href} target="_blank" rel="noopener noreferrer" className="group flex h-full items-center gap-[14px] rounded-[10px] bg-white p-[14px] transition-[box-shadow,transform] duration-300 hover:-translate-y-[2px] hover:shadow-[0_16px_32px_-20px_rgba(11,74,125,0.45)]">
-                        <span className="flex h-[44px] min-w-[56px] shrink-0 items-center justify-center rounded-[8px] bg-brand px-[8px] text-[12.5px] font-extrabold tracking-[0.4px] text-white">{l.tag}</span>
-                        <span className="flex min-w-0 flex-1 flex-col gap-[2px]">
+                      <a href={l.href} target="_blank" rel="noopener noreferrer" className="group flex h-full flex-col gap-[14px] rounded-[12px] bg-white p-[16px] transition-[box-shadow,transform] duration-300 hover:-translate-y-[2px] hover:shadow-[0_16px_32px_-20px_rgba(11,74,125,0.45)]">
+                        {/* the body's own logo, as it appears on its website */}
+                        <span className="flex items-start justify-between gap-[12px]">
+                          <span className="flex h-[48px] min-w-0 flex-1 items-center">
+                            {l.logo ? (
+                              // eslint-disable-next-line @next/next/no-img-element
+                              <img src={l.logo} alt={`${l.tag} logo`} loading="lazy" className="h-full max-w-full object-contain object-left" />
+                            ) : (
+                              <span className="flex h-[44px] min-w-[56px] items-center justify-center rounded-[8px] bg-brand px-[8px] text-[12.5px] font-extrabold tracking-[0.4px] text-white">{l.tag}</span>
+                            )}
+                          </span>
+                          <ArrowRight className="mt-[2px] size-[13px] shrink-0 -rotate-45 text-brand/50 transition-[color,transform] group-hover:translate-x-[2px] group-hover:-translate-y-[2px] group-hover:text-brand" />
+                        </span>
+                        <span className="flex min-w-0 flex-col gap-[2px]">
                           <span className="text-[14.5px] leading-[19px] font-semibold text-brand">{l.label}</span>
                           <span className="truncate text-[12.5px] text-gray">{l.href.replace(/^https?:\/\/(www\.)?/, "").replace(/\/.*$/, "")}</span>
                         </span>
-                        <ArrowRight className="size-[13px] shrink-0 -rotate-45 text-brand/50 transition-[color,transform] group-hover:translate-x-[2px] group-hover:-translate-y-[2px] group-hover:text-brand" />
                       </a>
                     </Reveal>
                   ))}
@@ -1583,11 +1592,45 @@ function ProgramView({ s }: { s: Extract<Section, { type: "program" }> }) {
   );
 }
 
+/**
+ * Program page hero: calm and light. Name, a short line about the program and one Apply button on the left,
+ * the key facts underneath; the program's photo on the right.
+ */
+function ProgramHero({ title, label, text, image, apply, course, crumbs }: { title: string; label?: string; text?: string; image?: Image; apply?: LinkT; course: { description: string; duration: string; credential: string }; crumbs?: Crumb[] }) {
+  // one short line (two at most on a phone): how long the program runs and who awards it
+  const line = [course.duration, (text ?? "").split(" · ")[2]].filter(Boolean).join(" · ");
+  return (
+    <section className="relative flex min-h-[640px] items-center overflow-hidden bg-deep section-x hero-pt pb-[90px] max-lg:min-h-[560px] max-md:min-h-[540px] max-md:pb-[60px]">
+      {/* the program's photo behind everything, under a deep blue wash so the white text stays clear */}
+      {image && (
+        <div className="hero-kenburns absolute inset-0">
+          <Img src={image.src} alt={image.alt} eager sizes="100vw" className="absolute inset-0 h-full w-full object-cover" />
+        </div>
+      )}
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(6,38,68,0.86)_0%,rgba(8,50,88,0.8)_50%,rgba(8,50,88,0.66)_100%)]" />
+      <div className="absolute inset-x-0 bottom-0 h-[3px] bg-[linear-gradient(90deg,transparent,#3d78ad,transparent)]" />
+      <Reveal delay={0.15} y={20} className="container-x relative mx-auto flex max-w-[860px] flex-col items-center gap-[22px] text-center max-md:gap-[18px]">
+        {crumbs && <Breadcrumbs items={crumbs} center light />}
+        <div className="flex flex-col items-center gap-[14px]">
+          {label && <SectionLabel light>{label}</SectionLabel>}
+          <h1 className="t-h1-sm text-white">{title}</h1>
+          <p className="t-body line-clamp-2 max-w-[560px] !text-white/85">{line}</p>
+        </div>
+        {apply && <ArrowButton href={apply.href} label={apply.label} variant="accent" />}
+      </Reveal>
+    </section>
+  );
+}
+
 /** Renders a generic content page: hero, then its sections. */
 export function ContentPageView({ page, crumbs, before }: { page: ContentPage; crumbs: Crumb[]; before?: ReactNode }) {
   return (
     <>
-      <PageHero title={page.title} label={page.label} text={page.text} images={page.images} buttons={page.buttons} crumbs={crumbs} />
+      {page.course ? (
+        <ProgramHero title={page.title} label={page.label} text={page.text} image={page.images?.[0]} apply={page.buttons?.[0]} course={page.course} crumbs={crumbs} />
+      ) : (
+        <PageHero title={page.title} label={page.label} text={page.text} images={page.images} buttons={page.buttons} crumbs={crumbs} />
+      )}
       {before}
       <Sections sections={page.sections} />
     </>

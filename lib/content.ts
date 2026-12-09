@@ -24,6 +24,9 @@ export type Image = { src: string; alt: string };
 /* ---------------- Generic content pages ---------------- */
 export type Card = {
   title: string;
+  // Course map: a year's modules (month 0 = first month of the session) and its other subjects
+  modules?: { name: string; from: number; to: number; clinical?: boolean }[];
+  other?: string[];
   text?: string;
   tag?: string;
   items?: string[];
@@ -38,9 +41,9 @@ type Head = { label?: string; title?: string; text?: string; id?: string; join?:
 export type Section = Head &
   (
     | { type: "intro"; text?: string | string[]; image?: Image; images?: Image[]; wide?: boolean; items?: string[]; cards?: Card[]; reverse?: boolean; more?: Link; lead?: boolean }
-    | { type: "cards"; cards: Card[]; plain?: boolean; columns?: number; tone?: "cream"; media?: boolean; small?: boolean; more?: Link; note?: string; variant?: "logos" | "text" | "photo" | "facility" | "course" | "aid" | "path" | "map" }
+    | { type: "cards"; cards: Card[]; plain?: boolean; columns?: number; tone?: "cream"; media?: boolean; small?: boolean; more?: Link; note?: string; variant?: "logos" | "text" | "photo" | "facility" | "course" | "aid" | "path" | "map"; character?: string }
     | { type: "steps"; steps: { title: string; text?: string; tag?: string; meta?: string[] }[] }
-    | { type: "list"; items: string[]; columns?: number; numbered?: boolean; variant?: "checklist" | "careers"; route?: { title: string; steps: string[] }; image?: Image; sources?: { tag: string; label: string; href: string }[]; groups?: { title: string; items: string[] }[]; files?: { label: string; href: string; size?: string }[] }
+    | { type: "list"; items: string[]; columns?: number; numbered?: boolean; variant?: "checklist" | "careers"; route?: { title: string; steps: string[] }; image?: Image; sources?: { tag: string; logo?: string; label: string; href: string }[]; groups?: { title: string; items: string[] }[]; files?: { label: string; href: string; size?: string }[] }
     | { type: "accordion"; items: { q: string; a?: string; list?: string[] }[]; groups?: { title: string; items: { q: string; a?: string; list?: string[] }[] }[]; faq?: boolean; boxed?: boolean; help?: { title: string; phones: { label: string; value: string }[]; email?: { label: string; value: string }; apply: Link } }
     | { type: "table"; columns: string[]; rows: string[][]; variant?: "rows"; more?: Link; notes?: { title: string; items: string[] } }
     | { type: "docs"; docs: Doc[]; filters?: string[] }
