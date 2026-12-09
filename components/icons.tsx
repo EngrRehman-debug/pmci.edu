@@ -106,7 +106,8 @@ export function Calendar(props: P) {
 export function Menu(props: P) {
   return (
     <svg viewBox="0 0 24 24" width={24} height={24} fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" aria-hidden {...props}>
-      <path d="M4 7h16M4 12h16M4 17h16" />
+      {/* Eduvera's menu icon: four lines, the 2nd and 4th shorter and right-aligned */}
+      <path d="M3 6h18M7 10h14M3 14h18M7 18h14" />
     </svg>
   );
 }

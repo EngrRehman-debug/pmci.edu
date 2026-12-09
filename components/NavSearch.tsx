@@ -189,7 +189,7 @@ export default function NavSearch({ index, glass, popular }: { index: SearchEntr
           aria-label={open ? "Close search" : "Search"}
           aria-expanded={open}
           className={cx(
-            "flex size-[40px] shrink-0 cursor-pointer items-center justify-center rounded-[9px] transition-colors",
+            "flex size-[40px] shrink-0 cursor-pointer items-center justify-center rounded-[9px] transition-colors max-md:size-[34px]",
             open ? "text-brand" : glass ? "text-white hover:bg-white/10" : "text-brand hover:bg-cream",
             open && !inline && "bg-cream",
           )}

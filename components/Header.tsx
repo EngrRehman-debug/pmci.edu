@@ -75,9 +75,9 @@ export default function Header({ site, searchIndex }: { site: Site; searchIndex:
           )}
           style={{ ["--hl" as string]: glass ? "rgba(255,255,255,0.13)" : "#e2e2e2" }}
         >
-          <div className="flex h-[52px] items-center justify-between gap-[12px]">
+          <div className="flex h-[52px] items-center justify-between gap-[12px] max-md:h-[34px]">
             <Link href="/" className="flex min-w-0 shrink-0 items-center gap-[10px] pl-[4px]" aria-label={`${site.name} home`}>
-              <Img src={site.logos.crest} alt={site.logos.alt} sizes="40px" eager className="size-[40px] shrink-0 rounded-full bg-white object-contain" />
+              <Img src={site.logos.crest} alt={site.logos.alt} sizes="40px" eager className="size-[40px] shrink-0 rounded-full bg-white object-contain max-md:size-[34px]" />
               <span className={cx("flex min-w-0 flex-col", glass ? "text-white" : "text-brand")}>
                 <span className="text-[22px] leading-[24px] font-semibold tracking-[-0.44px]">{site.shortName}</span>
                 <span className={cx("truncate text-[11px] leading-[14px] font-medium tracking-[0.2px] uppercase max-[420px]:hidden", glass ? "text-white/70" : "text-gray")}>
@@ -92,7 +92,7 @@ export default function Header({ site, searchIndex }: { site: Site; searchIndex:
               <button
                 type="button"
                 className={cx(
-                  "flex size-[52px] cursor-pointer items-center justify-center rounded-[10px] transition-colors max-md:size-[44px]",
+                  "flex size-[52px] cursor-pointer items-center justify-center rounded-[10px] transition-colors max-md:size-[34px]",
                   menuOpen ? "bg-accent text-white" : glass ? "text-white hover:text-accent" : "text-brand hover:text-accent",
                 )}
                 onClick={() => setMenuOpen((v) => !v)}
@@ -100,7 +100,7 @@ export default function Header({ site, searchIndex }: { site: Site; searchIndex:
                 aria-expanded={menuOpen}
                 aria-controls="site-menu"
               >
-                {menuOpen ? <Close className="size-[22px]" /> : <Menu className="size-[22px]" />}
+                {menuOpen ? <Close className="size-[22px]" /> : <Menu className="size-[28px] max-md:size-[32px]" />}
               </button>
             </div>
           </div>
