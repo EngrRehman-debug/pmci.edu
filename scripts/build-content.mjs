@@ -1805,13 +1805,13 @@ const pagesOut = {
       text: advisory.text,
       image: img(G(9), "College Administrative Wing & Student Affairs"),
     },
-    // Eduvera's "Grow with" section as it is (its text and student photo); the button downloads the PMCI prospectus
+    // Eduvera's "Grow with" section as it is (its text and student photo); the button leads to the programs
     growth: {
       label: "Grow with PMCI",
       title: "A modern platform built around student.",
       subtitle: "Powerful Features For A Better Academic Experience.",
       text: "Our platform brings essential academic resources, learning tools, communication features, and student services together in one convenient.",
-      button: { label: "Download Prospectus", href: "https://pmci.edu.pk/assets/pdfs/Prospectus_PMCI.docx" },
+      button: { label: "Explore Programs", href: "/programs" },
       image: "/media/eduvera/growth-student.png",
       boxes: [
         {
