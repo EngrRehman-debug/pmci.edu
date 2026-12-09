@@ -26,7 +26,7 @@ export default async function Home() {
     getCollection("faqs"),
     getCollection("programs"),
   ]);
-  const { hero, about, ticker, featured, quality, facts, admission, chairman } = home;
+  const { hero, about, ticker, featured, quality, facts, admission, growth, chairman } = home;
   const inquiry = site.forms.inquiry;
 
   return (
@@ -215,6 +215,43 @@ export default async function Home() {
               <SiteForm fields={inquiry.fields} submit={inquiry.submit} steps={inquiry.steps} consent={inquiry.consent} />
             </Reveal>
           </div>
+        </div>
+      </section>
+
+      {/* ---------------- Growth (Eduvera section as it is; button downloads the prospectus) ---------------- */}
+      <section className="relative overflow-hidden bg-white section-x sec-pt">
+        <div className="container-x relative flex justify-between max-xl:flex-col max-xl:gap-[40px] max-md:gap-[32px]">
+          <Reveal delay={0.2} x={-50} y={0} className="flex w-[450px] max-w-full flex-col gap-[80px] pt-[28px] pr-[20px] max-xl:w-full max-xl:gap-[32px] max-xl:p-0 max-md:gap-[20px]">
+            <div className="flex flex-col gap-[20px] max-md:gap-[16px]">
+              <SectionLabel>{growth.label}</SectionLabel>
+              <h2 className="t-h2 text-brand">{growth.title}</h2>
+            </div>
+            <div className="flex w-[380px] max-w-full flex-col gap-[50px] max-xl:w-full max-xl:gap-[24px]">
+              <div className="flex flex-col gap-[14px]">
+                <h3 className="t-h5 text-brand capitalize">{growth.subtitle}</h3>
+                <p className="t-body">{growth.text}</p>
+              </div>
+              <div>
+                <ArrowButton href={growth.button.href} label={growth.button.label} />
+              </div>
+            </div>
+          </Reveal>
+          <Squiggle className="top-[-29px] left-[273px] h-[610px] w-[700px] max-xl:hidden" />
+          <Reveal delay={0.4} className="relative h-[737px] w-[440px] shrink-0 overflow-hidden max-xl:order-last max-xl:h-[1328px] max-xl:w-full max-md:h-[586px]">
+            <Img src={growth.image} alt="PMCI student" className="absolute inset-0 h-full w-full object-cover" />
+          </Reveal>
+          <Reveal delay={0.6} x={50} y={0} className="flex w-[410px] max-w-full flex-col gap-[30px] pt-[120px] pl-[30px] max-xl:w-full max-xl:flex-row max-xl:gap-[20px] max-xl:p-0 max-md:flex-col">
+            {growth.boxes.map((b) => (
+              <div
+                key={b.title}
+                className={cx("hairline flex flex-col gap-[10px] rounded-[10px] p-[30px] max-xl:flex-1 max-xl:p-[20px]", b.dark ? "bg-brand" : "card-shadow bg-white")}
+                style={{ ["--hl" as string]: b.dark ? "transparent" : "#e2e2e2" }}
+              >
+                <h3 className={cx("t-h5 capitalize", b.dark ? "text-white" : "text-brand")}>{b.title}</h3>
+                <p className={cx("text-[16px] leading-[27.2px] opacity-70", b.dark ? "text-white" : "text-brand")}>{b.text}</p>
+              </div>
+            ))}
+          </Reveal>
         </div>
       </section>
 

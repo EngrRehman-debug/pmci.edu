@@ -80,9 +80,6 @@ export default function Header({ site, searchIndex }: { site: Site; searchIndex:
               <Img src={site.logos.crest} alt={site.logos.alt} sizes="40px" eager className="size-[40px] shrink-0 rounded-full bg-white object-contain max-md:size-[34px]" />
               <span className={cx("flex min-w-0 flex-col", glass ? "text-white" : "text-brand")}>
                 <span className="text-[22px] leading-[24px] font-semibold tracking-[-0.44px]">{site.shortName}</span>
-                <span className={cx("truncate text-[11px] leading-[14px] font-medium tracking-[0.2px] uppercase max-[420px]:hidden", glass ? "text-white/70" : "text-gray")}>
-                  {site.name}
-                </span>
               </span>
             </Link>
 
