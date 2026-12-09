@@ -6,7 +6,7 @@ import { ArrowButton, Img, SectionLabel, Squiggle, cx } from "@/components/ui";
 import { mediaInfo } from "@/lib/media";
 import { Counter, Marquee, Reveal, ScrollText, TextEffect, TWEEN_1S, ZoomIn } from "@/components/motion";
 import { FacilityCard, NewsCard, TeamCard } from "@/components/cards";
-import { FaqList, FeatureTabs, QualitySection, SiteForm, SpinBadge } from "@/components/interactive";
+import { FaqList, FeatureTabs, LetterWaveTitle, QualitySection, SiteForm } from "@/components/interactive";
 import { JsonLd } from "@/components/JsonLd";
 import { faqJsonLd, meta } from "@/lib/seo";
 
@@ -26,7 +26,7 @@ export default async function Home() {
     getCollection("faqs"),
     getCollection("programs"),
   ]);
-  const { hero, about, ticker, featured, quality, facts, tour, admission, chairman } = home;
+  const { hero, about, ticker, featured, quality, facts, admission, chairman } = home;
   const inquiry = site.forms.inquiry;
 
   return (
@@ -169,18 +169,12 @@ export default async function Home() {
         </div>
       </section>
 
-      {/* ---------------- Virtual tour (image band in place of the original video) ---------------- */}
-      <section className="relative flex h-[775px] flex-col items-center justify-end overflow-hidden section-x pt-[520px] pb-[60px] max-xl:h-auto max-xl:pt-[250px] max-md:pt-[180px]">
-        <Img src={tour.image.src} alt={tour.image.alt} sizes="100vw" className="absolute inset-0 h-full w-full object-cover" />
-        <div className="absolute inset-0" style={{ background: "linear-gradient(rgba(6,6,6,0) 0%, rgba(6,6,6,0.45) 55%, rgba(6,6,6,0.85) 100%)" }} />
-        <Reveal delay={0.2} className="relative flex w-full max-w-[1232px] flex-col items-center gap-[24px] text-center">
-          <SectionLabel light>{tour.label}</SectionLabel>
-          <h2 className="t-h1 max-w-[1000px] text-white">{tour.title}</h2>
-          <p className="max-w-[640px] text-[16px] leading-[27.2px] text-white/80">{tour.text}</p>
-          <ArrowButton href={tour.button.href} label={tour.button.label} variant="primary" />
-          <div className="absolute -top-[150px] right-[40px] max-xl:hidden">
-            <SpinBadge icon={site.logos.crest} ring={`${site.name.toUpperCase()} • ${site.tagline.toUpperCase()} • `} />
-          </div>
+      {/* ---------------- Name band (Eduvera's video title over our campus photo) ---------------- */}
+      <section className="relative flex h-[775px] flex-col items-center justify-end overflow-hidden section-x pb-[20px] max-xl:h-[560px] max-md:h-[420px]">
+        <Img src="/media/pmci/gallery/pmci-07-faculty-mentorship-discussion-room.jpeg" alt="PMCI faculty discussion room" sizes="100vw" className="absolute inset-0 h-full w-full object-cover" />
+        <div className="absolute inset-0" style={{ background: "linear-gradient(rgba(0,0,0,0) 0%, rgba(6,6,6,0.38) 65.92%, #060606 100%)" }} />
+        <Reveal delay={0.2} className="relative w-full max-w-[1232px]">
+          <LetterWaveTitle text={site.name} className="text-center font-semibold tracking-[-0.015em]" />
         </Reveal>
       </section>
 

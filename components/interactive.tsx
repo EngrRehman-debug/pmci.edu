@@ -1,8 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useId, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
-import { AnimatePresence, motion, useMotionValue, useMotionValueEvent, useReducedMotion, useScroll, useTransform, type MotionValue } from "motion/react";
+import { Fragment, useEffect, useId, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { AnimatePresence, motion, useInView, useMotionValue, useMotionValueEvent, useReducedMotion, useScroll, useTransform, type MotionValue } from "motion/react";
 import type { Doc, FacultyMember } from "@/lib/content";
 import { ArrowRight, Chevron, Cross, Plus } from "./icons";
 import { ArrowButton, Img, SectionLabel, Square, cx } from "./ui";
@@ -867,5 +867,90 @@ function StepCard({ st, i, n, on, row, stair, progress }: { st: Step; i: number;
         )}
       </div>
     </motion.li>
+  );
+}
+
+/**
+ * Eduvera's big video title: each letter has a white-to-clear fill at 40% opacity, and while the title is on screen
+ * a wave lights the letters to full opacity left to right, holds, then dims them right to left, rests, and repeats.
+ * Timing measured on eduvera.framer.website: ~0.14s between letters, ~0.3s per letter fade.
+ */
+export function LetterWaveTitle({ text, className, maxSize = 135 }: { text: string; className?: string; maxSize?: number }) {
+  const ref = useRef<HTMLHeadingElement>(null);
+  const line = useRef<HTMLSpanElement>(null);
+  // One line, sized to the width it has (Eduvera's 135px at most)
+  const [size, setSize] = useState(maxSize);
+  useEffect(() => {
+    const h = ref.current;
+    const l = line.current;
+    if (!h || !l) return;
+    const fit = () => {
+      l.style.fontSize = "100px";
+      const natural = l.getBoundingClientRect().width;
+      l.style.fontSize = "";
+      if (natural > 0) setSize(Math.min(maxSize, Math.floor((100 * h.clientWidth) / natural)));
+    };
+    fit();
+    const ro = new ResizeObserver(fit);
+    ro.observe(h);
+    document.fonts?.ready.then(fit);
+    return () => ro.disconnect();
+  }, [maxSize, text]);
+  const inView = useInView(ref, { amount: 0.4 });
+  const reduce = useReducedMotion();
+  const words = text.split(" ");
+  const n = text.replace(/ /g, "").length;
+  const STEP = 0.14;
+  const FADE = 0.3;
+  const HOLD = 0.25;
+  const REST = 1.8;
+  const lit = (n - 1) * STEP + FADE + HOLD; // when the dimming wave starts
+  const period = lit + (n - 1) * STEP + FADE + REST;
+  const fill: CSSProperties = {
+    backgroundImage: "linear-gradient(180deg, #fff, rgba(0,0,0,0))",
+    WebkitBackgroundClip: "text",
+    backgroundClip: "text",
+    WebkitTextFillColor: "transparent",
+  };
+  const play = inView && !reduce;
+  let i = -1;
+  return (
+    <h2 ref={ref} className={className} style={{ fontSize: size, lineHeight: 1 }} aria-label={text}>
+      <span ref={line} className="inline-block whitespace-nowrap">
+      {words.map((w, wi) => (
+        <Fragment key={wi}>
+          <span aria-hidden className="inline-block whitespace-nowrap">
+            {[...w].map((ch) => {
+              i += 1;
+              const rise = i * STEP;
+              const fall = lit + (n - 1 - i) * STEP;
+              return (
+                <motion.span
+                  key={i}
+                  className="inline-block"
+                  style={fill}
+                  initial={{ opacity: 0.4 }}
+                  animate={play ? { opacity: [0.4, 0.4, 1, 1, 0.4, 0.4] } : { opacity: 0.4 }}
+                  transition={
+                    play
+                      ? {
+                          duration: period,
+                          times: [0, rise / period, (rise + FADE) / period, fall / period, (fall + FADE) / period, 1],
+                          ease: "linear",
+                          repeat: Infinity,
+                        }
+                      : { duration: 0.3 }
+                  }
+                >
+                  {ch}
+                </motion.span>
+              );
+            })}
+          </span>
+          {wi < words.length - 1 && " "}
+        </Fragment>
+      ))}
+      </span>
+    </h2>
   );
 }
