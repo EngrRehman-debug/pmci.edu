@@ -143,7 +143,7 @@ export function QualitySection({ label, title, fullTitle, image, logos = [] }: {
           {title}
         </motion.h2>
         {logos.length > 0 && (
-          <ul className="mt-[20px] flex flex-wrap justify-center gap-[24px] max-md:mt-[12px] max-md:gap-[14px]">
+          <ul className="mt-[20px] flex flex-wrap justify-center gap-[24px] max-md:mt-[12px] max-md:max-w-[260px] max-md:gap-[14px]">
             {logos.map((l, i) => (
               <motion.li
                 key={l.name}
