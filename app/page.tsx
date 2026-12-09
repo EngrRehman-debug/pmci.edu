@@ -61,11 +61,11 @@ export default async function Home() {
                 <ScrollText text={about.title} className="t-h2 max-w-[900px] text-brand" />
                 <p className="t-body max-w-[750px]">{about.text}</p>
               </div>
-              <div className="flex flex-wrap gap-[12px] pt-[10px]">
-                {about.buttons.map((b, i) => (
-                  <ArrowButton key={b.href} href={b.href} label={b.label} variant={i ? "outline" : "secondary"} />
-                ))}
-              </div>
+              {about.buttons[0] && (
+                <div className="pt-[10px]">
+                  <ArrowButton href={about.buttons[0].href} label={about.buttons[0].label} />
+                </div>
+              )}
             </Reveal>
           </div>
           <Squiggle className="top-[415px] left-[625px] z-0 h-[641px] w-[735px] max-xl:top-[214px] max-xl:left-[290px] max-xl:h-[567px] max-xl:w-[650px] max-md:hidden" />
