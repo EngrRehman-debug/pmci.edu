@@ -26,7 +26,7 @@ export default async function Home() {
     getCollection("faqs"),
     getCollection("programs"),
   ]);
-  const { hero, about, ticker, featured, quality, facts, tour, brands, admission, chairman } = home;
+  const { hero, about, ticker, featured, quality, facts, tour, admission, chairman } = home;
   const inquiry = site.forms.inquiry;
 
   return (
@@ -202,41 +202,6 @@ export default async function Home() {
             ))}
           </div>
         </div>
-      </section>
-
-      {/* ---------------- Accreditations (brand strip) ---------------- */}
-      <section className="section-x sec-pb">
-        <Reveal delay={0.2} className="container-x flex flex-col items-center gap-[26px] max-md:gap-[20px]">
-          <SectionLabel>{brands.label}</SectionLabel>
-          <ul className="grid w-full grid-cols-5 gap-[16px] max-xl:grid-cols-3 max-md:grid-cols-2 max-md:gap-[12px]">
-            {site.accreditations.map((a, i) => {
-              const logo = `/media/pmci/affiliations/${a.name.toLowerCase()}.png`;
-              const hasLogo = !!mediaInfo(logo);
-              return (
-                <Reveal
-                  as="li"
-                  key={a.name}
-                  delay={i * 0.08}
-                  y={30}
-                  className={cx(
-                    "group flex flex-col items-center gap-[12px] rounded-[10px] border border-line bg-white px-[16px] pt-[24px] pb-[20px] text-center transition-[transform,box-shadow,border-color] duration-500 ease-[var(--spring)] hover:-translate-y-[5px] hover:border-accent hover:shadow-[0_20px_40px_rgba(0,0,0,0.1)]",
-                    i === site.accreditations.length - 1 && "max-md:col-span-2",
-                  )}
-                >
-                  <span className="flex size-[84px] items-center justify-center overflow-hidden rounded-full bg-white ring-1 ring-line transition-transform duration-700 ease-[var(--spring)] group-hover:scale-[1.07] max-md:size-[70px]">
-                    {hasLogo ? (
-                      <Img src={logo} alt={`${a.name} logo`} sizes="84px" className="size-full object-contain p-[8px]" />
-                    ) : (
-                      <span className="flex size-full items-center justify-center rounded-full bg-cream font-serif text-[18px] font-black text-brand ring-1 ring-line ring-inset">{a.name}</span>
-                    )}
-                  </span>
-                  <span className="font-serif text-[18px] leading-[24px] font-black text-brand">{a.name}</span>
-                  <span className="text-[13px] leading-[19px] text-gray">{a.detail}</span>
-                </Reveal>
-              );
-            })}
-          </ul>
-        </Reveal>
       </section>
 
       {/* ---------------- Admission inquiry ---------------- */}
