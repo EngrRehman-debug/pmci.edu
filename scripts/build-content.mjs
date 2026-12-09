@@ -13,6 +13,7 @@ import fs from "node:fs";
 import path from "node:path";
 
 import { fileURLToPath } from "node:url";
+import { programDetails } from "./program-details.mjs";
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const read = (p) => JSON.parse(fs.readFileSync(path.join(ROOT, p), "utf8"));
 
@@ -71,7 +72,10 @@ const slug = (s) =>
 const LIVE = "https://pmci.edu.pk/";
 const M = {
   crest: "/media/pmci/brand/pmci-logo.png",
-  favicon: "/media/pmci/brand/pmci-favicon.png",
+  favicon: "/media/pmci/brand/pmci-seal-icon.png",
+  appleIcon: "/media/pmci/brand/pmci-seal-apple.png",
+  sealWhite: "/media/pmci/brand/pmci-seal-white.png",
+  sealBlue: "/media/pmci/brand/pmci-seal-blue.png",
   chairman: "/media/pmci/leadership/chairman-abdul-wajid.jpg",
   principal: "/media/pmci/leadership/principal-prof-dr-farmanullah-wazir.png",
   workshop: "/media/pmci/news/medical-education-workshop.jpg",
@@ -1490,7 +1494,7 @@ const site = {
   parentOrg: inst.parentOrg,
   affiliation: "Shaheed Zulfiqar Ali Bhutto Medical University (SZABMU)",
   founder: chairman.name,
-  logos: { crest: M.crest, favicon: M.favicon, alt: "Prime Medical & Dental College" },
+  logos: { crest: M.crest, favicon: M.favicon, appleIcon: M.appleIcon, sealWhite: M.sealWhite, sealBlue: M.sealBlue, alt: "Prime Medical & Dental College" },
   contact: {
     phone: inst.contacts.generalPhone,
     phoneIntl: "+92-51-5139107",
@@ -2072,7 +2076,28 @@ const ahsTracks = [
   { slug: "bs-hnd", track: "Human Nutrition & Dietetics (HND)", title: "BS Human Nutrition & Dietetics", short: "BS HND", hl: 3, image: G(5) },
 ];
 for (const t of ahsTracks) if (!ahs.overview.includes(t.track)) throw new Error(`AHS track ${t.track}`);
-const courseSlug = { mbbs: "mbbs", bds: "bds", nursing: "bs-nursing", dpt: "dpt", "public-health": "bsph" };
+// Program card photos, from Unsplash (free licence), saved as public/media/pmci/programs/<slug>.jpg.
+// Sources: mbbs photo-1504813184591, bds photo-1606811971618, bs-nursing photo-1691139601099,
+// dpt photo-1649751361457, allied-health-sciences photo-1579154204601, bsph photo-1621353880071 (images.unsplash.com)
+const PROGRAM_PHOTO = Object.fromEntries(
+  ["mbbs", "bds", "bs-nursing", "dpt", "allied-health-sciences", "bsph"].map((s) => [s, `/media/pmci/programs/${s}.jpg`]),
+);
+// Careers section: a photo of the work (Unsplash, free licence: saved as programs/<slug>-career.jpg) and the official
+// bodies behind the licensing route. Photos: mbbs photo-1576091160550, bds photo-1629909613654, bs-nursing
+// photo-1631815590016, dpt photo-1645005513713, allied-health-sciences photo-1532187863486, bsph photo-1612277795421
+const PMDC = { tag: "PMDC", label: "Pakistan Medical & Dental Council", href: "https://pmdc.pk" };
+const CPSP = { tag: "CPSP", label: "College of Physicians & Surgeons (FCPS / MCPS)", href: "https://www.cpsp.edu.pk" };
+const HEC = { tag: "HEC", label: "Higher Education Commission", href: "https://www.hec.gov.pk" };
+const SZABMU = { tag: "SZABMU", label: "Shaheed Zulfiqar Ali Bhutto Medical University", href: "https://szabmu.edu.pk" };
+const CAREER = {
+  mbbs: { caption: "Doctors in hospitals, clinics and research", sources: [PMDC, CPSP, SZABMU, { tag: "USMLE", label: "US Medical Licensing Examination", href: "https://www.usmle.org" }, { tag: "GMC", label: "General Medical Council UK (PLAB)", href: "https://www.gmc-uk.org" }] },
+  bds: { caption: "Dental surgeons in practice and specialist care", sources: [PMDC, CPSP, SZABMU, { tag: "GDC", label: "General Dental Council UK (ORE)", href: "https://www.gdc-uk.org" }] },
+  "bs-nursing": { caption: "Registered nurses on the wards and in the community", sources: [{ tag: "PNC", label: "Pakistan Nursing & Midwifery Council", href: "https://pnc.org.pk" }, HEC, SZABMU, { tag: "NMC", label: "Nursing & Midwifery Council UK", href: "https://www.nmc.org.uk" }] },
+  dpt: { caption: "Physical therapists in rehab, sport and practice", sources: [HEC, SZABMU, { tag: "WP", label: "World Physiotherapy", href: "https://world.physio" }] },
+  "allied-health-sciences": { caption: "Technologists in labs, imaging and theatres", sources: [HEC, SZABMU] },
+  bsph: { caption: "Public health in the field, the lab and policy", sources: [HEC, SZABMU, { tag: "WHO", label: "World Health Organization, Pakistan", href: "https://www.emro.who.int/countries/pak/" }] },
+};
+const courseSlug = { mbbs: "mbbs", bds: "bds", nursing: "bs-nursing", dpt: "dpt", "allied-health": "allied-health-sciences", "public-health": "bsph" };
 // Career text published on the live site (verbatim); other courses get a placeholder.
 const careerText = {
   mbbs: [S("Guaranteed Paid 1-Year House Job for top graduates")],
@@ -2083,12 +2108,8 @@ const courses = [];
 for (const s of SCHOOLS) {
   const p = progById[s.program];
   const base = { school: s.slug, schoolTitle: s.title, category: p.category, discipline: srcCase(p.discipline), duration: p.duration, degree: p.degree, recognizedBy: p.recognizedBy, eligibility: p.eligibility };
-  if (s.program === "allied-health") {
-    for (const t of ahsTracks)
-      courses.push({ ...base, slug: t.slug, title: t.title, shortTitle: t.short, track: t.track, overview: ahs.overview, seats: ahs.seats, seatsShared: true, highlights: [ahs.highlights[t.hl]].filter(Boolean), image: t.image });
-  } else {
-    courses.push({ ...base, slug: courseSlug[s.program], title: p.title, shortTitle: p.shortTitle, overview: p.overview, seats: p.seats, highlights: p.highlights, image: p.image });
-  }
+  // One entry per program, as on pmci.edu.pk: Allied Health Sciences is a single program there (its four BS tracks are listed in its overview)
+  courses.push({ ...base, slug: courseSlug[s.program], title: p.title, shortTitle: p.shortTitle, overview: p.overview, seats: p.seats, highlights: p.highlights, image: PROGRAM_PHOTO[courseSlug[s.program]] ?? p.image });
 }
 for (const c of courses) {
   c.href = `/programs/${c.slug}`;
@@ -2133,9 +2154,88 @@ const deptSection = (c) =>
 
 // Apply links carry the course, so the inquiry form opens with its program already chosen
 const applyFor = (c) => ({ ...APPLY, href: `${APPLY.href}?program=${c.slug}` });
+
+/* Admission lives on each program's own page: process, eligibility, documents, merit, FAQs and the inquiry form.
+   The live site publishes one general process and checklist (MDCAT-based); for the other programs they are
+   worked out from that program's published eligibility. */
+// Logos for the bodies named on program pages: public/media/pmci/affiliations/<short name>.png (pmdc.png, ahpc.png …);
+// a body without a logo file shows its short name instead
+const AFFIL_LOGO = new Proxy({}, { get: (_, abbr) => { const f = `media/pmci/affiliations/${String(abbr).toLowerCase()}.png`; return fs.existsSync(path.join(ROOT, "public", f)) ? `/${f}` : undefined; } });
+const mdcatMin = (c) => (c.slug === "mbbs" ? "55" : "50");
+const minPct = (c) => c.eligibility.match(/(\d+)%/)?.[1] ?? "50";
+
+// Policies and notes under each program's entry requirements
+const admissionNotes = (c) =>
+  [
+    mdcat(c)
+      ? "Admissions follow PMDC's admission regulations for the session; all seats are filled on merit."
+      : c.slug === "bs-nursing"
+        ? "Admissions follow the Pakistan Nursing & Midwifery Council (PNC) regulations for the session."
+        : "Admissions follow SZABMU and HEC rules for the session; seats are filled on merit.",
+    mdcat(c)
+      ? "Only an MDCAT / NUMS result valid for this session, as allowed by PMDC, is accepted."
+      : "The PMCI entry test and interview dates are announced on the website after applications close.",
+    "Merit lists are posted on the website and notice board; a seat not taken up by the deadline goes to the next candidate.",
+    "Admission stays provisional until documents are verified; any false or missing document cancels it.",
+    c.slug === "bs-nursing" || c.slug === "dpt" || c.slug === "allied-health-sciences"
+      ? "A medical fitness certificate from a registered physician is required before classes begin."
+      : null,
+    "Fees once paid are refunded only under the HEC refund policy.",
+    "These criteria are a guide: the official notification for each session prevails.",
+  ].filter(Boolean);
+const admissionSteps = (c) => {
+  const text = mdcat(c)
+    ? [
+        `Admissions open on PMCI's formal notification; sit the national MDCAT / NUMS test first.`,
+        `Apply to PMCI for ${c.shortTitle} with your documents and MDCAT result.`,
+        `Aggregate worked out (10% SSC + 40% F.Sc + 50% MDCAT) and the merit list published.`,
+        "Fee deposit, document verification, orientation and classes.",
+      ]
+    : [
+        `Admissions open on PMCI's formal notification and prospectus release.`,
+        `Apply to PMCI for ${c.shortTitle} with your certificates and documents.`,
+        "Entry test and interview at PMCI, then the merit list is published.",
+        "Fee deposit, document verification, orientation and classes.",
+      ];
+  return stages.map((st, i) => ({ ...st, text: text[i] ?? st.text }));
+};
+const admissionDocs = (c) =>
+  requiredDocs
+    .filter((d) => mdcat(c) || !/MDCAT/i.test(d))
+    .map((d) =>
+      /^F.Sc/.test(d)
+        ? c.slug === "bsph"
+          ? `Intermediate (F.Sc / FA) Certificate & Marks Sheet (Min ${minPct(c)}%)`
+          : d.replace(/Min d+%/, `Min ${minPct(c)}%`)
+        : d,
+    );
+const MDCAT_PARTS = site.forms.merit.parts;
+const meritParts = (c) =>
+  mdcat(c)
+    ? MDCAT_PARTS
+    : [
+        { ...MDCAT_PARTS[0], label: "1. SSC / Matriculation (10% Weightage)", weight: 10 },
+        { ...MDCAT_PARTS[1], label: `2. HSSC / ${c.slug === "bsph" ? "Intermediate" : "F.Sc Pre-Medical"} (50% Weightage)`, weight: 50 },
+        { label: "3. PMCI Entry Test & Interview (40% Weightage)", weight: 40, total: 100 },
+      ];
+const meritFormula = (c) =>
+  mdcat(c)
+    ? faqRaw.find((f) => /formula/.test(f.q))
+    : {
+        q: `How is merit worked out for ${c.shortTitle}?`,
+        a: `${c.shortTitle} does not need MDCAT. The aggregate is 10% Matriculation / SSC + 50% Intermediate + 40% PMCI entry test and interview. Official admissions criteria will be announced upon formal regulatory notification.`,
+      };
+const admissionQa = (c) => [
+  ...courseQa(c),
+  { q: `Is MDCAT required for ${c.shortTitle}?`, a: mdcat(c) ? `Yes. A valid national MDCAT / NUMS score is mandatory for ${c.shortTitle}, with at least ${c.slug === "mbbs" ? "55" : "50"}% marks.` : `No. ${c.shortTitle} admission is based on your intermediate marks and PMCI's own entry test and interview.` },
+  meritFormula(c),
+  ...admissionsFaq.filter((f) => /hostel|scholarship/i.test(f.q)),
+];
 for (const c of courses) {
   const school = SCHOOLS.find((s) => s.slug === c.school);
   const related = [...courses.filter((o) => o.school === c.school && o !== c), ...courses.filter((o) => o.school !== c.school)].slice(0, 4);
+  const d = programDetails[c.slug];
+  if (!d) throw new Error(`program details for ${c.slug}`);
   const facs = (facilityFor[c.school] ?? ["clinical-skills-simulation", "teaching-hospital", "library"]).map((sl) => facilities.find((f) => f.slug === sl));
   page({
     path: `programs/${c.slug}`,
@@ -2144,46 +2244,223 @@ for (const c of courses) {
     text: `${school.title} · ${c.duration} · ${c.recognizedBy}`,
     description: `${c.title} at Prime Medical & Dental College Islamabad. ${c.track ? `${c.track} track. ` : ""}${c.overview} ${c.duration}. ${c.eligibility}.`,
     images: [img(c.image, c.title)],
-    buttons: [applyFor(c), MERIT],
+    buttons: [{ ...APPLY, href: "#apply" }, { ...MERIT, href: "#merit" }],
     course: { name: c.title, description: c.overview, duration: c.duration, credential: c.degree },
-    // One program block (overview, highlights, careers beside a snapshot card with the fee PDF and apply button),
-    // then eligibility and where to go next, facilities, FAQs and other programs as photo cards.
+    // Program page, in the order students look for things: overview, recognition, structure, clinical training,
+    // admission (requirements, process, documents, merit), fees, scholarships, careers, further study, FAQs, apply.
+    // A sticky "Explore" sidebar (pills on smaller screens) jumps between them.
     sections: [
       {
+        type: "jump",
+        links: [
+          { label: "Overview", href: "#overview" },
+          { label: "Recognition", href: "#recognition" },
+          { label: "Course structure", href: "#structure" },
+          { label: "Clinical training", href: "#clinical" },
+          { label: "Entry requirements", href: "#admission" },
+          { label: "Fees", href: "#fees" },
+          { label: "Scholarships", href: "#scholarships" },
+          { label: "Careers", href: "#careers" },
+          { label: "Further study", href: "#pathways" },
+          { label: "FAQs", href: "#faqs" },
+        ],
+        apply: { label: `Apply for ${c.shortTitle}`, href: "#apply" },
+        contact: { label: "Contact admissions", href: "/contact" },
+      },
+      {
         type: "program",
+        id: "overview",
         label: L.overview,
         overview: [c.overview, ...(c.track ? [`Track: ${c.track}`] : [])],
         highlightsTitle: L.highlights,
         highlights: c.highlights,
-        careers: c.careers?.length ? { title: "Career Pathways", items: c.careers } : undefined,
         snapshotTitle: L.snapshot,
         facts: snapshotCards(c).map((x) => ({ label: x.tag, value: x.title, note: x.footer })),
         fee: { label: FEE_TITLE, url: feeDoc.url, size: feeDoc.size },
-        apply: applyFor(c),
-        eligibility: { title: L.eligibility, items: eligibilityText(c), more: MERIT },
-        explore: {
-          title: "Curriculum & Admission",
-          links: [
-            { label: `${c.shortTitle} Curriculum`, href: `${c.href}/curriculum` },
-            { label: `${c.shortTitle} Admission`, href: `${c.href}/admission` },
-            ...(deptSection(c).links ?? []),
-          ],
-        },
+        apply: { ...APPLY, href: "#apply" },
       },
-      ...feeSections(c).filter((x) => x.placeholder),
-      deptSection(c).placeholder ? deptSection(c) : null,
-      c.careers?.length ? null : PH([`Career pathways for ${c.shortTitle} graduates are not published on the live site yet.`], "Career pathways — to be confirmed with PMCI"),
-      cards(FACILITY_HEADING.label, facs.map((f) => ({ tag: f.badge, title: f.title, image: img(f.image, f.title), href: `/campus-life/facilities/${f.slug}` })), { columns: 3, media: true, variant: "facility", more: { label: hosp.title, href: "/hospital" } }),
-      // FAQs beside a helpline card: admissions phone lines, admissions email and the apply link
-      qa("Frequently Asked Questions", courseQa(c), {
-        label: c.shortTitle,
-        help: {
-          title: site.footer.contactTitle,
-          phones: site.contact.phones.filter((p) => p.label === "Inquiry" || p.label === "Admissions"),
-          email: site.contact.emails.find((e) => e.label === "Admissions"),
-          apply: applyFor(c),
-        },
+      // Logo cards, all alike: each body's logo (its short name where we have no logo), full name and role
+      cards(
+        "Recognition & Affiliation",
+        [
+          { title: d.council.title, text: `Regulator: ${d.council.text}` },
+          { title: "Shaheed Zulfiqar Ali Bhutto Medical University (SZABMU)", text: "Affiliated university: holds the exams and awards the degree." },
+          // Where HEC is already the program's regulator, its card is not repeated
+          /HEC/.test(d.council.title) ? null : { title: "Higher Education Commission (HEC)", text: "Attests the degree for jobs and study abroad." },
+          { title: "Prime Institute of Health Sciences (PIHS)", text: "Parent institution, with a 500+ bed teaching hospital." },
+        ]
+          .filter(Boolean)
+          .map((x) => {
+            const abbr = x.title.match(/\(([^)]+)\)$/)?.[1];
+            return { ...x, tag: abbr, logo: AFFIL_LOGO[abbr] };
+          }),
+        { id: "recognition", label: c.shortTitle, columns: 2, variant: "logos", plain: true, text: "Who recognises this program and what the degree is accepted for." },
+      ),
+      cards("Course Structure", d.structure, {
+        id: "structure",
+        label: c.duration,
+        text: `How the ${c.shortTitle} program builds up, year by year.`,
+        columns: 2,
+        variant: "map",
+        more: { label: `${c.shortTitle} Curriculum`, href: `${c.href}/curriculum` },
       }),
+      {
+        type: "intro",
+        id: "clinical",
+        wide: true,
+        label: "Clinical Training",
+        title: `Hands-on from the start`,
+        text: [d.clinical.text],
+        items: d.clinical.items,
+        image: img(facilities.find((f) => f.slug === (c.slug === "bds" ? "clinical-skills-simulation" : "teaching-hospital")).image, "Clinical training at PMCI"),
+        // A carousel of training spaces, this program's main one first
+        images: [c.slug === "bds" ? "clinical-skills-simulation" : "teaching-hospital", "teaching-hospital", "clinical-skills-simulation", "anatomy-dissection-hall", "lecture-halls", "library"]
+          .filter((v, i, a) => a.indexOf(v) === i)
+          .map((slug) => facilities.find((f) => f.slug === slug))
+          .map((f) => img(f.image, `${f.title} at PMCI`)),
+        more: { label: hosp.title, href: "/hospital" },
+      },
+      // Entry requirements: key facts, tabs (academic, entry test & merit, overseas), then folds for the
+      // merit calculator, documents and policies
+      {
+        type: "entry",
+        id: "admission",
+        label: `${c.shortTitle} Admission`,
+        title: "Entry Requirements",
+        text: "You need to meet all of the following requirements to be considered for this program.",
+        facts: [
+          ["Minimum marks", `${minPct(c)}% in intermediate`],
+          ["Entry test", mdcat(c) ? `MDCAT / NUMS, ${mdcatMin(c)}%+` : "PMCI test & interview"],
+          ["Seats", c.seats],
+          ["Duration", c.duration],
+        ],
+        tabs: [
+          {
+            label: "Academic requirements",
+            lead: "You must have:",
+            items: [
+              c.slug === "bsph"
+                ? `F.Sc (Pre-Medical or Pre-Engineering) or FA with at least ${minPct(c)}% marks`
+                : `F.Sc (Pre-Medical) with at least ${minPct(c)}% marks`,
+              c.slug === "bsph" ? "or A-Level with IBCC equivalence of the same marks" : "or A-Level (Biology, Chemistry, Physics) with IBCC equivalence of the same marks",
+              "a Matric / SSC (or O-Level equivalent) certificate",
+            ],
+            note: "Candidates awaiting intermediate results may apply; admission is confirmed only once the result meets the minimum.",
+          },
+          {
+            label: "Entry test & merit",
+            lead: mdcat(c) ? "You must have:" : "You must take:",
+            items: mdcat(c)
+              ? [`a National MDCAT or NUMS score of at least ${mdcatMin(c)}%`, "a result valid for this session, as allowed by PMDC"]
+              : ["the PMCI entry test, held after applications close", "an interview with the admissions committee"],
+            note: `Merit is worked out as ${meritParts(c).map((p) => `${p.weight}% ${p.label.replace(/^\d+\.\s*/, "").replace(/\s*\([^)]*\)$/, "")}`).join(" + ")}.`,
+          },
+          {
+            label: "Overseas & foreign",
+            lead: "Overseas Pakistanis and foreign nationals need:",
+            items: mdcat(c)
+              ? ["SAT-II (or an equivalent test) under PMDC's foreign-seat policy", "IBCC equivalence of O/A-Level or other foreign qualifications", "a valid passport (and CNIC / NICOP for overseas Pakistanis)"]
+              : ["IBCC equivalence of O/A-Level or other foreign qualifications", "the same entry test and interview as local candidates", "a valid passport (and CNIC / NICOP for overseas Pakistanis)"],
+            note: "Fees for foreign seats are charged in US dollars; see Fees below.",
+          },
+        ],
+        notes: { title: "Policies & important notes", items: admissionNotes(c) },
+        foldTitle: "Additional information",
+        folds: [
+          { id: "merit", title: "Calculate your merit", text: "Enter your marks to see your estimated aggregate.", section: { type: "merit", join: true, fold: true, parts: meritParts(c) } },
+          {
+            id: "documents",
+            title: "Required documents",
+            text: T("admissions", "Applicants must submit"),
+            section: {
+              type: "list",
+              items: admissionDocs(c),
+              columns: 2,
+              variant: "checklist",
+              files: [{ label: T("admissions", "Download Prospectus"), href: prospectus.url, size: prospectus.size }, { label: FEE_TITLE, href: feeDoc.url, size: feeDoc.size }],
+            },
+          },
+        ],
+      },
+      { type: "steps", id: "process", label: `${c.shortTitle} Admission`, title: "Admission Process", text: roadmap.text, steps: admissionSteps(c) },
+      // Fees: pick a fee type, see its summary and items; amounts come from the official PDF until PMCI publishes them per program
+      {
+        type: "fees",
+        id: "fees",
+        label: c.shortTitle,
+        title: "Fees",
+        text: "Fees are charged per academic year. The amounts for each session are in PMCI's official fee structure.",
+        summary: [
+          ["Program", c.title],
+          ["Degree awarded", c.degree],
+          ["Duration", c.duration],
+          ["Seats", c.seats],
+          ["Affiliated with", "Shaheed Zulfiqar Ali Bhutto Medical University (SZABMU)"],
+        ],
+        types: [
+          {
+            key: "local",
+            title: "Local students",
+            text: "Pakistani nationals admitted on the open merit list.",
+            rows: [
+              ["Admission fee", "Once, on admission", "As per fee structure"],
+              ["Tuition fee", "Every academic year", "As per fee structure"],
+              ["University registration & exam fees", "Every year (SZABMU)", "As per university notification"],
+              ["Security deposit", "Once, refundable", "As per fee structure"],
+              ["Hostel (optional)", "Every academic year", "As per hostel allotment"],
+              ["Transport (optional)", "Every academic year", "As per route"],
+            ],
+          },
+          {
+            key: "overseas",
+            title: "Overseas & foreign",
+            text: `Overseas Pakistanis and foreign nationals on ${mdcat(c) ? "PMDC's foreign seats" : "foreign seats"}.`,
+            rows: [
+              ["Admission fee", "Once, on admission", "As per fee structure (USD)"],
+              ["Tuition fee", "Every academic year", "As per fee structure (USD)"],
+              ["University registration & exam fees", "Every year (SZABMU)", "As per university notification"],
+              ["Hostel (optional)", "Every academic year", "As per hostel allotment"],
+            ],
+            note: "IBCC equivalence of foreign qualifications is needed before admission.",
+          },
+          {
+            key: "aid",
+            title: "Scholarship & concessions",
+            text: "Merit awards, need-based aid and fee concessions.",
+            rows: [
+              ["Merit awards", "For position holders", "Announced each session"],
+              ["Need-based aid", "On application", "Student Affairs Committee"],
+              ["HEC / Ehsaas scholarship", "On application", "As per federal scheme"],
+              ["Hafiz-e-Quran & sibling concession", "On admission", "To be confirmed with PMCI"],
+            ],
+            note: "See Scholarships & Financial Aid below for who can apply.",
+          },
+        ],
+        note: ["Fees shown are indicative only and may change for the session of admission.", "Fees are revised every year; use the official fee structure for the current amounts."],
+        pdf: { label: FEE_TITLE, url: feeDoc.url, size: feeDoc.size },
+      },
+      cards(
+        "Scholarships & Financial Aid",
+        [
+          { tag: "Merit", title: "Academic merit awards", text: "For top curricular achievers and position holders in professional exams." },
+          { tag: "Need-based", title: "Student Affairs support", text: "Financial support for deserving students through the College Student Affairs Committee." },
+          { tag: "Government", title: "HEC & Ehsaas need-based scholarships", text: "Federal need-based undergraduate scholarships, applied for each session." },
+          { tag: "Concessions", title: "Hafiz-e-Quran & sibling", text: "Fee concessions for Hafiz-e-Quran students and siblings studying together." },
+        ],
+        {
+          id: "scholarships",
+          label: c.shortTitle,
+          variant: "aid",
+          text: "Availability and amounts are announced by PMCI each session.",
+          note: "Apply through the Student Affairs office after admission, with proof of merit or family income.",
+          more: { label: "Contact admissions", href: "/contact" },
+        },
+      ),
+      { type: "list", id: "careers", label: c.shortTitle, title: "Careers & Licensing", text: `Where ${c.shortTitle} graduates go after the degree.`, items: [...new Set([...(c.careers ?? []), ...d.careers])].filter((x) => !/^House job|PMDC licence/i.test(x)), variant: "careers", route: { title: "From degree to practice", steps: d.licensing }, image: img(`/media/pmci/programs/${c.slug}-career.jpg`, CAREER[c.slug].caption), sources: CAREER[c.slug].sources },
+      cards("Pathways & Further Study", d.pathways, { id: "pathways", label: c.shortTitle, variant: "path", text: `Where ${c.shortTitle} can take you next.` }),
+      // FAQs: the heading, then the questions as boxed rows under it (the sidebar already carries Apply and Contact)
+      qa("Frequently Asked Questions", admissionQa(c), { id: "faqs", label: c.shortTitle, boxed: true }),
+      { type: "form", id: "apply", form: "inquiry", label: `${c.shortTitle} Admission`, title: `Apply for ${c.shortTitle}`, program: c.slug },
       cards("Related Programs", related.slice(0, 3).map((o) => ({ tag: o.duration, title: o.title, text: o.track ? `${o.track} — ${o.overview}` : o.overview, image: img(o.image, o.title), href: o.href, footer: "View Program" })), { columns: 3, media: true, variant: "photo", tone: "cream" }),
     ].filter(Boolean),
   });
@@ -2201,22 +2478,7 @@ for (const c of courses) {
       ].filter(Boolean),
     });
   }
-  page({
-    path: `programs/${c.slug}/admission`,
-    title: `${c.shortTitle} Admission`,
-    label: c.discipline,
-    text: c.title,
-    description: `${c.title} admission at PMCI Islamabad: ${eligibilityText(c).join(" ")} ${c.seats}.`,
-    buttons: [applyFor(c), MERIT],
-    sections: [
-      cards(L.snapshot, snapshotCards(c), { columns: 4, small: true }),
-      { type: "callout", title: L.eligibility, text: eligibilityText(c) },
-      ...(mdcat(c) ? [{ type: "merit" }] : [PH([`Merit criteria specific to ${c.shortTitle} are not published on the live site yet.`], "Merit criteria — to be confirmed with PMCI")]),
-      ...feeSections(c),
-      { type: "steps", label: roadmap.label, title: roadmap.title, text: roadmap.text, steps: stages },
-      { type: "cta", title: S("Register Admission Inquiry"), buttons: [APPLY, { label: T("admissions", "Download Prospectus"), href: prospectus.url }] },
-    ],
-  });
+  // Admission is part of the program page itself (#process … #apply); /programs/<course>/admission redirects there
 }
 // No school (category) pages: each course lives directly at /programs/<course>; /programs filters by school.
 
@@ -2310,8 +2572,6 @@ const REMAP = [
   ["admissions/fee-structure", "admissions"],
   ["admissions/prospectus", "admissions"],
   ["admissions/scholarships", "admissions/faqs"],
-  // Allied Health has four degrees and no page of its own: its links go to the program list
-  ["programs/allied-health-sciences", "programs"],
 ];
 const remapPath = (p) => {
   for (const [from, to] of REMAP) if (p === from || p.startsWith(from + "/")) return to + p.slice(from.length);
@@ -2439,7 +2699,7 @@ for (const r of Object.values(routes))
     }
     sourceOf[local] ??= u;
   }
-sourceOf[M.favicon] = LIVE + "assets/img/favicon.png";
+sourceOf[M.favicon] = M.crest;
 const media = {};
 const usage = (src) => {
   const used = new Set();

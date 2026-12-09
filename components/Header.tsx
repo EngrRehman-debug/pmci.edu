@@ -11,15 +11,16 @@ import { ArrowRight, Chevron, Close, Mail, Menu, Phone } from "./icons";
 const tel = (n: string) => `tel:+92${n.replace(/\D/g, "").replace(/^0/, "")}`;
 
 type Leaf = { label: string; href: string };
-type Col = { title: string; links: Leaf[] };
+type Col = { title: string; href?: string; links: Leaf[] };
 type Group = { label: string; href: string; links?: Leaf[]; cols?: Col[]; foot?: Leaf };
+export type StudyProgram = { slug: string; shortTitle: string; discipline: string; duration: string; seats: string; image: string; href: string };
 
 /**
  * Floating blurred bar. Laptop and up: logo left, a center pill with six regrouped sections
  * (small dropdowns, never a big popup), search and Apply on the right.
  * Below 1200px: a Menu button opens a full-screen menu that slides into each section.
  */
-export default function Header({ site, searchIndex }: { site: Site; searchIndex: SearchEntry[] }) {
+export default function Header({ site, searchIndex, programs }: { site: Site; searchIndex: SearchEntry[]; programs: StudyProgram[] }) {
   const pathname = usePathname();
   const onHome = pathname === "/";
   const [menuOpen, setMenuOpen] = useState(false);
@@ -28,6 +29,7 @@ export default function Header({ site, searchIndex }: { site: Site; searchIndex:
   const [searching, setSearching] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [hidden, setHidden] = useState(false);
+  const [pick, setPick] = useState(0); // the program shown on the Study panel's photo side
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
   const c = site.contact;
   const glass = (onHome && !scrolled) || menuOpen; // see-through over the home hero and over the open menu
@@ -89,19 +91,17 @@ export default function Header({ site, searchIndex }: { site: Site; searchIndex:
     {
       label: "Study",
       href: "/programs",
-      cols: [
-        { title: "Programs", links: kids("Programs").filter((l) => l.href !== "/programs") },
-        { title: "Academics", links: kids("Academics") },
-      ],
+      // Admission (process, documents, merit, apply) lives on each program's own page
+      cols: [{ title: "Programs", href: sec("Programs")?.href, links: kids("Programs").filter((l) => l.href !== "/programs") }],
       foot: { label: "All programs", href: "/programs" },
     },
-    { label: "Admissions", href: "/admissions", links: kids("Admissions") },
+    { label: "Academics", href: "/academics", links: kids("Academics") },
     {
       label: "Hospital & Research",
       href: "/hospital",
       cols: [
-        { title: "Hospital", links: kids("Hospital") },
-        { title: "Research & quality", links: kids("Research & Quality") },
+        { title: "Hospital", href: sec("Hospital")?.href, links: kids("Hospital") },
+        { title: "Research & quality", href: sec("Research & Quality")?.href, links: kids("Research & Quality") },
       ],
     },
     { label: "Campus Life", href: "/campus-life", links: kids("Campus Life") },
@@ -117,6 +117,91 @@ export default function Header({ site, searchIndex }: { site: Site; searchIndex:
   const hover = (label: string | null, wait: number) => {
     clearTimeout(timer.current);
     timer.current = setTimeout(() => setDrop(label), wait);
+  };
+
+  // Each time Study opens, show the program the visitor is on (or the first)
+  useEffect(() => {
+    if (drop === "Study") setPick(Math.max(0, programs.findIndex((p) => pathname === p.href || pathname.startsWith(p.href + "/"))));
+  }, [drop, pathname, programs]);
+
+  const close = () => setDrop(null);
+
+  // Study: numbered program list on the left, the hovered program on a photo on the right
+  const studyPanel = () => {
+    const p = programs[pick] ?? programs[0];
+    // Each row opens a section of the program's own page
+    const rows = [
+      { label: "Program overview", sub: "Curriculum, highlights & careers", href: p.href },
+      { label: "Entry requirements", sub: "Eligibility, documents & merit", href: `${p.href}#admission` },
+      { label: "Fees & scholarships", sub: "Costs and financial aid", href: `${p.href}#fees` },
+      { label: `Apply for ${p.shortTitle}`, sub: "Admission inquiry", href: `${p.href}#apply` },
+    ];
+    return (
+      <div className="w-[880px] overflow-hidden rounded-[18px] bg-white shadow-[0_32px_64px_-20px_rgba(8,50,88,0.4),0_0_0_1px_rgba(0,0,0,0.04)] max-[1280px]:w-[820px]">
+        <div className="flex">
+          <div className="flex w-[310px] shrink-0 flex-col pt-[26px] pb-[22px]">
+            <Link href="/programs" onClick={close} className="mb-[10px] flex items-center gap-[12px] text-[11.5px] leading-[14px] font-semibold tracking-[1.2px] text-gray uppercase transition-colors hover:text-brand">
+              <span className="h-px w-[28px] bg-line" />
+              Programs
+            </Link>
+            <ul>
+              {programs.map((pr, i) => {
+                const on = i === pick;
+                return (
+                  <li key={pr.slug}>
+                    <Link
+                      href={pr.href}
+                      onClick={close}
+                      onMouseEnter={() => setPick(i)}
+                      onFocus={() => setPick(i)}
+                      className={cx("relative flex items-baseline gap-[16px] px-[28px] py-[10px] transition-colors duration-200", on ? "text-brand" : "text-brand/45 hover:text-brand")}
+                    >
+                      <span className={cx("absolute top-[8px] bottom-[8px] left-0 w-[2px] rounded-full bg-accent transition-opacity duration-200", on ? "opacity-100" : "opacity-0")} />
+                      <span className="w-[18px] shrink-0 text-[11px] font-medium tabular-nums">{String(i + 1).padStart(2, "0")}</span>
+                      <span className="text-[19px] leading-[24px] font-medium tracking-[-0.3px]">{pr.shortTitle}</span>
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+            <div className="mx-[28px] mt-auto border-t border-line pt-[16px]">
+              <Link href="/programs" onClick={close} className="group/va flex items-center gap-[10px] text-[12px] font-semibold tracking-[1.2px] text-brand uppercase">
+                View all programs
+                <ArrowRight className="size-[13px] transition-transform duration-200 group-hover/va:translate-x-[3px]" />
+              </Link>
+            </div>
+          </div>
+
+          <div className="relative min-h-[430px] flex-1 overflow-hidden bg-deep text-white">
+            {programs.map((pr, i) => (
+              <Img key={pr.slug} src={pr.image} alt="" sizes="580px" className={cx("absolute inset-0 size-full object-cover transition-[opacity,scale] duration-700", i === pick ? "scale-100 opacity-100" : "scale-[1.04] opacity-0")} />
+            ))}
+            <span className="absolute inset-0 bg-[linear-gradient(180deg,rgba(8,50,88,0.72)_0%,rgba(8,50,88,0.86)_100%)]" />
+            <div key={p.slug} className="relative flex h-full flex-col p-[34px] animate-[fade-up_.4s_ease-out]">
+              <p className="text-[11.5px] leading-[14px] font-semibold tracking-[1.2px] text-white/70 uppercase">{p.discipline}</p>
+              <p className="mt-[12px] text-[42px] leading-[46px] font-semibold tracking-[-1px]">{p.shortTitle}</p>
+              <p className="mt-[12px] text-[14px] leading-[20px] font-medium text-white/80">
+                {p.duration} · {p.seats}
+              </p>
+              <ul className="mt-[18px]">
+                {rows.map((r) => (
+                  <li key={r.label} className="border-b border-white/[0.14] last:border-0">
+                    <Link href={r.href} onClick={close} className="group/row flex items-start gap-[14px] py-[11px]">
+                      <span className="mt-[10px] h-px w-[14px] shrink-0 bg-white/50 transition-[width] duration-200 group-hover/row:w-[20px] group-hover/row:bg-white" />
+                      <span>
+                        <span className="block text-[15px] leading-[20px] font-semibold">{r.label}</span>
+                        <span className="block text-[11.5px] leading-[16px] font-semibold tracking-[0.6px] text-white/55 uppercase">{r.sub}</span>
+                      </span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    );
   };
 
   const ddLink = (l: Leaf) => (
@@ -152,7 +237,8 @@ export default function Header({ site, searchIndex }: { site: Site; searchIndex:
         >
           <div className="flex h-[52px] items-center gap-[12px] max-md:h-[40px]">
             <Link href="/" className="flex min-w-0 shrink-0 items-center gap-[10px] pl-[4px]" aria-label={`${site.name} home`}>
-              <Img src={site.logos.crest} alt={site.logos.alt} sizes="40px" eager className="size-[40px] shrink-0 rounded-full bg-white object-contain max-md:size-[34px]" />
+              {/* The seal on its own, no disc behind it: white over the photo, brand blue on the white bar */}
+              <Img src={glass ? site.logos.sealWhite : site.logos.sealBlue} alt={site.logos.alt} sizes="44px" eager className="size-[44px] shrink-0 object-contain max-md:size-[38px]" />
               <span className={cx("text-[22px] leading-[24px] font-semibold tracking-[-0.44px]", glass ? "text-white" : "text-brand")}>{site.shortName}</span>
             </Link>
 
@@ -184,15 +270,26 @@ export default function Header({ site, searchIndex }: { site: Site; searchIndex:
                       {/* Small dropdown; the top padding is an invisible bridge so the pointer can travel down to it */}
                       <div
                         className={cx(
-                          "absolute top-full left-1/2 -translate-x-1/2 pt-[22px] transition-[opacity,translate,visibility] duration-200",
+                          "absolute top-full pt-[22px] transition-[opacity,translate,visibility] duration-200",
+                          // The wide Study panel opens from just left of its button, so it never runs off the screen edge
+                          g.label === "Study" ? "-left-[60px]" : "left-1/2 -translate-x-1/2",
                           open ? "visible translate-y-0 opacity-100" : "invisible -translate-y-[6px] opacity-0",
                         )}
                       >
+                        {g.label === "Study" && programs.length ? studyPanel() : (
                         <div className={cx("rounded-[14px] bg-white p-[8px] shadow-[0_24px_48px_-16px_rgba(11,74,125,0.28),0_0_0_1px_rgba(0,0,0,0.04)]", g.cols ? "grid w-[520px] grid-cols-2 gap-x-[4px]" : "w-[250px]")}>
                           {g.cols
                             ? g.cols.map((col) => (
                                 <div key={col.title}>
-                                  <p className="px-[12px] pt-[8px] pb-[6px] text-[11.5px] leading-[14px] font-semibold tracking-[0.8px] text-gray uppercase">{col.title}</p>
+                                  {/* The column heading opens that section's own page */}
+                                  {col.href ? (
+                                    <Link href={col.href} onClick={() => setDrop(null)} className="group/ct flex w-fit items-center gap-[6px] rounded-[7px] px-[12px] pt-[8px] pb-[6px] text-[11.5px] leading-[14px] font-semibold tracking-[0.8px] text-gray uppercase transition-colors hover:text-brand">
+                                      {col.title}
+                                      <ArrowRight className="size-[10px] opacity-0 transition-[opacity,translate] duration-200 group-hover/ct:translate-x-[2px] group-hover/ct:opacity-100" />
+                                    </Link>
+                                  ) : (
+                                    <p className="px-[12px] pt-[8px] pb-[6px] text-[11.5px] leading-[14px] font-semibold tracking-[0.8px] text-gray uppercase">{col.title}</p>
+                                  )}
                                   {col.links.map(ddLink)}
                                 </div>
                               ))
@@ -204,6 +301,7 @@ export default function Header({ site, searchIndex }: { site: Site; searchIndex:
                             </Link>
                           )}
                         </div>
+                        )}
                       </div>
                     </li>
                   );
@@ -251,13 +349,10 @@ export default function Header({ site, searchIndex }: { site: Site; searchIndex:
           )}
         >
           <ul className="container-x w-full">
-            {groups.map((g, i) => {
+            {groups.map((g) => {
               const row = (
                 <>
-                  <span className="flex items-baseline gap-[12px]">
-                    <sup className="text-[12px] font-medium text-white/45">{String(i + 1).padStart(2, "0")}</sup>
-                    {g.label}
-                  </span>
+                  <span>{g.label}</span>
                   <ArrowRight className="size-[18px] text-white/55" />
                 </>
               );
@@ -316,7 +411,15 @@ export default function Header({ site, searchIndex }: { site: Site; searchIndex:
                 <p className="mb-[8px] text-[36px] leading-[42px] font-medium tracking-[-0.72px] max-md:text-[30px]">{g.label}</p>
                 {(g.cols ?? [{ title: "", links: g.links! }]).map((col) => (
                   <div key={col.title || g.label} className="mt-[10px]">
-                    {col.title && <p className="pt-[10px] pb-[4px] text-[12px] font-semibold tracking-[0.8px] text-white/50 uppercase">{col.title}</p>}
+                    {col.title &&
+                      (col.href ? (
+                        <Link href={col.href} className="flex w-fit items-center gap-[6px] pt-[10px] pb-[4px] text-[12px] font-semibold tracking-[0.8px] text-white/60 uppercase hover:text-white">
+                          {col.title}
+                          <ArrowRight className="size-[10px]" />
+                        </Link>
+                      ) : (
+                        <p className="pt-[10px] pb-[4px] text-[12px] font-semibold tracking-[0.8px] text-white/50 uppercase">{col.title}</p>
+                      ))}
                     {col.links.map((l) => (
                       <Link
                         key={l.href + l.label}

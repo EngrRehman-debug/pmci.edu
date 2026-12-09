@@ -3,8 +3,8 @@ import { Fragment, type ReactNode } from "react";
 import { getCollection, getSite, pageTitle, type Card, type ContentPage, type Image, type Link as LinkT, type Section } from "@/lib/content";
 import { Counter, ParallaxReveal, PhotoSwap, Reveal, ScrollText, ZoomIn } from "./motion";
 import { ArrowButton, Img, SectionLabel, Square, cx } from "./ui";
-import { FacilityCard, PhotoCard, TeamCard, TextCard } from "./cards";
-import { DocList, FaqGroups, FaqList, Gallery, MeritCalculator, PillarSteps, SiteForm, StepsTrack } from "./interactive";
+import { AidCard, CourseCard, FacilityCard, LineIcon, PathCard, PhotoCard, TeamCard, TextCard } from "./cards";
+import { CourseMap, DocList, FaqGroups, FaqList, FeePanel, Fold, FoldGroup, Gallery, ImageCarousel, RouteSteps, Tabs, MeritCalculator, PillarSteps, SectionNav, SiteForm, StepsTrack } from "./interactive";
 import { ArrowRight, Chevron } from "./icons";
 
 /* ------------------------------------------------------------------ */
@@ -111,7 +111,7 @@ function DocButton({ label, href, type }: { label: string; href: string; type: s
           <ArrowRight className="size-[12px] -rotate-45" />
         </a>
       )}
-      <a href={`/api/file?u=${encodeURIComponent(href)}`} download className="flex h-[40px] items-center gap-[6px] rounded-[9px] bg-gold px-[12px] text-[13px] font-bold text-brand transition-colors hover:bg-gold-light">
+      <a href={`/api/file?u=${encodeURIComponent(href)}`} download className="flex h-[40px] items-center gap-[6px] rounded-[9px] bg-brand px-[12px] text-[13px] font-bold text-white transition-colors hover:bg-deep">
         Download
         <ArrowRight className="size-[12px] rotate-90" />
       </a>
@@ -150,7 +150,7 @@ function FileCard({ label, href, size }: { label: string; href: string; size?: s
             <ArrowRight className="size-[12px] -rotate-45" />
           </a>
         )}
-        <a href={`/api/file?u=${encodeURIComponent(href)}`} download className="flex h-[40px] items-center justify-center gap-[6px] rounded-[10px] bg-gold px-[14px] text-[13px] font-bold text-brand transition-colors hover:bg-gold-light max-sm:flex-1">
+        <a href={`/api/file?u=${encodeURIComponent(href)}`} download className="flex h-[40px] items-center justify-center gap-[6px] rounded-[10px] bg-brand px-[14px] text-[13px] font-bold text-white transition-colors hover:bg-deep max-sm:flex-1">
           Download
           <ArrowRight className="size-[12px] rotate-90" />
         </a>
@@ -404,7 +404,7 @@ function InfoCard({ c, media, small, index, wide }: { c: Card; media?: boolean; 
           <div className="mt-auto flex items-center justify-between gap-[12px] pt-[14px]">
             {c.footer ? <p className="text-[13px] leading-[18px] font-bold tracking-[0.3px] text-brand uppercase">{c.footer}</p> : <span className="text-[13px] font-bold text-royal">Learn more</span>}
             {c.href && (
-              <span className="flex size-[34px] shrink-0 items-center justify-center rounded-full bg-cream text-royal transition-all duration-500 ease-[var(--spring)] group-hover:translate-x-[3px] group-hover:bg-gold group-hover:text-brand">
+              <span className="flex size-[34px] shrink-0 items-center justify-center rounded-full bg-cream text-royal transition-all duration-500 ease-[var(--spring)] group-hover:translate-x-[3px] group-hover:bg-gold group-hover:text-white">
                 <ArrowRight className="size-[14px]" />
               </span>
             )}
@@ -432,9 +432,9 @@ function InfoCard({ c, media, small, index, wide }: { c: Card; media?: boolean; 
 function LogoCard({ c, featured }: { c: Card; featured?: boolean }) {
   const logo = (size: number) =>
     c.logo ? (
-      <Img src={c.logo} alt={`${c.title} logo`} sizes={`${size}px`} className="size-full object-contain p-[10px]" />
+      <Img src={c.logo} alt={`${c.title} logo`} sizes={`${size}px`} className="size-full object-contain p-[6px]" />
     ) : (
-      <span className="flex size-full items-center justify-center font-serif text-[22px] font-black tracking-[-0.5px] text-brand">{c.title}</span>
+      <span className="flex size-full items-center justify-center font-serif text-[22px] font-black tracking-[-0.5px] text-brand">{c.tag ?? c.title}</span>
     );
   if (featured)
     return (
@@ -444,18 +444,17 @@ function LogoCard({ c, featured }: { c: Card; featured?: boolean }) {
           {logo(128)}
         </span>
         <div className="relative flex flex-col gap-[10px]">
-          <span className="w-fit rounded-[6px] bg-gold px-[12px] py-[4px] text-[12px] font-extrabold tracking-[1px] text-brand uppercase">{c.title}</span>
+          <span className="w-fit rounded-[6px] bg-gold px-[12px] py-[4px] text-[12px] font-extrabold tracking-[1px] text-white uppercase">{c.title}</span>
           {c.text && <h3 className="font-serif text-[28px] leading-[36px] font-bold max-md:text-[21px] max-md:leading-[29px]">{c.text}</h3>}
         </div>
       </div>
     );
   return (
     <div className="group flex h-full items-center gap-[22px] rounded-[10px] border border-line bg-white p-[22px] transition-[transform,box-shadow,border-color] duration-500 ease-[var(--spring)] hover:-translate-y-[4px] hover:border-gold/60 hover:shadow-[0_24px_44px_-26px_rgba(11,74,125,0.45)] max-md:gap-[16px] max-md:p-[18px]">
-      <span className="flex size-[92px] shrink-0 items-center justify-center overflow-hidden rounded-[10px] border border-line bg-soft transition-colors duration-500 group-hover:bg-white max-md:size-[76px]">{logo(92)}</span>
+      <span className="flex size-[120px] shrink-0 items-center justify-center overflow-hidden rounded-[10px] border border-line bg-white max-md:size-[88px]">{logo(120)}</span>
       <div className="flex min-w-0 flex-col gap-[6px]">
-        <h3 className="font-serif text-[22px] leading-[28px] font-black text-brand">{c.title}</h3>
-        {c.text && <p className="text-[15px] leading-[22px] text-gray">{c.text}</p>}
-        <span className="mt-[4px] h-[3px] w-[32px] rounded-full bg-gold transition-[width] duration-500 group-hover:w-[64px]" aria-hidden />
+        <h3 className="line-clamp-2 font-serif text-[22px] leading-[28px] font-black text-brand max-md:text-[19px] max-md:leading-[25px]">{c.title}</h3>
+        {c.text && <p className="line-clamp-2 text-[15px] leading-[22px] text-gray">{c.text}</p>}
       </div>
     </div>
   );
@@ -478,6 +477,66 @@ export async function Sections({ sections }: { sections: Section[] }) {
   // A last section with its own tint already has its bottom room; extra padding would leave a white strip above the footer
   const last = sections.at(-1);
   const tintedEnd = last != null && "tone" in last && last.tone === "cream";
+  const jump = sections[0]?.type === "jump" ? sections[0] : undefined;
+  const list = (items: Section[]) =>
+    items.map((s, i) =>
+      s.id ? (
+        <div key={i} id={s.id} className="scroll-mt-[100px] max-xl:scroll-mt-[70px]">
+          <SectionView s={s} />
+        </div>
+      ) : (
+        <SectionView key={i} s={s} />
+      ),
+    );
+  if (jump) {
+    // Long page: the sections in the main column, a sticky "Explore" card beside them (a pill bar on smaller screens).
+    // The card runs as far as the last linked section; what follows (apply form, related programs) is full width again.
+    const lastId = jump.links.at(-1)?.href.slice(1);
+    const rest = sections.slice(1);
+    const cut = rest.findIndex((x) => x.id === lastId) + 1 || rest.length;
+    return (
+      <div className={cx(!tintedEnd && "sec-pb")}>
+        <SectionNav variant="bar" links={jump.links} apply={jump.apply} contact={jump.contact} />
+        {/* Section bands stay full width; their content leaves room on the right of the body container,
+            where the Explore card sticks (inside the same 1300px container as the rest of the page) */}
+        <div className="relative">
+          {/* Sections alternate white and light blue, each as a full-width band */}
+          <div className="with-aside">
+            {rest.slice(0, cut).map((x, i, all) => {
+              // a joined section takes the colour of the one it continues
+              const n = all.slice(0, i + 1).filter((y) => !y.join).length - 1;
+              return (
+              <div key={i} id={x.id} className={cx("band scroll-mt-[100px] max-xl:scroll-mt-[70px]", n % 2 === 1 && "band-alt", x.join && "band-join")}>
+                {x.fold ? (
+                  // a fold: its heading as the toggle, the section's body (without its own heading) inside
+                  <div className="section-x">
+                    <div className="container-x">
+                      <Fold title={x.title ?? ""} text={x.text}>
+                        <SectionView s={{ ...x, title: undefined, label: undefined, text: undefined } as Section} />
+                      </Fold>
+                    </div>
+                  </div>
+                ) : (
+                  <SectionView s={x} />
+                )}
+              </div>
+              );
+            })}
+          </div>
+          <div className="pointer-events-none absolute inset-0 section-x max-xl:hidden">
+            <div className="container-x flex h-full justify-end">
+              <aside className="h-full w-[270px]">
+                <div className="pointer-events-auto sticky top-[110px] pt-[60px] pb-[40px]">
+                  <SectionNav variant="aside" links={jump.links} apply={jump.apply} contact={jump.contact} />
+                </div>
+              </aside>
+            </div>
+          </div>
+        </div>
+        {list(rest.slice(cut))}
+      </div>
+    );
+  }
   return (
     <div className={cx(!tintedEnd && "sec-pb")}>
       {sections.map((s, i) =>
@@ -506,6 +565,40 @@ async function SectionView({ s }: { s: Section }) {
               {s.label && <SectionLabel>{s.label}</SectionLabel>}
               {first && <ScrollText text={first} as="p" className="t-h2 max-w-[1100px] text-brand" />}
             </Reveal>
+          </Shell>
+        );
+      }
+      if (s.wide && s.images) {
+        // Wide: heading and text with the button beside, a full-width photo carousel, then the highlights as numbered cards
+        return (
+          <Shell>
+            <div className="flex items-end justify-between gap-[32px] max-md:flex-col max-md:items-start max-md:gap-[20px]">
+              <Reveal className="flex max-w-[640px] flex-col gap-[16px]">
+                {s.label && <SectionLabel>{s.label}</SectionLabel>}
+                {s.title && <h2 className="t-h2 text-brand">{s.title}</h2>}
+                <Paras text={s.text} />
+              </Reveal>
+              {s.more && (
+                <Reveal delay={0.15} className="shrink-0">
+                  <ArrowButton href={s.more.href} label={s.more.label} />
+                </Reveal>
+              )}
+            </div>
+            <Reveal delay={0.1} className="relative aspect-[16/8] overflow-hidden rounded-[12px] bg-cream shadow-[0_30px_60px_-34px_rgba(11,74,125,0.55)] max-md:aspect-[4/3]">
+              <ImageCarousel images={s.images} captions sizes="(max-width: 1199px) 100vw, 1000px" />
+            </Reveal>
+            {s.items && (
+              <div className="grid gap-[16px] sm:grid-cols-2 xl:grid-cols-4">
+                {s.items.map((it, i) => (
+                  <Reveal key={it} y={40} delay={0.1 + i * 0.12} className="h-full">
+                    <div className="hairline flex h-full flex-col gap-[14px] rounded-[10px] bg-white p-[22px]">
+                      <span className="flex size-[38px] items-center justify-center rounded-[8px] bg-brand font-serif text-[15px] font-bold text-white">{String(i + 1).padStart(2, "0")}</span>
+                      <p className="text-[15.5px] leading-[23px] font-medium text-brand">{it}</p>
+                    </div>
+                  </Reveal>
+                ))}
+              </div>
+            )}
           </Shell>
         );
       }
@@ -545,9 +638,13 @@ async function SectionView({ s }: { s: Section }) {
               <Reveal delay={0.2} className={cx("relative", s.reverse && "lg:order-1")}>
                 <span className="absolute -right-[14px] -bottom-[14px] h-[70%] w-[70%] rounded-[10px] border-2 border-gold/50 max-md:hidden" aria-hidden />
                 <div className="relative aspect-[4/3] overflow-hidden rounded-[10px] bg-cream shadow-[0_30px_60px_-30px_rgba(11,74,125,0.5)]">
-                  <ZoomIn className="absolute inset-0">
-                    <Img src={s.image.src} alt={s.image.alt} sizes="(max-width: 1023px) 100vw, 50vw" className="absolute inset-0 h-full w-full object-cover" />
-                  </ZoomIn>
+                  {s.images && s.images.length > 1 ? (
+                    <ImageCarousel images={s.images} sizes="(max-width: 1023px) 100vw, 50vw" />
+                  ) : (
+                    <ZoomIn className="absolute inset-0">
+                      <Img src={s.image.src} alt={s.image.alt} sizes="(max-width: 1023px) 100vw, 50vw" className="absolute inset-0 h-full w-full object-cover" />
+                    </ZoomIn>
+                  )}
                 </div>
               </Reveal>
             )}
@@ -579,14 +676,95 @@ async function SectionView({ s }: { s: Section }) {
             </div>
           </Shell>
         );
+      if (s.variant === "aid") {
+        // Scholarships: icon cards two to a row, then how to apply
+        const icon = (t?: string) => (/merit/i.test(t ?? "") ? "award" : /need/i.test(t ?? "") ? "hand" : /gov/i.test(t ?? "") ? "bank" : "percent");
+        return (
+          <Shell>
+            <Head s={s} />
+            <div className="grid gap-[20px] md:grid-cols-2">
+              {s.cards.map((c, i) => (
+                <Reveal key={i} y={50} threshold={0.3} transition={{ duration: 0.8, delay: 0.1 + (i % 2) * 0.15, ease: [0.22, 1, 0.36, 1] }} className="h-full">
+                  <AidCard tag={c.tag} title={c.title} text={c.text} icon={icon(c.tag)} />
+                </Reveal>
+              ))}
+            </div>
+            {s.note && (
+              <Reveal className="flex items-center justify-between gap-[24px] rounded-[10px] bg-brand px-[28px] py-[22px] text-white max-md:flex-col max-md:items-start max-md:gap-[16px] max-md:p-[22px]">
+                <span className="flex items-center gap-[16px]">
+                  <svg viewBox="0 0 24 24" className="size-[34px] shrink-0 fill-white" aria-hidden><path d="M12 3 1 8.5 12 14l9-4.5V16h2V8.5z" /><path d="M5 12.2V16c0 1.9 3.1 3.5 7 3.5s7-1.6 7-3.5v-3.8L12 15.8z" /></svg>
+                  <span className="text-[16px] leading-[24px] text-white/90">{s.note}</span>
+                </span>
+                {s.more && <ArrowButton href={s.more.href} label={s.more.label} variant="light" />}
+              </Reveal>
+            )}
+          </Shell>
+        );
+      }
+      if (s.variant === "path")
+        // Further study: numbered pathway cards, two to a row
+        return (
+          <Shell>
+            <Head s={s} />
+            <div className="grid gap-[20px] md:grid-cols-2">
+              {s.cards.map((c, i) => (
+                <Reveal key={i} y={50} threshold={0.3} transition={{ duration: 0.8, delay: 0.1 + (i % 2) * 0.15, ease: [0.22, 1, 0.36, 1] }} className="h-full">
+                  <PathCard title={c.title} text={c.text} index={i} />
+                </Reveal>
+              ))}
+            </div>
+          </Shell>
+        );
+      if (s.variant === "map")
+        // Course structure as a map: the years on one track, the chosen year below
+        return (
+          <Shell>
+            {s.more && (s.title || s.label) ? (
+              <div className="flex items-end justify-between gap-[32px] max-md:flex-col max-md:items-start max-md:gap-[20px]">
+                <Head s={s} />
+                <Reveal delay={0.15} className="shrink-0">
+                  <ArrowButton href={s.more.href} label={s.more.label} />
+                </Reveal>
+              </div>
+            ) : (
+              <Head s={s} />
+            )}
+            <Reveal>
+              <CourseMap years={s.cards} />
+            </Reveal>
+          </Shell>
+        );
+      if (s.variant === "course")
+        // Course structure: Eduvera's program card, two to a row
+        return (
+          <Shell tone={s.tone}>
+            {s.more && (s.title || s.label) ? (
+              <div className="flex items-end justify-between gap-[32px] max-md:flex-col max-md:items-start max-md:gap-[20px]">
+                <Head s={s} />
+                <Reveal delay={0.15} className="shrink-0">
+                  <ArrowButton href={s.more.href} label={s.more.label} />
+                </Reveal>
+              </div>
+            ) : (
+              <Head s={s} />
+            )}
+            <div className="grid gap-[20px] md:grid-cols-2">
+              {s.cards.map((c, i) => (
+                <Reveal key={i} y={60} threshold={0.3} transition={{ duration: 0.85, delay: 0.1 + (i % 2) * 0.2, ease: [0.22, 1, 0.36, 1] }} className="h-full">
+                  <CourseCard tag={c.tag} meta={c.footer} title={c.title} items={c.items ?? []} index={i} />
+                </Reveal>
+              ))}
+            </div>
+          </Shell>
+        );
       if (s.variant === "logos")
         return (
           <Shell tone={s.tone}>
             <Head s={s} />
             <div className="grid gap-[20px] md:grid-cols-2">
               {s.cards.map((c, i) => (
-                <Reveal key={i} delay={i * 0.1} y={40} className={cx("h-full", i === 0 && "md:col-span-2")}>
-                  <LogoCard c={c} featured={i === 0} />
+                <Reveal key={i} delay={i * 0.1} y={40} className={cx("h-full", i === 0 && !s.plain && "md:col-span-2")}>
+                  <LogoCard c={c} featured={i === 0 && !s.plain} />
                 </Reveal>
               ))}
             </div>
@@ -631,6 +809,70 @@ async function SectionView({ s }: { s: Section }) {
           )}
         </Shell>
       );
+    case "entry":
+      // Entry requirements: key facts, the requirements in tabs, then folds (merit calculator, documents, policies)
+      return (
+        <Shell>
+          <Head s={s} />
+          <Reveal className="flex flex-col gap-[44px] max-md:gap-[32px]">
+            <dl className="grid grid-cols-4 overflow-hidden rounded-[12px] border border-line bg-white max-lg:grid-cols-2">
+              {s.facts.map(([k, v]) => (
+                <div key={k} className="flex flex-col gap-[6px] border-line px-[22px] py-[18px] [&:not(:last-child)]:border-r max-lg:[&:nth-child(2)]:border-r-0 max-lg:[&:nth-child(-n+2)]:border-b max-md:px-[16px]">
+                  <dt className="text-[12.5px] leading-[16px] font-semibold tracking-[0.8px] text-gray uppercase">{k}</dt>
+                  <dd className="text-[17px] leading-[23px] font-semibold text-brand max-md:text-[15.5px]">{v}</dd>
+                </div>
+              ))}
+            </dl>
+            <Tabs
+              tabs={s.tabs.map((t) => ({
+                label: t.label,
+                content: (
+                  <div className="flex max-w-[860px] flex-col gap-[16px]">
+                    {t.lead && <p className="text-[16px] leading-[24px] font-semibold text-brand">{t.lead}</p>}
+                    <Bullets items={t.items} />
+                    {t.note && <p className="t-body border-l-[3px] border-brand/20 pl-[16px]">{t.note}</p>}
+                  </div>
+                ),
+              }))}
+            />
+            {s.notes && (
+              // Policies that apply to every admission, open under the requirements
+              <div className="relative flex gap-[20px] overflow-hidden rounded-[12px] bg-cream p-[30px] max-md:flex-col max-md:gap-[14px] max-md:p-[22px]">
+                <span className="absolute inset-y-0 left-0 w-[4px] bg-brand" aria-hidden />
+                <span className="flex size-[44px] shrink-0 items-center justify-center rounded-full bg-brand text-white" aria-hidden>
+                  <svg viewBox="0 0 24 24" className="size-[22px]" fill="currentColor"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 15h-2v-6h2zm0-8h-2V7h2z" /></svg>
+                </span>
+                <div className="flex flex-col gap-[16px]">
+                  <h3 className="text-[22px] leading-[28px] font-semibold tracking-[-0.4px] text-brand max-md:text-[19px] max-md:leading-[25px]">{s.notes.title}</h3>
+                  <ul className="flex flex-col gap-[12px]">
+                    {s.notes.items.map((it) => (
+                      <li key={it} className="flex gap-[12px] text-[15.5px] leading-[24px] text-brand">
+                        <svg viewBox="0 0 20 20" className="mt-[3px] size-[18px] shrink-0 text-brand" fill="none" stroke="currentColor" strokeWidth={2.2} strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="M4.5 10.5l3.5 3.5 7.5-8" /></svg>
+                        <span>{it}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            )}
+            <FoldGroup
+              title={s.foldTitle}
+              expand="Expand all"
+              collapse="Collapse all"
+              items={s.folds.map((f) => ({ id: f.id, title: f.title, text: f.text, content: f.section ? <SectionView s={f.section} /> : <Bullets items={f.items ?? []} /> }))}
+            />
+          </Reveal>
+        </Shell>
+      );
+    case "fees":
+      return (
+        <Shell>
+          <Head s={s} />
+          <Reveal>
+            <FeePanel types={s.types} summary={s.summary} pdf={s.pdf} note={s.note} />
+          </Reveal>
+        </Shell>
+      );
     case "steps":
       return (
         <Shell>
@@ -640,6 +882,67 @@ async function SectionView({ s }: { s: Section }) {
     case "program":
       return <ProgramView s={s} />;
     case "list":
+      if (s.variant === "careers")
+        // Careers: the licensing route (drawn in as you arrive) beside a photo of the work, the career paths under them,
+        // then links to the official bodies named
+        return (
+          <Shell>
+            <Head s={s} />
+            <div className="grid items-stretch gap-[20px] lg:grid-cols-2">
+              {s.route && (
+                <Reveal className="h-full">
+                  <RouteSteps title={s.route.title} steps={s.route.steps} />
+                </Reveal>
+              )}
+              {s.image && (
+                <Reveal delay={0.15} className="relative min-h-[300px] overflow-hidden rounded-[12px] bg-cream max-lg:aspect-[4/3] max-lg:min-h-0">
+                  <ZoomIn className="absolute inset-0">
+                    <Img src={s.image.src} alt={s.image.alt} sizes="(max-width: 1023px) 100vw, 500px" className="absolute inset-0 h-full w-full object-cover" />
+                  </ZoomIn>
+                  <span className="pointer-events-none absolute inset-x-0 bottom-0 h-[55%] bg-gradient-to-t from-[#06243f]/85 to-transparent" aria-hidden />
+                  <div className="absolute inset-x-0 bottom-0 flex flex-col gap-[6px] p-[24px] text-white max-md:p-[18px]">
+                    <span className="w-fit rounded-[6px] bg-white/15 px-[10px] py-[4px] text-[12px] font-semibold tracking-[0.6px] uppercase backdrop-blur-sm">{s.items.length} career paths</span>
+                    <p className="text-[20px] leading-[26px] font-semibold">{s.image.alt}</p>
+                  </div>
+                </Reveal>
+              )}
+            </div>
+            <div className="flex flex-col gap-[18px]">
+              <h3 className="text-[22px] leading-[28px] font-semibold tracking-[-0.4px] text-brand">Where graduates work</h3>
+              <ul className="grid gap-x-[32px] gap-y-[16px] sm:grid-cols-2">
+                {s.items.map((it, i) => (
+                  <Reveal key={it} as="li" y={20} delay={0.1 + i * 0.08} className="flex gap-[12px]">
+                    <Square />
+                    <span className="t-body flex-1">{it}</span>
+                  </Reveal>
+                ))}
+              </ul>
+            </div>
+            {s.sources && s.sources.length > 0 && (
+              // The official bodies behind the route, to check for yourself
+              <div className="flex flex-col gap-[16px] rounded-[12px] bg-cream p-[24px] max-md:p-[18px]">
+                <div className="flex flex-wrap items-baseline justify-between gap-[8px]">
+                  <h3 className="text-[18px] leading-[24px] font-semibold text-brand">Verify with the official bodies</h3>
+                  <span className="text-[13.5px] text-gray">Opens their websites in a new tab</span>
+                </div>
+                <div className="grid gap-[10px] sm:grid-cols-2 xl:grid-cols-3">
+                  {s.sources.map((l, i) => (
+                    <Reveal key={l.href} y={16} delay={0.05 + i * 0.07} className="h-full">
+                      <a href={l.href} target="_blank" rel="noopener noreferrer" className="group flex h-full items-center gap-[14px] rounded-[10px] bg-white p-[14px] transition-[box-shadow,transform] duration-300 hover:-translate-y-[2px] hover:shadow-[0_16px_32px_-20px_rgba(11,74,125,0.45)]">
+                        <span className="flex h-[44px] min-w-[56px] shrink-0 items-center justify-center rounded-[8px] bg-brand px-[8px] text-[12.5px] font-extrabold tracking-[0.4px] text-white">{l.tag}</span>
+                        <span className="flex min-w-0 flex-1 flex-col gap-[2px]">
+                          <span className="text-[14.5px] leading-[19px] font-semibold text-brand">{l.label}</span>
+                          <span className="truncate text-[12.5px] text-gray">{l.href.replace(/^https?:\/\/(www\.)?/, "").replace(/\/.*$/, "")}</span>
+                        </span>
+                        <ArrowRight className="size-[13px] shrink-0 -rotate-45 text-brand/50 transition-[color,transform] group-hover:translate-x-[2px] group-hover:-translate-y-[2px] group-hover:text-brand" />
+                      </a>
+                    </Reveal>
+                  ))}
+                </div>
+              </div>
+            )}
+          </Shell>
+        );
       if (s.variant === "checklist") {
         // Documents to bring: heading held on the left, each document a white tile on cream (sorted under headings
         // when the section has groups)
@@ -662,7 +965,7 @@ async function SectionView({ s }: { s: Section }) {
         );
         return (
           <section className="section-x bg-cream sec-py">
-            <div className="container-x grid items-start gap-[64px] lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] max-xl:gap-[44px] max-md:gap-[28px]">
+            <div className="split-files container-x grid items-start gap-[64px] lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] max-xl:gap-[44px] max-md:gap-[28px]">
               <Reveal className="flex flex-col gap-[16px] lg:sticky lg:top-[130px]">
                 {s.label && <SectionLabel>{s.label}</SectionLabel>}
                 {s.title && <h2 className="t-h2 text-brand">{s.title}</h2>}
@@ -720,7 +1023,7 @@ async function SectionView({ s }: { s: Section }) {
               </Reveal>
               <Reveal className="max-lg:order-3">
                 <div className="flex flex-col gap-[18px] rounded-[10px] bg-brand p-[28px] text-white max-md:p-[22px]">
-                  <p className="text-[13px] leading-[16px] font-extrabold tracking-[1.2px] text-gold-light uppercase">{s.help.title}</p>
+                  <p className="text-[13px] leading-[16px] font-extrabold tracking-[1.2px] text-[#c3d8ec] uppercase">{s.help.title}</p>
                   <ul className="flex flex-col gap-[10px]">
                     {s.help.phones.map((p) => (
                       <li key={p.label}>
@@ -741,7 +1044,7 @@ async function SectionView({ s }: { s: Section }) {
                   </ul>
                   <Link
                     href={s.help.apply.href}
-                    className="group flex items-center justify-between gap-[12px] rounded-[10px] bg-gold py-[10px] pr-[10px] pl-[20px] text-[14px] leading-[18px] font-extrabold tracking-[0.4px] text-brand uppercase transition-colors hover:bg-gold-light"
+                    className="group flex items-center justify-between gap-[12px] rounded-[10px] bg-gold py-[10px] pr-[10px] pl-[20px] text-[14px] leading-[18px] font-extrabold tracking-[0.4px] text-white uppercase transition-colors hover:bg-gold-light"
                   >
                     {s.help.apply.label}
                     <span className="flex size-[40px] shrink-0 items-center justify-center rounded-[10px] bg-brand text-gold-light">
@@ -757,7 +1060,8 @@ async function SectionView({ s }: { s: Section }) {
       return (
         <Shell>
           <Head s={s} />
-          <FaqList items={s.items} size="sm" initial={0} />
+          {/* boxed: the questions as boxed rows under the heading (program pages) */}
+          <FaqList items={s.items} size="sm" initial={0} boxed={s.boxed} />
         </Shell>
       );
     case "table":
@@ -777,7 +1081,7 @@ async function SectionView({ s }: { s: Section }) {
             )}
             {s.text && (
               <Reveal className="flex items-center gap-[14px] rounded-[10px] border border-gold/40 bg-gold/10 px-[18px] py-[14px]">
-                <span className="flex size-[30px] shrink-0 items-center justify-center rounded-[8px] bg-gold font-serif text-[16px] font-black text-brand" aria-hidden>
+                <span className="flex size-[30px] shrink-0 items-center justify-center rounded-[8px] bg-gold font-serif text-[16px] font-black text-white" aria-hidden>
                   i
                 </span>
                 <p className="text-[15px] leading-[23px] font-semibold text-brand">{s.text}</p>
@@ -830,6 +1134,13 @@ async function SectionView({ s }: { s: Section }) {
               </tbody>
             </table>
           </Reveal>
+          {s.notes && (
+            // Policies and notes for this program, under the table
+            <Reveal className="flex flex-col gap-[16px] max-w-[900px]">
+              <h3 className="text-[20px] leading-[26px] font-semibold tracking-[-0.3px] text-brand">{s.notes.title}</h3>
+              <Bullets items={s.notes.items} />
+            </Reveal>
+          )}
         </Shell>
       );
     case "docs":
@@ -870,7 +1181,7 @@ async function SectionView({ s }: { s: Section }) {
               )}
               <div className="flex flex-col gap-[22px] max-md:gap-[16px]">
                 <Reveal>
-                  <p className={cx("text-[13px] font-extrabold tracking-[1.4px] uppercase", dark ? "text-gold-light" : "text-royal")}>{s.label}</p>
+                  <p className={cx("text-[13px] font-extrabold tracking-[1.4px] uppercase", dark ? "text-[#c3d8ec]" : "text-royal")}>{s.label}</p>
                 </Reveal>
                 <Reveal delay={0.1}>
                   <h2 className={cx("t-h2", dark ? "text-white" : "text-brand")}>{s.name}</h2>
@@ -917,7 +1228,7 @@ async function SectionView({ s }: { s: Section }) {
               </div>
             )}
             <figure className="flex flex-col gap-[24px]">
-              <span className="flex size-[52px] items-center justify-center rounded-[10px] bg-gold pt-[14px] font-serif text-[44px] leading-none font-black text-brand" aria-hidden>
+              <span className="flex size-[52px] items-center justify-center rounded-[10px] bg-gold pt-[14px] font-serif text-[44px] leading-none font-black text-white" aria-hidden>
                 &ldquo;
               </span>
               <blockquote className="flex flex-col gap-[16px]">
@@ -1018,7 +1329,7 @@ async function SectionView({ s }: { s: Section }) {
                         className="group flex items-center justify-between gap-[16px] rounded-[10px] border border-line bg-white py-[14px] pr-[14px] pl-[20px] transition-[border-color,box-shadow,background-color] duration-300 hover:border-brand hover:bg-brand hover:shadow-[0_16px_32px_-20px_rgba(11,74,125,0.5)]"
                       >
                         <span className="font-serif text-[17px] leading-[24px] font-bold text-brand transition-colors group-hover:text-white">{l.label}</span>
-                        <span className="flex size-[34px] shrink-0 items-center justify-center rounded-[10px] bg-cream text-royal transition-colors group-hover:bg-gold group-hover:text-brand">
+                        <span className="flex size-[34px] shrink-0 items-center justify-center rounded-[10px] bg-cream text-royal transition-colors group-hover:bg-gold group-hover:text-white">
                           <ArrowRight className="size-[14px] transition-transform duration-300 group-hover:translate-x-[2px]" />
                         </span>
                       </Link>
@@ -1041,11 +1352,11 @@ async function SectionView({ s }: { s: Section }) {
                   href={l.href}
                   className="group flex h-full min-h-[170px] flex-col gap-[10px] rounded-[10px] border border-line bg-white p-[24px] transition-[background-color,border-color,box-shadow,transform] duration-500 ease-[var(--spring)] hover:-translate-y-[3px] hover:border-brand hover:bg-brand hover:shadow-[0_24px_44px_-26px_rgba(11,74,125,0.6)] max-md:min-h-0 max-md:p-[20px]"
                 >
-                  {l.tag && <span className="text-[12px] leading-[15px] font-extrabold tracking-[1px] text-accent uppercase transition-colors group-hover:text-gold-light">{l.tag}</span>}
+                  {l.tag && <span className="text-[12px] leading-[15px] font-extrabold tracking-[1px] text-accent uppercase transition-colors group-hover:text-[#c3d8ec]">{l.tag}</span>}
                   <span className="line-clamp-2 font-serif text-[18px] leading-[26px] font-bold text-brand transition-colors group-hover:text-white">{l.label}</span>
                   {l.text && <span className="line-clamp-2 text-[14px] leading-[22px] text-gray transition-colors group-hover:text-white/75">{l.text}</span>}
                   <span className="mt-auto flex justify-end pt-[8px]">
-                    <span className="flex size-[36px] items-center justify-center rounded-[10px] bg-cream text-royal transition-colors duration-300 group-hover:bg-gold group-hover:text-brand">
+                    <span className="flex size-[36px] items-center justify-center rounded-[10px] bg-cream text-royal transition-colors duration-300 group-hover:bg-gold group-hover:text-white">
                       <ArrowRight className="size-[14px] transition-transform duration-300 group-hover:translate-x-[2px]" />
                     </span>
                   </span>
@@ -1067,7 +1378,7 @@ async function SectionView({ s }: { s: Section }) {
             <div className="flex max-w-[920px] flex-col items-center gap-[20px] text-center">
               {s.label && (
                 <Reveal delay={0.4}>
-                  <p className="text-[13px] font-extrabold tracking-[1.4px] text-gold-light uppercase">{s.label}</p>
+                  <p className="text-[13px] font-extrabold tracking-[1.4px] text-[#c3d8ec] uppercase">{s.label}</p>
                 </Reveal>
               )}
               {s.title && (
@@ -1138,7 +1449,8 @@ async function SectionView({ s }: { s: Section }) {
           <div className="container-x flex flex-col gap-[40px] max-md:gap-[24px]">
             <Head s={{ label: s.label, title: s.title ?? f.title, text: s.text }} />
             <Reveal delay={0.2}>
-              <SiteForm fields={f.fields} submit={f.submit} steps={inquiry?.steps} consent={inquiry?.consent} />
+              {/* On a program page the form opens with that program already chosen */}
+              <SiteForm fields={s.program ? f.fields.map((x) => ("param" in x && x.param ? { ...x, preset: s.program } : x)) : f.fields} submit={f.submit} steps={inquiry?.steps} consent={inquiry?.consent} />
             </Reveal>
           </div>
         </section>
@@ -1149,9 +1461,13 @@ async function SectionView({ s }: { s: Section }) {
       const m = site.forms.merit;
       return (
         <Shell>
-          <Head s={{ title: s.title ?? m.title, label: s.label, text: s.text }} />
-          <MeritCalculator parts={m.parts} obtained={m.obtained} totalLabel={m.totalLabel} button={m.button} result={m.result} />
-          {s.formula && (
+          {!s.fold && <Head s={{ title: s.title ?? m.title, label: s.label, text: s.text }} />}
+          {s.join ? (
+            <MeritCalculator compact parts={s.parts ?? m.parts} obtained={m.obtained} totalLabel={m.totalLabel} button={m.button} result={m.result} note={(s.parts ?? m.parts).map((p) => `${p.weight}% ${p.label.replace(/^\d+\.\s*/, "").replace(/\s*\([^)]*\)$/, "")}`).join(" + ")} />
+          ) : (
+            <MeritCalculator parts={s.parts ?? m.parts} obtained={m.obtained} totalLabel={m.totalLabel} button={m.button} result={m.result} />
+          )}
+          {s.formula && !s.join && (
             // How the aggregate is worked out: the published answer, then the weights as one bar split by share
             <Reveal className="flex flex-col gap-[28px] rounded-[10px] border border-line bg-white p-[36px] max-md:gap-[22px] max-md:p-[22px]">
               <div className="flex max-w-[860px] flex-col gap-[10px]">
@@ -1160,12 +1476,12 @@ async function SectionView({ s }: { s: Section }) {
               </div>
               <div className="flex flex-col gap-[16px]">
                 <div className="flex h-[14px] gap-[4px] overflow-hidden rounded-full" aria-hidden>
-                  {m.parts.map((p, i) => (
+                  {(s.parts ?? m.parts).map((p, i) => (
                     <span key={p.label} className={cx("h-full", ["bg-royal", "bg-brand", "bg-gold"][i % 3])} style={{ flexGrow: p.weight }} />
                   ))}
                 </div>
                 <ul className="grid gap-x-[24px] gap-y-[10px] md:grid-cols-3">
-                  {m.parts.map((p, i) => (
+                  {(s.parts ?? m.parts).map((p, i) => (
                     <li key={p.label} className="flex items-center gap-[10px]">
                       <span className={cx("size-[10px] shrink-0 rounded-[3px]", ["bg-royal", "bg-brand", "bg-gold"][i % 3])} aria-hidden />
                       <span className="flex-1 text-[15px] leading-[22px] text-brand">{p.label.replace(/^\d+\.\s*/, "").replace(/\s*\([^)]*\)$/, "")}</span>
@@ -1191,7 +1507,7 @@ function ProgramView({ s }: { s: Extract<Section, { type: "program" }> }) {
   return (
     <>
       <section className="section-x sec-py">
-        <div className="container-x grid items-start gap-[64px] lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] max-xl:gap-[44px] max-md:gap-[32px]">
+        <div className="container-x">
           <div className="flex flex-col gap-[44px] max-md:gap-[32px]">
             <Reveal className="flex flex-col gap-[20px]">
               {s.label && <SectionLabel>{s.label}</SectionLabel>}
@@ -1205,14 +1521,8 @@ function ProgramView({ s }: { s: Extract<Section, { type: "program" }> }) {
             {s.highlights.length > 0 && (
               <Reveal className="flex flex-col gap-[18px]">
                 <h2 className={sub}>{s.highlightsTitle}</h2>
-                <ul className={cx("grid gap-[12px]", s.highlights.length > 1 && "md:grid-cols-2")}>
-                  {s.highlights.map((it, i) => (
-                    <li key={i} className="flex gap-[12px] rounded-[10px] bg-cream p-[18px] max-md:p-[16px]">
-                      <CheckIcon />
-                      <span className="flex-1 text-[15px] leading-[25px] text-brand">{it}</span>
-                    </li>
-                  ))}
-                </ul>
+                {/* the theme's square bullets, two columns */}
+                <Bullets items={s.highlights} columns={2} />
               </Reveal>
             )}
             {s.careers && (
@@ -1229,58 +1539,10 @@ function ProgramView({ s }: { s: Extract<Section, { type: "program" }> }) {
               </Reveal>
             )}
           </div>
-          <Reveal delay={0.15} className="lg:sticky lg:top-[130px]">
-            <aside className="flex flex-col gap-[22px] rounded-[10px] bg-brand p-[30px] text-white shadow-[0_30px_60px_-30px_rgba(11,74,125,0.6)] max-md:p-[22px]">
-              <h2 className="text-[13px] leading-[16px] font-extrabold tracking-[1.2px] text-gold-light uppercase">{s.snapshotTitle}</h2>
-              <dl className="grid grid-cols-2 gap-[10px] max-sm:grid-cols-1">
-                {s.facts.map((f) => (
-                  <div key={f.label} className="flex flex-col gap-[6px] rounded-[10px] bg-white/[0.06] p-[16px]">
-                    <dt className="text-[12px] leading-[16px] font-semibold text-white/75">{f.label}</dt>
-                    <dd className="font-serif text-[17px] leading-[24px] font-bold">{f.value}</dd>
-                    {f.note && <dd className="text-[12px] leading-[16px] text-white/75">{f.note}</dd>}
-                  </div>
-                ))}
-              </dl>
-              {/* Fee PDF: open it in the browser, or save it */}
-              <div className="flex items-center justify-between gap-[12px] rounded-[10px] bg-white/[0.06] py-[12px] pr-[12px] pl-[16px] max-sm:flex-col max-sm:items-stretch">
-                <span className="flex flex-col gap-[2px]">
-                  <span className="text-[15px] leading-[20px] font-semibold">{s.fee.label}</span>
-                  {s.fee.size && <span className="text-[12px] leading-[16px] text-white/75">PDF · {s.fee.size}</span>}
-                </span>
-                <span className="flex shrink-0 gap-[8px]">
-                  <a
-                    href={s.fee.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex h-[36px] items-center gap-[6px] rounded-[10px] bg-white/[0.1] px-[12px] text-[13px] font-semibold transition-colors hover:bg-white/[0.2] max-sm:flex-1 max-sm:justify-center"
-                  >
-                    View
-                    <ArrowRight className="size-[12px] -rotate-45" />
-                  </a>
-                  <a
-                    href={`/api/file?u=${encodeURIComponent(s.fee.url)}`}
-                    download
-                    className="flex h-[36px] items-center gap-[6px] rounded-[10px] bg-gold px-[12px] text-[13px] font-semibold text-brand transition-colors hover:bg-gold-light max-sm:flex-1 max-sm:justify-center"
-                  >
-                    Download
-                    <ArrowRight className="size-[12px] rotate-90" />
-                  </a>
-                </span>
-              </div>
-              <Link
-                href={s.apply.href}
-                className="group flex items-center justify-between gap-[12px] rounded-[10px] bg-gold py-[10px] pr-[10px] pl-[20px] text-[14px] leading-[18px] font-extrabold tracking-[0.4px] text-brand uppercase transition-colors hover:bg-gold-light"
-              >
-                {s.apply.label}
-                <span className="flex size-[40px] shrink-0 items-center justify-center rounded-[10px] bg-brand text-gold-light">
-                  <ArrowRight className="size-[16px] transition-transform duration-300 group-hover:translate-x-[3px]" />
-                </span>
-              </Link>
-            </aside>
-          </Reveal>
         </div>
       </section>
-      <section className="section-x bg-cream sec-py">
+      {s.eligibility && s.explore && (
+      <section id="eligibility" className="section-x scroll-mt-[100px] bg-cream sec-py">
         <div className="container-x grid gap-[20px] lg:grid-cols-2">
           <Reveal className="flex flex-col gap-[22px] rounded-[10px] bg-brand p-[36px] text-white max-md:p-[22px]">
             <h2 className="t-h3 text-white">{s.eligibility.title}</h2>
@@ -1306,7 +1568,7 @@ function ProgramView({ s }: { s: Extract<Section, { type: "program" }> }) {
                     className="group flex items-center justify-between gap-[16px] rounded-[10px] border border-line py-[14px] pr-[14px] pl-[20px] transition-[border-color,background-color] duration-300 hover:border-brand hover:bg-brand"
                   >
                     <span className="font-serif text-[17px] leading-[24px] font-bold text-brand transition-colors group-hover:text-white">{l.label}</span>
-                    <span className="flex size-[34px] shrink-0 items-center justify-center rounded-[10px] bg-cream text-royal transition-colors group-hover:bg-gold group-hover:text-brand">
+                    <span className="flex size-[34px] shrink-0 items-center justify-center rounded-[10px] bg-cream text-royal transition-colors group-hover:bg-gold group-hover:text-white">
                       <ArrowRight className="size-[14px] transition-transform duration-300 group-hover:translate-x-[2px]" />
                     </span>
                   </Link>
@@ -1316,6 +1578,7 @@ function ProgramView({ s }: { s: Extract<Section, { type: "program" }> }) {
           </Reveal>
         </div>
       </section>
+      )}
     </>
   );
 }

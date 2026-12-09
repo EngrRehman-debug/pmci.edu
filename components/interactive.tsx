@@ -202,13 +202,13 @@ export function FaqList({ items, initial = 0, size = "lg", boxed }: { items: { q
               key={it.q + i}
               className={cx(
                 "rounded-[10px] border transition-[background-color,border-color,box-shadow] duration-300",
-                isOpen ? "border-line bg-white shadow-[0_24px_48px_-28px_rgba(11,74,125,0.35)]" : "border-transparent bg-cream hover:border-line",
+                isOpen ? "border-brand/40 bg-white shadow-[0_24px_48px_-28px_rgba(11,74,125,0.35)]" : "border-line bg-white hover:border-brand/30",
               )}
             >
               <h3>
                 <button type="button" aria-expanded={isOpen} onClick={() => setOpen(isOpen ? null : i)} className="flex w-full cursor-pointer items-center gap-[16px] p-[22px] text-left max-md:p-[18px]">
                   <span className="flex-1 font-serif text-[18px] leading-[26px] font-bold text-brand max-md:text-[16px] max-md:leading-[24px]">{it.q}</span>
-                  <span className={cx("flex size-[34px] shrink-0 items-center justify-center rounded-[10px] transition-colors duration-300", isOpen ? "bg-gold text-brand" : "bg-white text-brand")}>
+                  <span className={cx("flex size-[34px] shrink-0 items-center justify-center rounded-[10px] transition-colors duration-300", isOpen ? "bg-brand text-white" : "bg-cream text-brand")}>
                     <Plus className={cx("size-[14px] transition-transform duration-300", isOpen && "rotate-45")} />
                   </span>
                 </button>
@@ -298,7 +298,7 @@ export function FilterPills({ options, value, onChange, counts }: { options: str
             <span className="relative flex items-center gap-[8px]">
               {o}
               {counts && (
-                <span className={cx("rounded-[5px] px-[7px] py-[1px] text-[11px] font-bold", value === i ? "bg-gold text-brand" : "bg-white text-gray")}>{counts[i]}</span>
+                <span className={cx("rounded-[5px] px-[7px] py-[1px] text-[11px] font-bold", value === i ? "bg-gold text-white" : "bg-white text-gray")}>{counts[i]}</span>
               )}
             </span>
           </button>
@@ -414,7 +414,7 @@ export function Gallery({ images, filters }: { images: { src: string; alt: strin
 /* ------------------------------------------------------------------ */
 /* Data-driven forms (admission inquiry, contact inquiry, campus visit)  */
 /* ------------------------------------------------------------------ */
-type Field = { label: string; name: string; placeholder?: string; type?: string; options?: string[]; textarea?: boolean; wide?: boolean; step?: number; param?: string; values?: Record<string, string> };
+type Field = { label: string; name: string; placeholder?: string; type?: string; options?: string[]; textarea?: boolean; wide?: boolean; step?: number; param?: string; values?: Record<string, string>; preset?: string };
 const underline = "relative after:absolute after:inset-x-0 after:bottom-0 after:h-px after:bg-line";
 
 function FormField({ f }: { f: Field }) {
@@ -422,9 +422,9 @@ function FormField({ f }: { f: Field }) {
   const sel = useRef<HTMLSelectElement>(null);
   useEffect(() => {
     if (!f.param || !sel.current) return;
-    const v = f.values?.[new URLSearchParams(window.location.search).get(f.param) ?? ""];
+    const v = f.values?.[f.preset ?? new URLSearchParams(window.location.search).get(f.param) ?? ""];
     if (v) sel.current.value = v;
-  }, [f.param, f.values]);
+  }, [f.param, f.values, f.preset]);
   return (
     <label className={cx("flex min-w-0 flex-col gap-[20px] max-md:gap-[16px]", f.wide && "col-span-2 max-md:col-span-1")}>
       <span className="text-[18px] leading-[22px] font-medium text-brand">{f.label}</span>
@@ -561,12 +561,17 @@ export function MeritCalculator({
   totalLabel,
   button,
   result,
+  compact,
+  note,
 }: {
   parts: { label: string; weight: number; total: number }[];
   obtained: string;
   totalLabel: string;
   button: string;
   result: string;
+  /** one panel, one row per part, the aggregate live at the bottom (program pages) */
+  compact?: boolean;
+  note?: string;
 }) {
   const [vals, setVals] = useState(parts.map((p) => ({ got: "", total: String(p.total) })));
   const [shown, setShown] = useState(false);
@@ -580,6 +585,40 @@ export function MeritCalculator({
   const name = (l: string) => l.replace(/^\d+\.\s*/, "").replace(/\s*\([^)]*\)$/, "");
   const weightTag = (l: string, w: number) => l.match(/\(([^)]*)\)$/)?.[1] ?? `${w}%`;
   const field = "flex h-[54px] items-center gap-[8px] rounded-[10px] border bg-white px-[16px] transition-colors focus-within:border-brand";
+  const setGot = (i: number, v: string) => setVals((x) => x.map((y, j) => (j === i ? { ...y, got: v.replace(/[^\d.]/g, "") } : y)));
+  if (compact) {
+    const any = vals.some((v) => v.got !== "");
+    return (
+      <div className="overflow-hidden rounded-[12px] border border-line bg-white">
+        <ul className="divide-y divide-line">
+          {parts.map((p, i) => (
+            <li key={p.label} className="grid grid-cols-[minmax(0,1fr)_170px_64px] items-center gap-[16px] px-[22px] py-[14px] max-sm:grid-cols-[minmax(0,1fr)_120px] max-sm:gap-[10px] max-sm:px-[16px]">
+              <span className="flex min-w-0 flex-wrap items-center gap-x-[10px] gap-y-[4px]">
+                <span className="text-[16px] leading-[22px] font-semibold text-brand">{name(p.label)}</span>
+                <span className="rounded-[6px] bg-cream px-[8px] py-[3px] text-[12px] leading-[14px] font-semibold text-brand">{p.weight}%</span>
+              </span>
+              <label className={cx("flex h-[42px] items-center gap-[6px] rounded-[8px] border bg-white px-[12px] transition-colors focus-within:border-brand", over(i) ? "border-accent" : "border-line")}>
+                <span className="sr-only">{`${name(p.label)}: ${obtained}`}</span>
+                <input inputMode="numeric" value={vals[i].got} placeholder="0" onChange={(e) => setGot(i, e.target.value)} className="h-full w-full min-w-0 bg-transparent text-[16px] font-semibold text-brand outline-none placeholder:text-brand/25" />
+                <span className="shrink-0 text-[13px] text-gray">/ {p.total}</span>
+              </label>
+              <span className="text-right text-[14px] font-semibold text-brand tabular-nums max-sm:hidden">{shares[i].toFixed(1)}</span>
+            </li>
+          ))}
+        </ul>
+        <div className="flex items-center justify-between gap-[16px] bg-brand px-[22px] py-[16px] text-white max-sm:px-[16px]">
+          <span className="flex flex-col gap-[2px]">
+            <span className="text-[12px] leading-[16px] font-bold tracking-[1px] text-[#c3d8ec] uppercase">{result}</span>
+            {note && <span className="text-[13px] leading-[18px] text-white/70">{note}</span>}
+          </span>
+          <span className="shrink-0 font-serif text-[30px] leading-[34px] font-bold tabular-nums" aria-live="polite">
+            {any ? agg.toFixed(2) : "—"}
+            {any && <span className="text-[18px] text-gold-light">%</span>}
+          </span>
+        </div>
+      </div>
+    );
+  }
   return (
     <div className="grid items-start gap-[28px] lg:grid-cols-[minmax(0,1.35fr)_minmax(0,0.85fr)]">
       <div className="flex flex-col gap-[16px]">
@@ -618,7 +657,7 @@ export function MeritCalculator({
         ))}
       </div>
       <div className="flex flex-col gap-[22px] rounded-[10px] bg-brand p-[30px] text-white lg:sticky lg:top-[130px] max-md:p-[22px]">
-        <p className="text-[13px] leading-[16px] font-extrabold tracking-[1.2px] text-gold-light uppercase">{result}</p>
+        <p className="text-[13px] leading-[16px] font-extrabold tracking-[1.2px] text-[#c3d8ec] uppercase">{result}</p>
         <p className="font-serif text-[64px] leading-[68px] font-bold tabular-nums max-md:text-[52px] max-md:leading-[56px]" aria-live="polite">
           {shown ? agg.toFixed(2) : "—"}
           {shown && <span className="text-[32px] text-gold-light">%</span>}
@@ -637,7 +676,7 @@ export function MeritCalculator({
         <button
           type="button"
           onClick={() => setShown(true)}
-          className="flex h-[54px] items-center justify-between rounded-[10px] bg-gold pr-[6px] pl-[20px] text-[14px] font-extrabold tracking-[0.4px] text-brand uppercase transition-colors hover:bg-gold-light"
+          className="flex h-[54px] items-center justify-between rounded-[10px] bg-gold pr-[6px] pl-[20px] text-[14px] font-extrabold tracking-[0.4px] text-white uppercase transition-colors hover:bg-gold-light"
         >
           {button}
           <span className="flex size-[42px] items-center justify-center rounded-[9px] bg-brand text-white">
@@ -821,7 +860,7 @@ export function PillarSteps({ group, title, items, dark }: { group: string; titl
   return (
     <div ref={outer} className="mt-[90px] max-xl:mt-[64px] max-md:mt-[44px] lg:h-[calc(var(--steps)*55vh+min(620px,100vh-170px))]" style={{ "--steps": items.length } as CSSProperties}>
       <div ref={panel} className="lg:sticky lg:min-h-[min(620px,calc(100vh-170px))]" style={{ top: STEP_TOP }}>
-        <h3 className={cx("pb-[18px] text-[13px] font-extrabold tracking-[1.4px] uppercase max-md:pb-[14px]", dark ? "text-gold-light" : "text-royal")}>{title}</h3>
+        <h3 className={cx("pb-[18px] text-[13px] font-extrabold tracking-[1.4px] uppercase max-md:pb-[14px]", dark ? "text-[#c3d8ec]" : "text-royal")}>{title}</h3>
         <div className={cx("border-b", dark ? "border-white/15" : "border-line")}>
           {items.map((c, i) => {
             const on = i === active;
@@ -942,13 +981,13 @@ function StepCard({ st, i, n, on, row, stair, progress }: { st: Step; i: number;
     <motion.li style={stair && i > 0 ? { y, opacity } : undefined}>
       <div
         className={cx(
-          "flex h-full flex-col gap-[14px] rounded-[10px] border p-[32px] transition-[background-color,border-color,box-shadow] duration-500 max-md:gap-[10px] max-md:p-[22px]",
+          "step-card flex h-full flex-col gap-[14px] rounded-[10px] border p-[32px] transition-[background-color,border-color,box-shadow] duration-500 max-md:gap-[10px] max-md:p-[22px]",
           row && "lg:min-h-[280px]",
           on ? "border-brand bg-brand text-white shadow-[0_30px_60px_-30px_rgba(11,74,125,0.65)]" : "border-transparent bg-cream text-brand",
         )}
       >
-        {st.tag && <p className={cx("text-[13px] leading-[16px] font-extrabold tracking-[1.2px] uppercase transition-colors duration-500", on ? "text-gold-light" : "text-accent")}>{st.tag}</p>}
-        <h3 className="font-serif text-[26px] leading-[34px] font-bold max-xl:text-[23px] max-xl:leading-[31px] max-md:text-[20px] max-md:leading-[28px]">{st.title}</h3>
+        {st.tag && <p className={cx("text-[13px] leading-[16px] font-extrabold tracking-[1.2px] uppercase transition-colors duration-500", on ? "text-[#c3d8ec]" : "text-accent")}>{st.tag}</p>}
+        <h3 className="step-title font-serif text-[26px] leading-[34px] font-bold [overflow-wrap:anywhere] max-xl:text-[23px] max-xl:leading-[31px] max-md:text-[20px] max-md:leading-[28px]">{st.title}</h3>
         {st.text && <p className={cx("text-[16px] leading-[26px] transition-colors duration-500 max-md:text-[15px] max-md:leading-[24px]", row && "lg:mt-auto", on ? "text-white/75" : "text-gray")}>{st.text}</p>}
         {st.meta && st.meta.length > 0 && (
           <ul className="flex flex-wrap gap-[8px] pt-[4px]">
@@ -1071,6 +1110,887 @@ export function InquiryBlock({ photos, form }: { photos: { src: string; alt: str
       <Reveal delay={0.6} className="w-[800px] max-w-full max-xl:w-full">
         <SiteForm {...form} onStep={setAt} />
       </Reveal>
+    </div>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* Section navigation for long pages (program pages)                    */
+/* Laptop+: a sticky "Explore" card in the right column with the        */
+/* page's sections and Apply / Contact. Below: a sticky row of pills.   */
+/* The section being read is highlighted.                               */
+/* ------------------------------------------------------------------ */
+export function SectionNav({ links, apply, contact, variant }: { links: { label: string; href: string }[]; apply: { label: string; href: string }; contact: { label: string; href: string }; variant: "aside" | "bar" }) {
+  const [on, setOn] = useState(links[0]?.href.slice(1) ?? "");
+  const bar = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    // The highlighted link is the last section whose top has passed a third of the way down the screen,
+    // so sub-sections without their own link (process, documents, merit) keep their parent highlighted
+    const ids = links.map((l) => l.href.slice(1));
+    const pick = () => {
+      const line = window.innerHeight * 0.35;
+      let cur = ids[0];
+      for (const id of ids) {
+        const el = document.getElementById(id);
+        if (el && el.getBoundingClientRect().top <= line) cur = id;
+      }
+      setOn(cur ?? "");
+    };
+    pick();
+    window.addEventListener("scroll", pick, { passive: true });
+    window.addEventListener("resize", pick);
+    return () => {
+      window.removeEventListener("scroll", pick);
+      window.removeEventListener("resize", pick);
+    };
+  }, [links]);
+  // Keep the highlighted pill in view on the phone bar
+  useEffect(() => {
+    if (variant !== "bar") return;
+    const a = bar.current?.querySelector<HTMLElement>(`[data-id="${on}"]`);
+    if (a && bar.current) bar.current.scrollTo({ left: a.offsetLeft - 20, behavior: "smooth" });
+  }, [on, variant]);
+  const [barOn, setBarOn] = useState(false);
+  useEffect(() => {
+    if (variant !== "bar") return;
+    const check = () => {
+      const end = document.documentElement.scrollHeight - window.innerHeight - window.scrollY;
+      setBarOn(window.scrollY > window.innerHeight * 0.6 && end > 520);
+    };
+    check();
+    window.addEventListener("scroll", check, { passive: true });
+    window.addEventListener("resize", check);
+    return () => {
+      window.removeEventListener("scroll", check);
+      window.removeEventListener("resize", check);
+    };
+  }, [variant]);
+
+  if (variant === "bar")
+    return (
+      // phones and tablets: a floating bar at the bottom, shown once past the hero and hidden again near the footer
+      <div
+        className={cx(
+          "fixed inset-x-[12px] bottom-[12px] z-40 rounded-[12px] border border-line bg-white/92 shadow-[0_18px_40px_-18px_rgba(11,74,125,0.45)] backdrop-blur-[20px] transition-[transform,opacity] duration-500 ease-[cubic-bezier(.22,1,.36,1)] xl:hidden",
+          barOn ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-[130%] opacity-0",
+        )}
+      >
+        <div ref={bar} className="no-scrollbar flex gap-[6px] overflow-x-auto p-[7px]">
+          {links.map((l) => (
+            <a
+              key={l.href}
+              href={l.href}
+              data-id={l.href.slice(1)}
+              className={cx("shrink-0 rounded-[8px] px-[14px] py-[9px] text-[13.5px] leading-[16px] font-medium whitespace-nowrap transition-colors", on === l.href.slice(1) ? "bg-brand text-white" : "bg-soft text-brand")}
+            >
+              {l.label}
+            </a>
+          ))}
+        </div>
+      </div>
+    );
+
+  return (
+    <nav aria-label="On this page" className="hairline flex flex-col rounded-[16px] bg-white p-[8px] shadow-[0_24px_48px_-24px_rgba(8,50,88,0.25)]">
+      <p className="px-[16px] pt-[16px] pb-[10px] text-[12px] leading-[14px] font-semibold tracking-[1.4px] text-gray uppercase">Explore</p>
+      <ul className="flex flex-col">
+        {links.map((l) => {
+          const active = on === l.href.slice(1);
+          return (
+            <li key={l.href}>
+              <a
+                href={l.href}
+                className={cx(
+                  "relative flex items-center rounded-[9px] px-[16px] py-[8px] text-[15px] leading-[20px] font-medium transition-colors",
+                  active ? "bg-cream text-brand" : "text-brand/60 hover:bg-soft hover:text-brand",
+                )}
+              >
+                <span className={cx("absolute top-[9px] bottom-[9px] left-[6px] w-[2px] rounded-full bg-accent transition-opacity", active ? "opacity-100" : "opacity-0")} />
+                {l.label}
+              </a>
+            </li>
+          );
+        })}
+      </ul>
+      <div className="mt-[10px] flex flex-col gap-[8px] border-t border-line p-[8px] pt-[16px]">
+        <p className="px-[8px] pb-[2px] text-[12px] leading-[14px] font-semibold tracking-[1.4px] text-gray uppercase">Get started</p>
+        <ArrowButton href={apply.href} label={apply.label} variant="dark" full />
+        <Link href={contact.href} className="flex h-[46px] items-center justify-center rounded-[10px] border border-line text-[14px] font-semibold text-brand transition-colors hover:border-brand">
+          {contact.label}
+        </Link>
+      </div>
+    </nav>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* Program fees: pick a fee type (local, overseas, concessions), see    */
+/* its summary and fee items, then open or save the official PDF.       */
+/* ------------------------------------------------------------------ */
+type FeeType = { key: string; title: string; text: string; rows: string[][]; note?: string };
+export function FeePanel({ types, summary, pdf, note }: { types: FeeType[]; summary: string[][]; pdf: { label: string; url: string; size?: string }; note: string[] }) {
+  const [pick, setPick] = useState(0);
+  const t = types[pick] ?? types[0];
+  return (
+    <div className="hairline flex flex-col gap-[40px] rounded-[16px] bg-white p-[36px] max-md:gap-[30px] max-md:p-[20px]">
+      <div className="flex flex-col gap-[18px]">
+        <div className="flex flex-col gap-[8px]">
+          <h3 className="text-[24px] leading-[30px] font-semibold tracking-[-0.4px] text-brand">Fee type</h3>
+          <p className="t-body">What you pay depends on how you are admitted.</p>
+        </div>
+        <div role="radiogroup" aria-label="Fee type" className="grid gap-[12px] md:grid-cols-3">
+          {types.map((x, i) => {
+            const on = i === pick;
+            return (
+              <button
+                key={x.key}
+                type="button"
+                role="radio"
+                aria-checked={on}
+                onClick={() => setPick(i)}
+                className={cx(
+                  "flex cursor-pointer flex-col gap-[8px] rounded-[12px] border p-[20px] text-left transition-[border-color,background-color,box-shadow] duration-300",
+                  on ? "border-brand bg-cream shadow-[inset_0_0_0_1px_var(--color-brand)]" : "border-line bg-white hover:border-brand/40",
+                )}
+              >
+                <span className="flex items-center justify-between gap-[10px]">
+                  <span className="text-[17px] leading-[22px] font-semibold text-brand">{x.title}</span>
+                  <span className={cx("flex size-[18px] shrink-0 items-center justify-center rounded-full border-2 transition-colors", on ? "border-brand" : "border-line")}>
+                    <span className={cx("size-[8px] rounded-full bg-brand transition-opacity", on ? "opacity-100" : "opacity-0")} />
+                  </span>
+                </span>
+                <span className="text-[14.5px] leading-[22px] text-gray">{x.text}</span>
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
+      <div key={t.key} className="flex flex-col gap-[22px] animate-[fade-up_.35s_ease-out]">
+        <h3 className="text-[22px] leading-[28px] font-semibold tracking-[-0.3px] text-brand">{t.title} fee summary</h3>
+        <dl className="grid gap-x-[24px] gap-y-[10px] sm:grid-cols-[200px_minmax(0,1fr)]">
+          {summary.map(([k, v]) => (
+            <Fragment key={k}>
+              <dt className="text-[15px] leading-[22px] text-gray">{k}</dt>
+              <dd className="text-[15px] leading-[22px] font-medium text-brand max-sm:mb-[6px]">{v}</dd>
+            </Fragment>
+          ))}
+        </dl>
+        <div className="overflow-hidden rounded-[12px] border border-line">
+          <table className="w-full text-left text-[15px] leading-[22px]">
+            <thead className="bg-soft text-[12.5px] font-semibold tracking-[0.8px] text-brand uppercase">
+              <tr>
+                {["Fee", "When it is paid", "Amount"].map((h) => (
+                  <th key={h} className="px-[18px] py-[12px] max-md:px-[12px]">{h}</th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {t.rows.map((r) => (
+                <tr key={r[0]} className="border-t border-line">
+                  <td className="px-[18px] py-[13px] font-medium text-brand max-md:px-[12px]">{r[0]}</td>
+                  <td className="px-[18px] py-[13px] text-gray max-md:px-[12px]">{r[1]}</td>
+                  <td className="px-[18px] py-[13px] text-gray max-md:px-[12px]">{r[2]}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        {t.note && <p className="t-body">{t.note}</p>}
+      </div>
+
+      {/* Indicative note, then the official PDF to open or save */}
+      <div className="flex gap-[14px] rounded-[12px] bg-cream p-[20px]">
+        <span className="flex size-[24px] shrink-0 items-center justify-center rounded-full bg-brand text-[13px] font-bold text-white">i</span>
+        <div className="flex flex-col gap-[6px]">
+          <p className="text-[16px] leading-[24px] font-semibold text-brand">{note[0]}</p>
+          {note[1] && <p className="text-[15px] leading-[23px] text-gray">{note[1]}</p>}
+        </div>
+      </div>
+      <div className="flex items-center justify-between gap-[16px] rounded-[12px] border border-line py-[14px] pr-[14px] pl-[20px] max-sm:flex-col max-sm:items-stretch">
+        <span className="flex items-center gap-[14px]">
+          <span className="flex size-[42px] shrink-0 items-center justify-center rounded-[10px] bg-cream text-[11px] font-extrabold tracking-[0.6px] text-brand">PDF</span>
+          <span className="flex flex-col gap-[2px]">
+            <span className="text-[16px] leading-[22px] font-semibold text-brand">{pdf.label}</span>
+            {pdf.size && <span className="text-[13px] leading-[18px] text-gray">PDF · {pdf.size}</span>}
+          </span>
+        </span>
+        <span className="flex shrink-0 gap-[8px]">
+          <a href={pdf.url} target="_blank" rel="noopener noreferrer" className="flex h-[40px] items-center gap-[6px] rounded-[10px] border border-line px-[16px] text-[14px] font-semibold text-brand transition-colors hover:border-brand max-sm:flex-1 max-sm:justify-center">
+            View
+            <ArrowRight className="size-[12px] -rotate-45" />
+          </a>
+          <a href={`/api/file?u=${encodeURIComponent(pdf.url)}`} download className="flex h-[40px] items-center gap-[6px] rounded-[10px] bg-brand px-[16px] text-[14px] font-semibold text-white transition-colors hover:bg-deep max-sm:flex-1 max-sm:justify-center">
+            Download
+            <ArrowRight className="size-[12px] rotate-90" />
+          </a>
+        </span>
+      </div>
+    </div>
+  );
+}
+
+/** Photo carousel: cross-fades every few seconds (paused while hovered), with arrows and dots. */
+export function ImageCarousel({ images, sizes, captions }: { images: { src: string; alt: string }[]; sizes?: string; captions?: boolean }) {
+  const [i, setI] = useState(0);
+  const [hold, setHold] = useState(false);
+  const n = images.length;
+  const go = (d: number) => setI((v) => (v + d + n) % n);
+  useEffect(() => {
+    if (hold || n < 2) return;
+    const t = setTimeout(() => setI((v) => (v + 1) % n), 4500);
+    return () => clearTimeout(t);
+  }, [i, hold, n]);
+  return (
+    <div className="group/car relative h-full w-full" onMouseEnter={() => setHold(true)} onMouseLeave={() => setHold(false)} aria-roledescription="carousel">
+      {images.map((im, k) => (
+        <Img key={im.src} src={im.src} alt={im.alt} sizes={sizes} className={cx("absolute inset-0 h-full w-full object-cover transition-opacity duration-700", k === i ? "opacity-100" : "opacity-0")} />
+      ))}
+      {n > 1 && (
+        <>
+          <span className={cx("pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/55 to-transparent", captions ? "h-[140px]" : "h-[90px]")} aria-hidden />
+          {[-1, 1].map((d) => (
+            <button
+              key={d}
+              type="button"
+              onClick={() => go(d)}
+              aria-label={d < 0 ? "Previous photo" : "Next photo"}
+              className={cx(
+                "absolute top-1/2 flex size-[42px] -translate-y-1/2 cursor-pointer items-center justify-center rounded-[10px] bg-white/90 text-brand opacity-0 shadow-md transition-[opacity,background-color] duration-300 group-hover/car:opacity-100 hover:bg-white focus-visible:opacity-100 max-md:opacity-100 max-md:size-[36px]",
+                d < 0 ? "left-[14px]" : "right-[14px]",
+              )}
+            >
+              <ArrowRight className={cx("size-[16px]", d < 0 && "rotate-180")} />
+            </button>
+          ))}
+          {captions && (
+            // the photo's name and where we are in the set, bottom left
+            <div className="pointer-events-none absolute bottom-[18px] left-[22px] flex items-center gap-[12px] text-white max-md:bottom-[44px] max-md:left-[16px]">
+              <span className="shrink-0 font-serif text-[15px] font-bold whitespace-nowrap tabular-nums">
+                {String(i + 1).padStart(2, "0")} <span className="text-white/60">/ {String(n).padStart(2, "0")}</span>
+              </span>
+              <span className="h-[14px] w-px bg-white/40" aria-hidden />
+              <span key={i} className="text-[15px] font-medium animate-[fade-up_.4s_ease-out]">{images[i].alt.replace(/ at PMCI$/, "")}</span>
+            </div>
+          )}
+          <div className={cx("absolute bottom-[16px] flex gap-[8px]", captions ? "right-[22px] max-md:right-auto max-md:left-[16px] max-md:bottom-[18px]" : "left-1/2 -translate-x-1/2")}>
+            {images.map((im, k) => (
+              <button
+                key={im.src}
+                type="button"
+                onClick={() => setI(k)}
+                aria-label={`Photo ${k + 1} of ${n}`}
+                aria-current={k === i}
+                className={cx("h-[8px] cursor-pointer rounded-full transition-[width,background-color] duration-500", k === i ? "w-[26px] bg-white" : "w-[8px] bg-white/55 hover:bg-white/80")}
+              />
+            ))}
+          </div>
+        </>
+      )}
+    </div>
+  );
+}
+
+/** A section folded under a heading: click the heading to open or close it. */
+export function Fold({ title, text, children, open: start = false }: { title: string; text?: string; children: ReactNode; open?: boolean }) {
+  const [open, setOpen] = useState(start);
+  const id = useId();
+  return (
+    <div className={cx("overflow-hidden rounded-[12px] border bg-white transition-colors duration-300", open ? "border-brand/30" : "border-line")}>
+      <button type="button" aria-expanded={open} aria-controls={id} onClick={() => setOpen((v) => !v)} className="flex w-full cursor-pointer items-center justify-between gap-[16px] px-[24px] py-[20px] text-left max-md:px-[18px]">
+        <span className="flex flex-col gap-[4px]">
+          <span className="text-[20px] leading-[26px] font-semibold tracking-[-0.3px] text-brand max-md:text-[18px]">{title}</span>
+          {text && <span className="text-[14.5px] leading-[21px] text-gray">{text}</span>}
+        </span>
+        <span className={cx("flex size-[36px] shrink-0 items-center justify-center rounded-[8px] transition-colors duration-300", open ? "bg-brand text-white" : "bg-cream text-brand")} aria-hidden>
+          <svg viewBox="0 0 16 16" className={cx("size-[14px] transition-transform duration-300", open && "rotate-45")} fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round"><path d="M8 2v12M2 8h12" /></svg>
+        </span>
+      </button>
+      <div id={id} className={cx("grid transition-[grid-template-rows] duration-500 ease-[cubic-bezier(.22,1,.36,1)]", open ? "grid-rows-[1fr]" : "grid-rows-[0fr]")}>
+        <div className="fold-body min-h-0 overflow-hidden">
+          <div className="border-t border-line p-[24px] max-md:p-[16px]">{children}</div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/** Tabs: a row of labels with an underline on the chosen one, its panel below (arrow keys move between tabs). */
+export function Tabs({ tabs }: { tabs: { label: string; content: ReactNode }[] }) {
+  const [on, setOnRaw] = useState(0);
+  const [dir, setDir] = useState(0);
+  const base = useId();
+  const refs = useRef<(HTMLButtonElement | null)[]>([]);
+  const list = useRef<HTMLDivElement>(null);
+  const touch = useRef<{ x: number; y: number } | null>(null);
+  const setOn = (n: number) => {
+    setDir(n > on ? 1 : n < on ? -1 : 0);
+    setOnRaw(n);
+    // keep the chosen tab in view when the row scrolls (phones)
+    const b = refs.current[n];
+    if (b && list.current) list.current.scrollTo({ left: b.offsetLeft - 16, behavior: "smooth" });
+  };
+  const move = (d: number) => {
+    const n = (on + d + tabs.length) % tabs.length;
+    setOn(n);
+    refs.current[n]?.focus();
+  };
+  return (
+    <div className="flex flex-col gap-[28px] max-md:gap-[22px]">
+      <div ref={list} role="tablist" className="no-scrollbar relative flex gap-[6px] overflow-x-auto border-b border-line">
+        {tabs.map((t, i) => (
+          <button
+            key={t.label}
+            ref={(el) => {
+              refs.current[i] = el;
+            }}
+            type="button"
+            role="tab"
+            id={`${base}-t${i}`}
+            aria-selected={i === on}
+            aria-controls={`${base}-p${i}`}
+            tabIndex={i === on ? 0 : -1}
+            onClick={() => setOn(i)}
+            onKeyDown={(e) => {
+              if (e.key === "ArrowRight") move(1);
+              if (e.key === "ArrowLeft") move(-1);
+            }}
+            className={cx(
+              "relative shrink-0 cursor-pointer px-[16px] pt-[6px] pb-[14px] text-[15.5px] leading-[20px] font-semibold whitespace-nowrap transition-colors duration-300 max-md:px-[12px] max-md:text-[14.5px]",
+              i === on ? "text-brand" : "text-gray hover:text-brand",
+            )}
+          >
+            {t.label}
+            <span className={cx("absolute inset-x-0 -bottom-px h-[3px] rounded-full bg-brand transition-transform duration-300", i === on ? "scale-x-100" : "scale-x-0")} aria-hidden />
+          </button>
+        ))}
+      </div>
+      {/* swipe left / right on the panel to change tab */}
+      <div
+        className="overflow-hidden"
+        onTouchStart={(e) => {
+          touch.current = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+        }}
+        onTouchEnd={(e) => {
+          const t = touch.current;
+          touch.current = null;
+          if (!t) return;
+          const dx = e.changedTouches[0].clientX - t.x;
+          const dy = e.changedTouches[0].clientY - t.y;
+          if (Math.abs(dx) < 50 || Math.abs(dx) < Math.abs(dy) * 1.4) return;
+          const n = on + (dx < 0 ? 1 : -1);
+          if (n >= 0 && n < tabs.length) setOn(n);
+        }}
+      >
+        {tabs.map((t, i) => (
+          <div
+            key={t.label}
+            role="tabpanel"
+            id={`${base}-p${i}`}
+            aria-labelledby={`${base}-t${i}`}
+            hidden={i !== on}
+            className={dir > 0 ? "animate-[tab-in-right_.4s_cubic-bezier(.22,1,.36,1)]" : dir < 0 ? "animate-[tab-in-left_.4s_cubic-bezier(.22,1,.36,1)]" : "animate-[fade-up_.35s_ease-out]"}
+          >
+            {t.content}
+          </div>
+        ))}
+      </div>
+      {/* phones: where you are, and that you can swipe */}
+      <div className="flex items-center justify-center gap-[6px] md:hidden" aria-hidden>
+        {tabs.map((t, i) => (
+          <button key={t.label} type="button" tabIndex={-1} onClick={() => setOn(i)} className={cx("h-[6px] cursor-pointer rounded-full transition-all duration-300", i === on ? "w-[22px] bg-brand" : "w-[6px] bg-line")} />
+        ))}
+      </div>
+    </div>
+  );
+}
+
+/** Folds with an "Expand all" switch; a fold whose id is in the address (#merit) opens and comes into view. */
+export function FoldGroup({ title, items, expand, collapse }: { title: string; items: { id: string; title: string; text?: string; content: ReactNode }[]; expand: string; collapse: string }) {
+  const [open, setOpen] = useState<string[]>([]);
+  const all = open.length === items.length;
+  useEffect(() => {
+    const go = () => {
+      const h = decodeURIComponent(location.hash.slice(1));
+      if (!items.some((x) => x.id === h)) return;
+      setOpen((o) => (o.includes(h) ? o : [...o, h]));
+      setTimeout(() => document.getElementById(h)?.scrollIntoView({ behavior: "smooth", block: "start" }), 80);
+    };
+    go();
+    window.addEventListener("hashchange", go);
+    return () => window.removeEventListener("hashchange", go);
+  }, [items]);
+  return (
+    <div className="flex flex-col gap-[18px]">
+      <div className="flex items-end justify-between gap-[16px]">
+        <h3 className="text-[24px] leading-[30px] font-semibold tracking-[-0.4px] text-brand max-md:text-[20px] max-md:leading-[26px]">{title}</h3>
+        <button type="button" onClick={() => setOpen(all ? [] : items.map((x) => x.id))} className="flex shrink-0 cursor-pointer items-center gap-[8px] text-[14px] font-semibold text-brand hover:text-accent">
+          {all ? collapse : expand}
+          <span className={cx("flex size-[22px] items-center justify-center rounded-full bg-brand text-white transition-transform duration-300", all && "rotate-180")} aria-hidden>
+            <svg viewBox="0 0 16 16" className="size-[11px]" fill="none" stroke="currentColor" strokeWidth={2.2} strokeLinecap="round" strokeLinejoin="round"><path d="M4 6l4 4 4-4" /></svg>
+          </span>
+        </button>
+      </div>
+      <div className="flex flex-col gap-[12px]">
+        {items.map((x) => {
+          const isOpen = open.includes(x.id);
+          return (
+            <div key={x.id} id={x.id} className={cx("scroll-mt-[110px] overflow-hidden rounded-[12px] border bg-white transition-colors duration-300", isOpen ? "border-brand/30" : "border-line")}>
+              <button
+                type="button"
+                aria-expanded={isOpen}
+                aria-controls={`${x.id}-body`}
+                onClick={() => setOpen((o) => (o.includes(x.id) ? o.filter((k) => k !== x.id) : [...o, x.id]))}
+                className="flex w-full cursor-pointer items-center justify-between gap-[16px] px-[24px] py-[18px] text-left max-md:px-[18px]"
+              >
+                <span className="flex flex-col gap-[3px]">
+                  <span className="text-[18px] leading-[24px] font-semibold text-brand">{x.title}</span>
+                  {x.text && <span className="text-[14px] leading-[20px] text-gray">{x.text}</span>}
+                </span>
+                <span className={cx("flex size-[34px] shrink-0 items-center justify-center rounded-[8px] transition-colors duration-300", isOpen ? "bg-brand text-white" : "bg-cream text-brand")} aria-hidden>
+                  <svg viewBox="0 0 16 16" className={cx("size-[13px] transition-transform duration-300", isOpen && "rotate-180")} fill="none" stroke="currentColor" strokeWidth={2.2} strokeLinecap="round" strokeLinejoin="round"><path d="M4 6l4 4 4-4" /></svg>
+                </span>
+              </button>
+              <div id={`${x.id}-body`} className={cx("grid transition-[grid-template-rows] duration-500 ease-[cubic-bezier(.22,1,.36,1)]", isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]")}>
+                <div className="fold-body min-h-0 overflow-hidden">
+                  <div className="border-t border-line p-[24px] max-md:p-[16px]">{x.content}</div>
+                </div>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
+/**
+ * Licensing route: when it comes into view a line draws down through the steps, and each step lights up as the line
+ * reaches it (the last one, the goal, gets a ring).
+ */
+export function RouteSteps({ title, steps }: { title: string; steps: string[] }) {
+  const ref = useRef<HTMLOListElement>(null);
+  const [go, setGo] = useState(false);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const io = new IntersectionObserver(([e]) => e.isIntersecting && (setGo(true), io.disconnect()), { threshold: 0.4 });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+  const each = 0.55;
+  return (
+    <div className="relative flex h-full flex-col gap-[24px] overflow-hidden rounded-[12px] bg-brand p-[30px] text-white max-md:p-[22px]">
+      <span className="absolute -right-[70px] -bottom-[70px] size-[220px] rounded-full border-[26px] border-white/[0.04]" aria-hidden />
+      <p className="text-[13px] leading-[16px] font-extrabold tracking-[1.2px] text-[#c3d8ec] uppercase">{title}</p>
+      <ol ref={ref} className="relative flex flex-col gap-[26px]">
+        <span className="absolute top-[15px] bottom-[15px] left-[15px] w-[2px] rounded-full bg-white/15" aria-hidden />
+        <span
+          className="absolute top-[15px] bottom-[15px] left-[15px] w-[2px] origin-top rounded-full bg-white"
+          style={{ transform: `scaleY(${go ? 1 : 0})`, transition: `transform ${each * (steps.length - 1)}s linear 0.2s` }}
+          aria-hidden
+        />
+        {steps.map((st, i) => {
+          const last = i === steps.length - 1;
+          const delay = `${0.2 + i * each}s`;
+          return (
+            <li key={st} className="relative flex items-center gap-[16px]">
+              <span
+                className={cx("relative flex size-[32px] shrink-0 items-center justify-center rounded-full border-2 text-[13px] font-bold transition-[background-color,color,border-color,box-shadow] duration-500", go ? "border-white bg-white text-brand" : "border-white/30 bg-brand text-white/50", go && last && "shadow-[0_0_0_6px_rgba(255,255,255,0.18)]")}
+                style={{ transitionDelay: delay }}
+              >
+                {last ? (
+                  <svg viewBox="0 0 20 20" className="size-[14px]" fill="none" stroke="currentColor" strokeWidth={2.6} strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="M4.5 10.5l3.5 3.5 7.5-8" /></svg>
+                ) : (
+                  i + 1
+                )}
+              </span>
+              <span className={cx("text-[16.5px] leading-[22px] font-medium transition-[opacity,transform] duration-500", go ? "translate-x-0 opacity-100" : "translate-x-[-10px] opacity-40")} style={{ transitionDelay: delay }}>
+                {st}
+              </span>
+            </li>
+          );
+        })}
+      </ol>
+    </div>
+  );
+}
+
+/**
+ * Course map: the years as stops on one track (the line fills up to the chosen year), and under it the chosen year:
+ * a simple calendar bar for that year (teaching then the professional exam, or its two semesters) beside its subjects.
+ */
+export function CourseMap({ years }: { years: { tag?: string; title: string; items?: string[]; footer?: string }[] }) {
+  const [on, setOn] = useState(0);
+  const mapRef = useRef<HTMLDivElement>(null);
+  // on narrow screens the map scrolls sideways: keep the chosen stop in view
+  useEffect(() => {
+    const box = mapRef.current;
+    const pin = box?.querySelectorAll<HTMLElement>("button[aria-pressed]")[on];
+    if (!box || !pin || box.scrollWidth <= box.clientWidth) return;
+    box.scrollTo({ left: pin.offsetLeft - box.clientWidth / 2, behavior: "smooth" });
+  }, [on]);
+  const y = years[on];
+  const n = years.length;
+  // the road: stops spread across the map, alternating high and low, joined by smooth S-bends
+  const W = 1000;
+  const H = 330;
+  const pts: [number, number][] = years.map((_, i) => [100 + (i * (W - 200)) / Math.max(1, n - 1), i % 2 ? 125 : 215]);
+  const road = pts.reduce((d: string, [x, yy], i) => {
+    if (i === 0) return `M ${x} ${yy}`;
+    const [px, py] = pts[i - 1];
+    const mx = (px + x) / 2;
+    return `${d} C ${mx} ${py}, ${mx} ${yy}, ${x} ${yy}`;
+  }, "");
+  return (
+    <>
+    <CourseMapMobile years={years} />
+    <div className="hairline flex flex-col overflow-hidden rounded-[14px] bg-white max-lg:hidden">
+      {/* the map: a winding road over dotted map paper, a pin for each year, labels above and below the road */}
+      <div ref={mapRef} className="no-scrollbar overflow-x-auto py-[6px] max-lg:py-[26px] bg-[radial-gradient(rgba(11,74,125,0.09)_1px,transparent_1px)] [background-size:18px_18px]">
+        <div className="relative mx-auto min-w-[700px] px-[10px]" style={{ aspectRatio: `${W} / ${H}` }}>
+          <svg viewBox={`0 0 ${W} ${H}`} className="absolute inset-0 h-full w-full" aria-hidden>
+            <path d={road} fill="none" stroke="#dfe8f1" strokeWidth={16} strokeLinecap="round" />
+            <path d={road} fill="none" stroke="#fff" strokeWidth={2} strokeDasharray="10 12" strokeLinecap="round" />
+            <path
+              d={road}
+              pathLength={100}
+              fill="none"
+              stroke="var(--color-brand)"
+              strokeWidth={5}
+              strokeLinecap="round"
+              strokeDasharray="100 100"
+              style={{ strokeDashoffset: 100 - (on / (n - 1)) * 100, transition: "stroke-dashoffset 0.9s cubic-bezier(.22,1,.36,1)" }}
+            />
+          </svg>
+          {pts.map(([x, y], i) => {
+            const done = i < on;
+            const cur = i === on;
+            const up = y < H / 2;
+            const last = i === n - 1;
+            const yr = years[i];
+            return (
+              <button
+                key={i}
+                type="button"
+                onClick={() => setOn(i)}
+                aria-pressed={cur}
+                className="group absolute flex w-[140px] cursor-pointer flex-col items-center gap-[10px] text-center"
+                style={{ left: `${(x / W) * 100}%`, top: `${(y / H) * 100}%`, transform: `translate(-50%, ${up ? "calc(-100% + 22px)" : "-22px"})`, flexDirection: up ? "column-reverse" : "column" }}
+              >
+                <span
+                  className={cx(
+                    "relative z-[1] flex size-[44px] items-center justify-center rounded-full border-[3px] font-serif text-[16px] font-bold transition-all duration-500",
+                    cur ? "scale-110 border-white bg-brand text-white shadow-[0_0_0_6px_rgba(11,74,125,0.15),0_12px_24px_-10px_rgba(11,74,125,0.6)]" : done ? "border-white bg-brand/85 text-white shadow-md" : "border-white bg-white text-gray shadow-[0_4px_14px_-6px_rgba(11,74,125,0.35)] group-hover:text-brand",
+                  )}
+                >
+                  {last ? (
+                    <svg viewBox="0 0 24 24" className="size-[20px]" fill="currentColor" aria-hidden><path d="M12 3 1 8.5 12 14l9-4.5V16h2V8.5z" /><path d="M5 12.2V16c0 1.9 3.1 3.5 7 3.5s7-1.6 7-3.5v-3.8L12 15.8z" /></svg>
+                  ) : (
+                    i + 1
+                  )}
+                </span>
+                <span className="flex flex-col gap-[2px] rounded-[8px] bg-white/85 px-[8px] py-[4px] backdrop-blur-[2px]">
+                  <span className={cx("text-[11.5px] font-semibold tracking-[0.8px] uppercase transition-colors", cur ? "text-accent" : "text-gray")}>{yr.tag ?? `Year ${i + 1}`}</span>
+                  <span className={cx("line-clamp-2 text-[14px] leading-[18px] font-semibold transition-colors", cur ? "text-brand" : "text-brand/55 group-hover:text-brand")}>{yr.title}</span>
+                </span>
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* the chosen year: its months, phases and subjects as a planner */}
+      <div key={on} className="flex flex-col gap-[22px] border-t border-line bg-soft p-[30px] animate-[fade-up_.4s_ease-out]">
+        <div className="flex items-end justify-between gap-[24px]">
+          <div className="flex flex-col gap-[8px]">
+            <p className="flex items-center gap-[10px] text-[14px]">
+              <span className="text-accent">{y.tag}</span>
+              {y.footer && <span className="size-[5px] bg-line" aria-hidden />}
+              {y.footer && <span className="text-gray">{y.footer}</span>}
+            </p>
+            <h3 className="text-[28px] leading-[34px] font-semibold tracking-[-0.6px] text-brand">{y.title}</h3>
+          </div>
+          <div className="flex shrink-0 gap-[8px]">
+            {[-1, 1].map((d) => {
+              const to = on + d;
+              const off = to < 0 || to >= n;
+              return (
+                <button
+                  key={d}
+                  type="button"
+                  disabled={off}
+                  onClick={() => setOn(to)}
+                  aria-label={d < 0 ? "Previous year" : "Next year"}
+                  className="flex size-[40px] cursor-pointer items-center justify-center rounded-[10px] border border-line bg-white text-brand transition-colors hover:border-brand disabled:cursor-default disabled:opacity-35 disabled:hover:border-line"
+                >
+                  <ArrowRight className={cx("size-[14px]", d < 0 && "rotate-180")} />
+                </button>
+              );
+            })}
+          </div>
+        </div>
+        <YearPlan footer={y.footer} items={y.items ?? []} />
+      </div>
+    </div>
+    </>
+  );
+}
+
+type MapYear = { tag?: string; title: string; items?: string[]; footer?: string };
+type PhaseKind = "teach" | "clinical" | "break" | "test" | "exam";
+type Phase = { label: string; short?: string; from: number; to: number; kind: PhaseKind };
+
+/**
+ * An indicative academic calendar for one year. Annual (MBBS, BDS): October start, two terms, send-ups, prep leave,
+ * then the professional exam. Semester programs: September start, two semesters each ending in exams; the year's
+ * subjects are shared between its two semesters.
+ */
+function yearCalendar(footer: string | undefined, items: string[]) {
+  const sem = footer?.match(/Semesters?\s+(\d+)\s*[–-]\s*(\d+)/);
+  if (sem) {
+    const months = ["Sep", "Oct", "Nov", "Dec", "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug"];
+    const intern = /intern/i.test(footer ?? "");
+    const phases: Phase[] = [
+      { label: `Semester ${sem[1]}`, from: 0, to: 3, kind: "teach" },
+      { label: "Semester exams", short: "Exams", from: 4, to: 4, kind: "exam" },
+      { label: `Semester ${sem[2]}`, from: 5, to: 8, kind: "teach" },
+      { label: "Semester exams", short: "Exams", from: 9, to: 9, kind: "exam" },
+      intern ? { label: "Internship", from: 10, to: 11, kind: "clinical" } : { label: "Summer break", from: 10, to: 11, kind: "break" },
+    ];
+    const half = Math.ceil(items.length / 2);
+    const rows = items.map((name, i) => (i < half ? { name, spans: [[0, 3]], exam: [4, 4] } : { name, spans: [[5, 8]], exam: [9, 9] }));
+    return { months, phases, rows };
+  }
+  const months = ["Oct", "Nov", "Dec", "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep"];
+  const phases: Phase[] = [
+    { label: "Term 1", from: 0, to: 2, kind: "teach" },
+    { label: "Winter break", short: "Break", from: 3, to: 3, kind: "break" },
+    { label: "Term 2", from: 4, to: 7, kind: "teach" },
+    { label: "Send-up tests", short: "Send-up", from: 8, to: 8, kind: "test" },
+    { label: "Preparation leave", short: "Prep", from: 9, to: 9, kind: "break" },
+    { label: footer ?? "Annual exam", short: "Prof. exam", from: 10, to: 11, kind: "exam" },
+  ];
+  const rows = items.map((name) => ({ name, spans: [[0, 2], [4, 8]], exam: [10, 11] }));
+  return { months, phases, rows };
+}
+
+const PHASE_TONE: Record<PhaseKind, string> = {
+  teach: "bg-cream text-brand",
+  clinical: "bg-[#cfdeec] text-brand",
+  break: "bg-[repeating-linear-gradient(135deg,#f1f4f7_0_5px,#e4eaf0_5px_10px)] text-gray",
+  test: "bg-[#c3d8ec] text-brand",
+  exam: "bg-brand text-white",
+};
+
+/** The year as a planner: months across, the phases, then one row per subject (teaching bar, exam bar). */
+function YearPlan({ footer, items }: { footer?: string; items: string[] }) {
+  const cal = yearCalendar(footer, items);
+  const cols = { gridTemplateColumns: "minmax(160px, 190px) repeat(12, minmax(0, 1fr))" };
+  const at = (a: number, b: number) => ({ gridColumn: `${a + 2} / ${b + 3}`, gridRow: 1 });
+  return (
+    <div className="flex flex-col gap-[12px]">
+      <div className="hairline no-scrollbar overflow-x-auto rounded-[12px] bg-white">
+        <div className="relative min-w-[760px]">
+          {/* month guide lines */}
+          <div className="pointer-events-none absolute inset-0 grid" style={cols} aria-hidden>
+            <span />
+            {cal.months.map((m, i) => (
+              <span key={m} className={cx(i > 0 && "border-l border-line/50")} />
+            ))}
+          </div>
+          <div className="relative grid border-b border-line" style={cols}>
+            <span className="px-[18px] py-[12px] text-[11.5px] font-semibold tracking-[0.8px] text-gray uppercase">Month</span>
+            {cal.months.map((m) => (
+              <span key={m} className="py-[12px] text-center text-[13px] font-semibold text-brand">{m}</span>
+            ))}
+          </div>
+          <div className="relative grid items-center border-b border-line py-[10px]" style={cols}>
+            <span className="px-[18px] text-[11.5px] font-semibold tracking-[0.8px] text-gray uppercase" style={{ gridColumn: 1, gridRow: 1 }}>Phase</span>
+            {cal.phases.map((p) => (
+              <span key={p.label + p.from} title={p.label} className={cx("mx-[3px] truncate rounded-[6px] px-[4px] py-[7px] text-center text-[12px] leading-[15px] font-semibold", PHASE_TONE[p.kind])} style={at(p.from, p.to)}>
+                {p.short ?? p.label}
+              </span>
+            ))}
+          </div>
+          <div className="relative flex flex-col py-[6px]">
+            {cal.rows.map((r) => (
+              <div key={r.name} className="grid items-center py-[9px]" style={cols}>
+                <span className="flex items-center gap-[10px] px-[18px] text-[14.5px] leading-[19px] font-semibold text-brand" style={{ gridColumn: 1, gridRow: 1 }}>
+                  <Square />
+                  {r.name}
+                </span>
+                {r.spans.map(([a, b]) => (
+                  <span key={a} className="mx-[4px] h-[8px] rounded-full bg-[#b9cde0]" style={at(a, b)} />
+                ))}
+                <span className="mx-[4px] h-[8px] rounded-full bg-brand" style={at(r.exam[0], r.exam[1])} />
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+      <div className="flex flex-wrap items-center justify-between gap-x-[24px] gap-y-[8px] text-[12.5px] text-gray">
+        <div className="flex flex-wrap gap-x-[18px] gap-y-[6px]">
+          <span className="flex items-center gap-[7px]"><span className="h-[6px] w-[18px] rounded-full bg-[#b9cde0]" />Teaching & clinical</span>
+          <span className="flex items-center gap-[7px]"><span className="h-[6px] w-[18px] rounded-full bg-brand" />Examined</span>
+          <span className="flex items-center gap-[7px]"><span className="size-[10px] rounded-[2px] bg-[repeating-linear-gradient(135deg,#f1f4f7_0_3px,#dfe6ee_3px_6px)]" />Break</span>
+        </div>
+        <span>Indicative calendar. Exact dates are announced by PMCI each session.</span>
+      </div>
+    </div>
+  );
+}
+
+/** The year's months as a thin strip with initials (for the phone map). */
+function MonthStrip({ footer, items }: { footer?: string; items: string[] }) {
+  const cal = yearCalendar(footer, items);
+  const kindAt = (i: number) => cal.phases.find((p) => i >= p.from && i <= p.to)?.kind ?? "teach";
+  const exam = cal.phases.filter((p) => p.kind === "exam");
+  return (
+    <div className="flex flex-col gap-[6px]">
+      <div className="grid grid-cols-12 gap-[2px]">
+        {cal.months.map((m, i) => (
+          <span key={m} className="flex flex-col items-center gap-[3px]">
+            <span className={cx("h-[8px] w-full rounded-[2px]", PHASE_TONE[kindAt(i)].split(" ")[0])} />
+            <span className="text-[10px] text-gray">{m[0]}</span>
+          </span>
+        ))}
+      </div>
+      <p className="text-[12px] leading-[16px] text-gray">
+        {exam.map((p) => (p.from === p.to ? cal.months[p.from] : `${cal.months[p.from]}–${cal.months[p.to]}`)).join(" & ")}: {exam.length > 1 ? "semester exams" : exam[0]?.label}
+      </p>
+    </div>
+  );
+}
+
+/**
+ * Phones: the same map, running down the page. A winding road on the left with a pin for each year; the year
+ * nearest the middle of the screen opens as a callout beside its pin, the road fills down to it, the rest blur back.
+ */
+function CourseMapMobile({ years }: { years: MapYear[] }) {
+  const n = years.length;
+  const STEP = 310;
+  const TOP = 34;
+  const H = TOP + (n - 1) * STEP + 290;
+  const [on, setOn] = useState(0);
+  const box = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    let raf = 0;
+    const pick = () => {
+      raf = 0;
+      const el = box.current;
+      if (!el) return;
+      const top = el.getBoundingClientRect().top;
+      const mid = window.innerHeight * 0.38;
+      let best = 0;
+      let dist = Infinity;
+      for (let i = 0; i < n; i++) {
+        const d = Math.abs(top + TOP + i * STEP - mid);
+        if (d < dist) {
+          dist = d;
+          best = i;
+        }
+      }
+      setOn(best);
+    };
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(pick);
+    };
+    pick();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      if (raf) cancelAnimationFrame(raf);
+    };
+  }, [n]);
+  // the road winds in a band on the left; pins sit on it, alternating in and out
+  const RW = 92;
+  const pts: [number, number][] = years.map((_, i) => [i % 2 ? 66 : 26, TOP + i * STEP]);
+  const road = pts.reduce((d: string, [x, yy], i) => {
+    if (i === 0) return `M ${x} ${yy}`;
+    const [px, py] = pts[i - 1];
+    return `${d} C ${px} ${py + STEP * 0.55}, ${x} ${yy - STEP * 0.55}, ${x} ${yy}`;
+  }, "");
+  const goTo = (i: number) => {
+    const el = box.current;
+    if (!el) return;
+    const y = el.getBoundingClientRect().top + window.scrollY + TOP + i * STEP - window.innerHeight * 0.38;
+    window.scrollTo({ top: y, behavior: "smooth" });
+  };
+  return (
+    <div ref={box} className="relative rounded-[14px] bg-white bg-[radial-gradient(rgba(11,74,125,0.09)_1px,transparent_1px)] [background-size:16px_16px] hairline lg:hidden" style={{ height: H }}>
+      <svg viewBox={`0 0 ${RW} ${H}`} width={RW} height={H} className="absolute top-0 left-[8px]" aria-hidden>
+        <path d={road} fill="none" stroke="#dfe8f1" strokeWidth={14} strokeLinecap="round" />
+        <path d={road} fill="none" stroke="#fff" strokeWidth={2} strokeDasharray="9 11" strokeLinecap="round" />
+        <path
+          d={road}
+          pathLength={100}
+          fill="none"
+          stroke="var(--color-brand)"
+          strokeWidth={4.5}
+          strokeLinecap="round"
+          strokeDasharray="100 100"
+          style={{ strokeDashoffset: 100 - (on / Math.max(1, n - 1)) * 100, transition: "stroke-dashoffset 0.8s cubic-bezier(.22,1,.36,1)" }}
+        />
+      </svg>
+      {years.map((y, i) => {
+        const [x, py] = pts[i];
+        const cur = i === on;
+        const done = i < on;
+        return (
+          <Fragment key={i}>
+            <button
+              type="button"
+              onClick={() => goTo(i)}
+              aria-label={`${y.tag ?? `Year ${i + 1}`}: ${y.title}`}
+              className={cx(
+                "absolute z-[2] flex size-[40px] -translate-x-1/2 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border-[3px] border-white font-serif text-[15px] font-bold transition-all duration-500",
+                cur ? "scale-110 bg-brand text-white shadow-[0_0_0_6px_rgba(11,74,125,0.15),0_10px_20px_-8px_rgba(11,74,125,0.6)]" : done ? "bg-brand/85 text-white" : "bg-white text-gray shadow-[0_4px_14px_-6px_rgba(11,74,125,0.35)]",
+              )}
+              style={{ left: x + 8, top: py }}
+            >
+              {i === n - 1 ? (
+                <svg viewBox="0 0 24 24" className="size-[18px]" fill="currentColor"><path d="M12 3 1 8.5 12 14l9-4.5V16h2V8.5z" /><path d="M5 12.2V16c0 1.9 3.1 3.5 7 3.5s7-1.6 7-3.5v-3.8L12 15.8z" /></svg>
+              ) : (
+                i + 1
+              )}
+            </button>
+            {cur && (
+              // the line tying the pin to its callout
+              <span key={`k${i}`} className="absolute z-[1] h-[2px] origin-left animate-[grow-x_.4s_ease-out] bg-brand" style={{ left: x + 8 + 22, top: py - 1, width: 112 - (x + 8 + 22) }} aria-hidden>
+                <span className="absolute -top-[3px] -right-[4px] size-[8px] rounded-full bg-brand ring-[3px] ring-white" />
+              </span>
+            )}
+            {/* the stop's label, or (for the chosen year) its callout */}
+            <div className="absolute right-[12px] left-[112px]" style={{ top: py - 24 }}>
+              {cur ? (
+                <div key={`c${i}`} className="relative animate-[fade-up_.35s_ease-out] rounded-[12px] border-l-[3px] border-brand bg-white py-[13px] pr-[14px] pl-[13px] shadow-[0_24px_48px_-24px_rgba(11,74,125,0.5)] ring-1 ring-line">
+                  <p className="text-[11.5px] font-semibold tracking-[0.8px] text-accent uppercase">{y.tag ?? `Year ${i + 1}`}</p>
+                  <h3 className="mt-[2px] text-[18px] leading-[23px] font-semibold text-brand">{y.title}</h3>
+                  <div className="mt-[12px]">
+                    <MonthStrip footer={y.footer} items={y.items ?? []} />
+                  </div>
+                  <ul className="mt-[11px] flex flex-col gap-[6px] border-t border-line pt-[11px]">
+                    {(y.items ?? []).map((it) => (
+                      <li key={it} className="flex items-start gap-[8px]">
+                        <span className="mt-[5px] size-[6px] shrink-0 bg-gold" aria-hidden />
+                        <span className="text-[12.5px] leading-[17px] text-brand">{it}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ) : (
+                <button type="button" onClick={() => goTo(i)} className="cursor-pointer pt-[6px] text-left opacity-60 blur-[0.6px] transition-all duration-500">
+                  <p className="text-[11px] font-semibold tracking-[0.8px] text-accent uppercase">{y.tag ?? `Year ${i + 1}`}</p>
+                  <p className="text-[15px] leading-[20px] font-semibold text-brand">{y.title}</p>
+                </button>
+              )}
+            </div>
+          </Fragment>
+        );
+      })}
     </div>
   );
 }

@@ -33,15 +33,16 @@ export type Card = {
   logo?: string;
   links?: { label: string; href?: string; meta?: string }[];
 };
-type Head = { label?: string; title?: string; text?: string; id?: string };
+/** join: carries on the section before it (same band, no gap above) */
+type Head = { label?: string; title?: string; text?: string; id?: string; join?: boolean; fold?: boolean };
 export type Section = Head &
   (
-    | { type: "intro"; text?: string | string[]; image?: Image; items?: string[]; cards?: Card[]; reverse?: boolean; more?: Link; lead?: boolean }
-    | { type: "cards"; cards: Card[]; columns?: number; tone?: "cream"; media?: boolean; small?: boolean; more?: Link; variant?: "logos" | "text" | "photo" | "facility" }
+    | { type: "intro"; text?: string | string[]; image?: Image; images?: Image[]; wide?: boolean; items?: string[]; cards?: Card[]; reverse?: boolean; more?: Link; lead?: boolean }
+    | { type: "cards"; cards: Card[]; plain?: boolean; columns?: number; tone?: "cream"; media?: boolean; small?: boolean; more?: Link; note?: string; variant?: "logos" | "text" | "photo" | "facility" | "course" | "aid" | "path" | "map" }
     | { type: "steps"; steps: { title: string; text?: string; tag?: string; meta?: string[] }[] }
-    | { type: "list"; items: string[]; columns?: number; numbered?: boolean; variant?: "checklist"; groups?: { title: string; items: string[] }[]; files?: { label: string; href: string; size?: string }[] }
-    | { type: "accordion"; items: { q: string; a?: string; list?: string[] }[]; groups?: { title: string; items: { q: string; a?: string; list?: string[] }[] }[]; faq?: boolean; help?: { title: string; phones: { label: string; value: string }[]; email?: { label: string; value: string }; apply: Link } }
-    | { type: "table"; columns: string[]; rows: string[][]; variant?: "rows"; more?: Link }
+    | { type: "list"; items: string[]; columns?: number; numbered?: boolean; variant?: "checklist" | "careers"; route?: { title: string; steps: string[] }; image?: Image; sources?: { tag: string; label: string; href: string }[]; groups?: { title: string; items: string[] }[]; files?: { label: string; href: string; size?: string }[] }
+    | { type: "accordion"; items: { q: string; a?: string; list?: string[] }[]; groups?: { title: string; items: { q: string; a?: string; list?: string[] }[] }[]; faq?: boolean; boxed?: boolean; help?: { title: string; phones: { label: string; value: string }[]; email?: { label: string; value: string }; apply: Link } }
+    | { type: "table"; columns: string[]; rows: string[][]; variant?: "rows"; more?: Link; notes?: { title: string; items: string[] } }
     | { type: "docs"; docs: Doc[]; filters?: string[] }
     | { type: "quote"; quote: string[]; name: string; role: string; meta?: string; image?: Image; variant?: "statement"; reverse?: boolean; pillars?: { title: string; cards: Card[] } }
     | { type: "stats"; items: { value: string; label: string }[] }
@@ -60,13 +61,17 @@ export type Section = Head &
         facts: { label: string; value: string; note?: string }[];
         fee: { label: string; url: string; size?: string };
         apply: Link;
-        eligibility: { title: string; items: string[]; more: Link };
-        explore: { title: string; links: Link[] };
+        eligibility?: { title: string; items: string[]; more: Link };
+        explore?: { title: string; links: Link[] };
       }
     | { type: "callout"; text: string | string[]; placeholder?: boolean }
+    | { type: "fees"; types: { key: string; title: string; text: string; rows: string[][]; note?: string }[]; summary: string[][]; pdf: { label: string; url: string; size?: string }; note: string[] }
+    | { type: "entry"; facts: string[][]; notes?: { title: string; items: string[] }; tabs: { label: string; lead?: string; items: string[]; note?: string }[]; foldTitle: string; folds: { id: string; title: string; text?: string; section?: Section; items?: string[] }[] }
+    /** First section of a long page: section links shown as a sticky sidebar (laptop+) or a sticky pill bar */
+    | { type: "jump"; links: Link[]; apply: Link; contact: Link }
     | { type: "committee"; members: string[]; clauses: string[] }
-    | { type: "form"; form: "inquiry" | "contact" | "visit" }
-    | { type: "merit"; formula?: { q: string; a?: string } }
+    | { type: "form"; form: "inquiry" | "contact" | "visit"; program?: string }
+    | { type: "merit"; formula?: { q: string; a?: string }; parts?: { label: string; weight: number; total: number }[] }
   );
 export type ContentPage = {
   path: string;

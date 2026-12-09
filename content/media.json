@@ -16,7 +16,13 @@
     "height": 400,
     "bytes": 93634,
     "pages": [
-      "/about/affiliations"
+      "/about/affiliations",
+      "/programs/allied-health-sciences",
+      "/programs/bds",
+      "/programs/bs-nursing",
+      "/programs/bsph",
+      "/programs/dpt",
+      "/programs/mbbs"
     ]
   },
   "/media/pmci/affiliations/pihs.png": {
@@ -26,7 +32,13 @@
     "height": 400,
     "bytes": 334448,
     "pages": [
-      "/about/affiliations"
+      "/about/affiliations",
+      "/programs/allied-health-sciences",
+      "/programs/bds",
+      "/programs/bs-nursing",
+      "/programs/bsph",
+      "/programs/dpt",
+      "/programs/mbbs"
     ]
   },
   "/media/pmci/affiliations/pnc.png": {
@@ -36,7 +48,8 @@
     "height": 400,
     "bytes": 221491,
     "pages": [
-      "/about/affiliations"
+      "/about/affiliations",
+      "/programs/bs-nursing"
     ]
   },
   "/media/pmci/affiliations/szabmu.png": {
@@ -46,18 +59,22 @@
     "height": 400,
     "bytes": 351393,
     "pages": [
-      "/about/affiliations"
+      "/about/affiliations",
+      "/programs/allied-health-sciences",
+      "/programs/bds",
+      "/programs/bs-nursing",
+      "/programs/bsph",
+      "/programs/dpt",
+      "/programs/mbbs"
     ]
   },
   "/media/pmci/brand/pmci-favicon.png": {
-    "source": "https://pmci.edu.pk/assets/img/favicon.png",
+    "source": null,
     "alt": "Prime Medical & Dental College",
     "width": 256,
     "height": 256,
     "bytes": 33106,
-    "pages": [
-      "(layout)"
-    ]
+    "pages": []
   },
   "/media/pmci/brand/pmci-logo-dark.png": {
     "source": null,
@@ -73,6 +90,46 @@
     "width": 800,
     "height": 800,
     "bytes": 429555,
+    "pages": [
+      "(layout)"
+    ]
+  },
+  "/media/pmci/brand/pmci-seal-apple.png": {
+    "source": null,
+    "alt": "Prime Medical & Dental College",
+    "width": 180,
+    "height": 180,
+    "bytes": 37735,
+    "pages": [
+      "(layout)"
+    ]
+  },
+  "/media/pmci/brand/pmci-seal-blue.png": {
+    "source": null,
+    "alt": "Prime Medical & Dental College",
+    "width": 240,
+    "height": 240,
+    "bytes": 36197,
+    "pages": [
+      "(layout)"
+    ]
+  },
+  "/media/pmci/brand/pmci-seal-icon.png": {
+    "source": "/media/pmci/brand/pmci-logo.png",
+    "alt": "Prime Medical & Dental College",
+    "width": 256,
+    "height": 256,
+    "bytes": 69689,
+    "pages": [
+      "(layout)"
+    ]
+  },
+  "/media/pmci/brand/pmci-seal-white.png": {
+    "source": null,
+    "alt": "Prime Medical & Dental College",
+    "width": 240,
+    "height": 240,
+    "bytes": 22843,
     "pages": [
       "(layout)"
     ]
@@ -165,11 +222,7 @@
       "/hospital/units/nicu-picu",
       "/hospital/units/opd",
       "/hospital/units/operation-theaters",
-      "/hospital/units/radiology",
-      "/programs/bs-hnd",
-      "/programs/bs-mit",
-      "/programs/bs-mlt",
-      "/programs/bs-ott"
+      "/hospital/units/radiology"
     ]
   },
   "/media/pmci/faculty/doctor-1637059824899-a441006a6875.jpg": {
@@ -425,8 +478,7 @@
       "/campus-life/gallery",
       "/campus-life/gallery/campus",
       "/contact",
-      "/programs/bs-public-health",
-      "/programs/bsph"
+      "/programs/bs-public-health"
     ]
   },
   "/media/pmci/gallery/pmci-02-anatomy-dissection-hall.jpeg": {
@@ -449,6 +501,7 @@
       "/departments",
       "/news/purpose-built-campus-complex",
       "/programs",
+      "/programs/allied-health-sciences",
       "/programs/bds",
       "/programs/bs-nursing",
       "/programs/bsph",
@@ -479,12 +532,9 @@
       "/hospital/clinical-training",
       "/news/medical-education-workshop-on-integrated-modular-curriculum",
       "/programs",
+      "/programs/allied-health-sciences",
       "/programs/bds",
-      "/programs/bs-hnd",
-      "/programs/bs-mit",
-      "/programs/bs-mlt",
       "/programs/bs-nursing",
-      "/programs/bs-ott",
       "/programs/bsph",
       "/programs/dpt",
       "/programs/mbbs"
@@ -512,7 +562,13 @@
       "/campus-life/facilities/teaching-hospital",
       "/campus-life/gallery",
       "/campus-life/gallery/academic",
-      "/news/advanced-clinical-training-and-simulation-labs-established"
+      "/news/advanced-clinical-training-and-simulation-labs-established",
+      "/programs/allied-health-sciences",
+      "/programs/bds",
+      "/programs/bs-nursing",
+      "/programs/bsph",
+      "/programs/dpt",
+      "/programs/mbbs"
     ]
   },
   "/media/pmci/gallery/pmci-05-central-digital-library.jpeg": {
@@ -536,14 +592,12 @@
       "/faqs",
       "/library",
       "/news/community-outreach-and-free-healthcare-screening-camp",
+      "/programs/allied-health-sciences",
       "/programs/bds",
-      "/programs/bs-hnd",
-      "/programs/bs-mit",
-      "/programs/bs-mlt",
       "/programs/bs-nursing",
-      "/programs/bs-ott",
       "/programs/bsph",
-      "/programs/dpt"
+      "/programs/dpt",
+      "/programs/mbbs"
     ]
   },
   "/media/pmci/gallery/pmci-06-teaching-hospital-wards.jpeg": {
@@ -568,12 +622,9 @@
       "/campus-life/gallery/hospital",
       "/departments",
       "/hospital",
+      "/programs/allied-health-sciences",
       "/programs/bds",
-      "/programs/bs-hnd",
-      "/programs/bs-mit",
-      "/programs/bs-mlt",
       "/programs/bs-nursing",
-      "/programs/bs-ott",
       "/programs/bsph",
       "/programs/dpt",
       "/programs/mbbs"
@@ -592,10 +643,6 @@
       "/campus-life/gallery",
       "/campus-life/gallery/laboratories",
       "/programs/allied-health-sciences",
-      "/programs/bs-hnd",
-      "/programs/bs-mit",
-      "/programs/bs-mlt",
-      "/programs/bs-ott",
       "/research",
       "/research-quality"
     ]
@@ -661,5 +708,143 @@
     "width": 884,
     "bytes": 74031,
     "pages": []
+  },
+  "/media/pmci/programs/allied-health-sciences-career.jpg": {
+    "source": null,
+    "alt": "Technologists in labs, imaging and theatres",
+    "height": 1050,
+    "width": 1400,
+    "bytes": 238527,
+    "pages": [
+      "/programs/allied-health-sciences"
+    ]
+  },
+  "/media/pmci/programs/allied-health-sciences.jpg": {
+    "source": null,
+    "alt": "Allied Health Sciences (BS Programs)",
+    "height": 1067,
+    "width": 1600,
+    "bytes": 281131,
+    "pages": [
+      "/programs/allied-health-sciences"
+    ]
+  },
+  "/media/pmci/programs/bds-career.jpg": {
+    "source": null,
+    "alt": "Dental surgeons in practice and specialist care",
+    "height": 1050,
+    "width": 1400,
+    "bytes": 181060,
+    "pages": [
+      "/programs/bds"
+    ]
+  },
+  "/media/pmci/programs/bds.jpg": {
+    "source": null,
+    "alt": "BDS (Bachelor of Dental Surgery)",
+    "height": 1067,
+    "width": 1600,
+    "bytes": 202440,
+    "pages": [
+      "/programs/allied-health-sciences",
+      "/programs/bds",
+      "/programs/bs-nursing",
+      "/programs/bsph",
+      "/programs/dpt",
+      "/programs/mbbs"
+    ]
+  },
+  "/media/pmci/programs/bs-nursing-career.jpg": {
+    "source": null,
+    "alt": "Registered nurses on the wards and in the community",
+    "height": 1050,
+    "width": 1400,
+    "bytes": 268373,
+    "pages": [
+      "/programs/bs-nursing"
+    ]
+  },
+  "/media/pmci/programs/bs-nursing.jpg": {
+    "source": null,
+    "alt": "BS Nursing (Generic BSN)",
+    "height": 1067,
+    "width": 1600,
+    "bytes": 204678,
+    "pages": [
+      "/programs/allied-health-sciences",
+      "/programs/bds",
+      "/programs/bs-nursing",
+      "/programs/bsph",
+      "/programs/dpt",
+      "/programs/mbbs"
+    ]
+  },
+  "/media/pmci/programs/bsph-career.jpg": {
+    "source": null,
+    "alt": "Public health in the field, the lab and policy",
+    "height": 1050,
+    "width": 1400,
+    "bytes": 164601,
+    "pages": [
+      "/programs/bsph"
+    ]
+  },
+  "/media/pmci/programs/bsph.jpg": {
+    "source": null,
+    "alt": "BS Public Health (BSPH)",
+    "height": 1067,
+    "width": 1600,
+    "bytes": 236179,
+    "pages": [
+      "/programs/bsph"
+    ]
+  },
+  "/media/pmci/programs/dpt-career.jpg": {
+    "source": null,
+    "alt": "Physical therapists in rehab, sport and practice",
+    "height": 1050,
+    "width": 1400,
+    "bytes": 252037,
+    "pages": [
+      "/programs/dpt"
+    ]
+  },
+  "/media/pmci/programs/dpt.jpg": {
+    "source": null,
+    "alt": "Doctor of Physical Therapy (DPT)",
+    "height": 1067,
+    "width": 1600,
+    "bytes": 170966,
+    "pages": [
+      "/programs/bds",
+      "/programs/bs-nursing",
+      "/programs/dpt",
+      "/programs/mbbs"
+    ]
+  },
+  "/media/pmci/programs/mbbs-career.jpg": {
+    "source": null,
+    "alt": "Doctors in hospitals, clinics and research",
+    "height": 1050,
+    "width": 1400,
+    "bytes": 128984,
+    "pages": [
+      "/programs/mbbs"
+    ]
+  },
+  "/media/pmci/programs/mbbs.jpg": {
+    "source": null,
+    "alt": "MBBS (Bachelor of Medicine & Bachelor of Surgery)",
+    "height": 1067,
+    "width": 1600,
+    "bytes": 267403,
+    "pages": [
+      "/programs/allied-health-sciences",
+      "/programs/bds",
+      "/programs/bs-nursing",
+      "/programs/bsph",
+      "/programs/dpt",
+      "/programs/mbbs"
+    ]
   }
 }

@@ -68,10 +68,11 @@ export default function Footer({ site }: { site: Site }) {
             </div>
           </div>
 
-          {/* Laptop: four even columns. Tablet and phone: the sections flow into two balanced columns, so no column is left with a gap */}
-          <nav aria-label="Footer" className="grid grid-cols-4 gap-x-[32px] gap-y-[36px] max-lg:block max-lg:columns-2 max-lg:gap-x-[32px] max-md:gap-x-[20px]">
+          {/* Laptop: four columns on two shared rows, so the second headings (Hospital, Research & Quality, Contact, Campus Life) line up.
+              Tablet and phone: the sections flow into two balanced columns, so no column is left with a gap */}
+          <nav aria-label="Footer" className="grid grid-flow-col grid-cols-4 grid-rows-[auto_auto] gap-x-[32px] gap-y-[38px] max-lg:block max-lg:columns-2 max-lg:gap-x-[32px] max-md:gap-x-[20px]">
             {columns.map((col, i) => (
-              <div key={i} className="flex flex-col gap-[34px] max-lg:contents">
+              <div key={i} className="contents">
                 {col.map((g) => (
                   <div key={g.label} className="flex flex-col gap-[14px] max-lg:mb-[34px] max-lg:break-inside-avoid">
                     <Link href={g.href} className="foot-link w-fit text-[20px] leading-[24px] font-semibold tracking-[-0.4px] text-white">

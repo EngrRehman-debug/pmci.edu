@@ -260,3 +260,50 @@ html.lenis, html.lenis body { height: auto; }
   input::placeholder, textarea::placeholder { color: var(--color-gray); opacity: 1; }
   input:focus, select:focus, textarea:focus { outline: none; }
 }
+
+/* Study panel: the program details ease in when the hovered program changes */
+@keyframes fade-up { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+/* Horizontal scrollers without a visible scrollbar (program page section pills) */
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+/* Program pages: section content keeps clear of the sticky Explore card at the right of the body container */
+@media (min-width: 1200px) {
+  .with-aside .container-x { max-width: calc(min(1300px, 100%) - 310px); margin-left: max(0px, calc((100% - 1300px) / 2)); margin-right: auto; }
+}
+
+/* Program pages: the admission stage cards share the row with the Explore card, so they run a little tighter */
+@media (min-width: 1200px) {
+  .with-aside .step-card { padding: 26px 24px; }
+  .with-aside .step-title { font-size: 21px; line-height: 28px; }
+}
+
+/* Program pages: a list with downloads stacks its downloads above the checklist in the narrower column */
+@media (min-width: 1200px) {
+  .with-aside .split-files { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .with-aside .split-files > :first-child { position: static; }
+}
+
+/* Program pages: sections alternate white / light blue; a section's own tint gives way to the band colour */
+.with-aside > .band { background-color: #fff; }
+.with-aside > .band-alt { background-color: var(--color-soft); }
+.with-aside > .band section { background-color: transparent !important; }
+
+/* A section that carries on the one before it starts straight under it */
+.with-aside > .band-join > section { padding-top: 0 !important; }
+.with-aside > .band-join h2 { font-size: 30px; line-height: 38px; }
+
+/* Folds inside Entry Requirements: stacked closely under the table; the folded section drops its own frame */
+.with-aside > .band:has(+ .band-join) > section, .with-aside > .band:has(+ .band-join) > div { padding-bottom: 14px !important; }
+.with-aside > .band-join > .section-x:not(section) { padding-top: 0; }
+.with-aside > .band-join:not(:has(+ .band-join)) > .section-x { padding-bottom: 60px; }
+@media (max-width: 1199px) { .with-aside > .band-join:not(:has(+ .band-join)) > .section-x { padding-bottom: 40px; } }
+.fold-body section { padding: 0 !important; }
+.fold-body .section-x { padding-inline: 0 !important; }
+.fold-body .container-x { max-width: none !important; margin-left: 0 !important; }
+
+/* tab panels slide in from the side they were swiped from */
+@keyframes tab-in-right { from { opacity: 0; transform: translateX(36px); } to { opacity: 1; transform: none; } }
+@keyframes tab-in-left { from { opacity: 0; transform: translateX(-36px); } to { opacity: 1; transform: none; } }
+@keyframes grow-x { from { transform: scaleX(0); } to { transform: scaleX(1); } }

@@ -41,8 +41,13 @@ const nextConfig: NextConfig = {
       { source: "/admissions/:p(advisory|fee-structure|prospectus)", destination: "/admissions", permanent: true },
       { source: "/admissions/scholarships", destination: "/admissions/faqs", permanent: true },
       // School (category) pages were dropped: courses live directly at /programs/<course>
-      { source: "/programs/:school(medicine|dentistry|nursing|rehabilitation-sciences|allied-health-sciences|public-health)", destination: "/programs", permanent: true },
-      { source: "/programs/:school(medicine|dentistry|nursing|rehabilitation-sciences|allied-health-sciences|public-health)/:path+", destination: "/programs/:path+", permanent: true },
+      { source: "/programs/:school(medicine|dentistry|nursing|rehabilitation-sciences|public-health)", destination: "/programs", permanent: true },
+      { source: "/programs/:school(medicine|dentistry|nursing|rehabilitation-sciences|public-health)/:path+", destination: "/programs/:path+", permanent: true },
+      // Admission moved onto each program page
+      { source: "/programs/:course/admission", destination: "/programs/:course#process", permanent: true },
+      // Allied Health Sciences is one program (as on pmci.edu.pk): its old per-track pages go to it
+      { source: "/programs/:track(bs-mlt|bs-mit|bs-ott|bs-hnd)", destination: "/programs/allied-health-sciences", permanent: true },
+      { source: "/programs/allied-health-sciences/:track(bs-mlt|bs-mit|bs-ott|bs-hnd)", destination: "/programs/allied-health-sciences", permanent: true },
     ];
   },
 };
