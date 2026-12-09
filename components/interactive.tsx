@@ -5,7 +5,7 @@ import { useEffect, useId, useMemo, useRef, useState, type CSSProperties, type R
 import { AnimatePresence, motion, useMotionValue, useMotionValueEvent, useReducedMotion, useScroll, useTransform, type MotionValue } from "motion/react";
 import type { Doc, FacultyMember } from "@/lib/content";
 import { ArrowRight, Chevron, Cross, Plus } from "./icons";
-import { ArrowButton, Img, Square, cx } from "./ui";
+import { ArrowButton, Img, SectionLabel, Square, cx } from "./ui";
 import { Reveal, showPhoto } from "./motion";
 import { PhotoCard, TeamCard } from "./cards";
 import { rankSearch } from "./NavSearch";
@@ -120,57 +120,14 @@ export function TextLink({ href, label, dim }: { href: string; label: string; di
 /* ------------------------------------------------------------------ */
 /** Full-width photo band: navy overlay, label and headline revealed word by word. */
 export function QualitySection({ label, title, image }: { label: string; title: string; image: { src: string; alt: string } }) {
-  const words = title.split(" ");
+  // 80% of the screen, photo behind, Eduvera "Quality" heading size; no scroll-driven effects
   return (
-    <section className="relative isolate overflow-hidden section-x">
-      <motion.div
-        className="absolute inset-0 -z-10"
-        initial={{ scale: 1.12 }}
-        whileInView={{ scale: 1 }}
-        viewport={{ once: true, amount: 0.2 }}
-        transition={{ duration: 1.8, ease: [0.22, 1, 0.36, 1] }}
-      >
-        <Img src={image.src} alt={image.alt} sizes="100vw" className="absolute inset-0 h-full w-full object-cover" />
-      </motion.div>
-      <div className="absolute inset-0 -z-10 bg-gradient-to-b from-deep/85 via-brand/75 to-deep/90" aria-hidden />
-      <div className="container-x flex min-h-[620px] flex-col items-center justify-center gap-[24px] py-[140px] text-center max-xl:min-h-[520px] max-xl:py-[100px] max-md:min-h-[440px] max-md:py-[80px]">
-        <motion.span
-          initial={{ opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.6 }}
-          transition={{ duration: 0.6 }}
-          className="text-[12.5px] font-extrabold tracking-[1.6px] text-gold-light uppercase"
-        >
-          {label}
-        </motion.span>
-        <motion.h2
-          className="max-w-[1100px] font-serif text-[56px] leading-[70px] font-black tracking-[-1px] text-white max-xl:text-[44px] max-xl:leading-[56px] max-md:text-[30px] max-md:leading-[40px]"
-          initial="hidden"
-          whileInView="shown"
-          viewport={{ once: true, amount: 0.5 }}
-          transition={{ staggerChildren: 0.06, delayChildren: 0.2 }}
-        >
-          {words.map((w, i) => (
-            <span key={i} className="inline-block overflow-hidden pb-[6px] align-bottom">
-              <motion.span
-                className="inline-block"
-                variants={{ hidden: { y: "105%", opacity: 0 }, shown: { y: "0%", opacity: 1 } }}
-                transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-              >
-                {w}
-                {i < words.length - 1 && " "}
-              </motion.span>
-            </span>
-          ))}
-        </motion.h2>
-        <motion.span
-          initial={{ scaleX: 0 }}
-          whileInView={{ scaleX: 1 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.9, delay: 0.6 }}
-          className="block h-[3px] w-[90px] origin-center rounded-full bg-gold"
-          aria-hidden
-        />
+    <section className="relative isolate flex h-[80vh] min-h-[560px] items-center overflow-hidden section-x max-md:h-auto max-md:min-h-[80vh] max-md:py-[80px]">
+      <Img src={image.src} alt={image.alt} sizes="100vw" className="absolute inset-0 -z-10 h-full w-full object-cover" />
+      <div className="absolute inset-0 -z-10 bg-brand/80" aria-hidden />
+      <div className="container-x flex flex-col items-center gap-[20px] text-center max-md:gap-[16px]">
+        <SectionLabel light>{label}</SectionLabel>
+        <h2 className="t-quality max-w-[1200px] text-[90px] leading-[108px] font-semibold tracking-[-1.8px] text-white max-xl:max-w-[720px]">{title}</h2>
       </div>
     </section>
   );
