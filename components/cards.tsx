@@ -72,22 +72,25 @@ export function FacilityCard({ f }: { f: { title: string; badge?: string; image:
 
 /** News card (clone "Blog" card). */
 export function NewsCard({ p, tall }: { p: NewsItem; tall?: boolean }) {
+  // Eduvera blog card: photo with a frosted category tag top-right, then author · date and the title
   return (
     <Link href={`/news/${p.slug}`} className="group flex flex-col gap-[30px] max-xl:gap-[20px]">
-      <div className={cx("relative w-full overflow-hidden rounded-[10px] border border-line bg-cream max-md:h-[250px]", tall ? "h-[400px] max-xl:h-[329px]" : "h-[300px] max-xl:h-[329px]")}>
+      <div className={cx("relative w-full overflow-hidden rounded-[10px] max-md:h-[250px]", tall ? "h-[400px] max-xl:h-[329px]" : "h-[300px] max-xl:h-[329px]")}>
         <Img src={p.image} alt={p.title} sizes="(max-width: 767px) 100vw, 420px" className="card-zoom absolute inset-0 h-full w-full object-cover" />
-        <span className="absolute top-[16px] left-[16px] rounded-[8px] bg-white px-[12px] py-[8px] text-[13px] leading-[13px] font-semibold text-brand capitalize shadow-[0_2px_10px_rgba(0,0,0,0.12)]">
+        <span
+          className="hairline !absolute top-[16px] right-[16px] rounded-[6px] bg-black/25 px-[12px] py-[8px] text-[14px] leading-[14px] text-white capitalize backdrop-blur-[20px]"
+          style={{ ["--hl" as string]: "rgba(255,255,255,0.16)" }}
+        >
           {p.category}
         </span>
       </div>
       <div className="flex flex-col gap-[14px]">
-        <Meta author={p.label} date={p.category} />
-        <h3 className="t-h5 text-brand">{p.title}</h3>
+        <Meta author={p.author} date={p.date} />
+        <h3 className="t-h5 text-brand capitalize">{p.title}</h3>
       </div>
     </Link>
   );
 }
-
 export function Meta({ author, date, className }: { author: string; date: string; className?: string }) {
   return (
     <div className={cx("flex items-center gap-[14px] text-[14px] leading-[14px] text-brand capitalize", className)}>

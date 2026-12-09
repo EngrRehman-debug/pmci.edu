@@ -216,13 +216,17 @@ const basicDepts = depts.basicSciences.map((d) => ({ ...d, slug: deptSlug(d.name
 const clinicalDepts = depts.clinicalSciences.map((d) => ({ ...d, slug: deptSlug(d.name), group: "clinical-sciences" }));
 
 /* News -------------------------------------------------------------- */
-const news = newsRaw.map((n) => ({
+// Dates are placeholders until the college confirms them; the workshop's scanned circular is swapped for a campus photo on the cards
+const NEWS_DATES = ["Nov 18, 2026", "Oct 29, 2026", "Oct 12, 2026", "Sep 24, 2026"];
+const news = newsRaw.map((n, i) => ({
   slug: slug(n.title).replace(/^prime-medical-and-dental-college-/, ""),
   title: n.title,
   label: n.date,
   category: n.category,
+  date: NEWS_DATES[i] ?? NEWS_DATES[NEWS_DATES.length - 1],
+  author: "PMCI News Desk",
   excerpt: n.excerpt,
-  image: localFromLive(n.image),
+  image: localFromLive(n.image) === M.workshop ? "/media/pmci/gallery/pmci-03-clinical-skills-simulation-suite.jpeg" : localFromLive(n.image),
 }));
 
 /* Facilities -------------------------------------------------------- */

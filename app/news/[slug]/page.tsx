@@ -36,7 +36,7 @@ export default async function NewsDetail({ params }: Props) {
         <div className="hero-band relative overflow-hidden section-x hero-pt pb-[150px] max-lg:pb-[110px] max-md:pb-[80px]">
           <Reveal delay={0.2} className="relative mx-auto flex w-[900px] max-w-full flex-col items-center gap-[20px] text-center">
             <Breadcrumbs items={crumbs} center />
-            <Meta author={n.label} date={n.category} />
+            <Meta author={n.author} date={n.date} />
             <h1 className="t-h1-sm text-brand">{n.title}</h1>
             <p className="t-body max-w-[700px] !text-[18px] !leading-[30px]">{n.excerpt}</p>
           </Reveal>

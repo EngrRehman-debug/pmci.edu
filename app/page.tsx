@@ -273,7 +273,7 @@ export default async function Home() {
       {/* ---------------- News ---------------- */}
       <section className="section-x sec-py">
         <div className="container-x flex flex-col items-center sec-gap">
-          <Reveal delay={0.2} className="flex w-[640px] max-w-full flex-col items-center gap-[20px] text-center max-xl:w-full max-md:gap-[16px]">
+          <Reveal delay={0.2} className="flex w-[485px] max-w-full flex-col items-center gap-[20px] text-center max-xl:w-full max-md:gap-[16px]">
             <SectionLabel>{home.news.label}</SectionLabel>
             <h2 className="t-h2 text-brand">{home.news.title}</h2>
           </Reveal>
@@ -284,7 +284,6 @@ export default async function Home() {
               </Reveal>
             ))}
           </div>
-          <ArrowButton href={home.news.button.href} label={home.news.button.label} />
         </div>
       </section>
 

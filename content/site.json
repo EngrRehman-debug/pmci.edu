@@ -2229,14 +2229,18 @@
         "title": "Medical Education Workshop on Integrated Modular Curriculum",
         "label": "Academic Highlight",
         "category": "Academics",
+        "date": "Nov 18, 2026",
+        "author": "PMCI News Desk",
         "excerpt": "Prime Medical & Dental College faculty and clinical mentors convene for specialized training in modern modular medical pedagogies.",
-        "image": "/media/pmci/news/medical-education-workshop.jpg"
+        "image": "/media/pmci/gallery/pmci-03-clinical-skills-simulation-suite.jpeg"
       },
       {
         "slug": "advanced-clinical-training-and-simulation-labs-established",
         "title": "Advanced Clinical Training & Simulation Labs Established",
         "label": "Campus Development",
         "category": "Facilities",
+        "date": "Oct 29, 2026",
+        "author": "PMCI News Desk",
         "excerpt": "PMCI campus equips cutting-edge multidisciplinary simulation suites and laboratories for hands-on student procedural training.",
         "image": "/media/pmci/gallery/pmci-04-smart-amphitheater-lecture-hall.jpeg"
       },
@@ -2245,6 +2249,8 @@
         "title": "Community Outreach & Free Healthcare Screening Camp",
         "label": "Community Health",
         "category": "Community",
+        "date": "Oct 12, 2026",
+        "author": "PMCI News Desk",
         "excerpt": "Prime Teaching Hospital clinicians and community health teams organize comprehensive diagnostic and screening clinics.",
         "image": "/media/pmci/gallery/pmci-05-central-digital-library.jpeg"
       },
@@ -2253,6 +2259,8 @@
         "title": "Prime Medical & Dental College Purpose-Built Campus Complex",
         "label": "Infrastructure",
         "category": "Campus",
+        "date": "Sep 24, 2026",
+        "author": "PMCI News Desk",
         "excerpt": "Sprawling modern academic blocks, auditoriums, and digital library facilities fully equipped on Srinagar Highway Islamabad.",
         "image": "/media/pmci/gallery/pmci-02-anatomy-dissection-hall.jpeg"
       }
