@@ -3,6 +3,30 @@ import type { FacultyMember, NewsItem } from "@/lib/content";
 import { ArrowRight } from "./icons";
 import { Dot, Img, cx } from "./ui";
 
+/** Event card (Eduvera "Events"): square photo with a day/month badge, then location · category and the title. */
+export function EventCard({ e }: { e: { title: string; day: string; month: string; location: string; category: string; image: string; href: string } }) {
+  const external = /^https?:/.test(e.href);
+  return (
+    <Link href={e.href} {...(external ? { target: "_blank", rel: "noopener" } : {})} className="group flex flex-col gap-[30px] max-xl:gap-[20px]">
+      <div className="relative aspect-square w-full overflow-hidden rounded-[10px]">
+        <Img src={e.image} alt={e.title} sizes="(max-width: 767px) 100vw, (max-width: 1199px) 50vw, 33vw" className="card-zoom absolute inset-0 h-full w-full object-cover" />
+        <div className="t-spring6 absolute top-[20px] right-[20px] flex w-[75px] flex-col items-center rounded-[8px] bg-white px-[20px] py-[14px] transition-[top,right] group-hover:top-[32px] group-hover:right-[32px]">
+          <span className="t-h4 text-brand">{e.day}</span>
+          <span className="text-[14px] leading-[14px] text-gray capitalize">{e.month}</span>
+        </div>
+      </div>
+      <div className="flex flex-col gap-[14px]">
+        <div className="flex items-center gap-[14px] text-[14px] leading-[14px] text-brand uppercase">
+          <span>{e.location}</span>
+          <Dot />
+          <span className="opacity-70">{e.category}</span>
+        </div>
+        <h3 className="t-spring6 t-h5 text-brand capitalize transition-colors group-hover:text-accent">{e.title}</h3>
+      </div>
+    </Link>
+  );
+}
+
 /** Faculty card (clone "Team" card). */
 export function TeamCard({ m }: { m: FacultyMember }) {
   return (

@@ -4,7 +4,7 @@ import { TickerIcon } from "@/components/icons";
 import { ArrowButton, Img, SectionLabel, Squiggle, cx } from "@/components/ui";
 import { mediaInfo } from "@/lib/media";
 import { Counter, Marquee, Reveal, ScrollText, TextEffect, TWEEN_1S } from "@/components/motion";
-import { FacilityCard, NewsCard, TeamCard } from "@/components/cards";
+import { EventCard, NewsCard, TeamCard } from "@/components/cards";
 import { FaqList, FeatureTabs, LetterWaveTitle, QualitySection, SiteForm } from "@/components/interactive";
 import { JsonLd } from "@/components/JsonLd";
 import { faqJsonLd, meta } from "@/lib/seo";
@@ -16,11 +16,10 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function Home() {
-  const [home, site, faculty, facilities, news, faqs, programs] = await Promise.all([
+  const [home, site, faculty, news, faqs, programs] = await Promise.all([
     getPage("home"),
     getSite(),
     getCollection("faculty"),
-    getCollection("facilities"),
     getCollection("news"),
     getCollection("faqs"),
     getCollection("programs"),
@@ -254,17 +253,17 @@ export default async function Home() {
         </div>
       </section>
 
-      {/* ---------------- Facilities (clone "Events") ---------------- */}
+      {/* ---------------- Events (Eduvera layout: three events with a date badge) ---------------- */}
       <section className="mt-[120px] bg-cream section-x sec-py max-xl:mt-[80px] max-md:mt-[60px]">
         <div className="container-x flex flex-col items-center gap-[60px] max-xl:gap-[40px] max-md:gap-[32px]">
-          <Reveal delay={0.2} className="flex w-[860px] max-w-full flex-col items-center gap-[20px] text-center">
-            <SectionLabel>{home.facilities.label}</SectionLabel>
-            <h2 className="t-h2 text-brand">{home.facilities.text}</h2>
+          <Reveal delay={0.2} className="flex w-[810px] max-w-full flex-col items-center gap-[20px] text-center">
+            <SectionLabel>{home.events.label}</SectionLabel>
+            <h2 className="t-h2 text-brand">{home.events.title}</h2>
           </Reveal>
           <div className="grid w-full grid-cols-3 gap-x-[50px] gap-y-[60px] max-xl:grid-cols-2 max-xl:gap-[40px] max-md:grid-cols-1 max-md:gap-[32px]">
-            {facilities.map((f, i) => (
-              <Reveal key={f.slug} delay={(i % 3) * 0.4}>
-                <FacilityCard f={{ ...f, href: `/campus-life/facilities/${f.slug}` }} />
+            {home.events.items.map((e, i) => (
+              <Reveal key={e.title} delay={i * 0.4}>
+                <EventCard e={e} />
               </Reveal>
             ))}
           </div>

@@ -1805,6 +1805,40 @@ const pagesOut = {
       text: advisory.text,
       image: img(G(9), "College Administrative Wing & Student Affairs"),
     },
+    // Eduvera's Events section: three PMCI events with a date badge (dates are placeholders until the college confirms them)
+    events: {
+      label: "Campus Events",
+      title: "Discover upcoming medical events & learning experiences",
+      items: [
+        {
+          title: "Medical Education Workshop on Modular Curriculum",
+          day: "18",
+          month: "Nov",
+          location: "PMCI, Islamabad",
+          category: "Workshop",
+          image: "/media/pmci/gallery/pmci-08-pathology-histology-lab.jpeg",
+          href: "/news/medical-education-workshop-on-integrated-modular-curriculum",
+        },
+        {
+          title: "Free Healthcare Screening Camp",
+          day: "05",
+          month: "Dec",
+          location: "Prime Teaching Hospital",
+          category: "Community",
+          image: "/media/pmci/gallery/pmci-06-teaching-hospital-wards.jpeg",
+          href: "/news/community-outreach-and-free-healthcare-screening-camp",
+        },
+        {
+          title: "Undergraduate Medical Conference 2026",
+          day: "21",
+          month: "Dec",
+          location: "PMCI Auditorium",
+          category: "Conference",
+          image: "/media/pmci/gallery/pmci-04-smart-amphitheater-lecture-hall.jpeg",
+          href: "https://pmci.edu.pk/assets/pdfs/Undergrduate%20Medical%20confernce%20-2026.docx",
+        },
+      ],
+    },
     // Eduvera's "Grow with" section as it is (its text and student photo); the button leads to the programs
     growth: {
       label: "Grow with PMCI",
