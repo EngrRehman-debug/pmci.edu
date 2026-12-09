@@ -254,7 +254,7 @@ export default async function Home() {
       </section>
 
       {/* ---------------- Events (Eduvera layout: three events with a date badge) ---------------- */}
-      <section className="mt-[120px] bg-cream section-x sec-py max-xl:mt-[80px] max-md:mt-[60px]">
+      <section className="bg-cream section-x sec-py">
         <div className="container-x flex flex-col items-center gap-[60px] max-xl:gap-[40px] max-md:gap-[32px]">
           <Reveal delay={0.2} className="flex w-[810px] max-w-full flex-col items-center gap-[20px] text-center">
             <SectionLabel>{home.events.label}</SectionLabel>
