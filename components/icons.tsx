@@ -119,11 +119,26 @@ export function Close(props: P) {
   );
 }
 
-/** Eduvera four-point star (ticker / about mark) */
-export function Sparkle(props: P) {
+/** Solid ticker marks, one after another: star, medical cross, burst, flower */
+const TICKER_SHAPES = [
+  <path key="star" d="M34 2c2 16.5 8.5 25 32 32-23.5 7-30 15.5-32 32-2-16.5-8.5-25-32-32 23.5-7 30-15.5 32-32Z" />,
+  <path key="cross" d="M26 6a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v20h20a4 4 0 0 1 4 4v8a4 4 0 0 1-4 4H42v20a4 4 0 0 1-4 4h-8a4 4 0 0 1-4-4V42H6a4 4 0 0 1-4-4v-8a4 4 0 0 1 4-4h20V6Z" />,
+  <g key="burst">
+    <rect x="12" y="12" width="44" height="44" rx="6" />
+    <rect x="12" y="12" width="44" height="44" rx="6" transform="rotate(45 34 34)" />
+  </g>,
+  <g key="flower">
+    <circle cx="34" cy="17" r="15" />
+    <circle cx="51" cy="34" r="15" />
+    <circle cx="34" cy="51" r="15" />
+    <circle cx="17" cy="34" r="15" />
+  </g>,
+];
+
+export function TickerIcon({ n, ...props }: P & { n: number }) {
   return (
-    <svg viewBox="0 0 68 68" fill="none" aria-hidden {...props}>
-      <path d="M34 4c1.6 14.6 7.4 22.4 30 30-22.6 7.6-28.4 15.4-30 30-1.6-14.6-7.4-22.4-30-30 22.6-7.6 28.4-15.4 30-30Z" stroke="currentColor" strokeWidth="3" strokeLinejoin="round" />
+    <svg viewBox="0 0 68 68" fill="currentColor" aria-hidden {...props}>
+      {TICKER_SHAPES[n % TICKER_SHAPES.length]}
     </svg>
   );
 }

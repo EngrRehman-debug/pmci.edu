@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { getCollection, getPage, getSite } from "@/lib/content";
 import Link from "next/link";
-import { ArrowRight, Sparkle } from "@/components/icons";
+import { ArrowRight, TickerIcon } from "@/components/icons";
 import { ArrowButton, Img, SectionLabel, Squiggle, cx } from "@/components/ui";
 import { mediaInfo } from "@/lib/media";
 import { Counter, Marquee, Reveal, ScrollText, TextEffect, TWEEN_1S, ZoomIn } from "@/components/motion";
@@ -83,14 +83,14 @@ export default async function Home() {
       </section>
 
       {/* ---------------- Ticker ---------------- */}
-      <Reveal as="section" delay={0.2} y={30} className="h-[80px] overflow-hidden max-xl:h-[68px] max-md:h-[42px]">
+      <Reveal as="section" delay={0.2} y={30} className="overflow-hidden py-[8px] max-md:py-[4px]">
         <Marquee speed={50}>
           {[0, 1].map((dup) => (
             <div key={dup} className="flex shrink-0 items-center gap-[80px] pr-[80px] max-xl:gap-[60px] max-xl:pr-[60px] max-md:gap-[32px] max-md:pr-[32px]" aria-hidden={dup === 1}>
               {ticker.items.map((t, i) => (
                 <div key={i} className="flex shrink-0 items-center gap-[80px] max-xl:gap-[60px] max-md:gap-[32px]">
-                  <Sparkle className="size-[68px] shrink-0 text-accent max-xl:size-[58px] max-md:size-[40px]" />
-                  <span className={cx("t-h1 whitespace-nowrap", i % 2 ? "text-accent" : "text-brand")}>{t}</span>
+                  <TickerIcon n={i} className="size-[60px] shrink-0 text-accent max-xl:size-[50px] max-md:size-[34px]" />
+                  <span className={cx("t-h1 whitespace-nowrap !leading-[1.2]", i % 2 ? "text-accent" : "text-brand")}>{t}</span>
                 </div>
               ))}
             </div>
