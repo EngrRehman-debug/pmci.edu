@@ -450,7 +450,7 @@ function FormField({ f }: { f: Field }) {
   );
 }
 
-export function SiteForm({ fields, submit, steps, consent, card = true }: { fields: Field[]; submit: string; steps?: string[]; consent?: string; card?: boolean }) {
+export function SiteForm({ fields, submit, steps, consent, card = true, onStep }: { fields: Field[]; submit: string; steps?: string[]; consent?: string; card?: boolean; onStep?: (i: number) => void }) {
   // With steps, the form is a wizard: step tabs on top, one step's fields at a time, Previous / Next below.
   // Every step stays in the form (hidden, not removed), so all answers are sent with the last step.
   const form = useRef<HTMLFormElement>(null);
@@ -470,6 +470,7 @@ export function SiteForm({ fields, submit, steps, consent, card = true }: { fiel
       }
     }
     setAt(to);
+    onStep?.(to);
     setReached((r) => Math.max(r, to));
     form.current?.scrollIntoView({ block: "nearest", behavior: "smooth" });
   };
@@ -1045,5 +1046,31 @@ export function LetterWaveTitle({ text, className, maxSize = 135 }: { text: stri
       ))}
       </span>
     </h2>
+  );
+}
+
+/* Home admission block: photo left, stepped form right. On laptops and desktops (xl+) the photo
+   cross-fades to the step's own photo as the form moves between steps; below xl it stays the first. */
+export function InquiryBlock({ photos, form }: { photos: { src: string; alt: string }[]; form: { fields: Field[]; submit: string; steps?: string[]; consent?: string } }) {
+  const [at, setAt] = useState(0);
+  return (
+    <div className="flex w-full justify-between gap-[40px] max-xl:flex-col max-md:gap-[32px]">
+      <Reveal delay={0.4} className="relative min-h-[500px] w-[430px] shrink-0 self-stretch overflow-hidden rounded-[10px] max-xl:min-h-0 max-xl:h-[600px] max-xl:w-full max-md:h-[407px]">
+        {photos.map((ph, i) => (
+          <motion.div
+            key={ph.src}
+            className={cx("absolute inset-0", i > 0 && "max-xl:hidden", i === 0 && "max-xl:!opacity-100")}
+            initial={false}
+            animate={{ opacity: i === Math.min(at, photos.length - 1) ? 1 : 0, scale: i === Math.min(at, photos.length - 1) ? 1 : 1.04 }}
+            transition={{ duration: 0.6, ease: [0.44, 0, 0.56, 1] }}
+          >
+            <Img src={ph.src} alt={ph.alt} sizes="(max-width: 1199px) 100vw, 430px" className="h-full w-full object-cover" />
+          </motion.div>
+        ))}
+      </Reveal>
+      <Reveal delay={0.6} className="w-[800px] max-w-full max-xl:w-full">
+        <SiteForm {...form} onStep={setAt} />
+      </Reveal>
+    </div>
   );
 }

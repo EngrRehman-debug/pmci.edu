@@ -5,7 +5,7 @@ import { ArrowButton, Img, SectionLabel, Squiggle, cx } from "@/components/ui";
 import { mediaInfo } from "@/lib/media";
 import { Counter, Marquee, Reveal, ScrollText, TextEffect, TWEEN_1S } from "@/components/motion";
 import { EventCard, NewsCard, TeamCard } from "@/components/cards";
-import { FaqList, FeatureTabs, LetterWaveTitle, QualitySection, SiteForm } from "@/components/interactive";
+import { FaqList, FeatureTabs, InquiryBlock, LetterWaveTitle, QualitySection } from "@/components/interactive";
 import { JsonLd } from "@/components/JsonLd";
 import { faqJsonLd, meta } from "@/lib/seo";
 
@@ -205,14 +205,15 @@ export default async function Home() {
             <SectionLabel>{admission.label}</SectionLabel>
             <h2 className="t-h2 text-brand">{admission.title}</h2>
           </Reveal>
-          <div className="flex w-full justify-between gap-[40px] max-xl:flex-col max-md:gap-[32px]">
-            <Reveal delay={0.4} className="relative min-h-[500px] w-[430px] shrink-0 self-stretch overflow-hidden rounded-[10px] max-xl:min-h-0 max-xl:h-[600px] max-xl:w-full max-md:h-[407px]">
-              <Img src={admission.image.src} alt={admission.image.alt} className="absolute inset-0 h-full w-full object-cover" />
-            </Reveal>
-            <Reveal delay={0.6} className="w-[800px] max-w-full max-xl:w-full">
-              <SiteForm fields={inquiry.fields} submit={inquiry.submit} steps={inquiry.steps} consent={inquiry.consent} />
-            </Reveal>
-          </div>
+          {/* One photo per form step (steps: personal profile, education, programs & logistics) */}
+          <InquiryBlock
+            photos={[
+              admission.image,
+              { src: "/media/pmci/gallery/pmci-10-campus-courtyard-green-zone.jpeg", alt: "PMCI faculty and visitors on campus" },
+              { src: "/media/pmci/gallery/pmci-05-central-digital-library.jpeg", alt: "PMCI academic meeting" },
+            ]}
+            form={{ fields: inquiry.fields, submit: inquiry.submit, steps: inquiry.steps, consent: inquiry.consent }}
+          />
         </div>
       </section>
 
