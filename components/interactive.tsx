@@ -119,7 +119,7 @@ export function TextLink({ href, label, dim }: { href: string; label: string; di
 /* Home → Quality section (sticky headline, tags pop in on scroll)     */
 /* ------------------------------------------------------------------ */
 /** Full-width photo band: navy overlay, label and headline revealed word by word. */
-export function QualitySection({ label, title, fullTitle, image, logos = [] }: { label: string; title: string; fullTitle?: string; image: { src: string; alt: string }; logos?: { name: string; src: string; detail?: string }[] }) {
+export function QualitySection({ label, title, fullTitle, image, logos = [] }: { label: string; title: string; fullTitle?: string; image: { src: string; alt: string }; logos?: { name: string; src?: string; detail?: string }[] }) {
   // 80% of the screen, photo behind, Eduvera "Quality" heading size; no scroll-driven effects
   return (
     <section className="relative isolate flex h-[80vh] min-h-[560px] items-center overflow-hidden section-x max-md:h-auto max-md:min-h-[80vh] max-md:py-[80px]">
@@ -134,7 +134,14 @@ export function QualitySection({ label, title, fullTitle, image, logos = [] }: {
           <ul className="mt-[20px] flex flex-wrap justify-center gap-[24px] max-md:mt-[12px] max-md:gap-[14px]">
             {logos.map((l) => (
               <li key={l.name} className="flex size-[110px] items-center justify-center rounded-full bg-white p-[10px] max-md:size-[76px] max-md:p-[7px]">
-                <Img src={l.src} alt={l.detail ? `${l.name}: ${l.detail}` : `${l.name} logo`} sizes="110px" className="size-full object-contain" />
+                {l.src ? (
+                  <Img src={l.src} alt={l.detail ? `${l.name}: ${l.detail}` : `${l.name} logo`} sizes="110px" className="size-full object-contain" />
+                ) : (
+                  // No logo file for this one: its name in the same white circle
+                  <span className="text-[22px] font-semibold tracking-[-0.4px] text-brand max-md:text-[16px]" title={l.detail}>
+                    {l.name}
+                  </span>
+                )}
               </li>
             ))}
           </ul>

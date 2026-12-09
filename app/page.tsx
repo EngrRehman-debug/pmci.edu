@@ -124,9 +124,10 @@ export default async function Home() {
         label={quality.label}
         title={quality.title}
         fullTitle={quality.fullTitle}
-        logos={quality.tags
-          .map((t) => ({ name: t, src: `/media/pmci/affiliations/${t.toLowerCase()}.png`, detail: site.accreditations.find((a) => a.name === t)?.detail }))
-          .filter((l) => !!mediaInfo(l.src))}
+        logos={site.accreditations.map((a) => {
+          const src = `/media/pmci/affiliations/${a.name.toLowerCase()}.png`;
+          return { name: a.name, detail: a.detail, src: mediaInfo(src) ? src : undefined };
+        })}
         image={{ src: "/media/pmci/gallery/pmci-04-smart-amphitheater-lecture-hall.jpeg", alt: "PMCI smart amphitheater lecture hall" }} />
 
       {/* ---------------- Facts ---------------- */}
