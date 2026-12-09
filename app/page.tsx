@@ -200,17 +200,21 @@ export default async function Home() {
         </div>
       </section>
 
-      {/* ---------------- Admission inquiry ---------------- */}
+      {/* ---------------- Admission inquiry (Eduvera "Apply today" layout: heading, photo left, form card right) ---------------- */}
       <section className="relative overflow-hidden bg-soft section-x sec-py">
         <div className="container-x relative flex flex-col items-center sec-gap">
-          <Reveal delay={0.2} className="flex w-[1120px] max-w-full flex-col items-center gap-[20px] text-center">
+          <Reveal delay={0.2} className="flex w-[430px] max-w-full flex-col items-center gap-[20px] text-center">
             <SectionLabel>{admission.label}</SectionLabel>
             <h2 className="t-h2 text-brand">{admission.title}</h2>
-            <p className="t-body text-balance">{admission.text}</p>
           </Reveal>
-          <Reveal delay={0.4} className="w-[960px] max-w-full">
-            <SiteForm fields={inquiry.fields} submit={inquiry.submit} steps={inquiry.steps} consent={inquiry.consent} />
-          </Reveal>
+          <div className="flex w-full justify-between gap-[40px] max-xl:flex-col max-md:gap-[32px]">
+            <Reveal delay={0.4} className="relative min-h-[500px] w-[430px] shrink-0 self-stretch overflow-hidden rounded-[10px] max-xl:min-h-0 max-xl:h-[600px] max-xl:w-full max-md:h-[407px]">
+              <Img src={admission.image.src} alt={admission.image.alt} className="absolute inset-0 h-full w-full object-cover" />
+            </Reveal>
+            <Reveal delay={0.6} className="w-[800px] max-w-full max-xl:w-full">
+              <SiteForm fields={inquiry.fields} submit={inquiry.submit} steps={inquiry.steps} consent={inquiry.consent} />
+            </Reveal>
+          </div>
         </div>
       </section>
 

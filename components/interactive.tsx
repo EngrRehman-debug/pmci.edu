@@ -451,11 +451,74 @@ function FormField({ f }: { f: Field }) {
 }
 
 export function SiteForm({ fields, submit, steps, consent, card = true }: { fields: Field[]; submit: string; steps?: string[]; consent?: string; card?: boolean }) {
+  // With steps, the form is a wizard: step tabs on top, one step's fields at a time, Previous / Next below.
+  // Every step stays in the form (hidden, not removed), so all answers are sent with the last step.
+  const form = useRef<HTMLFormElement>(null);
+  const [at, setAt] = useState(0);
+  const [reached, setReached] = useState(0);
+  const wizard = !!steps && steps.length > 1;
+  const last = !wizard || at === steps!.length - 1;
+  const name = (t: string) => t.replace(/^Step\s*\d+\s*:\s*/i, "");
+  // Moving forward checks the current step's own fields first (the browser shows what is missing)
+  const go = (to: number) => {
+    if (to > at) {
+      const set = form.current?.querySelectorAll<HTMLFieldSetElement>("fieldset")[at];
+      const bad = set && [...set.querySelectorAll<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>("input, select, textarea")].find((el) => !el.checkValidity());
+      if (bad) {
+        bad.reportValidity();
+        return;
+      }
+    }
+    setAt(to);
+    setReached((r) => Math.max(r, to));
+    form.current?.scrollIntoView({ block: "nearest", behavior: "smooth" });
+  };
   return (
-    <form action="#" className={cx("flex w-full flex-col gap-[40px] bg-white max-md:gap-[24px]", card && "rounded-[10px] p-[40px] max-xl:p-[28px] max-md:p-[20px]")}>
-      {(steps ?? [""]).map((s, si) => (
-        <fieldset key={si} className="flex flex-col gap-[30px] max-md:gap-[20px]">
-          {s && <legend className="mb-[24px] text-[14px] leading-[14px] font-semibold text-accent uppercase">{s}</legend>}
+    <form
+      ref={form}
+      action="#"
+      className={cx("flex w-full flex-col gap-[40px] bg-white max-md:gap-[24px]", card && "rounded-[10px] p-[40px] max-xl:p-[28px] max-md:p-[20px]")}
+    >
+      {wizard && (
+        <div className="flex flex-col gap-[14px]">
+          <div className="grid gap-[12px]" style={{ gridTemplateColumns: `repeat(${steps!.length}, minmax(0, 1fr))` }} role="tablist" aria-label="Form steps">
+            {steps!.map((t, i) => {
+              const state = i === at ? "now" : i < at ? "done" : "next";
+              return (
+                <button
+                  key={t}
+                  type="button"
+                  role="tab"
+                  aria-selected={i === at}
+                  disabled={i > reached}
+                  onClick={() => go(i)}
+                  className={cx("group flex cursor-pointer flex-col gap-[12px] text-left disabled:cursor-default", state === "next" ? "text-gray/70" : "text-brand")}
+                >
+                  <span className="flex items-center gap-[10px]">
+                    <span
+                      className={cx(
+                        "flex size-[28px] shrink-0 items-center justify-center rounded-full text-[13px] font-semibold transition-colors",
+                        state === "now" ? "bg-accent text-white" : state === "done" ? "bg-brand text-white" : "bg-soft text-gray",
+                      )}
+                    >
+                      {i + 1}
+                    </span>
+                    <span className="text-[14px] leading-[17px] font-medium uppercase max-md:hidden">{name(t)}</span>
+                  </span>
+                  <span className={cx("h-[2px] w-full rounded-full transition-colors duration-300", state === "next" ? "bg-line" : state === "now" ? "bg-accent" : "bg-brand")} />
+                </button>
+              );
+            })}
+          </div>
+          <p className="text-[14px] leading-[17px] font-medium text-brand uppercase md:hidden">
+            Step {at + 1} of {steps!.length}: {name(steps![at])}
+          </p>
+        </div>
+      )}
+      {(steps ?? [""]).map((st, si) => (
+        <fieldset key={si} hidden={wizard && si !== at} className="flex flex-col gap-[30px] max-md:gap-[20px]">
+          {st && !wizard && <legend className="mb-[24px] text-[14px] leading-[14px] font-semibold text-accent uppercase">{st}</legend>}
+          {st && wizard && <legend className="sr-only">{st}</legend>}
           <div className="grid grid-cols-2 gap-x-[20px] gap-y-[30px] max-md:grid-cols-1 max-md:gap-y-[20px]">
             {fields
               .filter((f) => (steps ? f.step === si : true))
@@ -465,14 +528,24 @@ export function SiteForm({ fields, submit, steps, consent, card = true }: { fiel
           </div>
         </fieldset>
       ))}
-      {consent && (
+      {consent && last && (
         <label className="flex cursor-pointer items-start gap-[10px]">
           <input type="checkbox" required className="mt-[4px] size-[20px] shrink-0 cursor-pointer appearance-none rounded-[4px] bg-white checked:bg-brand" style={{ border: "1px solid #6f3533" }} />
           <span className="t-body">{consent}</span>
         </label>
       )}
-      <div>
-        <ArrowButton label={submit} variant="submit" type="submit" className="max-md:w-full max-md:justify-between" />
+      <div className={cx("flex items-center gap-[16px]", wizard && at > 0 ? "justify-between" : "justify-end", !wizard && "justify-start")}>
+        {wizard && at > 0 && (
+          <button type="button" onClick={() => go(at - 1)} className="group flex cursor-pointer items-center gap-[8px] text-[14px] leading-[14px] font-semibold text-brand uppercase">
+            <ArrowRight className="size-[16px] rotate-180 transition-transform group-hover:-translate-x-[3px]" />
+            Previous
+          </button>
+        )}
+        {last ? (
+          <ArrowButton label={submit} variant="submit" type="submit" className="max-md:w-full max-md:justify-between" />
+        ) : (
+          <ArrowButton label="Next" variant="submit" type="button" onClick={() => go(at + 1)} />
+        )}
       </div>
     </form>
   );
