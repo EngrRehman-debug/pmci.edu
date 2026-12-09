@@ -1750,7 +1750,7 @@ const pagesOut = {
     ticker: { items: programs.map((p) => p.shortTitle) },
     featured: {
       label: T("home", "Medical Faculty & Degree Programs"),
-      title: T("home", "Undergraduate Medical Disciplines"),
+      title: `${T("home", "Undergraduate Medical Disciplines")} Offered`,
       text: T("home", "Affiliated with Shaheed Zulfiqar Ali Bhutto Medical University (SZABMU)."),
       image: img(G(3), "Clinical Skills Training & Bedside Simulation Suite"),
       // Eduvera-length rows: short title, two-line text, four short bullets, all condensed from each program's own copy
