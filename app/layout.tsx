@@ -22,7 +22,7 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-export const viewport: Viewport = { themeColor: "#6f3533" };
+export const viewport: Viewport = { themeColor: "#0b4a7d" };
 
 export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   const [site, searchIndex] = await Promise.all([getSite(), getSearchIndex()]);

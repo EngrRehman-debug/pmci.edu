@@ -61,7 +61,18 @@ function SearchIcon({ className }: { className?: string }) {
 }
 
 /** Search field in the floating nav with live suggestions (keyboard: ↑ ↓ Enter Esc, "/" to focus). */
-export default function NavSearch({ index, glass, popular }: { index: SearchEntry[]; glass: boolean; popular: { label: string; href: string }[] }) {
+export default function NavSearch({
+  index,
+  glass,
+  popular,
+  onOpenChange,
+}: {
+  index: SearchEntry[];
+  glass: boolean;
+  popular: { label: string; href: string }[];
+  /** Lets the header make room (the center menu steps aside while the field is open). */
+  onOpenChange?: (open: boolean) => void;
+}) {
   const router = useRouter();
   const pathname = usePathname();
   const id = useId();
@@ -80,6 +91,8 @@ export default function NavSearch({ index, glass, popular }: { index: SearchEntr
   }, [pathname]);
 
   useEffect(() => setActive(0), [q]);
+
+  useEffect(() => onOpenChange?.(open), [open, onOpenChange]);
 
   useEffect(() => {
     const mq = window.matchMedia("(min-width: 1024px)");
@@ -168,13 +181,13 @@ export default function NavSearch({ index, glass, popular }: { index: SearchEntr
   const showPanel = wide ? open && hasQuery : open;
 
   return (
-    <div ref={box} className={cx("flex min-w-0 flex-1 justify-end", wide && "relative")}>
+    <div ref={box} className={cx("flex min-w-0 justify-end", open && "flex-1", wide && "relative")}>
       {/* Laptop and up: the field opens inside the nav bar itself */}
       <div
         className={cx(
           "flex h-[42px] min-w-0 items-center rounded-[10px] border transition-[background-color,border-color] duration-200",
           inline ? "w-full max-w-[680px] border-line bg-white pl-[16px]" : "border-transparent",
-          inline && showPanel && "rounded-b-none border-b-line/60 shadow-[0_-8px_24px_-14px_rgba(111,53,51,0.3)]",
+          inline && showPanel && "rounded-b-none border-b-line/60 shadow-[0_-8px_24px_-14px_rgba(11,74,125,0.3)]",
         )}
       >
         {inline && (
@@ -189,12 +202,12 @@ export default function NavSearch({ index, glass, popular }: { index: SearchEntr
           aria-label={open ? "Close search" : "Search"}
           aria-expanded={open}
           className={cx(
-            "flex size-[40px] shrink-0 cursor-pointer items-center justify-center rounded-[9px] transition-colors max-md:size-[34px]",
+            "flex size-[40px] shrink-0 cursor-pointer items-center justify-center rounded-[9px] transition-colors",
             open ? "text-brand" : glass ? "text-white hover:bg-white/10" : "text-brand hover:bg-cream",
             open && !inline && "bg-cream",
           )}
         >
-          <SearchIcon />
+          <SearchIcon className="size-[24px]" />
         </button>
       </div>
 
@@ -208,7 +221,7 @@ export default function NavSearch({ index, glass, popular }: { index: SearchEntr
       >
         <div
           className={cx(
-            "overflow-hidden border border-line bg-white text-ink shadow-[0_24px_48px_-18px_rgba(111,53,51,0.35)]",
+            "overflow-hidden border border-line bg-white text-ink shadow-[0_24px_48px_-18px_rgba(11,74,125,0.35)]",
             wide ? "rounded-b-[10px] border-t-0" : "rounded-[16px]",
           )}
         >

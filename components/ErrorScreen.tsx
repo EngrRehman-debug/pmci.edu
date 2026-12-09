@@ -26,7 +26,7 @@ export default function ErrorScreen({
       {/* Outlined code in the background */}
       <span
         aria-hidden
-        className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-[42%] font-serif text-[min(46vw,560px)] leading-none font-black text-transparent select-none [-webkit-text-stroke:1.5px_rgba(255,108,72,0.18)]"
+        className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-[42%] font-serif text-[min(46vw,560px)] leading-none font-black text-transparent select-none [-webkit-text-stroke:1.5px_rgba(61,120,173,0.18)]"
       >
         {code}
       </span>

@@ -54,7 +54,7 @@ export default async function AboutPage() {
       <section id="story" className="relative overflow-hidden bg-cream section-x">
         <div className="container-x grid grid-cols-[minmax(0,460px)_1fr] items-center gap-[72px] sec-py max-xl:gap-[48px] max-lg:grid-cols-1 max-lg:gap-[36px]">
           <Reveal delay={0.1} className="flex flex-col gap-[14px] max-lg:mx-auto max-lg:w-full max-lg:max-w-[520px]">
-            <figure className="relative aspect-[4/5] overflow-hidden rounded-[10px] bg-white shadow-[0_30px_60px_-28px_rgba(111,53,51,0.55)]">
+            <figure className="relative aspect-[4/5] overflow-hidden rounded-[10px] bg-white shadow-[0_30px_60px_-28px_rgba(11,74,125,0.55)]">
               <ZoomIn className="absolute inset-0">
                 <Img src={story.image.src} alt={story.image.alt} sizes="(max-width: 1024px) 100vw, 460px" className="absolute inset-0 h-full w-full object-cover object-top" />
               </ZoomIn>
@@ -226,7 +226,7 @@ function Stat({ s, dark }: { s: { value: number; suffix: string; label: string }
   return (
     <div
       className={cx("hairline relative flex h-[253px] flex-col justify-end rounded-[10px] p-[30px] max-md:h-[213px] max-md:p-[20px]", dark ? "bg-brand" : "card-shadow bg-white")}
-      style={dark ? { ["--hl" as string]: "#6f3533" } : undefined}
+      style={dark ? { ["--hl" as string]: "#0b4a7d" } : undefined}
     >
       <Counter value={s.value} suffix={s.suffix} className={cx("text-[48px] leading-normal font-semibold", dark ? "text-white" : "text-brand")} suffixClassName="text-accent" />
       <p className={cx("text-[16px] leading-[16px] font-medium", dark ? "text-white" : "text-brand")}>{s.label}</p>

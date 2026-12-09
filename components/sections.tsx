@@ -124,7 +124,7 @@ function FileCard({ label, href, size }: { label: string; href: string; size?: s
   const type = docType(href) ?? "FILE";
   const name = label.replace(/^Download\s+/i, "").replace(/\s*\((PDF|DOCX?)\)$/i, "");
   return (
-    <div className="flex flex-wrap items-center gap-x-[14px] gap-y-[12px] rounded-[16px] border border-brand/10 bg-white p-[14px] shadow-[0_14px_30px_-24px_rgba(111,53,51,0.4)]">
+    <div className="flex flex-wrap items-center gap-x-[14px] gap-y-[12px] rounded-[16px] border border-brand/10 bg-white p-[14px] shadow-[0_14px_30px_-24px_rgba(11,74,125,0.4)]">
       {/* File icon: a page with a folded corner and its type, red for PDF and blue for Word */}
       <span className={cx("flex size-[52px] shrink-0 items-center justify-center rounded-[10px]", type === "PDF" ? "bg-red-50 text-red-600" : "bg-blue-50 text-blue-600")} aria-hidden>
         <svg viewBox="0 0 32 40" width={28} height={35} className="overflow-visible">
@@ -189,8 +189,8 @@ export function PageHero({
         <div className="hero-kenburns absolute inset-0">
           <Img src={img.src} alt={img.alt} eager sizes="100vw" className="absolute inset-0 h-full w-full object-cover" />
         </div>
-        <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(79,37,35,0.95)_0%,rgba(90,42,40,0.82)_40%,rgba(120,63,61,0.35)_100%)] max-md:bg-[linear-gradient(180deg,rgba(79,37,35,0.45)_0%,rgba(79,37,35,0.92)_60%)]" />
-        <div className="absolute inset-x-0 bottom-0 h-[3px] bg-[linear-gradient(90deg,#ff6c48,transparent)]" />
+        <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(8,50,88,0.95)_0%,rgba(9,59,100,0.82)_40%,rgba(20,90,145,0.35)_100%)] max-md:bg-[linear-gradient(180deg,rgba(8,50,88,0.45)_0%,rgba(8,50,88,0.92)_60%)]" />
+        <div className="absolute inset-x-0 bottom-0 h-[3px] bg-[linear-gradient(90deg,#3d78ad,transparent)]" />
         <Reveal delay={0.2} className="container-x relative flex flex-col gap-[26px] max-md:gap-[20px]">
           {crumbs && <Breadcrumbs items={crumbs} light />}
           <div className="flex max-w-[760px] flex-col gap-[16px]">
@@ -342,7 +342,7 @@ function InfoCard({ c, media, small, index, wide }: { c: Card; media?: boolean; 
       {hasImg && (
         <div className={cx("relative overflow-hidden", wide ? "aspect-[4/3] md:aspect-auto md:w-[46%] md:shrink-0" : "aspect-[16/10] w-full")}>
           <Img src={c.image!.src} alt={c.image!.alt} sizes={wide ? "(max-width: 767px) 100vw, 600px" : "(max-width: 767px) 100vw, 440px"} className="card-zoom absolute inset-0 h-full w-full object-cover" />
-          <div className="absolute inset-0 bg-[linear-gradient(180deg,transparent_55%,rgba(79,37,35,0.45))]" />
+          <div className="absolute inset-0 bg-[linear-gradient(180deg,transparent_55%,rgba(8,50,88,0.45))]" />
           {c.tag && (
             <span className="absolute bottom-[14px] left-[16px] rounded-[8px] bg-white/95 px-[12px] py-[5px] text-[11px] leading-[14px] font-extrabold tracking-[0.8px] text-brand uppercase shadow-sm">
               {c.tag}
@@ -415,7 +415,7 @@ function InfoCard({ c, media, small, index, wide }: { c: Card; media?: boolean; 
   );
   const cls = cx(
     "group relative flex h-full overflow-hidden rounded-[10px] border border-line bg-white transition-[transform,box-shadow,border-color] duration-500 ease-[var(--spring)]",
-    "hover:-translate-y-[6px] hover:border-gold/50 hover:shadow-[0_28px_50px_-24px_rgba(111,53,51,0.35)]",
+    "hover:-translate-y-[6px] hover:border-gold/50 hover:shadow-[0_28px_50px_-24px_rgba(11,74,125,0.35)]",
     hasImg ? (wide ? "flex-col md:flex-row" : "flex-col") : "flex-col p-[28px] max-xl:p-[24px] max-md:p-[20px]",
   );
   return c.href ? (
@@ -438,7 +438,7 @@ function LogoCard({ c, featured }: { c: Card; featured?: boolean }) {
     );
   if (featured)
     return (
-      <div className="group relative flex h-full items-center gap-[32px] overflow-hidden rounded-[10px] bg-[linear-gradient(120deg,#5a2a28,#783f3d_60%,#783f3d)] p-[36px] text-white max-md:flex-col max-md:items-start max-md:gap-[20px] max-md:p-[24px]">
+      <div className="group relative flex h-full items-center gap-[32px] overflow-hidden rounded-[10px] bg-[linear-gradient(120deg,#093b64,#145a91_60%,#145a91)] p-[36px] text-white max-md:flex-col max-md:items-start max-md:gap-[20px] max-md:p-[24px]">
         <span className="absolute -top-[80px] -right-[80px] size-[260px] rounded-full border-[28px] border-white/[0.04]" aria-hidden />
         <span className="relative flex size-[128px] shrink-0 items-center justify-center overflow-hidden rounded-[10px] bg-white shadow-[0_18px_40px_-18px_rgba(0,0,0,0.6)] transition-transform duration-700 ease-[var(--spring)] group-hover:scale-[1.04] max-md:size-[96px]">
           {logo(128)}
@@ -450,7 +450,7 @@ function LogoCard({ c, featured }: { c: Card; featured?: boolean }) {
       </div>
     );
   return (
-    <div className="group flex h-full items-center gap-[22px] rounded-[10px] border border-line bg-white p-[22px] transition-[transform,box-shadow,border-color] duration-500 ease-[var(--spring)] hover:-translate-y-[4px] hover:border-gold/60 hover:shadow-[0_24px_44px_-26px_rgba(111,53,51,0.45)] max-md:gap-[16px] max-md:p-[18px]">
+    <div className="group flex h-full items-center gap-[22px] rounded-[10px] border border-line bg-white p-[22px] transition-[transform,box-shadow,border-color] duration-500 ease-[var(--spring)] hover:-translate-y-[4px] hover:border-gold/60 hover:shadow-[0_24px_44px_-26px_rgba(11,74,125,0.45)] max-md:gap-[16px] max-md:p-[18px]">
       <span className="flex size-[92px] shrink-0 items-center justify-center overflow-hidden rounded-[10px] border border-line bg-soft transition-colors duration-500 group-hover:bg-white max-md:size-[76px]">{logo(92)}</span>
       <div className="flex min-w-0 flex-col gap-[6px]">
         <h3 className="font-serif text-[22px] leading-[28px] font-black text-brand">{c.title}</h3>
@@ -544,7 +544,7 @@ async function SectionView({ s }: { s: Section }) {
             {s.image && (
               <Reveal delay={0.2} className={cx("relative", s.reverse && "lg:order-1")}>
                 <span className="absolute -right-[14px] -bottom-[14px] h-[70%] w-[70%] rounded-[10px] border-2 border-gold/50 max-md:hidden" aria-hidden />
-                <div className="relative aspect-[4/3] overflow-hidden rounded-[10px] bg-cream shadow-[0_30px_60px_-30px_rgba(111,53,51,0.5)]">
+                <div className="relative aspect-[4/3] overflow-hidden rounded-[10px] bg-cream shadow-[0_30px_60px_-30px_rgba(11,74,125,0.5)]">
                   <ZoomIn className="absolute inset-0">
                     <Img src={s.image.src} alt={s.image.alt} sizes="(max-width: 1023px) 100vw, 50vw" className="absolute inset-0 h-full w-full object-cover" />
                   </ZoomIn>
@@ -647,7 +647,7 @@ async function SectionView({ s }: { s: Section }) {
           <ul className="grid gap-[12px] md:grid-cols-2">
             {items.map((it, i) => (
               <Reveal as="li" key={it} delay={(i % 2) * 0.08} className="h-full">
-                <div className="flex h-full items-start gap-[14px] rounded-[16px] bg-white p-[18px] shadow-[0_14px_30px_-24px_rgba(111,53,51,0.4)]">
+                <div className="flex h-full items-start gap-[14px] rounded-[16px] bg-white p-[18px] shadow-[0_14px_30px_-24px_rgba(11,74,125,0.4)]">
                   <span className="flex size-[40px] shrink-0 items-center justify-center rounded-[10px] bg-cream text-royal" aria-hidden>
                     <svg viewBox="0 0 24 24" width={18} height={18} fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round">
                       <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" />
@@ -793,7 +793,7 @@ async function SectionView({ s }: { s: Section }) {
               </div>
               {s.rows.map((r, i) => (
                 <Reveal key={i} delay={i * 0.05}>
-                  <div className="grid items-center gap-x-[32px] gap-y-[10px] rounded-[16px] border border-line bg-white px-[26px] py-[20px] transition-[border-color,box-shadow] duration-300 hover:border-brand/40 hover:shadow-[0_18px_36px_-26px_rgba(111,53,51,0.45)] md:grid-cols-[minmax(0,1.1fr)_minmax(0,1.6fr)_180px] max-md:px-[18px] max-md:py-[16px]">
+                  <div className="grid items-center gap-x-[32px] gap-y-[10px] rounded-[16px] border border-line bg-white px-[26px] py-[20px] transition-[border-color,box-shadow] duration-300 hover:border-brand/40 hover:shadow-[0_18px_36px_-26px_rgba(11,74,125,0.45)] md:grid-cols-[minmax(0,1.1fr)_minmax(0,1.6fr)_180px] max-md:px-[18px] max-md:py-[16px]">
                     <span className="font-serif text-[17px] leading-[24px] font-bold text-brand">{r[0]}</span>
                     <span className="text-[15px] leading-[24px] text-gray">{r[1]}</span>
                     {r[2] && <span className="justify-self-start rounded-[8px] bg-cream px-[12px] py-[6px] text-[14px] leading-[18px] font-semibold whitespace-nowrap text-brand md:justify-self-end">{r[2]}</span>}
@@ -904,7 +904,7 @@ async function SectionView({ s }: { s: Section }) {
           <Reveal className={cx("grid items-start gap-[56px] rounded-[10px] bg-cream p-[48px] max-xl:gap-[36px] max-xl:p-[36px] max-lg:grid-cols-1 max-md:p-[20px]", s.image && "lg:grid-cols-[420px_minmax(0,1fr)]")}>
             {s.image && (
               <div className="relative max-lg:mx-auto max-lg:w-full max-lg:max-w-[460px]">
-                <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[10px] bg-white shadow-[0_30px_60px_-28px_rgba(111,53,51,0.55)]">
+                <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[10px] bg-white shadow-[0_30px_60px_-28px_rgba(11,74,125,0.55)]">
                   <ZoomIn className="absolute inset-0">
                     <Img src={s.image.src} alt={s.image.alt} sizes="(max-width: 1023px) 460px, 420px" className="absolute inset-0 h-full w-full object-cover object-top" />
                   </ZoomIn>
@@ -948,7 +948,7 @@ async function SectionView({ s }: { s: Section }) {
                 className={cx(
                   "group relative flex min-h-[210px] flex-col-reverse justify-between",
                   // Desktop: every other card flips (label on top, number below); phones always number first
-                  "overflow-hidden rounded-[10px] border border-line bg-white p-[30px] shadow-[0_18px_40px_-30px_rgba(111,53,51,0.45)] transition-[translate,box-shadow,border-color] duration-500 ease-[var(--spring)] hover:-translate-y-[4px] hover:border-gold/50 hover:shadow-[0_24px_48px_-28px_rgba(111,53,51,0.5)] max-md:min-h-[170px] max-md:p-[24px]",
+                  "overflow-hidden rounded-[10px] border border-line bg-white p-[30px] shadow-[0_18px_40px_-30px_rgba(11,74,125,0.45)] transition-[translate,box-shadow,border-color] duration-500 ease-[var(--spring)] hover:-translate-y-[4px] hover:border-gold/50 hover:shadow-[0_24px_48px_-28px_rgba(11,74,125,0.5)] max-md:min-h-[170px] max-md:p-[24px]",
                   i % 2 === 1 && "md:flex-col",
                 )}
               >
@@ -993,8 +993,8 @@ async function SectionView({ s }: { s: Section }) {
           <Shell>
             <div className="grid grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] items-stretch gap-[48px] max-lg:grid-cols-1 max-lg:gap-[32px]">
               {/* College summary fills the left side, as tall as the list */}
-              <Reveal className="relative flex h-full flex-col justify-center gap-[18px] overflow-hidden rounded-[10px] bg-[linear-gradient(150deg,#783f3d,#5a2a28)] p-[40px] text-white max-md:p-[26px]">
-                <span className="pointer-events-none absolute -right-[70px] -bottom-[90px] size-[260px] rounded-full bg-[radial-gradient(circle,rgba(255,108,72,0.18),transparent_65%)]" aria-hidden />
+              <Reveal className="relative flex h-full flex-col justify-center gap-[18px] overflow-hidden rounded-[10px] bg-[linear-gradient(150deg,#145a91,#093b64)] p-[40px] text-white max-md:p-[26px]">
+                <span className="pointer-events-none absolute -right-[70px] -bottom-[90px] size-[260px] rounded-full bg-[radial-gradient(circle,rgba(61,120,173,0.18),transparent_65%)]" aria-hidden />
                 <div className="relative flex items-center gap-[14px]">
                   <Img src={site.logos.crest} alt={site.logos.alt} sizes="56px" className="size-[56px] shrink-0 rounded-full bg-white object-contain" />
                   <div className="flex flex-col">
@@ -1015,7 +1015,7 @@ async function SectionView({ s }: { s: Section }) {
                     <Reveal as="li" key={l.href + i} delay={i * 0.1} x={24} y={0}>
                       <Link
                         href={l.href}
-                        className="group flex items-center justify-between gap-[16px] rounded-[10px] border border-line bg-white py-[14px] pr-[14px] pl-[20px] transition-[border-color,box-shadow,background-color] duration-300 hover:border-brand hover:bg-brand hover:shadow-[0_16px_32px_-20px_rgba(111,53,51,0.5)]"
+                        className="group flex items-center justify-between gap-[16px] rounded-[10px] border border-line bg-white py-[14px] pr-[14px] pl-[20px] transition-[border-color,box-shadow,background-color] duration-300 hover:border-brand hover:bg-brand hover:shadow-[0_16px_32px_-20px_rgba(11,74,125,0.5)]"
                       >
                         <span className="font-serif text-[17px] leading-[24px] font-bold text-brand transition-colors group-hover:text-white">{l.label}</span>
                         <span className="flex size-[34px] shrink-0 items-center justify-center rounded-[10px] bg-cream text-royal transition-colors group-hover:bg-gold group-hover:text-brand">
@@ -1039,7 +1039,7 @@ async function SectionView({ s }: { s: Section }) {
               <Reveal as="li" key={l.href + i} delay={(i % 3) * 0.12} className="h-full">
                 <Link
                   href={l.href}
-                  className="group flex h-full min-h-[170px] flex-col gap-[10px] rounded-[10px] border border-line bg-white p-[24px] transition-[background-color,border-color,box-shadow,transform] duration-500 ease-[var(--spring)] hover:-translate-y-[3px] hover:border-brand hover:bg-brand hover:shadow-[0_24px_44px_-26px_rgba(111,53,51,0.6)] max-md:min-h-0 max-md:p-[20px]"
+                  className="group flex h-full min-h-[170px] flex-col gap-[10px] rounded-[10px] border border-line bg-white p-[24px] transition-[background-color,border-color,box-shadow,transform] duration-500 ease-[var(--spring)] hover:-translate-y-[3px] hover:border-brand hover:bg-brand hover:shadow-[0_24px_44px_-26px_rgba(11,74,125,0.6)] max-md:min-h-0 max-md:p-[20px]"
                 >
                   {l.tag && <span className="text-[12px] leading-[15px] font-extrabold tracking-[1px] text-accent uppercase transition-colors group-hover:text-gold-light">{l.tag}</span>}
                   <span className="line-clamp-2 font-serif text-[18px] leading-[26px] font-bold text-brand transition-colors group-hover:text-white">{l.label}</span>
@@ -1062,7 +1062,7 @@ async function SectionView({ s }: { s: Section }) {
           <ParallaxReveal className="h-[560px] max-xl:h-[480px] max-md:h-[400px]">
             <Img src={s.image.src} alt={s.image.alt} sizes="100vw" className="h-full w-full object-cover" />
           </ParallaxReveal>
-          <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(79,37,35,0.55),rgba(79,37,35,0.8))]" aria-hidden />
+          <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(8,50,88,0.55),rgba(8,50,88,0.8))]" aria-hidden />
           <div className="section-x absolute inset-0 flex items-center justify-center">
             <div className="flex max-w-[920px] flex-col items-center gap-[20px] text-center">
               {s.label && (
@@ -1230,7 +1230,7 @@ function ProgramView({ s }: { s: Extract<Section, { type: "program" }> }) {
             )}
           </div>
           <Reveal delay={0.15} className="lg:sticky lg:top-[130px]">
-            <aside className="flex flex-col gap-[22px] rounded-[10px] bg-brand p-[30px] text-white shadow-[0_30px_60px_-30px_rgba(111,53,51,0.6)] max-md:p-[22px]">
+            <aside className="flex flex-col gap-[22px] rounded-[10px] bg-brand p-[30px] text-white shadow-[0_30px_60px_-30px_rgba(11,74,125,0.6)] max-md:p-[22px]">
               <h2 className="text-[13px] leading-[16px] font-extrabold tracking-[1.2px] text-gold-light uppercase">{s.snapshotTitle}</h2>
               <dl className="grid grid-cols-2 gap-[10px] max-sm:grid-cols-1">
                 {s.facts.map((f) => (

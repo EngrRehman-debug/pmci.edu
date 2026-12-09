@@ -172,90 +172,245 @@
       "/programs/bs-ott"
     ]
   },
-  "/media/pmci/faculty/faculty-portrait-1537368910025-700350fe46c7.jpg": {
-    "source": "https://images.unsplash.com/photo-1537368910025-700350fe46c7?auto=format&fit=crop&w=400&q=80",
-    "alt": "Prof. Dr. Syed Tahzeeb ul Hassan",
-    "height": 267,
-    "width": 400,
-    "bytes": 14690,
+  "/media/pmci/faculty/doctor-1637059824899-a441006a6875.jpg": {
+    "source": null,
+    "alt": "Prof. Dr. Abdul Halim",
+    "height": 800,
+    "width": 800,
+    "bytes": 70133,
+    "pages": [
+      "/departments",
+      "/departments/clinical-sciences",
+      "/faculty/abdul-halim"
+    ]
+  },
+  "/media/pmci/faculty/doctor-1678940805950-73f2127f9d4e.jpg": {
+    "source": null,
+    "alt": "Prof. Dr. Khalid Aftab",
+    "height": 800,
+    "width": 800,
+    "bytes": 51513,
     "pages": [
       "/departments",
       "/departments/basic-medical-sciences",
-      "/departments/clinical-sciences",
-      "/faculty/abdul-halim",
-      "/faculty/abul-haq-khan-wazir",
-      "/faculty/hidayat-ullah-mahsud",
-      "/faculty/syed-tahzeeb-ul-hassan"
+      "/faculty/khalid-aftab"
     ]
   },
-  "/media/pmci/faculty/faculty-portrait-1559839734-2b71ea197ec2.jpg": {
-    "source": "https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=400&q=80",
-    "alt": "Prof. Dr. Ambreen Asad",
-    "height": 267,
-    "width": 400,
-    "bytes": 33379,
+  "/media/pmci/faculty/doctor-1700041785712-649e859d9909.jpg": {
+    "source": null,
+    "alt": "Prof. Dr. Hidayat Ullah Mahsud",
+    "height": 800,
+    "width": 800,
+    "bytes": 68351,
     "pages": [
       "/departments",
-      "/departments/basic-medical-sciences",
       "/departments/clinical-sciences",
-      "/faculty/ambreen-asad",
-      "/faculty/nusrat-khalid",
-      "/faculty/shamaila-tanveer"
+      "/faculty/hidayat-ullah-mahsud"
     ]
   },
-  "/media/pmci/faculty/faculty-portrait-1582750433449-648ed127bb54.jpg": {
-    "source": "https://images.unsplash.com/photo-1582750433449-648ed127bb54?auto=format&fit=crop&w=400&q=80",
+  "/media/pmci/faculty/doctor-1712215544003-af10130f8eb3.jpg": {
+    "source": null,
     "alt": "Prof. Dr. Farooq Ahmed Noor",
-    "height": 600,
-    "width": 400,
-    "bytes": 38632,
+    "height": 800,
+    "width": 800,
+    "bytes": 72801,
     "pages": [
       "/departments",
       "/departments/basic-medical-sciences",
+      "/faculty/farooq-ahmed-noor"
+    ]
+  },
+  "/media/pmci/faculty/doctor-pexels-4227090.jpg": {
+    "source": null,
+    "alt": "Dr. Nusrat Khalid",
+    "height": 800,
+    "width": 800,
+    "bytes": 55736,
+    "pages": [
+      "/departments",
+      "/departments/basic-medical-sciences",
+      "/faculty/nusrat-khalid"
+    ]
+  },
+  "/media/pmci/faculty/doctor-pexels-4270371.jpg": {
+    "source": null,
+    "alt": "Dr. Muhammad Iqbal Wahid",
+    "height": 800,
+    "width": 800,
+    "bytes": 48883,
+    "pages": [
+      "/departments",
+      "/departments/basic-medical-sciences",
+      "/faculty/muhammad-iqbal-wahid"
+    ]
+  },
+  "/media/pmci/faculty/doctor-pexels-5888160.jpg": {
+    "source": null,
+    "alt": "Prof. Dr. Sajid Ejaz Rao",
+    "height": 800,
+    "width": 800,
+    "bytes": 43627,
+    "pages": [
+      "/departments",
       "/departments/clinical-sciences",
-      "/faculty/farooq-ahmed-noor",
-      "/faculty/muhammad-bakhsh",
+      "/faculty/sajid-ejaz-rao"
+    ]
+  },
+  "/media/pmci/faculty/doctor-pexels-5888168.jpg": {
+    "source": null,
+    "alt": "Prof. Dr. Shafi Ullah",
+    "height": 800,
+    "width": 800,
+    "bytes": 50460,
+    "pages": [
+      "/departments",
+      "/departments/basic-medical-sciences",
+      "/faculty/shafi-ullah"
+    ]
+  },
+  "/media/pmci/faculty/doctor-pexels-5888184.jpg": {
+    "source": null,
+    "alt": "Prof. Dr. Muhammad Fayaz Khan Burki",
+    "height": 800,
+    "width": 800,
+    "bytes": 49213,
+    "pages": [
+      "/departments",
+      "/departments/clinical-sciences",
       "/faculty/muhammad-fayaz-khan-burki"
     ]
   },
-  "/media/pmci/faculty/faculty-portrait-1612349317150-e413f6a5b16d.jpg": {
-    "source": "https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?auto=format&fit=crop&w=400&q=80",
-    "alt": "Prof. Dr. Shafi Ullah",
-    "height": 267,
-    "width": 400,
-    "bytes": 15019,
+  "/media/pmci/faculty/doctor-pexels-6129104.jpg": {
+    "source": null,
+    "alt": "Dr. Abul Haq Khan Wazir",
+    "height": 800,
+    "width": 800,
+    "bytes": 53975,
     "pages": [
       "/departments",
       "/departments/basic-medical-sciences",
-      "/departments/clinical-sciences",
-      "/faculty/sajid-ejaz-rao",
-      "/faculty/shafi-ullah",
-      "/faculty/zafar-iqbal-gondal"
+      "/faculty/abul-haq-khan-wazir"
     ]
   },
-  "/media/pmci/faculty/faculty-portrait-1622253692010-333f2da6031d.jpg": {
-    "source": "https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&w=400&q=80",
-    "alt": "Prof. Dr. Khalid Aftab",
-    "height": 500,
-    "width": 400,
-    "bytes": 26761,
+  "/media/pmci/faculty/doctor-pexels-6762862.jpg": {
+    "source": null,
+    "alt": "Dr. Muhammad Irshad",
+    "height": 800,
+    "width": 800,
+    "bytes": 51944,
     "pages": [
       "/departments",
-      "/departments/basic-medical-sciences",
       "/departments/clinical-sciences",
-      "/faculty/khalid-aftab",
-      "/faculty/muhammad-iqbal-wahid",
       "/faculty/muhammad-irshad"
     ]
   },
+  "/media/pmci/faculty/doctor-pexels-6762866.jpg": {
+    "source": null,
+    "alt": "Prof. Dr. Syed Tahzeeb ul Hassan",
+    "height": 800,
+    "width": 800,
+    "bytes": 62191,
+    "pages": [
+      "/departments",
+      "/departments/basic-medical-sciences",
+      "/faculty/syed-tahzeeb-ul-hassan"
+    ]
+  },
+  "/media/pmci/faculty/doctor-pexels-6762869.jpg": {
+    "source": null,
+    "alt": "Prof. Dr. Muhammad Bakhsh",
+    "height": 800,
+    "width": 800,
+    "bytes": 57230,
+    "pages": [
+      "/departments",
+      "/departments/clinical-sciences",
+      "/faculty/muhammad-bakhsh"
+    ]
+  },
+  "/media/pmci/faculty/doctor-pexels-6762870.jpg": {
+    "source": null,
+    "alt": "Prof. Dr. Zafar Iqbal Gondal",
+    "height": 800,
+    "width": 800,
+    "bytes": 60630,
+    "pages": [
+      "/departments",
+      "/departments/clinical-sciences",
+      "/faculty/zafar-iqbal-gondal"
+    ]
+  },
+  "/media/pmci/faculty/doctor-pexels-7578810.jpg": {
+    "source": null,
+    "alt": "Prof. Dr. Shamaila Tanveer",
+    "height": 800,
+    "width": 800,
+    "bytes": 63048,
+    "pages": [
+      "/departments",
+      "/departments/clinical-sciences",
+      "/faculty/shamaila-tanveer"
+    ]
+  },
+  "/media/pmci/faculty/doctor-pexels-8376221.jpg": {
+    "source": null,
+    "alt": "Prof. Dr. Ambreen Asad",
+    "height": 800,
+    "width": 800,
+    "bytes": 43840,
+    "pages": [
+      "/departments",
+      "/departments/basic-medical-sciences",
+      "/faculty/ambreen-asad"
+    ]
+  },
+  "/media/pmci/faculty/faculty-portrait-1537368910025-700350fe46c7.jpg": {
+    "source": "https://images.unsplash.com/photo-1537368910025-700350fe46c7?auto=format&fit=crop&w=400&q=80",
+    "alt": "Prime Medical & Dental College",
+    "height": 267,
+    "width": 400,
+    "bytes": 14690,
+    "pages": []
+  },
+  "/media/pmci/faculty/faculty-portrait-1559839734-2b71ea197ec2.jpg": {
+    "source": "https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=400&q=80",
+    "alt": "Prime Medical & Dental College",
+    "height": 267,
+    "width": 400,
+    "bytes": 33379,
+    "pages": []
+  },
+  "/media/pmci/faculty/faculty-portrait-1582750433449-648ed127bb54.jpg": {
+    "source": "https://images.unsplash.com/photo-1582750433449-648ed127bb54?auto=format&fit=crop&w=400&q=80",
+    "alt": "Prime Medical & Dental College",
+    "height": 600,
+    "width": 400,
+    "bytes": 38632,
+    "pages": []
+  },
+  "/media/pmci/faculty/faculty-portrait-1612349317150-e413f6a5b16d.jpg": {
+    "source": "https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?auto=format&fit=crop&w=400&q=80",
+    "alt": "Prime Medical & Dental College",
+    "height": 267,
+    "width": 400,
+    "bytes": 15019,
+    "pages": []
+  },
+  "/media/pmci/faculty/faculty-portrait-1622253692010-333f2da6031d.jpg": {
+    "source": "https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&w=400&q=80",
+    "alt": "Prime Medical & Dental College",
+    "height": 500,
+    "width": 400,
+    "bytes": 26761,
+    "pages": []
+  },
   "/media/pmci/gallery/pmci-01-campus-academic-blocks.jpeg": {
     "source": "https://pmci.edu.pk/assets/img/gallery/pmci1.jpeg",
-    "alt": "Prime Medical & Dental College Campus Islamabad",
+    "alt": "PMCI Campus Infrastructure & Academic Blocks",
     "height": 963,
     "width": 1280,
     "bytes": 234316,
     "pages": [
-      "/",
       "/about",
       "/about/mission-vision",
       "/admissions",
@@ -422,28 +577,6 @@
       "/programs/bsph",
       "/programs/dpt",
       "/programs/mbbs"
-    ]
-  },
-  "/media/pmci/gallery/pmci-07-faculty-mentorship-discussion-room.jpeg": {
-    "source": "https://pmci.edu.pk/assets/img/gallery/pmci7.jpeg",
-    "alt": "Faculty Mentorship & Small Group Discussion Room",
-    "height": 963,
-    "width": 1280,
-    "bytes": 132256,
-    "pages": [
-      "/about",
-      "/about/mission-vision",
-      "/academics/mbbs-curriculum",
-      "/campus-life/gallery",
-      "/campus-life/gallery/academic",
-      "/careers",
-      "/faculty",
-      "/programs/bds",
-      "/programs/bs-nursing",
-      "/programs/dpt",
-      "/programs/mbbs",
-      "/research",
-      "/research-quality"
     ]
   },
   "/media/pmci/gallery/pmci-08-pathology-histology-lab.jpeg": {

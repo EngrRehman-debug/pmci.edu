@@ -17,17 +17,17 @@
 /* Eduvera palette. The older PMCI token names (deep, royal, gold...) are kept and mapped onto it,
    so every component follows the Eduvera colours. */
 @theme {
-  --color-brand: #6f3533;
-  --color-brand-2: #783f3d;
-  --color-deep: #4f2523;
-  --color-royal: #ff6c48;
-  --color-accent: #ff6c48;
-  --color-gold: #ff6c48;
-  --color-gold-light: #ff8a6a;
-  --color-cream: #fff2d8;
+  --color-brand: #0b4a7d;
+  --color-brand-2: #145a91;
+  --color-deep: #083258;
+  --color-royal: #3d78ad;
+  --color-accent: #3d78ad;
+  --color-gold: #3d78ad;
+  --color-gold-light: #5f93c2;
+  --color-cream: #e9f0f7;
   --color-gray: #666666;
   --color-line: #e2e2e2;
-  --color-soft: #f3f3f3;
+  --color-soft: #f6f8fa;
   --color-ink: #060606;
   --font-sans: "Inter Display", "Inter", sans-serif;
   --font-serif: "Inter Display", "Inter", sans-serif;
@@ -132,8 +132,8 @@ body {
   margin-left: auto;
   margin-right: auto;
 }
-/* Header bars (info bar, floating nav, menu) run wider than page content */
-.container-nav { width: 100%; max-width: 1720px; margin-left: auto; margin-right: auto; }
+/* The floating nav and the footer run a little wider than page content (1300px) */
+.container-nav { width: 100%; max-width: 1520px; margin-left: auto; margin-right: auto; }
 
 .section-x {
   padding-left: 30px;
@@ -219,6 +219,8 @@ body {
 .nav-link:hover { color: var(--color-accent) !important; }
 .foot-link { transition: color 0.6s var(--spring); }
 .foot-link:hover { color: var(--color-accent) !important; }
+/* Dark footer: links brighten to white */
+.dark-foot .foot-link:hover { color: #fff !important; }
 
 /* Cards (spring bounce 0, 0.6s): image zooms to 1.1 */
 .card-zoom { transition: transform 0.6s var(--spring); }
@@ -238,7 +240,7 @@ html.lenis, html.lenis body { height: auto; }
 
 /* Inner-page hero band: Eduvera cream with four faint guide lines */
 .hero-band { background: var(--color-cream); }
-.hero-band::before { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, transparent calc(25% - 0.5px), rgba(111,53,51,0.1) calc(25% - 0.5px), rgba(111,53,51,0.1) calc(25% + 0.5px), transparent calc(25% + 0.5px), transparent calc(50% - 0.5px), rgba(111,53,51,0.1) calc(50% - 0.5px), rgba(111,53,51,0.1) calc(50% + 0.5px), transparent calc(50% + 0.5px), transparent calc(75% - 0.5px), rgba(111,53,51,0.1) calc(75% - 0.5px), rgba(111,53,51,0.1) calc(75% + 0.5px), transparent calc(75% + 0.5px)); }
+.hero-band::before { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, transparent calc(25% - 0.5px), rgba(11,74,125,0.1) calc(25% - 0.5px), rgba(11,74,125,0.1) calc(25% + 0.5px), transparent calc(25% + 0.5px), transparent calc(50% - 0.5px), rgba(11,74,125,0.1) calc(50% - 0.5px), rgba(11,74,125,0.1) calc(50% + 0.5px), transparent calc(50% + 0.5px), transparent calc(75% - 0.5px), rgba(11,74,125,0.1) calc(75% - 0.5px), rgba(11,74,125,0.1) calc(75% + 0.5px), transparent calc(75% + 0.5px)); }
 
 /* Slow Ken Burns zoom on image heroes */
 @keyframes kenburns { from { transform: scale(1.12); } to { transform: scale(1); } }

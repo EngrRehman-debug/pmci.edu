@@ -148,7 +148,14 @@ export default async function Home() {
                       f.style === "cream" && "bg-cream",
                     )}
                   >
-                    {img && f.image && <Img src={f.image} alt="" className="absolute inset-0 h-full w-full object-cover" />}
+                    {img && f.image && (
+                      <>
+                        {/* Photo toned to the theme: greyscale, then the brand blue multiplied over it */}
+                        <Img src={f.image} alt="" className="absolute inset-0 h-full w-full object-cover grayscale" />
+                        <span aria-hidden className="absolute inset-0 bg-royal mix-blend-multiply" />
+                        <span aria-hidden className="absolute inset-0 bg-deep/20" />
+                      </>
+                    )}
                     <div className="relative flex flex-col items-center gap-[16px]">
                       <Counter
                         value={f.value}
@@ -169,7 +176,7 @@ export default async function Home() {
 
       {/* ---------------- Name band (Eduvera's video title over our campus photo) ---------------- */}
       <section className="relative flex h-[775px] flex-col items-center justify-end overflow-hidden section-x pb-[20px] max-xl:h-[560px] max-md:h-[300px]">
-        <Img src="/media/pmci/gallery/pmci-07-faculty-mentorship-discussion-room.jpeg" alt="PMCI faculty discussion room" sizes="100vw" className="absolute inset-0 h-full w-full object-cover" />
+        <Img src="/media/pmci/gallery/pmci-07-faculty-mentorship-discussion-room-wide.webp" alt="PMCI faculty discussion room" sizes="100vw" className="absolute inset-0 h-full w-full object-cover" />
         <div className="absolute inset-0" style={{ background: "linear-gradient(rgba(0,0,0,0) 0%, rgba(6,6,6,0.38) 65.92%, #060606 100%)" }} />
         {/* No entrance slide here: on phones the 50px rise pushed the short title out of the clipped band, so it never showed */}
         {/* Same edges as the content below (container-x); the name without "College" so it can run larger */}
@@ -237,7 +244,7 @@ export default async function Home() {
           </Reveal>
           <Squiggle className="top-[-29px] left-[273px] h-[610px] w-[700px] max-xl:hidden" />
           <Reveal delay={0.4} className="relative h-[737px] w-[440px] shrink-0 overflow-hidden max-xl:order-last max-xl:h-[1328px] max-xl:w-full max-md:h-[586px]">
-            <Img src={growth.image} alt="PMCI student" className="absolute inset-0 h-full w-full object-cover" />
+            <Img src={growth.image} alt="PMCI medical student in a white coat holding textbooks" className="absolute inset-0 h-full w-full object-cover object-top" />
           </Reveal>
           <Reveal delay={0.6} x={50} y={0} className="flex w-[410px] max-w-full flex-col gap-[30px] pt-[120px] pl-[30px] max-xl:w-full max-xl:flex-row max-xl:gap-[20px] max-xl:p-0 max-md:flex-col">
             {growth.boxes.map((b) => (

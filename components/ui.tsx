@@ -15,8 +15,8 @@ export function cx(...c: (string | false | null | undefined)[]) {
 type Variant = "primary" | "secondary" | "light" | "dark" | "accent" | "ghost" | "submit" | "outline";
 
 const W = "#ffffff";
-const BRAND = "#6f3533";
-const ACCENT = "#ff6c48";
+const BRAND = "#0b4a7d";
+const ACCENT = "#3d78ad";
 const INK = "#060606";
 const GLASS = "rgba(255,255,255,0.01)";
 
@@ -195,7 +195,7 @@ export const ABOUT_SQUIGGLE = {
 export function Squiggle({
   className,
   style,
-  color = "#ff6c48",
+  color = "#3d78ad",
   d = HOME_PATH,
   viewBox = "0 0 735 641",
   translate = "translate(39 52.41)",

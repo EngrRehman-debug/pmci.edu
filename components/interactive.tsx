@@ -202,7 +202,7 @@ export function FaqList({ items, initial = 0, size = "lg", boxed }: { items: { q
               key={it.q + i}
               className={cx(
                 "rounded-[10px] border transition-[background-color,border-color,box-shadow] duration-300",
-                isOpen ? "border-line bg-white shadow-[0_24px_48px_-28px_rgba(111,53,51,0.35)]" : "border-transparent bg-cream hover:border-line",
+                isOpen ? "border-line bg-white shadow-[0_24px_48px_-28px_rgba(11,74,125,0.35)]" : "border-transparent bg-cream hover:border-line",
               )}
             >
               <h3>
@@ -294,7 +294,7 @@ export function FilterPills({ options, value, onChange, counts }: { options: str
               value === i ? "text-white" : "text-brand hover:bg-white",
             )}
           >
-            {value === i && <motion.span layoutId={`pill-${id}`} className="absolute inset-0 rounded-[11px] bg-brand shadow-[0_8px_18px_-8px_rgba(111,53,51,0.6)]" transition={{ type: "spring", bounce: 0.2, duration: 0.5 }} />}
+            {value === i && <motion.span layoutId={`pill-${id}`} className="absolute inset-0 rounded-[11px] bg-brand shadow-[0_8px_18px_-8px_rgba(11,74,125,0.6)]" transition={{ type: "spring", bounce: 0.2, duration: 0.5 }} />}
             <span className="relative flex items-center gap-[8px]">
               {o}
               {counts && (
@@ -323,7 +323,7 @@ export function TeamDirectory({ filters, placeholder, members }: { filters: stri
       <div className="flex items-start justify-between gap-[20px] max-md:flex-col">
         <FilterPills options={filters} value={f} onChange={setF} />
         <label className="hairline flex h-[49px] w-[300px] items-center rounded-[10px] bg-white px-[24px] max-md:w-full">
-          <svg viewBox="0 0 24 24" width={16} height={16} fill="none" stroke="#6f3533" strokeWidth={2} strokeLinecap="round" className="mr-[8px] shrink-0" aria-hidden>
+          <svg viewBox="0 0 24 24" width={16} height={16} fill="none" stroke="#0b4a7d" strokeWidth={2} strokeLinecap="round" className="mr-[8px] shrink-0" aria-hidden>
             <circle cx="11" cy="11" r="7" />
             <path d="m20 20-3.5-3.5" />
           </svg>
@@ -374,7 +374,7 @@ export function DocList({ docs, filters }: { docs: Doc[]; filters?: string[] }) 
                 <span className="t-spring6 text-[20px] leading-[26px] font-semibold text-brand transition-colors group-hover:text-accent">{d.title}</span>
                 {d.text && <span className="t-body">{d.text}</span>}
               </span>
-              <span className="arrow-btn btn-host relative flex size-10 shrink-0 items-center justify-center overflow-hidden rounded-[8px] text-white" style={{ ["--ic" as string]: "#6f3533", backgroundColor: "#6f3533" }}>
+              <span className="arrow-btn btn-host relative flex size-10 shrink-0 items-center justify-center overflow-hidden rounded-[8px] text-white" style={{ ["--ic" as string]: "#0b4a7d", backgroundColor: "#0b4a7d" }}>
                 <ArrowRight className="arrow-a rotate-90" />
               </span>
             </a>
@@ -493,9 +493,9 @@ export function SiteForm({ fields, submit, steps, consent, card = true, onStep }
                   aria-selected={i === at}
                   disabled={i > reached}
                   onClick={() => go(i)}
-                  className={cx("group flex cursor-pointer flex-col gap-[12px] text-left disabled:cursor-default", state === "next" ? "text-gray/70" : "text-brand")}
+                  className={cx("group flex h-full cursor-pointer flex-col justify-between gap-[12px] text-left disabled:cursor-default", state === "next" ? "text-gray/70" : "text-brand")}
                 >
-                  <span className="flex items-center gap-[10px]">
+                  <span className="flex min-h-[34px] items-center gap-[10px]">
                     <span
                       className={cx(
                         "flex size-[28px] shrink-0 items-center justify-center rounded-full text-[13px] font-semibold transition-colors",
@@ -531,7 +531,7 @@ export function SiteForm({ fields, submit, steps, consent, card = true, onStep }
       ))}
       {consent && last && (
         <label className="flex cursor-pointer items-start gap-[10px]">
-          <input type="checkbox" required className="mt-[4px] size-[20px] shrink-0 cursor-pointer appearance-none rounded-[4px] bg-white checked:bg-brand" style={{ border: "1px solid #6f3533" }} />
+          <input type="checkbox" required className="mt-[4px] size-[20px] shrink-0 cursor-pointer appearance-none rounded-[4px] bg-white checked:bg-brand" style={{ border: "1px solid #0b4a7d" }} />
           <span className="t-body">{consent}</span>
         </label>
       )}
@@ -944,7 +944,7 @@ function StepCard({ st, i, n, on, row, stair, progress }: { st: Step; i: number;
         className={cx(
           "flex h-full flex-col gap-[14px] rounded-[10px] border p-[32px] transition-[background-color,border-color,box-shadow] duration-500 max-md:gap-[10px] max-md:p-[22px]",
           row && "lg:min-h-[280px]",
-          on ? "border-brand bg-brand text-white shadow-[0_30px_60px_-30px_rgba(111,53,51,0.65)]" : "border-transparent bg-cream text-brand",
+          on ? "border-brand bg-brand text-white shadow-[0_30px_60px_-30px_rgba(11,74,125,0.65)]" : "border-transparent bg-cream text-brand",
         )}
       >
         {st.tag && <p className={cx("text-[13px] leading-[16px] font-extrabold tracking-[1.2px] uppercase transition-colors duration-500", on ? "text-gold-light" : "text-accent")}>{st.tag}</p>}

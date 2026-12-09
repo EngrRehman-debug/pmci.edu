@@ -124,11 +124,11 @@ export function PhotoCard({ href, image, title, meta, text, linkLabel, sizes, he
   return (
     <Link
       href={href}
-      className="group relative flex h-full flex-col overflow-hidden rounded-[10px] border border-line bg-white transition-[transform,box-shadow,border-color] duration-500 ease-[var(--spring)] hover:-translate-y-[6px] hover:border-gold/50 hover:shadow-[0_28px_50px_-24px_rgba(111,53,51,0.4)]"
+      className="group relative flex h-full flex-col overflow-hidden rounded-[10px] border border-line bg-white transition-[transform,box-shadow,border-color] duration-500 ease-[var(--spring)] hover:-translate-y-[6px] hover:border-gold/50 hover:shadow-[0_28px_50px_-24px_rgba(11,74,125,0.4)]"
     >
       <div className="relative m-[14px] mb-0 aspect-[16/10] overflow-hidden rounded-[10px] max-md:m-[12px] max-md:mb-0">
         <Img src={image.src} alt={image.alt} sizes={sizes ?? "(max-width: 767px) 100vw, (max-width: 1199px) 50vw, 420px"} className="card-zoom absolute inset-0 h-full w-full object-cover" />
-        <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(79,37,35,0.05)_30%,rgba(79,37,35,0.75))]" />
+        <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(8,50,88,0.05)_30%,rgba(8,50,88,0.75))]" />
         {meta && (
           <span className="absolute right-[16px] bottom-[14px] left-[16px] flex items-center gap-[8px] text-[13px] leading-[18px] font-semibold text-white">
             <span className="block size-[6px] rounded-full bg-gold" />

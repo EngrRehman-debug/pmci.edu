@@ -179,6 +179,27 @@ const programLabels = {
 };
 
 /* Faculty ----------------------------------------------------------- */
+const FACULTY_PHOTO = Object.fromEntries(
+  // Pexels ("pexels-…") and Unsplash photo ids, both free licences
+  Object.entries({
+    "syed-tahzeeb-ul-hassan": "pexels-6762866",
+    "ambreen-asad": "pexels-8376221",
+    "nusrat-khalid": "pexels-4227090",
+    "khalid-aftab": "1678940805950-73f2127f9d4e",
+    "shafi-ullah": "pexels-5888168",
+    "abul-haq-khan-wazir": "pexels-6129104",
+    "farooq-ahmed-noor": "1712215544003-af10130f8eb3",
+    "muhammad-iqbal-wahid": "pexels-4270371",
+    "abdul-halim": "1637059824899-a441006a6875",
+    "zafar-iqbal-gondal": "pexels-6762870",
+    "shamaila-tanveer": "pexels-7578810",
+    "muhammad-fayaz-khan-burki": "pexels-5888184",
+    "hidayat-ullah-mahsud": "1700041785712-649e859d9909",
+    "muhammad-irshad": "pexels-6762862",
+    "sajid-ejaz-rao": "pexels-5888160",
+    "muhammad-bakhsh": "pexels-6762869",
+  }).map(([k, id]) => [k, `/media/pmci/faculty/doctor-${id}.jpg`]),
+);
 const faculty = facultyRaw.map((f) => ({
   slug: slug(f.name.replace(/^(Prof\. )?Dr\. /, "")),
   name: f.name,
@@ -187,7 +208,8 @@ const faculty = facultyRaw.map((f) => ({
   category: f.category === "basic" ? S("Basic Medical Sciences") : S("Clinical Sciences"),
   qualification: f.qualification,
   experience: f.experience,
-  image: localFromLive(f.image),
+  // Placeholder portraits (Unsplash, free licence) until PMCI sends the real faculty photos
+  image: FACULTY_PHOTO[slug(f.name.replace(/^(Prof. )?Dr. /, ""))] ?? localFromLive(f.image),
   tag: T("faculty", "Distinguished Academic Faculty"),
 }));
 
@@ -1593,7 +1615,7 @@ const site = {
       { label: "LMS", href: "/lms" },
       { label: "Search", href: "/search" },
     ],
-    cta: { label: T("home", "Admissions Info"), href: "/admissions" },
+    cta: { label: "Apply Now", href: "/admissions/inquiry" },
   },
   footer: {
     contactTitle: fl("Direct Helplines"),
@@ -1724,7 +1746,7 @@ const homeHero = {
   // Eduvera hero: two-line title, two-line text. Both are cut from the scraped home copy.
   title: T("home", "Excellence in Medical Education & Clinical Healthcare").split(" & ")[0],
   text: T("home", "Established under Prime Institute").split(", PMCI offers")[0] + ", with an attached 500+ bed teaching hospital.",
-  image: img(G(1), "Prime Medical & Dental College Campus Islamabad"),
+  image: img("/media/pmci/home-hero-faculty-wide.webp", "PMCI faculty in front of the Prime University wall, Islamabad"),
   button: { label: "Explore Programs", href: "/programs" },
   secondary: { label: T("home", "Campus & Facilities Tour"), href: "/campus-life/virtual-tour" },
   badges: [T("home", "Purpose-Built Campus"), T("home", "500+ Bed Hospital"), T("home", "Modern Skills Labs"), T("home", "Executive Hostels")],
@@ -1850,7 +1872,7 @@ const pagesOut = {
       subtitle: "Powerful Features For A Better Academic Experience.",
       text: "Our platform brings essential academic resources, learning tools, communication features, and student services together in one convenient.",
       button: { label: "Explore Programs", href: "/programs" },
-      image: "/media/eduvera/growth-student.png",
+      image: "/media/pmci/growth-student-doctor.webp",
       boxes: [
         {
           title: "Smart Learning",

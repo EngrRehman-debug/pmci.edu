@@ -21,7 +21,7 @@ export default async function ContactPage() {
       <JsonLd data={breadcrumbJsonLd(crumbs)} />
       <section className="relative overflow-hidden section-x pt-[400px] pb-[90px] max-lg:pt-[300px] max-lg:pb-[70px] max-md:pt-[200px] max-md:pb-[50px]">
         <Img src={page.heroImage.src} alt={page.heroImage.alt} sizes="100vw" eager className="absolute inset-0 h-full w-full object-cover" />
-        <div className="absolute inset-0 bg-[linear-gradient(rgba(90,42,40,0.25)_0%,rgba(120,63,61,0.6)_45%,#5a2a28_100%)]" />
+        <div className="absolute inset-0 bg-[linear-gradient(rgba(9,59,100,0.25)_0%,rgba(20,90,145,0.6)_45%,#093b64_100%)]" />
         <Reveal delay={0.2} className="container-x relative flex flex-col items-center gap-[12px] text-center [&_a]:!text-white [&_li]:!text-white">
           <Breadcrumbs items={crumbs} center light />
           <SectionLabel light>{page.label}</SectionLabel>

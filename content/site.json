@@ -385,8 +385,8 @@
         }
       ],
       "cta": {
-        "label": "Admissions Info",
-        "href": "/admissions"
+        "label": "Apply Now",
+        "href": "/admissions/inquiry"
       }
     },
     "footer": {
@@ -789,8 +789,8 @@
         "title": "Excellence in Medical Education",
         "text": "Established under Prime Institute of Health Sciences (PIHS), with an attached 500+ bed teaching hospital.",
         "image": {
-          "src": "/media/pmci/gallery/pmci-01-campus-academic-blocks.jpeg",
-          "alt": "Prime Medical & Dental College Campus Islamabad"
+          "src": "/media/pmci/home-hero-faculty-wide.webp",
+          "alt": "PMCI faculty in front of the Prime University wall, Islamabad"
         },
         "button": {
           "label": "Explore Programs",
@@ -1151,7 +1151,7 @@
           "label": "Explore Programs",
           "href": "/programs"
         },
-        "image": "/media/eduvera/growth-student.png",
+        "image": "/media/pmci/growth-student-doctor.webp",
         "boxes": [
           {
             "title": "Smart Learning",
@@ -1349,7 +1349,7 @@
           "title": "Teaching Hospital Inpatient Wards & Specialty Clinics"
         },
         {
-          "image": "/media/pmci/gallery/pmci-07-faculty-mentorship-discussion-room.jpeg",
+          "image": "/media/pmci/gallery/pmci-07-faculty-mentorship-discussion-room-wide.webp",
           "title": "Faculty Mentorship & Small Group Discussion Room"
         },
         {
@@ -1411,7 +1411,7 @@
       "title": "Academic Mentors & Clinical Luminaries",
       "text": "Our faculty consists of senior professors, FCPS/FRCS fellows, and renowned medical educators dedicated to grooming tomorrow's doctors.",
       "image": {
-        "src": "/media/pmci/gallery/pmci-07-faculty-mentorship-discussion-room.jpeg",
+        "src": "/media/pmci/gallery/pmci-07-faculty-mentorship-discussion-room-wide.webp",
         "alt": "Faculty Mentorship & Small Group Discussion Room"
       },
       "filters": [
@@ -1456,7 +1456,7 @@
       "formLabel": "Download Faculty Application Form",
       "images": [
         {
-          "src": "/media/pmci/gallery/pmci-07-faculty-mentorship-discussion-room.jpeg",
+          "src": "/media/pmci/gallery/pmci-07-faculty-mentorship-discussion-room-wide.webp",
           "alt": "Faculty Mentorship & Small Group Discussion Room"
         },
         {
@@ -1709,7 +1709,7 @@
           "Sports injury management partnership with regional sports clubs",
           "Electrotherapy and Hydrotherapy units"
         ],
-        "image": "/media/pmci/gallery/pmci-07-faculty-mentorship-discussion-room.jpeg",
+        "image": "/media/pmci/gallery/pmci-07-faculty-mentorship-discussion-room-wide.webp",
         "href": "/programs/dpt",
         "homeHighlights": [
           "Hands-on practice at PMCI Physical Therapy & Rehab Clinics",
@@ -1858,7 +1858,7 @@
         "category": "Basic Medical Sciences",
         "qualification": "MBBS, M.Phil (Anatomy)",
         "experience": "Senior Professor & Head of Anatomy",
-        "image": "/media/pmci/faculty/faculty-portrait-1537368910025-700350fe46c7.jpg",
+        "image": "/media/pmci/faculty/doctor-pexels-6762866.jpg",
         "tag": "Distinguished Academic Faculty"
       },
       {
@@ -1869,7 +1869,7 @@
         "category": "Basic Medical Sciences",
         "qualification": "MBBS, FCPS (Physiology)",
         "experience": "Professor & Head of Physiology",
-        "image": "/media/pmci/faculty/faculty-portrait-1559839734-2b71ea197ec2.jpg",
+        "image": "/media/pmci/faculty/doctor-pexels-8376221.jpg",
         "tag": "Distinguished Academic Faculty"
       },
       {
@@ -1880,7 +1880,7 @@
         "category": "Basic Medical Sciences",
         "qualification": "MBBS, M.Phil (Biochemistry)",
         "experience": "Head of Biochemistry Department",
-        "image": "/media/pmci/faculty/faculty-portrait-1559839734-2b71ea197ec2.jpg",
+        "image": "/media/pmci/faculty/doctor-pexels-4227090.jpg",
         "tag": "Distinguished Academic Faculty"
       },
       {
@@ -1891,7 +1891,7 @@
         "category": "Basic Medical Sciences",
         "qualification": "MBBS, M.Phil, Ph.D (Pharmacology)",
         "experience": "Professor & Head of Pharmacology",
-        "image": "/media/pmci/faculty/faculty-portrait-1622253692010-333f2da6031d.jpg",
+        "image": "/media/pmci/faculty/doctor-1678940805950-73f2127f9d4e.jpg",
         "tag": "Distinguished Academic Faculty"
       },
       {
@@ -1902,7 +1902,7 @@
         "category": "Basic Medical Sciences",
         "qualification": "MBBS, FCPS (Pathology)",
         "experience": "Professor & Head of Pathology",
-        "image": "/media/pmci/faculty/faculty-portrait-1612349317150-e413f6a5b16d.jpg",
+        "image": "/media/pmci/faculty/doctor-pexels-5888168.jpg",
         "tag": "Distinguished Academic Faculty"
       },
       {
@@ -1913,7 +1913,7 @@
         "category": "Basic Medical Sciences",
         "qualification": "MBBS, DMJ",
         "experience": "Head of Forensic Medicine Department",
-        "image": "/media/pmci/faculty/faculty-portrait-1537368910025-700350fe46c7.jpg",
+        "image": "/media/pmci/faculty/doctor-pexels-6129104.jpg",
         "tag": "Distinguished Academic Faculty"
       },
       {
@@ -1924,7 +1924,7 @@
         "category": "Basic Medical Sciences",
         "qualification": "MBBS, FCPS (Community Medicine)",
         "experience": "Professor & Head of Community Medicine",
-        "image": "/media/pmci/faculty/faculty-portrait-1582750433449-648ed127bb54.jpg",
+        "image": "/media/pmci/faculty/doctor-1712215544003-af10130f8eb3.jpg",
         "tag": "Distinguished Academic Faculty"
       },
       {
@@ -1935,7 +1935,7 @@
         "category": "Basic Medical Sciences",
         "qualification": "MBBS, MHPE",
         "experience": "Director Medical Education",
-        "image": "/media/pmci/faculty/faculty-portrait-1622253692010-333f2da6031d.jpg",
+        "image": "/media/pmci/faculty/doctor-pexels-4270371.jpg",
         "tag": "Distinguished Academic Faculty"
       },
       {
@@ -1946,7 +1946,7 @@
         "category": "Clinical Sciences",
         "qualification": "MBBS, FCPS (Medicine)",
         "experience": "Professor & Head of General Medicine",
-        "image": "/media/pmci/faculty/faculty-portrait-1537368910025-700350fe46c7.jpg",
+        "image": "/media/pmci/faculty/doctor-1637059824899-a441006a6875.jpg",
         "tag": "Distinguished Academic Faculty"
       },
       {
@@ -1957,7 +1957,7 @@
         "category": "Clinical Sciences",
         "qualification": "MBBS, FCPS (Surgery)",
         "experience": "Professor & Head of General Surgery",
-        "image": "/media/pmci/faculty/faculty-portrait-1612349317150-e413f6a5b16d.jpg",
+        "image": "/media/pmci/faculty/doctor-pexels-6762870.jpg",
         "tag": "Distinguished Academic Faculty"
       },
       {
@@ -1968,7 +1968,7 @@
         "category": "Clinical Sciences",
         "qualification": "MBBS, FCPS (Obs & Gynae)",
         "experience": "Professor & Head of Obs & Gynae",
-        "image": "/media/pmci/faculty/faculty-portrait-1559839734-2b71ea197ec2.jpg",
+        "image": "/media/pmci/faculty/doctor-pexels-7578810.jpg",
         "tag": "Distinguished Academic Faculty"
       },
       {
@@ -1979,7 +1979,7 @@
         "category": "Clinical Sciences",
         "qualification": "MBBS, FCPS (Paediatrics)",
         "experience": "Professor & Head of Paediatrics & Neonatology",
-        "image": "/media/pmci/faculty/faculty-portrait-1582750433449-648ed127bb54.jpg",
+        "image": "/media/pmci/faculty/doctor-pexels-5888184.jpg",
         "tag": "Distinguished Academic Faculty"
       },
       {
@@ -1990,7 +1990,7 @@
         "category": "Clinical Sciences",
         "qualification": "MBBS, FCPS (Ophthalmology)",
         "experience": "Professor & Head of Ophthalmology",
-        "image": "/media/pmci/faculty/faculty-portrait-1537368910025-700350fe46c7.jpg",
+        "image": "/media/pmci/faculty/doctor-1700041785712-649e859d9909.jpg",
         "tag": "Distinguished Academic Faculty"
       },
       {
@@ -2001,7 +2001,7 @@
         "category": "Clinical Sciences",
         "qualification": "MBBS, FCPS (ENT)",
         "experience": "Head of Department Otorhinolaryngology",
-        "image": "/media/pmci/faculty/faculty-portrait-1622253692010-333f2da6031d.jpg",
+        "image": "/media/pmci/faculty/doctor-pexels-6762862.jpg",
         "tag": "Distinguished Academic Faculty"
       },
       {
@@ -2012,7 +2012,7 @@
         "category": "Clinical Sciences",
         "qualification": "MBBS, FCPS (Orthopedics)",
         "experience": "Professor & Head of Orthopedics",
-        "image": "/media/pmci/faculty/faculty-portrait-1612349317150-e413f6a5b16d.jpg",
+        "image": "/media/pmci/faculty/doctor-pexels-5888160.jpg",
         "tag": "Distinguished Academic Faculty"
       },
       {
@@ -2023,7 +2023,7 @@
         "category": "Clinical Sciences",
         "qualification": "MBBS, FCPS (Anesthesiology)",
         "experience": "Professor & Head of Anesthesia & Critical Care",
-        "image": "/media/pmci/faculty/faculty-portrait-1582750433449-648ed127bb54.jpg",
+        "image": "/media/pmci/faculty/doctor-pexels-6762869.jpg",
         "tag": "Distinguished Academic Faculty"
       }
     ],
@@ -2776,7 +2776,7 @@
         "category": "Hospital"
       },
       {
-        "src": "/media/pmci/gallery/pmci-07-faculty-mentorship-discussion-room.jpeg",
+        "src": "/media/pmci/gallery/pmci-07-faculty-mentorship-discussion-room-wide.webp",
         "alt": "Faculty Mentorship & Small Group Discussion Room",
         "category": "Academic"
       },
@@ -3095,7 +3095,7 @@
             "alt": "Smart Multimedia Amphitheater & Lecture Hall"
           },
           {
-            "src": "/media/pmci/gallery/pmci-07-faculty-mentorship-discussion-room.jpeg",
+            "src": "/media/pmci/gallery/pmci-07-faculty-mentorship-discussion-room-wide.webp",
             "alt": "Faculty Mentorship & Small Group Discussion Room"
           }
         ],
@@ -5411,7 +5411,7 @@
                 ],
                 "href": "/academics/departments/basic-medical-sciences/anatomy",
                 "image": {
-                  "src": "/media/pmci/faculty/faculty-portrait-1537368910025-700350fe46c7.jpg",
+                  "src": "/media/pmci/faculty/doctor-pexels-6762866.jpg",
                   "alt": "Prof. Dr. Syed Tahzeeb ul Hassan"
                 }
               },
@@ -5425,7 +5425,7 @@
                 ],
                 "href": "/academics/departments/basic-medical-sciences/physiology",
                 "image": {
-                  "src": "/media/pmci/faculty/faculty-portrait-1559839734-2b71ea197ec2.jpg",
+                  "src": "/media/pmci/faculty/doctor-pexels-8376221.jpg",
                   "alt": "Prof. Dr. Ambreen Asad"
                 }
               },
@@ -5438,7 +5438,7 @@
                 ],
                 "href": "/academics/departments/basic-medical-sciences/biochemistry",
                 "image": {
-                  "src": "/media/pmci/faculty/faculty-portrait-1559839734-2b71ea197ec2.jpg",
+                  "src": "/media/pmci/faculty/doctor-pexels-4227090.jpg",
                   "alt": "Dr. Nusrat Khalid"
                 }
               },
@@ -5452,7 +5452,7 @@
                 ],
                 "href": "/academics/departments/basic-medical-sciences/pharmacology",
                 "image": {
-                  "src": "/media/pmci/faculty/faculty-portrait-1622253692010-333f2da6031d.jpg",
+                  "src": "/media/pmci/faculty/doctor-1678940805950-73f2127f9d4e.jpg",
                   "alt": "Prof. Dr. Khalid Aftab"
                 }
               },
@@ -5467,7 +5467,7 @@
                 ],
                 "href": "/academics/departments/basic-medical-sciences/pathology",
                 "image": {
-                  "src": "/media/pmci/faculty/faculty-portrait-1612349317150-e413f6a5b16d.jpg",
+                  "src": "/media/pmci/faculty/doctor-pexels-5888168.jpg",
                   "alt": "Prof. Dr. Shafi Ullah"
                 }
               },
@@ -5481,7 +5481,7 @@
                 ],
                 "href": "/academics/departments/basic-medical-sciences/forensic-medicine",
                 "image": {
-                  "src": "/media/pmci/faculty/faculty-portrait-1537368910025-700350fe46c7.jpg",
+                  "src": "/media/pmci/faculty/doctor-pexels-6129104.jpg",
                   "alt": "Dr. Abul Haq Khan Wazir"
                 }
               },
@@ -5494,7 +5494,7 @@
                 ],
                 "href": "/academics/departments/basic-medical-sciences/community-medicine",
                 "image": {
-                  "src": "/media/pmci/faculty/faculty-portrait-1582750433449-648ed127bb54.jpg",
+                  "src": "/media/pmci/faculty/doctor-1712215544003-af10130f8eb3.jpg",
                   "alt": "Prof. Dr. Farooq Ahmed Noor"
                 }
               },
@@ -5508,7 +5508,7 @@
                 ],
                 "href": "/academics/departments/basic-medical-sciences/medical-education",
                 "image": {
-                  "src": "/media/pmci/faculty/faculty-portrait-1622253692010-333f2da6031d.jpg",
+                  "src": "/media/pmci/faculty/doctor-pexels-4270371.jpg",
                   "alt": "Dr. Muhammad Iqbal Wahid"
                 }
               }
@@ -5535,7 +5535,7 @@
                 ],
                 "href": "/academics/departments/clinical-sciences/medicine",
                 "image": {
-                  "src": "/media/pmci/faculty/faculty-portrait-1537368910025-700350fe46c7.jpg",
+                  "src": "/media/pmci/faculty/doctor-1637059824899-a441006a6875.jpg",
                   "alt": "Prof. Dr. Abdul Halim"
                 }
               },
@@ -5551,7 +5551,7 @@
                 ],
                 "href": "/academics/departments/clinical-sciences/surgery",
                 "image": {
-                  "src": "/media/pmci/faculty/faculty-portrait-1612349317150-e413f6a5b16d.jpg",
+                  "src": "/media/pmci/faculty/doctor-pexels-6762870.jpg",
                   "alt": "Prof. Dr. Zafar Iqbal Gondal"
                 }
               },
@@ -5566,7 +5566,7 @@
                 ],
                 "href": "/academics/departments/clinical-sciences/obstetrics-gynaecology",
                 "image": {
-                  "src": "/media/pmci/faculty/faculty-portrait-1559839734-2b71ea197ec2.jpg",
+                  "src": "/media/pmci/faculty/doctor-pexels-7578810.jpg",
                   "alt": "Prof. Dr. Shamaila Tanveer"
                 }
               },
@@ -5582,7 +5582,7 @@
                 ],
                 "href": "/academics/departments/clinical-sciences/paediatrics",
                 "image": {
-                  "src": "/media/pmci/faculty/faculty-portrait-1582750433449-648ed127bb54.jpg",
+                  "src": "/media/pmci/faculty/doctor-pexels-5888184.jpg",
                   "alt": "Prof. Dr. Muhammad Fayaz Khan Burki"
                 }
               },
@@ -5597,7 +5597,7 @@
                 ],
                 "href": "/academics/departments/clinical-sciences/ophthalmology",
                 "image": {
-                  "src": "/media/pmci/faculty/faculty-portrait-1537368910025-700350fe46c7.jpg",
+                  "src": "/media/pmci/faculty/doctor-1700041785712-649e859d9909.jpg",
                   "alt": "Prof. Dr. Hidayat Ullah Mahsud"
                 }
               },
@@ -5612,7 +5612,7 @@
                 ],
                 "href": "/academics/departments/clinical-sciences/ent",
                 "image": {
-                  "src": "/media/pmci/faculty/faculty-portrait-1622253692010-333f2da6031d.jpg",
+                  "src": "/media/pmci/faculty/doctor-pexels-6762862.jpg",
                   "alt": "Dr. Muhammad Irshad"
                 }
               },
@@ -5627,7 +5627,7 @@
                 ],
                 "href": "/academics/departments/clinical-sciences/orthopaedics",
                 "image": {
-                  "src": "/media/pmci/faculty/faculty-portrait-1612349317150-e413f6a5b16d.jpg",
+                  "src": "/media/pmci/faculty/doctor-pexels-5888160.jpg",
                   "alt": "Prof. Dr. Sajid Ejaz Rao"
                 }
               },
@@ -5642,7 +5642,7 @@
                 ],
                 "href": "/academics/departments/clinical-sciences/anaesthesia",
                 "image": {
-                  "src": "/media/pmci/faculty/faculty-portrait-1582750433449-648ed127bb54.jpg",
+                  "src": "/media/pmci/faculty/doctor-pexels-6762869.jpg",
                   "alt": "Prof. Dr. Muhammad Bakhsh"
                 }
               }
@@ -5700,7 +5700,7 @@
                 ],
                 "href": "/academics/departments/basic-medical-sciences/anatomy",
                 "image": {
-                  "src": "/media/pmci/faculty/faculty-portrait-1537368910025-700350fe46c7.jpg",
+                  "src": "/media/pmci/faculty/doctor-pexels-6762866.jpg",
                   "alt": "Prof. Dr. Syed Tahzeeb ul Hassan"
                 }
               },
@@ -5714,7 +5714,7 @@
                 ],
                 "href": "/academics/departments/basic-medical-sciences/physiology",
                 "image": {
-                  "src": "/media/pmci/faculty/faculty-portrait-1559839734-2b71ea197ec2.jpg",
+                  "src": "/media/pmci/faculty/doctor-pexels-8376221.jpg",
                   "alt": "Prof. Dr. Ambreen Asad"
                 }
               },
@@ -5727,7 +5727,7 @@
                 ],
                 "href": "/academics/departments/basic-medical-sciences/biochemistry",
                 "image": {
-                  "src": "/media/pmci/faculty/faculty-portrait-1559839734-2b71ea197ec2.jpg",
+                  "src": "/media/pmci/faculty/doctor-pexels-4227090.jpg",
                   "alt": "Dr. Nusrat Khalid"
                 }
               },
@@ -5741,7 +5741,7 @@
                 ],
                 "href": "/academics/departments/basic-medical-sciences/pharmacology",
                 "image": {
-                  "src": "/media/pmci/faculty/faculty-portrait-1622253692010-333f2da6031d.jpg",
+                  "src": "/media/pmci/faculty/doctor-1678940805950-73f2127f9d4e.jpg",
                   "alt": "Prof. Dr. Khalid Aftab"
                 }
               },
@@ -5756,7 +5756,7 @@
                 ],
                 "href": "/academics/departments/basic-medical-sciences/pathology",
                 "image": {
-                  "src": "/media/pmci/faculty/faculty-portrait-1612349317150-e413f6a5b16d.jpg",
+                  "src": "/media/pmci/faculty/doctor-pexels-5888168.jpg",
                   "alt": "Prof. Dr. Shafi Ullah"
                 }
               },
@@ -5770,7 +5770,7 @@
                 ],
                 "href": "/academics/departments/basic-medical-sciences/forensic-medicine",
                 "image": {
-                  "src": "/media/pmci/faculty/faculty-portrait-1537368910025-700350fe46c7.jpg",
+                  "src": "/media/pmci/faculty/doctor-pexels-6129104.jpg",
                   "alt": "Dr. Abul Haq Khan Wazir"
                 }
               },
@@ -5783,7 +5783,7 @@
                 ],
                 "href": "/academics/departments/basic-medical-sciences/community-medicine",
                 "image": {
-                  "src": "/media/pmci/faculty/faculty-portrait-1582750433449-648ed127bb54.jpg",
+                  "src": "/media/pmci/faculty/doctor-1712215544003-af10130f8eb3.jpg",
                   "alt": "Prof. Dr. Farooq Ahmed Noor"
                 }
               },
@@ -5797,7 +5797,7 @@
                 ],
                 "href": "/academics/departments/basic-medical-sciences/medical-education",
                 "image": {
-                  "src": "/media/pmci/faculty/faculty-portrait-1622253692010-333f2da6031d.jpg",
+                  "src": "/media/pmci/faculty/doctor-pexels-4270371.jpg",
                   "alt": "Dr. Muhammad Iqbal Wahid"
                 }
               }
@@ -6035,7 +6035,7 @@
                 ],
                 "href": "/academics/departments/clinical-sciences/medicine",
                 "image": {
-                  "src": "/media/pmci/faculty/faculty-portrait-1537368910025-700350fe46c7.jpg",
+                  "src": "/media/pmci/faculty/doctor-1637059824899-a441006a6875.jpg",
                   "alt": "Prof. Dr. Abdul Halim"
                 }
               },
@@ -6051,7 +6051,7 @@
                 ],
                 "href": "/academics/departments/clinical-sciences/surgery",
                 "image": {
-                  "src": "/media/pmci/faculty/faculty-portrait-1612349317150-e413f6a5b16d.jpg",
+                  "src": "/media/pmci/faculty/doctor-pexels-6762870.jpg",
                   "alt": "Prof. Dr. Zafar Iqbal Gondal"
                 }
               },
@@ -6066,7 +6066,7 @@
                 ],
                 "href": "/academics/departments/clinical-sciences/obstetrics-gynaecology",
                 "image": {
-                  "src": "/media/pmci/faculty/faculty-portrait-1559839734-2b71ea197ec2.jpg",
+                  "src": "/media/pmci/faculty/doctor-pexels-7578810.jpg",
                   "alt": "Prof. Dr. Shamaila Tanveer"
                 }
               },
@@ -6082,7 +6082,7 @@
                 ],
                 "href": "/academics/departments/clinical-sciences/paediatrics",
                 "image": {
-                  "src": "/media/pmci/faculty/faculty-portrait-1582750433449-648ed127bb54.jpg",
+                  "src": "/media/pmci/faculty/doctor-pexels-5888184.jpg",
                   "alt": "Prof. Dr. Muhammad Fayaz Khan Burki"
                 }
               },
@@ -6097,7 +6097,7 @@
                 ],
                 "href": "/academics/departments/clinical-sciences/ophthalmology",
                 "image": {
-                  "src": "/media/pmci/faculty/faculty-portrait-1537368910025-700350fe46c7.jpg",
+                  "src": "/media/pmci/faculty/doctor-1700041785712-649e859d9909.jpg",
                   "alt": "Prof. Dr. Hidayat Ullah Mahsud"
                 }
               },
@@ -6112,7 +6112,7 @@
                 ],
                 "href": "/academics/departments/clinical-sciences/ent",
                 "image": {
-                  "src": "/media/pmci/faculty/faculty-portrait-1622253692010-333f2da6031d.jpg",
+                  "src": "/media/pmci/faculty/doctor-pexels-6762862.jpg",
                   "alt": "Dr. Muhammad Irshad"
                 }
               },
@@ -6127,7 +6127,7 @@
                 ],
                 "href": "/academics/departments/clinical-sciences/orthopaedics",
                 "image": {
-                  "src": "/media/pmci/faculty/faculty-portrait-1612349317150-e413f6a5b16d.jpg",
+                  "src": "/media/pmci/faculty/doctor-pexels-5888160.jpg",
                   "alt": "Prof. Dr. Sajid Ejaz Rao"
                 }
               },
@@ -6142,7 +6142,7 @@
                 ],
                 "href": "/academics/departments/clinical-sciences/anaesthesia",
                 "image": {
-                  "src": "/media/pmci/faculty/faculty-portrait-1582750433449-648ed127bb54.jpg",
+                  "src": "/media/pmci/faculty/doctor-pexels-6762869.jpg",
                   "alt": "Prof. Dr. Muhammad Bakhsh"
                 }
               }
@@ -8298,7 +8298,7 @@
                 "category": "Hospital"
               },
               {
-                "src": "/media/pmci/gallery/pmci-07-faculty-mentorship-discussion-room.jpeg",
+                "src": "/media/pmci/gallery/pmci-07-faculty-mentorship-discussion-room-wide.webp",
                 "alt": "Faculty Mentorship & Small Group Discussion Room",
                 "category": "Academic"
               },
@@ -8413,7 +8413,7 @@
                 "category": "Academic"
               },
               {
-                "src": "/media/pmci/gallery/pmci-07-faculty-mentorship-discussion-room.jpeg",
+                "src": "/media/pmci/gallery/pmci-07-faculty-mentorship-discussion-room-wide.webp",
                 "alt": "Faculty Mentorship & Small Group Discussion Room",
                 "category": "Academic"
               }
@@ -12616,7 +12616,7 @@
             "alt": "Pathology, Histology & Diagnostics Laboratory"
           },
           {
-            "src": "/media/pmci/gallery/pmci-07-faculty-mentorship-discussion-room.jpeg",
+            "src": "/media/pmci/gallery/pmci-07-faculty-mentorship-discussion-room-wide.webp",
             "alt": "Faculty Mentorship & Small Group Discussion Room"
           }
         ],
@@ -13065,7 +13065,7 @@
                   "title": "Quality Physicians",
                   "text": "Produce high-quality, innovative, compassionate, and empathetic physicians and scientific researchers.",
                   "image": {
-                    "src": "/media/pmci/gallery/pmci-07-faculty-mentorship-discussion-room.jpeg",
+                    "src": "/media/pmci/gallery/pmci-07-faculty-mentorship-discussion-room-wide.webp",
                     "alt": "Faculty Mentorship & Small Group Discussion Room"
                   }
                 },
@@ -13456,7 +13456,7 @@
                 "title": "Doctor of Physical Therapy (DPT)",
                 "text": "Professional doctorate program specializing in musculoskeletal rehabilitation, sports medicine, neuro-rehabilitation, and cardiopulmonary therapy.",
                 "image": {
-                  "src": "/media/pmci/gallery/pmci-07-faculty-mentorship-discussion-room.jpeg",
+                  "src": "/media/pmci/gallery/pmci-07-faculty-mentorship-discussion-room-wide.webp",
                   "alt": "Doctor of Physical Therapy (DPT)"
                 },
                 "href": "/programs/dpt",
@@ -13803,7 +13803,7 @@
                 "title": "Doctor of Physical Therapy (DPT)",
                 "text": "Professional doctorate program specializing in musculoskeletal rehabilitation, sports medicine, neuro-rehabilitation, and cardiopulmonary therapy.",
                 "image": {
-                  "src": "/media/pmci/gallery/pmci-07-faculty-mentorship-discussion-room.jpeg",
+                  "src": "/media/pmci/gallery/pmci-07-faculty-mentorship-discussion-room-wide.webp",
                   "alt": "Doctor of Physical Therapy (DPT)"
                 },
                 "href": "/programs/dpt",
@@ -14181,7 +14181,7 @@
                 "title": "Doctor of Physical Therapy (DPT)",
                 "text": "Professional doctorate program specializing in musculoskeletal rehabilitation, sports medicine, neuro-rehabilitation, and cardiopulmonary therapy.",
                 "image": {
-                  "src": "/media/pmci/gallery/pmci-07-faculty-mentorship-discussion-room.jpeg",
+                  "src": "/media/pmci/gallery/pmci-07-faculty-mentorship-discussion-room-wide.webp",
                   "alt": "Doctor of Physical Therapy (DPT)"
                 },
                 "href": "/programs/dpt",
@@ -14343,7 +14343,7 @@
         "description": "Doctor of Physical Therapy (DPT) at Prime Medical & Dental College Islamabad. Professional doctorate program specializing in musculoskeletal rehabilitation, sports medicine, neuro-rehabilitation, and cardiopulmonary therapy. 5 Years. F.Sc (Pre-Medical) with minimum 60% marks.",
         "images": [
           {
-            "src": "/media/pmci/gallery/pmci-07-faculty-mentorship-discussion-room.jpeg",
+            "src": "/media/pmci/gallery/pmci-07-faculty-mentorship-discussion-room-wide.webp",
             "alt": "Doctor of Physical Therapy (DPT)"
           }
         ],
@@ -16812,7 +16812,7 @@
             "alt": "Pathology, Histology & Diagnostics Laboratory"
           },
           {
-            "src": "/media/pmci/gallery/pmci-07-faculty-mentorship-discussion-room.jpeg",
+            "src": "/media/pmci/gallery/pmci-07-faculty-mentorship-discussion-room-wide.webp",
             "alt": "Faculty Mentorship & Small Group Discussion Room"
           }
         ],

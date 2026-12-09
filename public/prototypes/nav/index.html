@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PMCI navigation ideas</title>
+<style>
+@font-face { font-family: "Inter Display"; src: url("https://framerusercontent.com/assets/bHYNJqzTyl2lqvmMiRRS6Y16Es.woff2") format("woff2"); font-weight: 400; }
+@font-face { font-family: "Inter Display"; src: url("https://framerusercontent.com/assets/iwWTDc49ENF2tCHbqlNARXw6Ug.woff2") format("woff2"); font-weight: 500; }
+@font-face { font-family: "Inter Display"; src: url("https://framerusercontent.com/assets/PfdOpgzFf7N2Uye9JX7xRKYTgSc.woff2") format("woff2"); font-weight: 600; }
+:root { --brand: #6f3533; --accent: #ff6c48; --cream: #fff2d8; --gray: #7a6d68; --line: #e9e1d9; --bg: #f3eee8; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: "Inter Display", Inter, system-ui, sans-serif; background: var(--bg); color: var(--brand); min-height: 100vh; display: flex; flex-direction: column; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+
+header { background: #fff; border-bottom: 1px solid var(--line); padding: 18px 24px 0; }
+.top { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+.title { display: flex; align-items: center; gap: 12px; margin-right: auto; }
+.title img { width: 38px; height: 38px; border-radius: 50%; }
+.title b { display: block; font-size: 18px; font-weight: 600; letter-spacing: -0.01em; }
+.title small { display: block; font-size: 13px; color: var(--gray); margin-top: 2px; }
+
+.devs { display: flex; gap: 2px; background: var(--bg); border-radius: 12px; padding: 4px; }
+.devs button { display: flex; align-items: center; gap: 7px; height: 36px; padding: 0 12px; border-radius: 9px; font-size: 14px; font-weight: 500; color: var(--gray); transition: background .2s, color .2s; }
+.devs button svg { width: 17px; height: 17px; }
+.devs button.on { background: #fff; color: var(--brand); box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
+.step { display: flex; gap: 6px; }
+.step button { width: 40px; height: 40px; border-radius: 10px; border: 1px solid var(--line); display: grid; place-items: center; transition: background .2s, border-color .2s; }
+.step button:hover { background: var(--bg); border-color: #d8ccc1; }
+.step svg { width: 18px; height: 18px; }
+
+.ideas { display: flex; gap: 8px; overflow-x: auto; padding: 16px 0 16px; scrollbar-width: none; }
+.ideas::-webkit-scrollbar { display: none; }
+.card { flex: 0 0 auto; display: flex; align-items: center; gap: 10px; padding: 8px 14px 8px 8px; border-radius: 12px; border: 1px solid var(--line); background: #fff; text-align: left; transition: border-color .2s, background .2s, transform .2s; }
+.card:hover { border-color: #d8ccc1; transform: translateY(-1px); }
+.card .n { width: 30px; height: 30px; border-radius: 8px; background: var(--bg); display: grid; place-items: center; font-size: 13px; font-weight: 600; transition: background .2s, color .2s; }
+.card b { display: block; font-size: 14px; font-weight: 600; white-space: nowrap; }
+.card i { display: inline-block; font-style: normal; font-size: 11px; font-weight: 500; letter-spacing: .02em; margin-top: 3px; padding: 2px 6px; border-radius: 5px; background: var(--bg); color: var(--gray); }
+.card i.no { background: #e7f3ea; color: #2f6b3e; }
+.card.on { border-color: var(--brand); background: var(--brand); color: #fff; }
+.card.on .n { background: var(--accent); color: #fff; }
+.card.on i { background: rgba(255,255,255,0.15); color: rgba(255,255,255,0.85); }
+
+.note { display: flex; gap: 14px; align-items: flex-start; padding: 14px 24px; background: #fff; border-bottom: 1px solid var(--line); }
+.note .pill { flex-shrink: 0; white-space: nowrap; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; color: var(--accent); padding-top: 3px; }
+.note p { font-size: 15px; line-height: 1.55; color: #5d4a46; max-width: 980px; }
+.note p b { color: var(--brand); font-weight: 600; }
+.note .try { margin-left: auto; flex-shrink: 0; font-size: 13px; color: var(--gray); padding-top: 3px; }
+
+main { flex: 1; display: flex; justify-content: center; align-items: flex-start; padding: 24px; overflow: hidden; }
+.dev { background: #1d1d1f; border-radius: 18px; padding: 10px; box-shadow: 0 30px 60px rgba(60,30,20,0.18); transform-origin: top center; transition: border-radius .3s; }
+.dev iframe { display: block; border: 0; border-radius: 10px; background: #fff; }
+.dev.phone { border-radius: 44px; padding: 12px; }
+.dev.phone iframe { border-radius: 32px; }
+.dev.tab { border-radius: 28px; padding: 14px; }
+.dev.tab iframe { border-radius: 16px; }
+/* ---------- Theme ideas ---------- */
+.themes { padding: 64px 24px 96px; border-top: 1px solid var(--line); background: #fff; }
+.themes-head { max-width: 1240px; margin: 0 auto 36px; display: flex; gap: 24px; align-items: flex-end; flex-wrap: wrap; }
+.themes-head h2 { font-size: 34px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.1; }
+.themes-head p { font-size: 16px; line-height: 1.6; color: var(--gray); max-width: 560px; margin-left: auto; }
+.seal-src { display: flex; align-items: center; gap: 10px; font-size: 14px; color: var(--gray); }
+.seal-src img { width: 44px; height: 44px; }
+.seal-src b { font-family: ui-monospace, monospace; font-size: 13px; color: #0b4a7d; font-weight: 600; }
+.theme { max-width: 1240px; margin: 0 auto 28px; display: grid; grid-template-columns: 300px 1fr; gap: 32px; padding: 32px; border-radius: 20px; border: 1px solid var(--line); background: #fff; transition: border-color .2s; }
+.theme.on { border-color: var(--b); box-shadow: 0 0 0 3px color-mix(in srgb, var(--b) 15%, transparent); }
+.t-info h3 { font-size: 24px; font-weight: 600; letter-spacing: -0.01em; color: var(--b); display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
+.t-info h3 small { order: -1; font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; padding: 3px 8px; border-radius: 6px; background: var(--bg); color: var(--gray); }
+.t-info p { font-size: 15px; line-height: 1.6; color: #5d4a46; margin: 10px 0 20px; }
+.sw { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-bottom: 20px; }
+.sw div { font-size: 11px; color: var(--gray); }
+.sw span { display: block; height: 54px; border-radius: 10px; margin-bottom: 6px; border: 1px solid rgba(0,0,0,0.06); }
+.sw code { display: block; font-size: 10.5px; color: #3b3b3b; margin-top: 1px; }
+.try-btn { display: inline-flex; align-items: center; gap: 8px; height: 42px; padding: 0 16px; border-radius: 10px; border: 1.5px solid var(--b); color: var(--b); font-size: 14px; font-weight: 600; transition: background .2s, color .2s; }
+.try-btn:hover, .theme.on .try-btn { background: var(--b); color: #fff; }
+.t-note { font-size: 12.5px; color: var(--gray); margin-top: 12px; line-height: 1.5; }
+
+/* the sample page inside each theme */
+.view { background: var(--s); border-radius: 16px; padding: 18px; display: grid; gap: 16px; color: var(--b); min-width: 0; }
+.v-nav { display: flex; align-items: center; gap: 18px; background: #fff; border-radius: 12px; padding: 8px 8px 8px 12px; font-size: 13px; font-weight: 500; }
+.v-nav img { width: 28px; height: 28px; }
+.v-nav b { font-size: 16px; font-weight: 600; margin-right: 8px; }
+.v-nav a.cur { color: var(--a); }
+.v-nav .sp { margin-left: auto; }
+.v-btn { display: inline-flex; align-items: center; gap: 12px; height: 42px; padding: 0 5px 0 16px; border-radius: 10px; background: var(--b); color: #fff; font-size: 13.5px; font-weight: 600; white-space: nowrap; }
+.v-btn i { width: 32px; height: 32px; border-radius: 7px; background: var(--a); display: grid; place-items: center; font-style: normal; }
+.v-btn.sm { height: 36px; font-size: 12.5px; } .v-btn.sm i { width: 27px; height: 27px; }
+.v-out { display: inline-flex; align-items: center; height: 42px; padding: 0 16px; border-radius: 10px; border: 1.5px solid var(--b); font-size: 13.5px; font-weight: 600; }
+.v-link { font-size: 13.5px; font-weight: 600; color: var(--a); border-bottom: 1.5px solid currentColor; padding-bottom: 1px; }
+.v-row { display: grid; grid-template-columns: 1.7fr 1fr 0.85fr; gap: 14px; }
+.v-hero { background: #fff; border-radius: 14px; padding: 24px 26px; display: flex; flex-direction: column; gap: 12px; }
+.v-lab { font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--a); display: flex; align-items: center; gap: 8px; }
+.v-lab::before { content: ""; width: 18px; height: 1.5px; background: currentColor; }
+.v-hero h4 { font-size: 24px; line-height: 1.12; font-weight: 600; letter-spacing: -0.02em; }
+.v-hero p { font-size: 13.5px; line-height: 1.55; color: #6b6b6b; }
+.v-btns { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-top: 4px; }
+.v-card { background: #fff; border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; }
+.v-card .ph { position: relative; flex: 1; min-height: 112px; background: center/cover; }
+.v-card .tag { position: absolute; top: 10px; right: 10px; font-size: 11px; font-weight: 500; color: #fff; padding: 4px 9px; border-radius: 999px; background: rgba(0,0,0,0.3); backdrop-filter: blur(12px); }
+.v-card .date { position: absolute; top: 10px; left: 10px; width: 44px; border-radius: 8px; background: var(--a); color: #fff; text-align: center; padding: 5px 0; line-height: 1; }
+.v-card .date b { display: block; font-size: 17px; font-weight: 600; } .v-card .date small { font-size: 10px; text-transform: uppercase; letter-spacing: .05em; }
+.v-card .bd { padding: 12px 14px 14px; display: grid; gap: 4px; }
+.v-card .meta { font-size: 11.5px; color: #7a7a7a; }
+.v-card h5 { font-size: 15px; font-weight: 600; line-height: 1.25; }
+.v-stat { background: var(--b); color: #fff; border-radius: 14px; padding: 18px; display: flex; flex-direction: column; justify-content: space-between; gap: 18px; }
+.v-stat .n { margin-bottom: 8px; }
+.v-stat .n { font-size: 40px; font-weight: 600; letter-spacing: -0.03em; line-height: 1; }
+.v-stat .n span { color: var(--a); }
+.v-stat p { font-size: 13px; line-height: 1.45; color: rgba(255,255,255,0.78); }
+.v-stat .chip { align-self: flex-start; font-size: 11.5px; font-weight: 500; padding: 5px 10px; border-radius: 999px; background: var(--c); color: var(--b); }
+.v-form { background: #fff; border-radius: 14px; padding: 14px; display: grid; grid-template-columns: 1fr 1fr auto; gap: 10px; align-items: end; }
+.v-form label { font-size: 11.5px; font-weight: 500; color: #6b6b6b; display: grid; gap: 5px; }
+.v-form .in { height: 40px; border-radius: 9px; border: 1.5px solid #e5e5e5; display: flex; align-items: center; padding: 0 12px; font-size: 13px; color: #9a9a9a; }
+.v-form .in.focus { border-color: var(--a); color: var(--b); }
+.v-steps { display: flex; gap: 6px; grid-column: 1 / -1; }
+.v-steps span { flex: 1; font-size: 11.5px; font-weight: 600; padding: 7px 10px; border-radius: 8px; background: var(--s); color: #8a8a8a; }
+.v-steps span.done { background: var(--b); color: #fff; } .v-steps span.now { background: var(--a); color: #fff; }
+.v-row.r2 { grid-template-columns: 1fr 2fr; } .v-row.r3 { grid-template-columns: 1.1fr 1fr 1fr; } .v-row.r4 { grid-template-columns: 1fr 1.2fr 1fr; }
+@media (max-width: 1180px) { .v-row.r3, .v-row.r4 { grid-template-columns: 1fr 1fr; } .v-row.r3 > :last-child, .v-row.r4 > :last-child { grid-column: 1 / -1; } }
+@media (max-width: 640px) { .v-row.r2, .v-row.r3, .v-row.r4, .v-foot { grid-template-columns: 1fr; } }
+.v-note { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; background: var(--c); border-radius: 12px; padding: 12px 16px; font-size: 13.5px; color: var(--b); }
+.v-note i { width: 8px; height: 8px; border-radius: 50%; background: var(--a); box-shadow: 0 0 0 4px color-mix(in srgb, var(--a) 22%, transparent); }
+.v-note .v-link { margin-left: auto; }
+.v-box { background: #fff; border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.v-h { font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #8a8a8a; }
+.v-filt { display: flex; gap: 6px; flex-wrap: wrap; }
+.v-filt span { font-size: 12px; font-weight: 600; padding: 7px 12px; border-radius: 999px; border: 1px solid #e6e6e6; }
+.v-filt span.on { background: var(--b); border-color: var(--b); color: #fff; }
+.v-list a { display: flex; align-items: center; gap: 8px; padding: 10px; border-radius: 9px; font-size: 13.5px; font-weight: 600; border-bottom: 1px solid #f0f0f0; }
+.v-list a small { white-space: nowrap; font-weight: 400; color: #8a8a8a; font-size: 12px; margin-left: auto; }
+.v-list a i { font-style: normal; color: #c4c4c4; }
+.v-list a.hov { background: var(--s); border-color: transparent; } .v-list a.hov i { color: var(--a); }
+.v-faq { display: grid; grid-template-columns: 1fr auto; gap: 6px 10px; padding: 11px 0; border-bottom: 1px solid #f0f0f0; font-size: 13.5px; }
+.v-faq i { width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; font-style: normal; background: var(--s); color: var(--b); font-weight: 600; }
+.v-faq.open i { background: var(--a); color: #fff; }
+.v-faq p { grid-column: 1 / -1; font-size: 12.5px; color: #6b6b6b; line-height: 1.5; }
+.v-quote { background: var(--c); border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 10px; }
+.v-quote .q { font-size: 48px; line-height: .6; color: var(--a); font-family: Georgia, serif; height: 22px; }
+.v-quote p { font-size: 15px; line-height: 1.45; font-weight: 500; }
+.v-quote .who { display: flex; gap: 10px; align-items: center; margin-top: auto; }
+.v-quote .av, .v-fac .av { width: 36px; height: 36px; border-radius: 50%; background: var(--b); color: #fff; display: grid; place-items: center; font-size: 12px; font-weight: 600; }
+.v-quote small, .v-fac .meta { display: block; font-size: 11.5px; color: #7a7a7a; }
+.v-quote b { font-size: 13px; }
+.v-ctl { display: flex; align-items: center; gap: 9px; font-size: 13px; color: #444; }
+.cb, .rd { width: 18px; height: 18px; border: 1.5px solid #cfcfcf; border-radius: 5px; display: inline-grid; place-items: center; flex-shrink: 0; }
+.rd { border-radius: 50%; }
+.cb.on { background: var(--b); border-color: var(--b); } .cb.on::after { content: "✓"; color: #fff; font-size: 11px; }
+.rd.on { border-color: var(--a); } .rd.on::after { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--a); }
+.tg { width: 34px; height: 20px; border-radius: 999px; background: #d6d6d6; padding: 2px; display: inline-flex; }
+.tg i { width: 16px; height: 16px; border-radius: 50%; background: #fff; }
+.tg.on { background: var(--a); justify-content: flex-end; }
+.v-sel { display: flex; justify-content: space-between; align-items: center; height: 40px; padding: 0 12px; border: 1.5px solid #e5e5e5; border-radius: 9px; font-size: 13px; }
+.v-sel span { color: var(--a); }
+.v-tab { width: 100%; border-collapse: collapse; font-size: 13px; }
+.v-tab th { text-align: left; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .05em; color: #8a8a8a; padding: 0 8px 8px; }
+.v-tab td { padding: 10px 8px; border-top: 1px solid #f0f0f0; } .v-tab td:first-child { font-weight: 600; }
+.v-tab tr:nth-child(odd) td { background: var(--s); }
+.pill { font-size: 11px; font-weight: 600; padding: 3px 8px; border-radius: 999px; }
+.pill.ok { background: var(--c); color: var(--b); } .pill.few { background: color-mix(in srgb, var(--a) 16%, #fff); color: var(--a); }
+.v-fac { gap: 6px; } .v-fac .ph { height: 88px; border-radius: 10px; background: center/cover; margin-bottom: 4px; }
+.v-fac b { font-size: 15px; }
+.v-tags { display: flex; gap: 6px; } .v-tags span { font-size: 11px; padding: 4px 8px; border-radius: 6px; background: var(--s); color: var(--b); font-weight: 500; }
+.v-foot { background: var(--b); color: #fff; border-radius: 14px; padding: 22px; display: grid; grid-template-columns: 1.2fr .7fr .7fr 1.3fr; gap: 20px; }
+.v-foot .fl { display: flex; gap: 10px; align-items: flex-start; } .v-foot .fl img { width: 36px; height: 36px; background: #fff; border-radius: 50%; }
+.v-foot .fl b { display: block; font-size: 16px; } .v-foot small { font-size: 12px; color: rgba(255,255,255,.65); }
+.v-foot .fc { display: flex; flex-direction: column; gap: 7px; font-size: 13px; } .v-foot .fc a { color: rgba(255,255,255,.72); }
+.v-foot .fc b, .v-foot .fn b { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: rgba(255,255,255,.55); font-weight: 600; }
+.v-foot .fn { display: flex; flex-direction: column; gap: 9px; }
+.v-foot .nl { display: flex; justify-content: space-between; align-items: center; height: 42px; border-radius: 10px; background: rgba(255,255,255,.1); padding: 0 5px 0 14px; font-size: 13px; color: rgba(255,255,255,.6); }
+.v-foot .go { width: 32px; height: 32px; border-radius: 7px; background: var(--a); color: #fff; display: grid; place-items: center; }
+.v-foot .fb { grid-column: 1 / -1; display: flex; justify-content: space-between; border-top: 1px solid rgba(255,255,255,.12); padding-top: 14px; font-size: 12px; color: rgba(255,255,255,.55); }
+.fsw { display: inline-flex; align-items: center; gap: 4px; padding: 4px; border-radius: 10px; background: var(--bg); margin-bottom: 14px; font-size: 13px; }
+.fsw span { padding: 0 8px 0 6px; color: var(--gray); }
+.fsw button { height: 30px; padding: 0 12px; border-radius: 7px; font-size: 13px; font-weight: 600; color: var(--gray); }
+.fsw button.on { background: #fff; color: var(--b); box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
+/* white footer */
+.v-foot { transition: background .3s, color .3s; }
+.theme.fw .v-foot { background: #fff; color: var(--b); box-shadow: inset 0 3px 0 var(--b); }
+.theme.fw .v-foot .fl img { background: none; }
+.theme.fw .v-foot small, .theme.fw .v-foot .fb { color: #8a8a8a; }
+.theme.fw .v-foot .fc a { color: #555; }
+.theme.fw .v-foot .fc b, .theme.fw .v-foot .fn b { color: #9a9a9a; }
+.theme.fw .v-foot .nl { background: var(--s); color: #8a8a8a; border: 1px solid #ececec; }
+.theme.fw .v-foot .fb { border-top-color: #eee; }
+@media (max-width: 1080px) { .v-foot { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 1080px) { .theme { grid-template-columns: 1fr; } .v-row { grid-template-columns: 1fr 1fr; } .v-row .v-hero { grid-column: 1 / -1; } }
+@media (max-width: 640px) { .v-row, .v-form { grid-template-columns: 1fr; } .v-nav a:not(.cur) { display: none; } .themes-head p { margin-left: 0; } }
+@media (max-width: 760px) { .note .try { display: none; } .devs button span { display: none; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="top">
+    <div class="title"><img src="/media/pmci/brand/pmci-logo.png" alt=""><span><b>PMCI menu ideas</b><small>9 navigation styles · pick one for the site</small></span></div>
+    <div class="devs" id="devs">
+      <button data-w="1440" data-h="900" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M2 20h20"/></svg><span>Laptop</span></button>
+      <button data-w="834" data-h="1112"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M11 18h2"/></svg><span>Tablet</span></button>
+      <button data-w="390" data-h="844"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg><span>Phone</span></button>
+    </div>
+    <div class="step"><button id="prev" aria-label="Previous idea"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 6-6 6 6 6"/></svg></button><button id="next" aria-label="Next idea"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></button></div>
+  </div>
+  <div class="ideas" id="ideas"></div>
+</header>
+<div class="note"><span class="pill" id="pill">Idea 1</span><p id="note"></p><span class="try">Hover links · ← → to switch</span></div>
+<main><div class="dev" id="dev"><iframe id="f" title="Menu prototype"></iframe></div></main>
+<section class="themes" id="themes">
+  <div class="themes-head">
+    <div><div class="seal-src"><img src="/media/pmci/brand/pmci-logo-dark.png" alt=""><span>Seal blue <b>#0B4A7D</b></span></div>
+    <h2 style="margin-top:14px">Colour themes from the seal</h2></div>
+    <p>Each theme is shown on the same small page: menu, heading, buttons, a news card, an event card, a stat and the admission form. Flat colours only, no gradients or glows. Press <b>Try on the menu</b> to see it on the idea above.</p>
+  </div>
+  <div id="themeList"></div>
+</section>
+<script>
+const IDEAS = [
+  ["Classic bar", "More", "<b>Classic bar.</b> Laptop: today's white floating bar with 6 links and a small dropdown under each. Programs is split into two short columns; Admissions shows the latest news. Phone: full-screen list where one section opens at a time."],
+  ["Two rows", "More", "<b>Two rows.</b> Laptop: a thin maroon row on top (I am a…, News, Contact, phone) and a white main row with underlined tabs, like big universities. Phone: first pick who you are, then see only the links that matter to you."],
+  ["Phone dock", "More", "<b>Phone dock.</b> Laptop: transparent bar over the photo that turns white on scroll; links get an orange underline. Phone: app-style bar at the bottom with Apply in the middle; Programs, Search and Menu open as sheets from the bottom."],
+  ["Center pill", "More", "<b>Center pill.</b> Laptop: logo left, links in a glass pill in the center, Apply right; small dropdowns. Tablet and phone: maroon full-screen menu that slides into each section, with a Back link."],
+  ["All 8 on bar", "No More", "<b>All 8 on the bar.</b> Today's white bar with every section as its own link: About, Programs, Admissions, Academics, Hospital, Research, Campus, Contact. Short names and tighter spacing fit from 1200px up."],
+  ["More with icons", "More", "<b>More with icons.</b> Today's bar, five main links, and More opens a neat two-column card: an icon, a name and one line under each (Hospital, Clinical training, Research, QEC, News, Contact)."],
+  ["More in columns", "More", "<b>More in columns.</b> Today's bar, five main links, and More opens three short columns (Hospital, Research and quality, Get in touch) with phone, email and address in a strip at the bottom."],
+  ["Regrouped", "No More", "<b>Regrouped.</b> Pages sorted the way visitors think: About, Study (programs and academics), Admissions, Hospital and Research, Campus Life, and a plain Contact link. Six items fit on today's bar."],
+  ["Pill + Regrouped", "No More", "<b>Center pill, regrouped.</b> Idea 4's glass pill in the middle of the bar, holding idea 8's six sections: About, Study, Admissions, Hospital and Research, Campus Life and Contact. Phone: the same maroon menu that slides into each section."],
+];
+const THEMES = [
+  { name: "Today · Maroon", tag: "Current", b: "#6f3533", a: "#ff6c48", c: "#fff2d8", s: "#f6f3ef", t: "#1f1a19",
+    why: "What the site uses now, from the Eduvera template. Warm and friendly, but it has nothing to do with the blue seal." },
+  { name: "Seal Navy & Gold", tag: "Formal", b: "#0b3d6b", a: "#b7791f", c: "#f6ecd6", s: "#f3f4f6", t: "#13202e",
+    why: "Deep navy from the seal with a muted gold. Feels like an established medical college: calm, serious, trusted by parents." },
+  { name: "Seal Blue & Coral", tag: "Closest to Eduvera", b: "#0b4a7d", a: "#ff6c48", c: "#fff2d8", s: "#f5f3ef", t: "#14202c",
+    why: "Only the maroon changes to seal blue; Eduvera's coral and cream stay. The smallest change and keeps the energy students like." },
+  { foot: "white", name: "Clinical Teal", tag: "Healthcare", b: "#0a3d62", a: "#0e8f86", c: "#e4f4f1", s: "#f2f6f8", t: "#12212b",
+    why: "Seal blue with a hospital teal. Cool, clean and clinical; reads like a modern teaching hospital." },
+  { name: "Navy & Crimson", tag: "From the campus", b: "#102a4c", a: "#d32f3a", c: "#f6efe6", s: "#f6f3ef", t: "#131a26",
+    why: "Navy with the red of the crescents and crosses on the campus wall in the hero photo. Strong and recognisable." },
+  { foot: "white", name: "Seal Blue & Sky", tag: "Fresh", b: "#0b4a7d", a: "#2a7fc4", c: "#e6f1fa", s: "#f4f7fb", t: "#122130",
+    why: "All blue: the seal blue with a lighter sky blue for arrows and active links. Light, open and young, and it matches the logo exactly." },
+  { foot: "white", name: "Navy & Mint", tag: "Calm", b: "#0c2f57", a: "#25875c", c: "#e4f3ea", s: "#f3f6f4", t: "#111d2a",
+    why: "Navy with a soft medical green. Feels calm and caring, a good fit for nursing, nutrition and public health programs." },
+  { name: "Navy & Terracotta", tag: "Warm", b: "#1b2f4b", a: "#b85c32", c: "#f3e7d7", s: "#f7f2ea", t: "#151c27",
+    why: "Navy on warm sand with a clay orange. Warmer than the blues, close to the current feel, but grown up." },
+  { foot: "white", name: "One Colour Blue", tag: "Minimal", b: "#0b4a7d", a: "#3d78ad", c: "#e9f0f7", s: "#f6f8fa", t: "#0f1c28",
+    why: "Only seal blue (in two shades), with white and light grey. Nothing competes with the logo; very clean, a bit strict." },
+  { name: "Charcoal & Blue", tag: "Neutral", b: "#23272e", a: "#1f6fb2", c: "#eaf1f8", s: "#f4f4f2", t: "#1a1d22",
+    why: "Near-black text and buttons with seal blue as the only colour. Modern and editorial, like a university magazine." },
+];
+const PH = ["/media/pmci/gallery/pmci-09-administrative-wing-student-affairs.jpeg", "/media/pmci/gallery/pmci-01-campus-academic-blocks.jpeg"];
+document.getElementById("themeList").innerHTML = THEMES.map((t, k) => `
+<div class="theme${t.foot === "white" ? " fw" : ""}" style="--b:${t.b};--a:${t.a};--c:${t.c};--s:${t.s}">
+  <div class="t-info">
+    <h3>${t.name}<small>${t.tag}</small></h3>
+    <p>${t.why}</p>
+    <div class="sw">${[["Primary", t.b], ["Accent", t.a], ["Cream", t.c], ["Surface", t.s], ["Text", t.t]].map(([n, v]) => `<div><span style="background:${v}"></span>${n}<code>${v.toUpperCase()}</code></div>`).join("")}</div>
+    <div class="fsw"><span>Footer</span><button data-f="dark"${t.foot === "white" ? "" : ' class="on"'}>Dark</button><button data-f="white"${t.foot === "white" ? ' class="on"' : ""}>White</button></div>
+    <button class="try-btn" data-t="${k}">Try on the menu ↑</button>
+    <div class="t-note">Primary is for headings, buttons and the menu text; accent is for small things only: arrows, active links, date badges.</div>
+  </div>
+  <div class="view">
+    <div class="v-nav"><img src="/media/pmci/brand/pmci-logo.png" alt=""><b>PMCI</b><a>About</a><a class="cur">Programs</a><a>Admissions</a><a>Campus Life</a><span class="sp"></span><span class="v-btn sm">Apply now<i>→</i></span></div>
+    <div class="v-row">
+      <div class="v-hero"><span class="v-lab">Admissions 2026</span><h4>Shape your future in medicine</h4><p>MBBS, BDS and eight allied health programs, with clinical training at our 500+ bed teaching hospital.</p>
+        <div class="v-btns"><span class="v-btn">Apply now<i>→</i></span><span class="v-out">Explore programs</span><span class="v-link">Book a visit</span></div></div>
+      <div class="v-card"><div class="ph" style="background-image:url(${PH[0]})"><span class="tag">Admissions</span></div><div class="bd"><span class="meta">PMCI News Desk · Nov 18, 2026</span><h5>Inquiry form for 2026 is now open</h5></div></div>
+      <div class="v-stat"><span class="chip">Teaching hospital</span><div><div class="n">500<span>+</span></div><p>beds for ward rounds and clinical rotations from year three.</p></div></div>
+    </div>
+    <div class="v-row r2">
+      <div class="v-card"><div class="ph" style="background-image:url(${PH[1]})"><span class="date"><b>05</b><small>Dec</small></span></div><div class="bd"><span class="meta">Prime Teaching Hospital · Health</span><h5>Free healthcare screening camp</h5></div></div>
+      <div class="v-form"><div class="v-steps"><span class="done">1 · Personal</span><span class="now">2 · Program</span><span>3 · Contact</span></div>
+        <label>Program<span class="in focus">MBBS</span></label><label>City<span class="in">e.g. Islamabad</span></label><span class="v-btn">Next<i>→</i></span></div>
+    </div>
+    <div class="v-note"><i></i><b>Merit list for MBBS 2026 is out.</b> Check your name before 20 December. <span class="v-link">See the list</span></div>
+    <div class="v-row r3">
+      <div class="v-box"><div class="v-filt"><span class="on">All</span><span>Medical</span><span>Allied health</span></div>
+        <div class="v-list"><a class="hov">MBBS<small>5 years</small><i>→</i></a><a>BDS<small>4 years</small><i>→</i></a><a>BS Nursing<small>4 years</small><i>→</i></a><a>Doctor of Physical Therapy<small>5 years</small><i>→</i></a></div></div>
+      <div class="v-box"><span class="v-h">Questions</span>
+        <div class="v-faq open"><b>What is the MBBS merit formula?</b><i>−</i><p>Matric 10%, FSc 40% and MDCAT 50%, as set by PMDC.</p></div>
+        <div class="v-faq"><b>Is hostel available for girls?</b><i>+</i></div>
+        <div class="v-faq"><b>Can I pay the fee in parts?</b><i>+</i></div></div>
+      <div class="v-quote"><span class="q">“</span><p>The ward rounds from third year made the textbook real. Teachers know every student by name.</p>
+        <div class="who"><span class="av">AK</span><span><b>Ayesha Khan</b><small>MBBS, Class of 2025</small></span></div></div>
+    </div>
+    <div class="v-row r4">
+      <div class="v-box"><span class="v-h">Your choices</span>
+        <div class="v-ctl"><span class="cb on"></span>Send me admission updates</div>
+        <div class="v-ctl"><span class="rd on"></span>Day scholar<span class="rd" style="margin-left:14px"></span>Hostel</div>
+        <div class="v-ctl"><span class="tg on"><i></i></span>WhatsApp reminders</div>
+        <div class="v-sel">BS Medical Lab Technology<span>⌄</span></div></div>
+      <div class="v-box"><span class="v-h">Fee per year</span>
+        <table class="v-tab"><tr><th>Program</th><th>Tuition</th><th>Seats</th></tr><tr><td>MBBS</td><td>PKR 1.8M</td><td><span class="pill ok">Open</span></td></tr><tr><td>BDS</td><td>PKR 1.5M</td><td><span class="pill ok">Open</span></td></tr><tr><td>BS Nursing</td><td>PKR 0.4M</td><td><span class="pill few">Few left</span></td></tr></table></div>
+      <div class="v-box v-fac"><div class="ph" style="background-image:url(/media/pmci/gallery/pmci-07-faculty-mentorship-discussion-room.jpeg)"></div>
+        <span class="meta">Faculty</span><b>Department of Anatomy</b><div class="v-tags"><span>MBBS, FCPS</span><span>18 years</span></div></div>
+    </div>
+    <div class="v-foot"><div class="fl"><img src="/media/pmci/brand/pmci-logo.png" alt=""><span><b>PMCI</b><small>Islamabad, Pakistan</small></span></div>
+      <div class="fc"><b>Study</b><a>Programs</a><a>Admissions</a><a>Fee</a></div><div class="fc"><b>Campus</b><a>Hospital</a><a>Hostels</a><a>Contact</a></div>
+      <div class="fn"><b>Get admission news</b><div class="nl"><span>Your email</span><span class="go">→</span></div></div>
+      <div class="fb">© 2026 Prime Medical & Dental College<span>Privacy · Terms</span></div></div>
+  </div>
+</div>`).join("");
+document.querySelectorAll(".fsw button").forEach((b) => b.onclick = () => {
+  const th = b.closest(".theme"); th.classList.toggle("fw", b.dataset.f === "white");
+  b.parentElement.querySelectorAll("button").forEach((x) => x.classList.toggle("on", x === b));
+});
+document.querySelectorAll(".try-btn").forEach((b) => b.onclick = () => { theme = +b.dataset.t; show(idea); scrollTo({ top: 0, behavior: "smooth" }); });
+let idea = 0, w = 1440, h = 900, theme = +new URLSearchParams(location.search).get("t") || 0;
+const f = document.getElementById("f"), dev = document.getElementById("dev"), main = document.querySelector("main"), list = document.getElementById("ideas");
+list.innerHTML = IDEAS.map(([name, tag], n) => `<button class="card" data-n="${n}"><span class="n">${n + 1}</span><span><b>${name}</b><i class="${tag === "No More" ? "no" : ""}">${tag === "No More" ? "No “More”" : "Has “More”"}</i></span></button>`).join("");
+function fit() {
+  f.style.width = w + "px"; f.style.height = h + "px";
+  dev.classList.toggle("phone", w < 500); dev.classList.toggle("tab", w >= 500 && w < 1000);
+  const box = main.getBoundingClientRect();
+  const s = Math.min(1, (box.width - 48) / (w + 28), (innerHeight - box.top - 48) / (h + 28));
+  dev.style.transform = `scale(${s})`;
+  main.style.height = (h + 28) * s + 48 + "px";
+}
+function show(n) {
+  idea = (n + IDEAS.length) % IDEAS.length;
+  f.src = "idea.html?i=" + (idea + 1) + "&t=" + theme;
+  document.getElementById("note").innerHTML = IDEAS[idea][2];
+  document.getElementById("pill").textContent = "Idea " + (idea + 1);
+  list.querySelectorAll(".card").forEach((c, k) => c.classList.toggle("on", k === idea));
+  list.querySelector(".card.on").scrollIntoView({ inline: "nearest", block: "nearest", behavior: "smooth" });
+  history.replaceState(null, "", "?idea=" + (idea + 1) + "&w=" + w + "&t=" + theme);
+  document.getElementById("pill").textContent = "Idea " + (idea + 1) + (theme ? " · " + THEMES[theme].name : "");
+  document.querySelectorAll(".theme").forEach((x, k) => x.classList.toggle("on", k === theme));
+  fit();
+}
+list.querySelectorAll(".card").forEach((c) => c.onclick = () => show(+c.dataset.n));
+document.getElementById("prev").onclick = () => show(idea - 1);
+document.getElementById("next").onclick = () => show(idea + 1);
+addEventListener("keydown", (e) => { if (e.key === "ArrowRight") show(idea + 1); if (e.key === "ArrowLeft") show(idea - 1); });
+document.querySelectorAll("#devs button").forEach((b) => b.onclick = () => {
+  document.querySelectorAll("#devs button").forEach((x) => x.classList.toggle("on", x === b));
+  w = +b.dataset.w; h = +b.dataset.h; show(idea);
+});
+addEventListener("resize", fit);
+const q = new URLSearchParams(location.search);
+const qw = q.get("w"); if (qw) { const b = document.querySelector(`#devs button[data-w="${qw}"]`); if (b) { document.querySelectorAll("#devs button").forEach((x) => x.classList.toggle("on", x === b)); w = +b.dataset.w; h = +b.dataset.h; } }
+show((+q.get("idea") || 1) - 1);
+</script>
+</body>
+</html>
