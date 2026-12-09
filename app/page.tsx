@@ -107,13 +107,14 @@ export default async function Home() {
             <SectionLabel>{featured.label}</SectionLabel>
             <h2 className="t-h2 text-brand">{featured.title}</h2>
           </Reveal>
+          {/* Three programs here; the full list lives on /programs */}
           <FeatureTabs
-              tabs={featured.tabs}
-              images={featured.tabs.map((t) => {
-                const p = programs.find((p) => p.href === t.link.href || p.href.startsWith(t.link.href + "/"));
-                return p?.image ? { src: p.image, alt: p.title } : featured.image;
-              })}
-            button={featured.button}
+            tabs={featured.tabs.slice(0, 3)}
+            images={featured.tabs.slice(0, 3).map((t) => {
+              const p = programs.find((p) => p.href === t.link.href || p.href.startsWith(t.link.href + "/"));
+              return p?.image ? { src: p.image, alt: p.title } : featured.image;
+            })}
+            button={{ label: "Explore Programs", href: "/programs" }}
           />
         </div>
       </section>
