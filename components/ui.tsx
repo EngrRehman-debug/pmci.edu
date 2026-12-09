@@ -132,6 +132,7 @@ export function Img({
   style,
   eager,
   sizes = "(max-width: 767px) 100vw, (max-width: 1199px) 50vw, 660px",
+  original,
 }: {
   src: string;
   alt?: string;
@@ -139,6 +140,8 @@ export function Img({
   style?: CSSProperties;
   eager?: boolean;
   sizes?: string;
+  /** Serve the source file as is (no resize or re-compression), for full-screen photos */
+  original?: boolean;
 }) {
   const info = src.startsWith("/") ? mediaInfo(src) : undefined;
   const text = alt ?? info?.alt ?? "";
@@ -153,6 +156,7 @@ export function Img({
         className={className}
         style={style}
         priority={eager}
+        unoptimized={original}
       />
     );
   }

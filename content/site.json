@@ -786,8 +786,8 @@
     "home": {
       "hero": {
         "eyebrow": "Prime Medical & Dental College • Sector H-15, Islamabad",
-        "title": "Excellence in Medical Education & Clinical Healthcare",
-        "text": "Established under Prime Institute of Health Sciences (PIHS), PMCI offers a purpose-built medical campus on Srinagar Highway with modern simulation laboratories, clinical skill amphitheaters, and an attached 500+ bed teaching hospital.",
+        "title": "Excellence in Medical Education",
+        "text": "Established under Prime Institute of Health Sciences (PIHS), with an attached 500+ bed teaching hospital.",
         "image": {
           "src": "/media/pmci/gallery/pmci-01-campus-academic-blocks.jpeg",
           "alt": "Prime Medical & Dental College Campus Islamabad"
@@ -2929,7 +2929,7 @@
           {
             "type": "banner",
             "label": "Excellence, Innovation & Compassion",
-            "title": "Excellence in Medical Education & Clinical Healthcare",
+            "title": "Excellence in Medical Education",
             "image": {
               "src": "/media/pmci/gallery/pmci-10-campus-courtyard-green-zone.jpeg",
               "alt": "Campus Courtyard & Green Student Recreational Zone"

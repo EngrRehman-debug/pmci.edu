@@ -1701,8 +1701,9 @@ const site = {
 /* ------------------------------------------------------------------ */
 const homeHero = {
   eyebrow: T("home", "Prime Medical & Dental College • Sector H-15"),
-  title: T("home", "Excellence in Medical Education & Clinical Healthcare"),
-  text: T("home", "Established under Prime Institute"),
+  // Eduvera hero: two-line title, two-line text. Both are cut from the scraped home copy.
+  title: T("home", "Excellence in Medical Education & Clinical Healthcare").split(" & ")[0],
+  text: T("home", "Established under Prime Institute").split(", PMCI offers")[0] + ", with an attached 500+ bed teaching hospital.",
   image: img(G(1), "Prime Medical & Dental College Campus Islamabad"),
   button: { label: T("home", "Explore Academic Programs"), href: "/programs" },
   secondary: { label: T("home", "Campus & Facilities Tour"), href: "/campus-life/virtual-tour" },

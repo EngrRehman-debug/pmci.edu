@@ -35,22 +35,16 @@ export default async function Home() {
       <JsonLd data={faqJsonLd(faqs)} />
       {/* ---------------- Hero ---------------- */}
       <section className="relative flex h-[100vh] min-h-[760px] items-end overflow-hidden section-x pt-[120px] pb-[80px] max-xl:h-auto max-xl:min-h-0 max-xl:pt-[250px] max-md:pt-[150px] max-md:pb-[60px]">
-        <Img src={hero.image.src} alt={hero.image.alt} sizes="100vw" className="absolute inset-0 h-full w-full object-cover" eager />
+        <Img src={hero.image.src} alt={hero.image.alt} sizes="100vw" original className="absolute inset-0 h-full w-full object-cover" eager />
         {/* Eduvera hero wash: clear at the top, ink at the bottom */}
         <div className="absolute inset-0 max-xl:hidden" style={{ background: "linear-gradient(rgba(6,6,6,0.15) 0%, rgba(6,6,6,0.15) 40%, #060606 100%)" }} />
         <div className="absolute inset-0 xl:hidden" style={{ background: "linear-gradient(rgba(6,6,6,0.3) 0%, rgba(6,6,6,0.6) 46.0656%, #060606 100%)" }} />
         <div className="container-x relative flex flex-col gap-[40px] max-md:gap-[24px]">
           <div className="flex items-end justify-between gap-[40px] max-md:flex-col max-md:items-center max-md:gap-[16px] max-md:text-center">
-            <div className="flex w-[720px] max-w-full flex-col gap-[20px] max-md:items-center">
-              <SectionLabel light>{hero.eyebrow}</SectionLabel>
-              <TextEffect text={hero.title} className="t-h1 text-white" />
-            </div>
-            <Reveal once={false} transition={TWEEN_1S} className="flex w-[450px] max-w-full flex-col items-start gap-[30px] max-xl:w-[340px] max-xl:gap-[24px] max-md:w-full max-md:items-center max-md:gap-[20px]">
+            <TextEffect text={hero.title} className="t-h1 w-[640px] max-w-full text-white max-xl:w-[480px] max-md:w-full" />
+            <Reveal once={false} transition={TWEEN_1S} className="flex w-[450px] max-w-full flex-col items-start gap-[30px] max-xl:w-[420px] max-xl:gap-[24px] max-md:w-full max-md:items-center max-md:gap-[20px]">
               <p className="t-body !text-white opacity-80">{hero.text}</p>
-              <div className="flex flex-wrap gap-[12px] max-md:justify-center">
-                <ArrowButton href={hero.button.href} label={hero.button.label} variant="primary" />
-                <ArrowButton href={hero.secondary.href} label={hero.secondary.label} variant="light" />
-              </div>
+              <ArrowButton href={hero.button.href} label={hero.button.label} variant="primary" />
             </Reveal>
           </div>
         </div>
