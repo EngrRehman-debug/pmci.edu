@@ -1785,9 +1785,9 @@ const pagesOut = {
         label: "Fun facts about PMCI",
         title: "Our growing community reflects medical excellence: a 500-bed teaching hospital, dedicated faculty and ambitious students.",
         items: [
-          { ...stat("Graduates & Alumni"), style: "outline", icon: "/media/eduvera/fact-icon-1.svg" },
+          { ...stat("Faculty Specialists"), style: "outline", icon: "/media/eduvera/fact-icon-1.svg" },
           { ...stat("Teaching Hospital Beds"), style: "cream", icon: "/media/eduvera/fact-icon-2.svg" },
-          { ...stat("Faculty Specialists"), style: "image", icon: "/media/eduvera/fact-icon-3.svg", image: "/media/eduvera/fact-bg.png" },
+          { ...stat("Graduates & Alumni"), style: "image", icon: "/media/eduvera/fact-icon-3.svg", image: "/media/eduvera/fact-bg.png" },
         ],
       };
     })(),

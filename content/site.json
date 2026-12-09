@@ -964,10 +964,10 @@
         "title": "Our growing community reflects medical excellence: a 500-bed teaching hospital, dedicated faculty and ambitious students.",
         "items": [
           {
-            "value": 3500,
+            "value": 120,
             "decimals": 0,
             "suffix": "+",
-            "label": "Graduates & Alumni",
+            "label": "Faculty Specialists",
             "style": "outline",
             "icon": "/media/eduvera/fact-icon-1.svg"
           },
@@ -980,10 +980,10 @@
             "icon": "/media/eduvera/fact-icon-2.svg"
           },
           {
-            "value": 120,
+            "value": 3500,
             "decimals": 0,
             "suffix": "+",
-            "label": "Faculty Specialists",
+            "label": "Graduates & Alumni",
             "style": "image",
             "icon": "/media/eduvera/fact-icon-3.svg",
             "image": "/media/eduvera/fact-bg.png"
